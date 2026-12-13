@@ -1,0 +1,58 @@
+{
+ "阻尼振荡基字典 (_init_oscillator_grid)": {
+  "status": "PASS",
+  "detail": "M=16, rho∈[0.3679,0.9995], theta∈[0.3000,2.8416], decay_max=2048, mode=linear"
+ },
+ "analytic_l2 归一化": {
+  "status": "PASS",
+  "detail": "l2inv∈[0.0442,2.6329], Psi(L=512,M=16) cond=3.697e+02, rank=16/16"
+ },
+ "二阶 IIR 系数恒等式": {
+  "status": "PASS",
+  "detail": "max|Δ|=0.00e+00 (a=2ρcosθ, b=-ρ², c=sinθ)"
+ },
+ "FFT 谱卷积训练形式 (build_kernel/rfft)": {
+  "status": "PASS",
+  "detail": "30/30 组过 check_dual_form 1e-4；30/30 过 README 4e-5；fp64 最差 logitsΔ=9.44e-15, fp32 最差=4.53e-06"
+ },
+ "O(1) 流式状态与 L、|V| 无关": {
+  "status": "PASS",
+  "detail": "三档 state=6529 B 恒定；只读常量 1312 B；流式对偶到 L=1024 logitsΔ≤2.22e-15"
+ },
+ "无位置嵌入表 / 无 max_len 截断": {
+  "status": "PASS",
+  "detail": "字典由 rho/theta 解析生成，_addr 由当前 token 内容决定；无 P[:L] 位置表、无 L 上限参数；L=8192 真流式实测 netRSS=0KB"
+ },
+ "严格因果": {
+  "status": "PASS",
+  "detail": "前缀Δ=0.0e+00, 后缀Δ=2.472"
+ },
+ "purity 等价（只允许非注意力 mixer）": {
+  "status": "PASS",
+  "detail": "禁用串命中=[], (L,L) 分数张量=False；无 QKᵀ/softmax(QKᵀ)/RoPE/KV 缓存/位置表"
+ },
+ "content_gate/local/out_proj/残差 齐全": {
+  "status": "PASS",
+  "detail": "{'content_gate': True, 'local': True, 'out_proj': True, '残差': True}"
+ },
+ "qgate 逐位置门控仍为 O(L log L) 训练形式": {
+  "status": "PASS",
+  "detail": "FFT 形式 L=128→2048: 0.95→36.24ms (≈L log L)；IIR 递推 ≈L；YNΔ 到 L=2048 = 3.5e-12"
+ },
+ "实际便宜（实测墙钟，非理论账）": {
+  "status": "PASS",
+  "detail": "L=4096: 流式 244.8ms vs TF 3291.0ms (13.44×); FFT 训练形式 175.5ms (18.75×)"
+ },
+ "实际便宜（实测峰值 RSS）": {
+  "status": "PASS",
+  "detail": "L=4096: TF 净增 1085.91 MB vs 真流式 0 KB(L=8192 仍 0KB); 流式状态恒 6529 B"
+ },
+ "NOT_VERIFIED": {
+  "16-op 契约 (backend_contract.py)": "未获取仓库源码原文，无法逐 op 核验",
+  "fp32 CPU 参考后端 (csrc/sc_ref_backend.c)": "未编译、未运行",
+  "PyTorch 实现充当冻结数值 oracle": "沙盒无 torch（500MB 盘、无 GPU）",
+  "torch.compile / CUDA Graph / bf16 / TF32 / Adafactor": "训练运行时依赖 GPU+PyTorch，未运行",
+  "purity.py / SimplCoreConfig.validate()": "仓库代码级断言未运行；本脚本做了等价的源码静态扫描",
+  "campaign 硬停闸门 / 显存账本 / 1B×24h": "未运行"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "dynamic_state": 6529,
+ "readonly": 1312,
+ "total_resident": 7841,
+ "ratio_vs_sgc_readme": 4.7,
+ "ratio_vs_final_cfg_4465": 1.76,
+ "crossover_tokens": 30.63,
+ "ratio_vs_tf_kv": {
+  "32": 1.04,
+  "128": 4.18,
+  "1024": 33.43,
+  "4096": 133.73
+ },
+ "ratio_vs_120GiB": "6.09e-08",
+ "independent_of": [
+  "L",
+  "|V|"
+ ]
+}

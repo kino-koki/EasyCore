@@ -1,0 +1,52 @@
+{
+ "params_main": {
+  "65": {
+   "independent": 14528,
+   "total": 16608,
+   "fp64_bytes": 116224,
+   "fp32_bytes": 58112
+  },
+  "256": {
+   "independent": 20640,
+   "total": 28832,
+   "fp64_bytes": 165120,
+   "fp32_bytes": 82560
+  },
+  "1024": {
+   "independent": 45216,
+   "total": 77984,
+   "fp64_bytes": 361728,
+   "fp32_bytes": 180864
+  }
+ },
+ "tf_params": {
+  "65": 10305,
+  "256": 22529,
+  "1024": 71681
+ },
+ "fit": {
+  "tf_quadratic_R2": 0.9999894817827233,
+  "tf_linear_R2": 0.9413439781924764,
+  "tf_quad_coeff": [
+   0.06545472852806873,
+   2.9790771877116025,
+   1508.116666666711
+  ],
+  "stream_quadratic_R2": 0.07873093779983531,
+  "stream_linear_R2": 0.024427541047736034,
+  "fft_linear_R2": 0.998389697755231,
+  "fft_slope_kb_per_L": 23.224058280028427
+ },
+ "crossover_wall_L": 512,
+ "crossover_netRSS_L": 128,
+ "L4096": {
+  "tf_net_MB": 1085.91,
+  "tf_wall_ms": 3291.025,
+  "stream_net_kb": 316,
+  "stream_wall_ms": 244.85,
+  "fft_net_kb": 95504,
+  "fft_wall_ms": 175.501,
+  "stream_nc_net_kb": 0,
+  "stream_nc_L": 8192
+ }
+}

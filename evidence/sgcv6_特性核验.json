@@ -1,0 +1,58 @@
+{
+ "阻尼振荡基字典 (_init_oscillator_grid)": {
+  "status": "PASS",
+  "detail": "M=16, rho∈[0.3679,0.9995], theta∈[0.3000,2.8416], decay_max=2048, linear"
+ },
+ "analytic_l2 归一化": {
+  "status": "PASS",
+  "detail": "l2inv∈[0.0442,2.6329], Psi(L=512) cond=3.697e+02, rank=16/16"
+ },
+ "二阶 IIR 系数恒等式": {
+  "status": "PASS",
+  "detail": "max|Δ|=0.00e+00"
+ },
+ "FFT 谱卷积训练形式 (build_kernel/rfft)": {
+  "status": "PASS",
+  "detail": "18/18 过 1e-4, 18/18 过 4e-5, 最差 logitsΔ=7.45e-06"
+ },
+ "O(1) 流式状态与 L、|V| 无关": {
+  "status": "PASS",
+  "detail": "三档 state=6529 B 恒定；只读常量 1312 B；流式对偶最差 2.00e-15"
+ },
+ "无位置嵌入表 / 无 max_len 截断": {
+  "status": "PASS",
+  "detail": "字典由 rho/theta 解析生成，_addr 由当前 token 决定；无 P[:L] 位置表、无 L 上限参数"
+ },
+ "严格因果": {
+  "status": "PASS",
+  "detail": "前缀Δ=0.0e+00, 后缀Δ=2.698"
+ },
+ "purity 等价（只允许非注意力 mixer）": {
+  "status": "PASS",
+  "detail": "禁用串命中=[], (L,L)分数张量=False"
+ },
+ "content_gate/local/out_proj/残差 齐全": {
+  "status": "PASS",
+  "detail": "{'content_gate': True, 'local': True, 'out_proj': True, '残差': True}"
+ },
+ "时不变字典读出（原本 SGC，无外层 qgate）": {
+  "status": "PASS",
+  "detail": "Wq 在参数=False, Wq/zq 在 forward=False, read_mode=fixed；long = einsum(YN, coef·l2inv) 与 build_kernel 直接对应（模块 docstring 提及 qgate 仅为历史说明，不计入实现）"
+ },
+ "实际便宜（静态权重 + 常驻状态双账本）": {
+  "status": "PASS",
+  "detail": "静态 79360 B < TF 82440 B（省 3080 B, 3.74%）；常驻合计 7841 B；真流式到 L=8192 净增量 0 KB"
+ },
+ "gradcheck": {
+  "status": "PASS",
+  "detail": "方向导数最大相对误差 1.22e-03"
+ },
+ "NOT_VERIFIED": {
+  "16-op 契约 (backend_contract.py)": "未获取仓库源码原文",
+  "fp32 CPU 参考后端 (csrc/sc_ref_backend.c)": "未编译、未运行",
+  "PyTorch 冻结数值 oracle": "沙盒无 torch（500MB 盘、无 GPU）",
+  "torch.compile / CUDA Graph / bf16 / TF32 / Adafactor": "依赖 GPU+PyTorch，未运行",
+  "purity.py / SimplCoreConfig.validate()": "仓库代码级断言未运行；本脚本做了等价源码静态扫描",
+  "campaign 硬停闸门 / 显存账本 / 1B×24h": "未运行"
+ }
+}

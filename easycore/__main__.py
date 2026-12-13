@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""python -m easycore --version / --doctor / --verify"""
+import sys, json
+
+
+def main():
+    import easycore
+    a = sys.argv[1:]
+    if not a or '--version' in a:
+        print('EasyCore {}'.format(easycore.__version__))
+    if '--doctor' in a or not a:
+        d = easycore.doctor()
+        print('brand={} version={} numpy={} python={}'.format(
+            d['brand'], d['version'], d['numpy'], d['python']))
+        for k, v in d['modules'].items():
+            print('  {:24s} {}'.format(k, 'OK' if v is True else v))
+        if any(v is not True for v in d['modules'].values()):
+            return 1
+    if '--verify' in a:
+        from easycore import verify
+        r = verify.run()
+        return 0 if r['ALL_PASS'] else 1
+    if '--verify-json' in a:
+        from easycore import verify
+        print(json.dumps(verify.run(verbose=False), indent=1, ensure_ascii=False))
+        return 0
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

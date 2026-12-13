@@ -1,0 +1,1076 @@
+{
+ "seeds": [
+  7000,
+  7101,
+  7202,
+  7303,
+  7404,
+  7505,
+  7606,
+  7707,
+  7808,
+  7909,
+  8010,
+  8111
+ ],
+ "contract": "CONTRACT_PSI3.md",
+ "pairs": {
+  "V65_vs_tf": {
+   "bpc": {
+    "delta": -0.33635,
+    "ci95": [
+     -0.3563,
+     -0.31484
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.11293,
+    "ci95": [
+     -0.1358,
+     -0.09174
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.76953,
+    "ci95": [
+     0.73698,
+     0.80339
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.28776,
+    "ci95": [
+     0.27474,
+     0.29948
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.75391,
+    "ci95": [
+     0.73177,
+     0.77604
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -3.56768,
+    "ci95": [
+     -3.63235,
+     -3.49418
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": -0.00391,
+     "ci95": [
+      -0.00846,
+      0.00033
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 41,
+    "main_total": 3072,
+    "main_em": 0.013346,
+    "main_p": 0.8393,
+    "fisher_p": 0.25278,
+    "paired_ci_lower": -0.00846,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 53,
+    "ctrl_total": 3072,
+    "ctrl_p": 0.21832,
+    "chance": 0.015385
+   }
+  },
+  "V65_vs_attn": {
+   "bpc": {
+    "delta": -0.68692,
+    "ci95": [
+     -0.69712,
+     -0.67718
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.38572,
+    "ci95": [
+     -0.40768,
+     -0.36371
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.77995,
+    "ci95": [
+     0.75,
+     0.80859
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.28906,
+    "ci95": [
+     0.27865,
+     0.30078
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.74349,
+    "ci95": [
+     0.72266,
+     0.76823
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -3.58705,
+    "ci95": [
+     -3.66841,
+     -3.51445
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": -0.00065,
+     "ci95": [
+      -0.00814,
+      0.00651
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 41,
+    "main_total": 3072,
+    "main_em": 0.013346,
+    "main_p": 0.8393,
+    "fisher_p": 0.9126,
+    "paired_ci_lower": -0.00814,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 43,
+    "ctrl_total": 3072,
+    "ctrl_p": 0.75361,
+    "chance": 0.015385
+   }
+  },
+  "V65_vs_known": {
+   "bpc": {
+    "delta": -0.31815,
+    "ci95": [
+     -0.3382,
+     -0.29825
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.0792,
+    "ci95": [
+     -0.10494,
+     -0.05206
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.77214,
+    "ci95": [
+     0.74089,
+     0.80339
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.28255,
+    "ci95": [
+     0.27474,
+     0.28906
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.75651,
+    "ci95": [
+     0.73307,
+     0.77995
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -3.67227,
+    "ci95": [
+     -3.81327,
+     -3.54738
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": -0.00065,
+     "ci95": [
+      -0.00553,
+      0.00423
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 41,
+    "main_total": 3072,
+    "main_em": 0.013346,
+    "main_p": 0.8393,
+    "fisher_p": 0.9126,
+    "paired_ci_lower": -0.00553,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 43,
+    "ctrl_total": 3072,
+    "ctrl_p": 0.75361,
+    "chance": 0.015385
+   }
+  },
+  "V65_vs_tf_budget": {
+   "bpc": {
+    "delta": -0.61655,
+    "ci95": [
+     -0.62633,
+     -0.60684
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.39517,
+    "ci95": [
+     -0.4186,
+     -0.37362
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.76432,
+    "ci95": [
+     0.73568,
+     0.79297
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.28646,
+    "ci95": [
+     0.27474,
+     0.29948
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.74609,
+    "ci95": [
+     0.72526,
+     0.76953
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -3.53869,
+    "ci95": [
+     -3.6374,
+     -3.43741
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": -0.00456,
+     "ci95": [
+      -0.00846,
+      0.00065
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 41,
+    "main_total": 3072,
+    "main_em": 0.013346,
+    "main_p": 0.8393,
+    "fisher_p": 0.18084,
+    "paired_ci_lower": -0.00846,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 55,
+    "ctrl_total": 3072,
+    "ctrl_p": 0.14476,
+    "chance": 0.015385
+   }
+  },
+  "V256_vs_tf": {
+   "bpc": {
+    "delta": -0.08183,
+    "ci95": [
+     -0.09602,
+     -0.06841
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.0257,
+    "ci95": [
+     -0.04502,
+     -0.0082
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.53516,
+    "ci95": [
+     0.50521,
+     0.5651
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.07422,
+    "ci95": [
+     0.0612,
+     0.08854
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.57031,
+    "ci95": [
+     0.53906,
+     0.60417
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -4.06874,
+    "ci95": [
+     -4.18505,
+     -3.94437
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": 0.00163,
+     "ci95": [
+      -0.00065,
+      0.00391
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 16,
+    "main_total": 3072,
+    "main_em": 0.005208,
+    "main_p": 0.15516,
+    "fisher_p": 0.44105,
+    "paired_ci_lower": -0.00065,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 11,
+    "ctrl_total": 3072,
+    "ctrl_p": 0.65318,
+    "chance": 0.003906
+   }
+  },
+  "V256_vs_attn": {
+   "bpc": {
+    "delta": -0.32821,
+    "ci95": [
+     -0.34308,
+     -0.313
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.29672,
+    "ci95": [
+     -0.31896,
+     -0.27556
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.55469,
+    "ci95": [
+     0.52474,
+     0.58333
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.07422,
+    "ci95": [
+     0.0612,
+     0.08854
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.58073,
+    "ci95": [
+     0.55078,
+     0.61458
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -4.16258,
+    "ci95": [
+     -4.28114,
+     -4.0317
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": 0.00163,
+     "ci95": [
+      -0.0013,
+      0.00423
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 16,
+    "main_total": 3072,
+    "main_em": 0.005208,
+    "main_p": 0.15516,
+    "fisher_p": 0.44105,
+    "paired_ci_lower": -0.0013,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 11,
+    "ctrl_total": 3072,
+    "ctrl_p": 0.65318,
+    "chance": 0.003906
+   }
+  },
+  "V256_vs_known": {
+   "bpc": {
+    "delta": -0.22894,
+    "ci95": [
+     -0.25961,
+     -0.20591
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.18674,
+    "ci95": [
+     -0.21502,
+     -0.1627
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.55078,
+    "ci95": [
+     0.51953,
+     0.58333
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.07422,
+    "ci95": [
+     0.0612,
+     0.08854
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.57422,
+    "ci95": [
+     0.54297,
+     0.60938
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -4.23229,
+    "ci95": [
+     -4.35838,
+     -4.10099
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": 0.0013,
+     "ci95": [
+      -0.0013,
+      0.00391
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 16,
+    "main_total": 3072,
+    "main_em": 0.005208,
+    "main_p": 0.15516,
+    "fisher_p": 0.5707,
+    "paired_ci_lower": -0.0013,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 12,
+    "ctrl_total": 3072,
+    "ctrl_p": 0.53863,
+    "chance": 0.003906
+   }
+  },
+  "V256_vs_tf_budget": {
+   "bpc": {
+    "delta": -0.21798,
+    "ci95": [
+     -0.22944,
+     -0.20683
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.1723,
+    "ci95": [
+     -0.18796,
+     -0.15722
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.53255,
+    "ci95": [
+     0.50391,
+     0.5625
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.07422,
+    "ci95": [
+     0.0612,
+     0.08854
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.56901,
+    "ci95": [
+     0.53906,
+     0.60286
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -4.03441,
+    "ci95": [
+     -4.13838,
+     -3.92875
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": 0.0013,
+     "ci95": [
+      -0.0013,
+      0.00391
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 16,
+    "main_total": 3072,
+    "main_em": 0.005208,
+    "main_p": 0.15516,
+    "fisher_p": 0.5707,
+    "paired_ci_lower": -0.0013,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 12,
+    "ctrl_total": 3072,
+    "ctrl_p": 0.53863,
+    "chance": 0.003906
+   }
+  },
+  "V1024_vs_tf": {
+   "bpc": {
+    "delta": -0.10428,
+    "ci95": [
+     -0.13365,
+     -0.07647
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.05734,
+    "ci95": [
+     -0.09351,
+     -0.01803
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.27474,
+    "ci95": [
+     0.2513,
+     0.29818
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.02344,
+    "ci95": [
+     0.01302,
+     0.03516
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.25651,
+    "ci95": [
+     0.22266,
+     0.29167
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -4.59696,
+    "ci95": [
+     -4.89089,
+     -4.29836
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": 0.00033,
+     "ci95": [
+      -0.00163,
+      0.00228
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 4,
+    "main_total": 3072,
+    "main_em": 0.001302,
+    "main_p": 0.35277,
+    "fisher_p": 1.0,
+    "paired_ci_lower": -0.00163,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 3,
+    "ctrl_total": 3072,
+    "ctrl_p": 0.57692,
+    "chance": 0.000977
+   }
+  },
+  "V1024_vs_attn": {
+   "bpc": {
+    "delta": -0.29159,
+    "ci95": [
+     -0.31454,
+     -0.26444
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.1986,
+    "ci95": [
+     -0.2334,
+     -0.15978
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.27474,
+    "ci95": [
+     0.2513,
+     0.29688
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.02344,
+    "ci95": [
+     0.01302,
+     0.03516
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.25651,
+    "ci95": [
+     0.22266,
+     0.29167
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -4.14114,
+    "ci95": [
+     -4.36611,
+     -3.9122
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": 0.00033,
+     "ci95": [
+      -0.00163,
+      0.00228
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 4,
+    "main_total": 3072,
+    "main_em": 0.001302,
+    "main_p": 0.35277,
+    "fisher_p": 1.0,
+    "paired_ci_lower": -0.00163,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 3,
+    "ctrl_total": 3072,
+    "ctrl_p": 0.57692,
+    "chance": 0.000977
+   }
+  },
+  "V1024_vs_known": {
+   "bpc": {
+    "delta": -0.28268,
+    "ci95": [
+     -0.31216,
+     -0.25296
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.19229,
+    "ci95": [
+     -0.21943,
+     -0.16669
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.27344,
+    "ci95": [
+     0.25,
+     0.29688
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.02344,
+    "ci95": [
+     0.01302,
+     0.03516
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.25521,
+    "ci95": [
+     0.22135,
+     0.29036
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -4.692,
+    "ci95": [
+     -4.91343,
+     -4.45582
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": 0.0013,
+     "ci95": [
+      0.00033,
+      0.0026
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 4,
+    "main_total": 3072,
+    "main_em": 0.001302,
+    "main_p": 0.35277,
+    "fisher_p": 0.12488,
+    "paired_ci_lower": 0.00033,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 0,
+    "ctrl_total": 3072,
+    "ctrl_p": 1.0,
+    "chance": 0.000977
+   }
+  },
+  "V1024_vs_tf_budget": {
+   "bpc": {
+    "delta": -0.22281,
+    "ci95": [
+     -0.25029,
+     -0.19578
+    ],
+    "verdict": "赢"
+   },
+   "pure": {
+    "delta": -0.20181,
+    "ci95": [
+     -0.2351,
+     -0.17107
+    ],
+    "verdict": "赢"
+   },
+   "em": {
+    "delta": 0.27604,
+    "ci95": [
+     0.2513,
+     0.29948
+    ],
+    "verdict": "赢"
+   },
+   "em_gen": {
+    "delta": 0.02344,
+    "ci95": [
+     0.01302,
+     0.03516
+    ],
+    "verdict": "赢"
+   },
+   "em_noprior": {
+    "delta": 0.25521,
+    "ci95": [
+     0.22135,
+     0.29036
+    ],
+    "verdict": "赢"
+   },
+   "nll": {
+    "delta": -4.49851,
+    "ci95": [
+     -4.73944,
+     -4.25555
+    ],
+    "verdict": "赢"
+   },
+   "leak": {
+    "paired": {
+     "delta": 0.0,
+     "ci95": [
+      -0.00163,
+      0.00195
+     ]
+    },
+    "verdict": "平(负控)",
+    "main_hits": 4,
+    "main_total": 3072,
+    "main_em": 0.001302,
+    "main_p": 0.35277,
+    "fisher_p": 1.0,
+    "paired_ci_lower": -0.00163,
+    "neg_n_seeds": 6,
+    "ctrl_hits": 4,
+    "ctrl_total": 3072,
+    "ctrl_p": 0.35277,
+    "chance": 0.000977
+   }
+  }
+ },
+ "negative": {},
+ "summary": {
+  "V65": {
+   "EM": 0.79427,
+   "params": 16608,
+   "state_bytes": 6528,
+   "collapsed": 0
+  },
+  "V256": {
+   "EM": 0.5638,
+   "params": 28832,
+   "state_bytes": 6528,
+   "collapsed": 0
+  },
+  "V1024": {
+   "EM": 0.27604,
+   "params": 77984,
+   "state_bytes": 6528,
+   "collapsed": 0
+  },
+  "tally": {
+   "赢": 72,
+   "平": 0,
+   "输": 0,
+   "平(负控)": 12,
+   "输(负控)": 0
+  },
+  "n_pairs": 84,
+  "n_available": 84,
+  "n_bad": 0,
+  "PSIpp1": true,
+  "FULL_WIN": true,
+  "extrapolation_vs_V65": {
+   "V256": {
+    "delta": -0.13802,
+    "ci95": [
+     -0.20573,
+     -0.07031
+    ]
+   },
+   "V1024": {
+    "delta": -0.4974,
+    "ci95": [
+     -0.52083,
+     -0.47396
+    ]
+   },
+   "note": "绝对 EM 仍低于 V65，如实报告"
+  }
+ },
+ "resource": {
+  "V65_vs_tf": {
+   "params": {
+    "ours": 16608,
+    "ctrl": 10305,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": null,
+    "verdict": "赢"
+   }
+  },
+  "V65_vs_attn": {
+   "params": {
+    "ours": 16608,
+    "ctrl": 10305,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": null,
+    "verdict": "赢"
+   }
+  },
+  "V65_vs_known": {
+   "params": {
+    "ours": 16608,
+    "ctrl": 12353,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": 4096,
+    "verdict": "输"
+   }
+  },
+  "V65_vs_tf_budget": {
+   "params": {
+    "ours": 16608,
+    "ctrl": 12353,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": 16384,
+    "verdict": "赢"
+   }
+  },
+  "V256_vs_tf": {
+   "params": {
+    "ours": 28832,
+    "ctrl": 22529,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": null,
+    "verdict": "赢"
+   }
+  },
+  "V256_vs_attn": {
+   "params": {
+    "ours": 28832,
+    "ctrl": 22529,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": null,
+    "verdict": "赢"
+   }
+  },
+  "V256_vs_known": {
+   "params": {
+    "ours": 28832,
+    "ctrl": 24577,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": 4096,
+    "verdict": "输"
+   }
+  },
+  "V256_vs_tf_budget": {
+   "params": {
+    "ours": 28832,
+    "ctrl": 24577,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": 16384,
+    "verdict": "赢"
+   }
+  },
+  "V1024_vs_tf": {
+   "params": {
+    "ours": 77984,
+    "ctrl": 71681,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": null,
+    "verdict": "赢"
+   }
+  },
+  "V1024_vs_attn": {
+   "params": {
+    "ours": 77984,
+    "ctrl": 71681,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": null,
+    "verdict": "赢"
+   }
+  },
+  "V1024_vs_known": {
+   "params": {
+    "ours": 77984,
+    "ctrl": 73729,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": 4096,
+    "verdict": "输"
+   }
+  },
+  "V1024_vs_tf_budget": {
+   "params": {
+    "ours": 77984,
+    "ctrl": 73729,
+    "verdict": "输"
+   },
+   "state_bytes": {
+    "ours": 6528,
+    "ctrl": 16384,
+    "verdict": "赢"
+   }
+  }
+ },
+ "PSIpp": {
+  "PSIpp1": true,
+  "PSIpp2": true,
+  "PSIpp3": true,
+  "PSIpp4": true,
+  "PSIpp5": true,
+  "ALL": true,
+  "FULL_WIN": true
+ }
+}

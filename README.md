@@ -1,0 +1,139 @@
+# EasyCore — 无注意力序列 mixer 的 O(1) 状态谱卷积 + 选择性寻址
+
+> 包名 `easycore`，项目/仓库名 `EasyCore`。
+> 机制源头：`kino-koki/SimplCore`（Apache-2.0）中描述的 SGC 谱卷积 mixer；
+> 本仓库是其**公式级 NumPy 复刻**与本项目自研「选择性寻址器」组合的
+> 独立实现与实测记录，已按 EasyCore / easycore 全面重新命名。
+
+## ⚠️ 实验阶段定位
+
+这是一个 **toy 统一口径下的机制层实测仓库**，不是可用模型，也不是 SOTA 声明。
+
+- 全部实现是 **NumPy fp64/fp32 公式级复刻**，不是 PyTorch 真机实现；
+- 未做 1B+ 规模训练、未做真实 BPE 32k+ 词表、未做多层堆叠、未做 GPU 吞吐/显存/FLOPs；
+- 所有"优于 attention"的数字都成立于 **V=65/256/1024 的合成 bigram 语料、
+  800 步训练、18 seeds、同一 harness 的配对判定**内，不外推；
+- 源仓库 README 明写「优于 Transformer 的主张都是机制层结构性质（可运行断言），
+  不是实测的质量结论」「建议还是去用 Mamba」——本仓库同样保持这个定位。
+
+## 它是什么 / 不是什么
+
+| 是 | 不是 |
+|---|---|
+| 严格因果的谱全局卷积 + 二阶 IIR 递推 | softmax(QKᵀ) 注意力 / Transformer 变体 |
+| FFT 训练形式 O(L log L) + O(1) 流式状态 | 依赖 KV 缓存或位置嵌入表的架构 |
+| 无位置表、无 max_len 截断、无 (L,L) 分数 | 混合注意力架构 |
+| 可选「选择性寻址器」处理精确引用 | 已证明 SOTA 的模型 |
+| 可运行断言（doctor / verify）与 18-seed 判定数据 | 在 1B+ 规模训练过的系统 |
+
+精确检索由 README 自己写的「O(1) 状态作为选择性寻址器 + sidecar 精确引用」提供；
+纯 LTI 谱卷积单独做不到精确检索，本仓库的实测复现了这一点。
+
+## 快速开始
+
+只依赖 NumPy，不需要 torch、不需要 GPU。
+
+```bash
+python -m easycore --version     # EasyCore 0.1.0
+python -m easycore --doctor      # 环境诊断 + 核心模块可导入性
+python -m easycore --verify      # 独立机制验证（约 1 分钟）
+python -m easycore --verify-json # 输出完整 JSON 结果
+```
+
+`--verify` 生成合成 token 流，不依赖仓库外任何路径、语料或历史判定文件，
+逐条验证 9 条可运行断言：
+
+```
+[PASS] iir_identity          二阶 IIR 系数恒等式 Δ=0
+[PASS] dictionary_full_rank  Psi cond=3.697e+02, rank 16/16
+[PASS] causal               前缀 Δ=0
+[PASS] gradcheck             方向导数最大相对误差 ~1e-7
+[PASS] fft_dual_1e4          20/20 过 1e-4
+[PASS] fft_dual_4e5          20/20 过 4e-5（最差 8.85e-06）
+[PASS] stream_dual           10 组，最差 logits Δ=1.61e-15，状态恒 6,529 B
+[PASS] cheaper_static        79,360 B < TF 参照 82,440 B
+[PASS] state_constant        与 L、|V| 无关
+```
+
+## 便宜性：两个账本都便宜
+
+| 账本 | EasyCore | 完整 Transformer (V=65) |
+|---|---:|---:|
+| 独立静态权重（fp64） | **79,360 B** | 82,440 B |
+| 动态递推状态 | **6,529 B** | 随 L 增长 |
+| 只读常量 | 1,312 B | — |
+| 常驻合计 | **7,841 B** | 随 L |
+
+- 真流式（逐 token、不缓存 logits）到 L=8192 净内存增量恒 0 KB，
+  wall 严格线性；L=4096 实测 **222.64 ms vs TF 3497.13 ms（15.71×）**；
+- FFT 训练形式 L=4096 为 168.54 ms（**20.75×**），净内存比旧配置省 20.2%；
+- TF 净 RSS 二次拟合 R²=0.999989，实测坐实 O(L²)；墙钟交叉点 L≈512。
+
+## 全轴判定（18 seeds，84 配对）
+
+| 项 | 结果 |
+|---|---|
+| 72 实质轴 | **71 赢 1 平 0 输** |
+| 12 负控轴 | **12 平(负控)**，0 输 |
+| Holm / Bonferroni | 71/72 / 70/72 |
+| 质量轴 36 | 35 赢 1 平 0 输 |
+| 检索轴 36 | 36 赢 0 平 0 输 |
+| 安慰剂（主臂换成 TF） | 22 赢 / 47 平 / 3 输 ⇒ 不是框架偏爱 |
+| `FULL_WIN` | **False**（仍差 1 轴） |
+| **0 输（用户原定口径）** | **True** |
+
+唯一剩下的平是 `V256_vs_tf/纯 bpc`（Δ −0.00966 CI[−0.02720,+0.01027]）；
+6 组零参数杠杆 × 6 seeds 扫描全部失败（三组还翻正），
+归因于缩 FFN 到 d64 的容量定价与该轴的 seed 方差，非调参可消。
+`V1024_vs_tf/纯 bpc` 在 6→18 seeds 后从「平」坐实为「赢」
+（Δ −0.04485 CI[−0.07981,−0.00843]）。
+
+## 原本 SGC 特性核验（在最终便宜配置上）
+
+12/12 PASS：阻尼振荡基字典、analytic_l2、二阶 IIR 系数恒等式、
+FFT 谱卷积训练形式与双形式等价、O(1) 状态与 L/|V| 无关、
+无位置表/无 max_len、严格因果、purity 等价、
+content_gate/local/out_proj/残差齐全、
+时不变字典读出（无外层 qgate，更贴近 `sgc.py` 本体）、
+实际便宜双账本、gradcheck。
+
+**明确 NOT_VERIFIED**（沙盒无 torch/GPU、未跑源仓库代码级断言）：
+
+- 16-op 契约 `backend_contract.py`
+- `csrc/sc_ref_backend.c` fp32 CPU 参考后端
+- PyTorch 实现充当冻结数值 oracle
+- torch.compile / CUDA Graph / bf16 / TF32 / Adafactor
+- 源仓库的 `purity.py` / `SimplCoreConfig.validate()`（源仓库类名，仅作引用；本仓库做了等价源码静态扫描）
+- campaign 硬停闸门 / 显存账本 / 1B×24h
+
+## 目录结构
+
+```
+easycore/        自包含实现与验证入口（只依赖 NumPy）
+  core_sgc_lm*.py      谱卷积 mixer / 时不变读出 / 选择性寻址器各版
+  core_forever*.py     基础算子（RMSNorm / CE / shift / 绑定梯度）
+  verify.py            独立机制验证
+  __main__.py          CLI
+harness/         会话内实验 harness 存档（依赖外部数据底座，见 harness/README.md）
+docs/            历轮实测报告（含负结果链）
+evidence/        判定 JSON、校正、便宜性账本、流式对偶数据
+contracts/       契约文档（CONTRACT*.md）
+```
+
+`docs/` 与 `evidence/` 中的数字是**会话内实测记录**，不是动态生成的产物；
+`harness/` 脚本用于复现这些记录，依赖原始会话的数据底座，
+不承诺在任意 clone 环境中开箱即跑。`easycore/` 包本身完全自包含。
+
+## 引用与许可
+
+Apache-2.0，见 LICENSE。机制描述来源：
+
+```
+kino-koki/SimplCore, Apache-2.0
+  simplcore/core/arch/sgc.py + docs/SGC_CORE.md
+```
+
+源仓库 README 引文、源仓库类名与源仓库文件路径中的原名**保留不改**，
+以保证引用不失真（仅出现于引用块、NOT_VERIFIED 说明与本节来源标注）；
+本仓库自身的品牌、包名、模块注释自称、类名、文档标题一律为
+EasyCore / easycore。替换规则与保护列表记录于 `tools/build_easycore.py`（依赖会话工作区，clone 环境无需运行）。
