@@ -126,7 +126,7 @@ contracts/       契约文档（CONTRACT*.md）
 
 ## 引用与许可
 
-Apache-2.0，见 LICENSE。机制描述来源：
+MITNC-1.0 (MIT + NO CLAUDE License, `LicenseRef-MITNC-1.0`), 见 LICENSE; 源码可用、非 OSI 开源。机制描述来源：
 
 ```
 kino-koki/SimplCore, Apache-2.0
