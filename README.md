@@ -1,7 +1,7 @@
 # EasyCore — 无注意力序列 mixer 的 O(1) 状态谱卷积 + 选择性寻址
 
 > 包名 `easycore`，项目/仓库名 `EasyCore`。
-> 机制源头：`kino-koki/SimplCore`（Apache-2.0）中描述的 SGC 谱卷积 mixer；
+> 机制源头：`kino-koki/SimplCore` 中描述的 SGC 谱卷积 mixer（其 GitHub 侧栏历史标签曾为 Apache-2.0，当前许可以该仓库内 `LICENSE` 为准，即 MITNC-1.0）；
 > 本仓库是其**公式级 NumPy 复刻**与本项目自研「选择性寻址器」组合的
 > 独立实现与实测记录，已按 EasyCore / easycore 全面重新命名。
 
@@ -129,7 +129,7 @@ contracts/       契约文档（CONTRACT*.md）
 MITNC-1.0 (MIT + NO CLAUDE License, `LicenseRef-MITNC-1.0`), 见 LICENSE; 源码可用、非 OSI 开源。机制描述来源：
 
 ```
-kino-koki/SimplCore, Apache-2.0
+kino-koki/SimplCore（历史标签 Apache-2.0；当前许可见其仓库内 LICENSE）
   simplcore/core/arch/sgc.py + docs/SGC_CORE.md
 ```
 
