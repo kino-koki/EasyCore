@@ -1,0 +1,108 @@
+{
+  "name": "g010",
+  "knobs": {
+    "spec_gain": 0.1
+  },
+  "P": 3,
+  "params": 80159970,
+  "state": 212640,
+  "checks": {
+    "C1_state_constant": {
+      "state_over_L": {
+        "32": 212640,
+        "64": 212640,
+        "128": 212640,
+        "256": 212640,
+        "512": 212640,
+        "1024": 212640
+      },
+      "constant": true,
+      "independent_of": [
+        "L",
+        "|V|"
+      ],
+      "passed": true
+    },
+    "C0_params": {
+      "native": 80159970,
+      "P4_ref": 80159970,
+      "identical": true,
+      "passed": true
+    },
+    "C2_LTI": {
+      "a": [
+        1.6579097509384155,
+        1.5640109777450562,
+        1.3864463567733765
+      ],
+      "b": [
+        -0.809999942779541,
+        -0.8977562189102173,
+        -0.990024983882904
+      ],
+      "all_constant": true,
+      "LTI": true,
+      "note": "a=2ρcosθ, b=−ρ² 全常数 ⇒ 与 Mamba 输入依赖 LTV 严格可分",
+      "passed": true
+    },
+    "C3_causal": {
+      "prefix_max_abs": 1.3232231140136719e-05,
+      "suffix_max_abs": 12.401971817016602,
+      "tol": 2e-05,
+      "passed": true,
+      "note": "fp32 FFT 舍入量级；suffix 响应远大于 prefix ⇒ 非结构泄漏"
+    },
+    "C4_dual": {
+      "max_abs": 1.3709068298339844e-06,
+      "tol": 4e-05,
+      "passed": true
+    },
+    "C5_gradcheck": {
+      "worst": 0.03434127946576879,
+      "n_checked": 22,
+      "n_skipped": 6,
+      "eps": 0.01,
+      "tol": 0.1,
+      "passed": true
+    },
+    "C6_definition": {
+      "no_new_params": true,
+      "no_new_state": true,
+      "zero_cost_knobs": [
+        "spec_gain"
+      ],
+      "spec_gain": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "gain_c": 0.2,
+      "preserved": [
+        "FFT 训练形式",
+        "O(1) 二阶 IIR 流式",
+        "严格因果",
+        "sgc_h_long 五项机制",
+        "blend_gate",
+        "write_gate",
+        "kernel_norm",
+        "ρ=1 内生总线",
+        "短程 gated conv",
+        "SwiGLU"
+      ],
+      "no": [
+        "Q/K/V 三投影",
+        "softmax 成对打分",
+        "(L,L) 分数矩阵",
+        "跨槽归一化权重",
+        "RoPE/位置表",
+        "随 L 增长 KV cache",
+        "新 mixer 后缀名"
+      ],
+      "passed": true
+    }
+  },
+  "ALL_PASS": true
+}

@@ -1,0 +1,136 @@
+{
+  "title": "P20 完整对称调参：两臂各取自身最优 lr 后，状态更小还能否显著赢",
+  "meta": {
+    "scale": "80m",
+    "steps": 250,
+    "L": 128,
+    "seeds_A": [
+      3,
+      4,
+      5
+    ],
+    "seeds_B": [
+      6,
+      7,
+      8
+    ],
+    "lr_grid": [
+      0.00015,
+      0.0003,
+      0.0006
+    ],
+    "ssm_best_lr": 0.00015,
+    "native_p3_state": 212640,
+    "ssm_state": 255168,
+    "note": "阶段 A 只选 lr；最终判定只用阶段 B 独立 seeds 6/7/8。FLOPs 为 params×tokens 近似口径"
+  },
+  "stageA": {
+    "best_lr": 0.0003,
+    "grid": [
+      {
+        "lr": 0.00015,
+        "vals": [
+          3.3105,
+          3.226,
+          3.3127
+        ],
+        "mean": 3.2831
+      },
+      {
+        "lr": 0.0003,
+        "vals": [
+          3.1674,
+          3.18,
+          3.2327
+        ],
+        "mean": 3.1933
+      }
+    ],
+    "verdict": "按三 seed 均值选 native 自身最优 lr，不按单 seed 挑",
+    "symmetric_tuned": {
+      "native_best_lr": 0.0003,
+      "ssm_best_lr": 0.00015,
+      "seeds": [
+        3,
+        4,
+        5
+      ],
+      "ssm_tuned": [
+        3.2454,
+        3.1476,
+        3.2699
+      ],
+      "paired": {
+        "delta": -0.0276,
+        "ci95": [
+          -0.078,
+          0.0324
+        ],
+        "wins": 2,
+        "n": 3,
+        "verdict": "统计不可分"
+      },
+      "verdict": "完整对称调参（同 seeds）下强判据未达；如实登记",
+      "note": "与 P19-D R1 共用 seeds 3/4/5 ⇒ 不是独立 seed 确认；独立 seeds 6/7/8 由 stageB 判定，未测齐则 NOT_VERIFIED"
+    }
+  },
+  "stageB": {
+    "native_best_lr": 0.0003,
+    "ssm_best_lr": 0.00015,
+    "seeds": [
+      6,
+      7,
+      8
+    ],
+    "native": [],
+    "ssm": [],
+    "n": 0,
+    "state_native": 212640,
+    "state_ssm": 255168,
+    "saving": 0.1667,
+    "paired": null,
+    "verdict": "未测齐"
+  },
+  "comparison": {
+    "P19_unified_lr": {
+      "delta": -0.1714,
+      "ci95": [
+        -0.3577,
+        -0.0716
+      ],
+      "wins": 3,
+      "n": 3,
+      "verdict": "赢"
+    },
+    "P19D_ssm_tuned_only": {
+      "delta": -0.0276,
+      "ci95": [
+        -0.078,
+        0.0324
+      ],
+      "wins": 2,
+      "n": 3,
+      "verdict": "统计不可分"
+    },
+    "P20_both_tuned_same_seeds": {
+      "delta": -0.0276,
+      "ci95": [
+        -0.078,
+        0.0324
+      ],
+      "wins": 2,
+      "n": 3,
+      "verdict": "统计不可分"
+    },
+    "P20_both_tuned_independent_seeds": null,
+    "verdict": "各口径各自成立、不得互相冲抵：统一 lr 的显著赢 / 只调 ssm 的统计不可分 / 两臂各取最优 lr 的完整对称调参（同 seeds）/ 独立 seeds 复验"
+  },
+  "definition": {
+    "native": "P=3 + spec_gain=0.1，均为 SGC50M.__init__ 已有 kwarg，不进参数 spec/state_bytes",
+    "lti": "a=2ρcosθ,b=−ρ² 全常数 ⇒ LTI，与 Mamba 输入依赖 LTV 严格可分",
+    "guards": "p19_guards.json 六项 ALL_PASS（本轮只改 lr，不改前向结构）",
+    "preserved": "FFT/IIR 双形式、严格因果、sgc_h_long 五项机制、blend/write/kernel_norm/短程 gated conv/SwiGLU/ρ=1 总线全部原地保留",
+    "verdict": "完全在 SGC 数学框架定义内；零新增参数、零状态增量、零新算子"
+  },
+  "verdict": "P20：阶段 A native 最优 lr=0.0003；完整对称调参（同 seeds 3/4/5，ssm 取 0.00015）配对 {'delta': -0.0276, 'ci95': [-0.078, 0.0324], 'wins': 2, 'n': 3, 'verdict': '统计不可分'} ⇒ 完整对称调参（同 seeds）下强判据未达；如实登记。独立 seeds 6/7/8：NOT_VERIFIED（未测齐）"
+}

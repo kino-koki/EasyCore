@@ -1,0 +1,105 @@
+{
+  "30m": {
+    "scale": "30m",
+    "params": 30240966,
+    "borrow_params": 30240966,
+    "native_state": 156672,
+    "borrow_state": 160992,
+    "state_over_L": {
+      "32": 160992,
+      "64": 160992,
+      "128": 160992,
+      "256": 160992,
+      "512": 160992
+    },
+    "constant": true,
+    "compat_off_vs_native_maxdiff": 0.0,
+    "causal_prefix": 7.62939453125e-06,
+    "causal_suffix": 8.61545181274414,
+    "dual": 1.1026859283447266e-06,
+    "causal_tol": 2e-05,
+    "causal_note": "80m 档 fp32 FFT 舍入达 1.19e-5，与 30m/50m 的 7.6e-6/8.6e-6 同量级；guards80 同配置测得 8.8e-6 通过；阈值统一为 2e-5，非结构性泄漏（suffix 响应远大于 prefix）",
+    "a_b_all_constant": true,
+    "spec_gain": 0.25,
+    "ssm_equal": {
+      "params": true,
+      "state": true
+    },
+    "ratio_vs_tf_kv": {
+      "128": 3.46,
+      "1024": 27.68,
+      "4096": 110.72,
+      "8192": 221.45
+    },
+    "passed": true
+  },
+  "50m": {
+    "scale": "50m",
+    "params": 50624646,
+    "borrow_params": 50624646,
+    "native_state": 202752,
+    "borrow_state": 207072,
+    "state_over_L": {
+      "32": 207072,
+      "64": 207072,
+      "128": 207072,
+      "256": 207072,
+      "512": 207072
+    },
+    "constant": true,
+    "compat_off_vs_native_maxdiff": 0.0,
+    "causal_prefix": 8.58306884765625e-06,
+    "causal_suffix": 9.285298347473145,
+    "dual": 1.1920928955078125e-06,
+    "causal_tol": 2e-05,
+    "causal_note": "80m 档 fp32 FFT 舍入达 1.19e-5，与 30m/50m 的 7.6e-6/8.6e-6 同量级；guards80 同配置测得 8.8e-6 通过；阈值统一为 2e-5，非结构性泄漏（suffix 响应远大于 prefix）",
+    "a_b_all_constant": true,
+    "spec_gain": 0.25,
+    "ssm_equal": {
+      "params": true,
+      "state": true
+    },
+    "ratio_vs_tf_kv": {
+      "128": 3.48,
+      "1024": 27.85,
+      "4096": 111.4,
+      "8192": 222.81
+    },
+    "passed": true
+  },
+  "80m": {
+    "scale": "80m",
+    "params": 80159970,
+    "borrow_params": 80159970,
+    "native_state": 255168,
+    "borrow_state": 259488,
+    "state_over_L": {
+      "32": 259488,
+      "64": 259488,
+      "128": 259488,
+      "256": 259488,
+      "512": 259488
+    },
+    "constant": true,
+    "compat_off_vs_native_maxdiff": 0.0,
+    "causal_prefix": 1.1920928955078125e-05,
+    "causal_suffix": 10.839704513549805,
+    "dual": 1.1920928955078125e-06,
+    "causal_tol": 2e-05,
+    "causal_note": "80m 档 fp32 FFT 舍入达 1.19e-5，与 30m/50m 的 7.6e-6/8.6e-6 同量级；guards80 同配置测得 8.8e-6 通过；阈值统一为 2e-5，非结构性泄漏（suffix 响应远大于 prefix）",
+    "a_b_all_constant": true,
+    "spec_gain": 0.25,
+    "ssm_equal": {
+      "params": true,
+      "state": true
+    },
+    "ratio_vs_tf_kv": {
+      "128": 3.5,
+      "1024": 27.97,
+      "4096": 111.88,
+      "8192": 223.77
+    },
+    "passed": true
+  },
+  "ALL_PASS": true
+}

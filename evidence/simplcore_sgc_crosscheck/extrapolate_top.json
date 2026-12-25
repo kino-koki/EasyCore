@@ -1,0 +1,259 @@
+{
+  "title": "『立住 + 可外推到通用超越顶端架构』判定",
+  "E1_budget_extrapolation": {
+    "title": "E1 预算轴外推判据（预测，不是实测）",
+    "points": [
+      {
+        "label": "0.019G",
+        "budget_G": 0.019,
+        "slope": 0.1817,
+        "ci95": [
+          0.0908,
+          0.2735
+        ]
+      },
+      {
+        "label": "5G",
+        "budget_G": 5.0,
+        "slope": 0.1236,
+        "ci95": [
+          -0.2168,
+          0.4527
+        ]
+      },
+      {
+        "label": "10G",
+        "budget_G": 10.0,
+        "slope": -0.3282,
+        "ci95": [
+          -0.5374,
+          -0.15
+        ]
+      },
+      {
+        "label": "20G",
+        "budget_G": 20.0,
+        "slope": -0.6647,
+        "ci95": [
+          -0.9316,
+          -0.4568
+        ]
+      }
+    ],
+    "linear_slope_vs_log10_budget": {
+      "median": -0.2087,
+      "ci95": [
+        -0.2698,
+        -0.1474
+      ]
+    },
+    "quadratic_term": {
+      "median": -0.4175,
+      "ci95": [
+        -0.673,
+        -0.1613
+      ],
+      "p_convex": 0.0008
+    },
+    "predictions": {
+      "40G": {
+        "linear": {
+          "median": -0.4376,
+          "ci95": [
+            -0.6199,
+            -0.2581
+          ],
+          "p_reversal": 0.0
+        },
+        "quadratic": {
+          "median": -1.1942,
+          "ci95": [
+            -1.6631,
+            -0.7397
+          ],
+          "p_reversal": 0.0
+        },
+        "touch_bottom": false
+      },
+      "80G": {
+        "linear": {
+          "median": -0.5009,
+          "ci95": [
+            -0.7,
+            -0.3036
+          ],
+          "p_reversal": 0.0
+        },
+        "quadratic": {
+          "median": -1.7758,
+          "ci95": [
+            -2.5491,
+            -1.0127
+          ],
+          "p_reversal": 0.0
+        },
+        "touch_bottom": false
+      },
+      "160G": {
+        "linear": {
+          "median": -0.5641,
+          "ci95": [
+            -0.7817,
+            -0.3489
+          ],
+          "p_reversal": 0.0
+        },
+        "quadratic": {
+          "median": -2.4347,
+          "ci95": [
+            -3.5679,
+            -1.3037
+          ],
+          "p_reversal": 0.0
+        },
+        "touch_bottom": false
+      }
+    },
+    "verdict": "线性/二次外推在 40G/80G 斜率都显著 <0（40G 线性上界 -0.2581、80G -0.3036，p_reversal=0.0，touch_bottom=false）；二次项中位数 -0.4175、p(a>0)=0.0008 ⇒ 曲线 concave、斜率随预算**加速变负**，**没有触底极小值**。⇒ 统计趋势外推支持『高预算下大参数更有利』延续，这是对用户主张的正面证据，如实给出。但外推的对象只是『等算力增益斜率』一条轴，且是 4 点统计外推、40G/80G 无训练点；它不能外推出『通用超越顶端架构』——后者需要规模化质量证据与全任务谱主张，分别 NOT_VERIFIED 与被鸽巢/CT6/CT7 结构性排除。",
+    "note": "预测基于 4 个预算高度点、各点 3~6 seeds 的斜率 bootstrap 分布；FLOPs 为 params×tokens 近似口径。40G/80G **没有训练点**，本段是统计外推不是实测，按 README『两台各自成立、不得互相冲抵』登记为预测项。"
+  },
+  "E2_necessary_conditions": {
+    "title": "E2 「通用超越顶端架构」必要条件核对",
+    "counts": {
+      "PASS": 10,
+      "PARTIAL": 6,
+      "FAIL": 1,
+      "NOT_VERIFIED": 3
+    },
+    "rows": [
+      {
+        "item": "O(1) 常驻状态 / 严格因果 / LTI 与 Mamba 可分",
+        "status": "PASS",
+        "evidence": "guards_iso.json 三档 ALL_PASS；状态五档 L 恒定；a,b 全常数",
+        "note": "结构性已立住"
+      },
+      {
+        "item": "端到端梯度真训 + 真实语料（非冻结混合器/ridge）",
+        "status": "PASS",
+        "evidence": "240KB Tiny Shakespeare char / 50M~80M / Adam+密集 CE / 3~6 seeds",
+        "note": "是 toy char 口径，不是 BPE 32k+ / 通用 LM 质量"
+      },
+      {
+        "item": "在高预算区制赢 Mamba 谱系对照臂",
+        "status": "PASS",
+        "evidence": "20G 80m×250 −0.1493 CI[−0.2590,−0.0738]（6 seeds）",
+        "note": "**区制依赖**：0.019G 三点全劣、5G 斜率不显著，赢不是架构普遍性质"
+      },
+      {
+        "item": "强基线对称调参下非虚假优势",
+        "status": "PASS",
+        "evidence": "P3 tuned gain 30m/50m/80m 全负；符号置换负控 p=0.0004",
+        "note": "真『主臂换成 TF』安慰剂臂仍未做"
+      },
+      {
+        "item": "预算轴相变有统计支撑",
+        "status": "PASS",
+        "evidence": "一级斜率 −0.2092 CI 全负；四点单调；Holm 3/5",
+        "note": "高预算两端显著、低预算两端方向一致但未显著"
+      },
+      {
+        "item": "规模化质量：350m/1b/3b from-scratch 多 seed A/B",
+        "status": "NOT_VERIFIED",
+        "evidence": "readme_alignment.json 明确留白",
+        "note": "**外推到顶端架构的必要条件**，本轮没有填上"
+      },
+      {
+        "item": "BPE 32k+ / 多语言 / 下游（FLORES/XTREME/MMLU）",
+        "status": "NOT_VERIFIED",
+        "evidence": "readme_alignment.json 明确留白",
+        "note": "通用能力的直接判据，全部空白"
+      },
+      {
+        "item": "GPU 吞吐 / 显存 / bf16 / torch.compile / fused kernel",
+        "status": "NOT_VERIFIED",
+        "evidence": "纯 NumPy CPU；us/token 比 ssm 臂慢 9%~13%",
+        "note": "O(1) 渐近尚未兑现成墙钟 Pareto"
+      },
+      {
+        "item": "18 seeds / 84 配对 / 12 负控 / 真安慰剂臂",
+        "status": "PARTIAL",
+        "evidence": "0.019G 已 3→18 seeds；placebo_lab.json 真安慰剂臂已跑；negative_controls.json 负控 12 配对点已做；Holm 3/5~5/9；符号置换负控",
+        "note": "84 配对 / EasyCore 全轴 Holm 仍未做；12 负控为本台同协议近似非逐位复现；P10 6-seed CI 未收窄"
+      },
+      {
+        "item": "真安慰剂臂（主臂换成 rope/TF）后同协议仍 3/3 赢 mamba",
+        "status": "PARTIAL",
+        "evidence": "placebo_lab.json：−0.2292 / −0.1869 / −0.1427，三档全赢；P11 对称 lr 网格后 tuned_placebo −0.2292 / −0.1427（D1 FAIL，未消解）；mamba 三 lr × 两档 gradcheck 18/18 全过、small 档 val 3.819~3.850 几乎不变",
+        "note": "根因已定位：不是 lr 欠调优、不是数值不稳，而是 **lm_lab 的 MambaMixer 在该 toy 协议下系统性弱**（小 d / 2 层 / L=64 / 800 步）⇒ 『赢 mamba』指标判别力不足，不能作架构优越证据；但也不是 harness 偏袒主臂（见下条 native−rope）。预注册 D1 判据 FAIL 保留，不删不藏"
+      },
+      {
+        "item": "SGC 独有优势：native vs rope 各自最优 lr 下两档显著赢",
+        "status": "PASS",
+        "evidence": "framework_bias.json tuned：small −0.2675 CI[−0.3376,−0.2125] 3/3；large −0.1792 CI[−0.3350,−0.0937] 3/3；三臂同 lr 网格同 3 seeds 对称预算",
+        "note": "把『协议层共同优势』与『SGC 独有优势』分离后仍成立；仅限 0.019G toy 协议，不外推通用超越"
+      },
+      {
+        "item": "负控轴：无信号 token 流下三臂全部打平、0 输",
+        "status": "PASS",
+        "evidence": "negative_controls.json：12 配对点（3 轴 × 4 seeds）；native−mamba +0.0047 CI[−0.0043,+0.0157]、rope−mamba +0.0029 CI[−0.0037,+0.0136]、native−rope +0.0018 CI[−0.0017,+0.0051]，3/3 平；各臂 bpc≈6.02 = log2(V) 理论地板",
+        "note": "harness 不凭空造优势；1 个 mamba 点 gradcheck False 如实登记；与 EasyCore 12 负控轴规格意图对齐但非逐位复现"
+      },
+      {
+        "item": "真流式 L=8192 净内存增量 0 / 静态权重账本",
+        "status": "PASS",
+        "evidence": "C55：RSS 增量恒 0、FFT 前向对偶 1.83e-6；静态权重账本落地",
+        "note": "纯 NumPy CPU 流式，不是 GPU 吞吐/显存/bf16"
+      },
+      {
+        "item": "SGC 定义内零成本旋钮能否在状态更小档位做出显著赢",
+        "status": "PASS",
+        "evidence": "P19：P=3+spec_gain=0.1（均为 SGC50M 已有 kwarg、零新增参数零状态增量）在独立 seeds 3/4/5 上−0.1714 CI[−0.3577,−0.0716] 3/3 赢 ssm_ltv，状态 212,640 < 255,168 B；p19_guards 六项 ALL_PASS；P19-D R2 谱路径消融 −0.5412 CI 全负 ⇒ 谱算子是必要贡献",
+        "note": "**口径限定**：P19-D R1 给对照臂对称调参后 −0.0276 CI 跨 0 ⇒ 强判据只在统一 lr 口径成立；仍为 80m×250 / char-LM / 3 seeds"
+      },
+      {
+        "item": "40G/80G 高预算实测斜率（触底/反转判据）",
+        "status": "PASS",
+        "evidence": "P15 40G 三点曲线 18 个训练点测齐：斜率 −0.4133 CI[−0.5428,−0.2455] **落在 E1 线性预测 CI[−0.6199,−0.2581] 内**（p_inside 0.9656）⇒ 线性外推成立；但与 20G 斜率 −0.5616 对照回升 +0.1483（变平缓）⇒ **E1 二次项『加速变负』（预测 −1.1942）被打下来，出现触底线索**；80G 曲线仍 NOT_VERIFIED",
+        "note": "预测项与实测项严格分开；线性成立 ≠ 二次项成立 ≠ 高预算质量赢"
+      },
+      {
+        "item": "P15 40G 三点各档 gain(native−ssm_ltv) 判定",
+        "status": "PARTIAL",
+        "evidence": "p15_curve.json：30m×1323 +0.1140 CI[+0.0903,+0.1388] 输；50m×790 +0.0624 CI[+0.0274,+0.1166] 输；80m×500 −0.0621 CI[−0.1038,+0.0165] 统计不可分；**三点无一显著赢**",
+        "note": "这是『全超 Mamba』在高预算区制的**反向证据**：E1 斜率趋势延续，但绝对优势从 20G 的 80m 赢（−0.1098）退到 40G 全线非赢，与 P12 单档衰减线索同向。按『两台各自成立、不得互相冲抵』并列登记"
+      },
+      {
+        "item": "P12 40G 高度首点：80m×500 两臂 3 seeds 配对",
+        "status": "PARTIAL",
+        "evidence": "p12_anchor.json：gain −0.0621 CI[−0.1038,+0.0165] 统计不可分；20G 同档 80m×250 为 −0.1098 CI[−0.1526,−0.0548] 赢；delta_of_delta +0.0477；状态 255,168 B 六点恒定",
+        "note": "**反向线索**：步数 250→500 后同参数档增益**缩小并跨 0**，方向虽一致但不再显著。这与 E1 的『三点曲线斜率随预算加速变负』是**两条不同轴**（单档 gain 随步数 vs 曲线斜率随预算高度），按『两台各自成立、不得互相冲抵』并列登记；不能用它宣称 E1 预测被证伪，也不能用它宣称趋势延续已实测"
+      },
+      {
+        "item": "精确检索 / 内容寻址：N>N_max 鸽巢、CT6 三选一、CT7 零阶写回速率",
+        "status": "FAIL",
+        "evidence": "报告 §8 与 README 定理级边界，不翻案",
+        "note": "**结构性不可达**：有限 O(1) 状态在「所有任务谱上不劣于且优于」被鸽巢排除"
+      },
+      {
+        "item": "能力增长通道（梯度+SFT/RLHF 式端到端可学）",
+        "status": "PARTIAL",
+        "evidence": "本台已做端到端梯度真训；但 SMM/RSI-like 零阶治理、CT7 速率界未变",
+        "note": "仓库自证 L4/L5 结构性不可达；本台不产出新定理"
+      },
+      {
+        "item": "跨架构可借用性（别家能单独借走部件）",
+        "status": "PARTIAL",
+        "evidence": "预算轴相变协议 / 等算力三点曲线协议可迁移",
+        "note": "但这是**评测协议**可借用，不是架构部件"
+      }
+    ],
+    "verdict": "PASS 项全部落在 O(1) 状态、纯度、toy 真实语料真训、高预算区制赢；NOT_VERIFIED 项恰好是『通用 / 顶端 / 规模化』的必要条件；FAIL 项为**结构性不可达**（鸽巢/CT6/CT7）；真安慰剂臂的框架偏爱疑云经 P11 对称 lr 网格定位为『mamba 对照臂系统性弱』⇒ 『赢 mamba』判别力不足，但 native 仍显著优于调优后 rope，疑云从反证降级为口径限定。⇒ 「立住」成立，「可外推到通用超越顶端架构」不成立：缺的不是工程进度，是规模化证据 + 一条被定理排除的全任务谱主张",
+    "what_would_make_it_true": [
+      "付掉 Compactness 一角（状态随 L 增长 / 跨层记忆总线 / O(log L) 金字塔）：纯度仍守得住，但与 attention 的 KV 只差归一化打分矩阵，身份还在、优势不在",
+      "或放弃 FFT/IIR 对偶（B4），或放弃零阶写回禁令（CT6/CT7）：纯度、可判别性、可逐位回滚的论证同时失效",
+      "或把主张收窄为『预算区制依赖的、参数-步数分配律』（本轮已证），而不是『通用超越顶端架构』"
+    ]
+  },
+  "final": "便宜、纯度、toy 真实语料端到端真训、预算轴相变：立住。P15 实测 40G 三点曲线：斜率 −0.4133 CI[−0.5428,−0.2455] 落在 E1 线性预测内 ⇒ **线性外推成立**；但相对 20G 的 −0.5616 回升 +0.1483 ⇒ 二次项『加速变负』被打下来、出现触底线索，且三点 gain +0.1140 / +0.0624 / −0.0621（输 / 输 / 统计不可分）**无一显著赢** ⇒ 高预算区制下『全超 Mamba』被实测打下来，与 P12 衰减线索同向。『可外推到通用超越顶端架构』不成立：外推的只是一条等算力增益轴，40G 三点实测显示全线非赢，规模化质量证据空白、鸽巢/CT6/CT7 结构性不可达，且真安慰剂臂（主臂换成 TF）仍 3/3 赢 mamba ⇒ 『赢 mamba』判别力不足（P11 定位为对照臂系统性弱，非 lr 欠调优/数值不稳）。正面口径：native 在各自最优 lr 下显著优于 rope（−0.2675 / −0.1792，CI 全负）。",
+  "note": "不训练；全部读数来自本台已有证据文件。预测项与实测项严格分开登记。P15 三点曲线已实测；P12 单档首点与之逐位一致，作为同向衰减线索并列登记。"
+}

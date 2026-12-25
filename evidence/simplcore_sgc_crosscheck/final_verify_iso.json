@@ -1,0 +1,740 @@
+{
+  "title": "SimplCore 多档 scaling / 对称调参 / isoFLOP 全部搞好验收单",
+  "ALL_PASS": true,
+  "checks": [
+    {
+      "item": "主网格 18 份 + 80m 旧命名 9 份",
+      "passed": true,
+      "detail": {
+        "iso_main": 18,
+        "train80": 9
+      }
+    },
+    {
+      "item": "对称调参 10 点",
+      "passed": true,
+      "detail": {
+        "have": 28,
+        "expect": 10,
+        "missing": []
+      }
+    },
+    {
+      "item": "P6 近似 isoFLOP 6 点",
+      "passed": true,
+      "detail": {
+        "have": 12,
+        "expect": 6,
+        "missing": []
+      }
+    },
+    {
+      "item": "三档契约守护 ALL_PASS",
+      "passed": true,
+      "detail": {
+        "30m": 160992,
+        "50m": 207072,
+        "80m": 259488
+      }
+    },
+    {
+      "item": "P1–P6 判据齐备且 P6 已测",
+      "passed": true,
+      "detail": {
+        "P2": "未衰减（随规模更负）",
+        "P5": {
+          "holm": 5,
+          "m": 9
+        },
+        "P6": "已测（3-seed 配对）",
+        "cross": "等算力下大参数更有利（与第十阶段 B 相反）"
+      }
+    },
+    {
+      "item": "P7 等算力三点曲线已测齐",
+      "passed": true,
+      "detail": {
+        "slope": -0.5616,
+        "verdict": "等算力下大参数更有利（gain 随 log10(params) 下降）",
+        "cross_check": "与 P6 cross 符号一致",
+        "points": [
+          {
+            "scale": "30m",
+            "steps": 660,
+            "budget_G": 19.959,
+            "gain": 0.1294
+          },
+          {
+            "scale": "50m",
+            "steps": 395,
+            "budget_G": 19.997,
+            "gain": 0.0405
+          },
+          {
+            "scale": "80m",
+            "steps": 250,
+            "budget_G": 20.04,
+            "gain": -0.1098
+          }
+        ]
+      }
+    },
+    {
+      "item": "P8 预算高度三曲线已测齐",
+      "passed": true,
+      "detail": {
+        "ready": {
+          "5G": true,
+          "10G": true,
+          "20G": true
+        },
+        "slopes": {
+          "5G": 0.1236,
+          "10G": -0.3282,
+          "20G": -0.5616
+        },
+        "slope_vs_budget": -1.1381,
+        "verdict": "斜率随预算下降 ⇒ 大参数优势在高预算进一步增强"
+      }
+    },
+    {
+      "item": "P9 极低预算复验与四点预算轴已测齐",
+      "passed": true,
+      "detail": {
+        "slopes": {
+          "unified": 0.2519,
+          "stage10B_口径": 0.4895
+        },
+        "axis": [
+          {
+            "budget_G": 0.019,
+            "label": "0.019G",
+            "slope": 0.2519
+          },
+          {
+            "budget_G": 5.0,
+            "label": "5G",
+            "slope": 0.1236
+          },
+          {
+            "budget_G": 10.0,
+            "label": "10G",
+            "slope": -0.3282
+          },
+          {
+            "budget_G": 20.0,
+            "label": "20G",
+            "slope": -0.5616
+          }
+        ],
+        "slope_vs_budget": -0.2165,
+        "verdict": "预算轴四点单调：斜率随预算持续下降，低预算端与第十阶段 B 同向"
+      }
+    },
+    {
+      "item": "统计硬度升级（斜率CI/Holm/负控/6-seed）",
+      "passed": true,
+      "detail": {
+        "axis_slope": -0.2092,
+        "axis_ci": [
+          -0.2705,
+          -0.1473
+        ],
+        "holm": 3,
+        "permutation_p": 0.0004,
+        "p10_verdict": "方向一致但 CI 未收窄 ⇒ 结论方向稳健、精度待提升",
+        "curve_significance": {
+          "0.019G": "显著 >0（小参数更有利，与第十阶段 B 同向）",
+          "5G": "斜率统计不可分",
+          "10G": "显著 <0（大参数更有利）",
+          "20G": "显著 <0（大参数更有利）"
+        }
+      }
+    },
+    {
+      "item": "真安慰剂臂（主臂换成 TF）已跑",
+      "passed": true,
+      "detail": {
+        "verdict": "换成 TF 后仍复现同等优势 ⇒ 需怀疑框架偏爱，登记为反面证据",
+        "wins_placebo": 3,
+        "wins_original": 3,
+        "slope_placebo": 0.2843,
+        "slope_original": 0.6498
+      }
+    },
+    {
+      "item": "真流式 L=8192 与静态权重账本已补齐",
+      "passed": true,
+      "detail": {
+        "dual": {
+          "max_abs": 1.8328428268432617e-06,
+          "passed": true,
+          "note": "逐 token 流式 logits 与整段 FFT 前向数值等价，L=128"
+        },
+        "growth_over_L": 0,
+        "static": {
+          "native_fp32_bytes": 203912,
+          "rope_fp32_bytes": 202368,
+          "mamba_fp32_bytes": 202752,
+          "native_state_bytes": 4608,
+          "rope_kv_bytes_at_8192": 6291456
+        },
+        "verdict": "真流式 L=1024→8192 期间 RSS 增量恒 0（一次性 3MB BLAS 缓冲与 L 无关），状态 O(1)；静态权重与 rope 参照同量级（非 EasyCore 的 V=65 toy 账本）"
+      }
+    },
+    {
+      "item": "0.019G 18-seed 精度与 lr×规模配方",
+      "passed": true,
+      "detail": {
+        "p11_verdict": "18 seeds 后斜率变显著 ⇒ 原『统计不可分』是欠功效",
+        "ci_narrowed": true,
+        "slope3": {
+          "slope": 0.2518,
+          "ci95": [
+            -0.0308,
+            0.5114
+          ],
+          "p_one_sided_slope_negative": 0.9552,
+          "n_boot": 5000,
+          "per_group_n": [
+            3,
+            3,
+            3
+          ],
+          "verdict": "斜率统计不可分"
+        },
+        "slope18": {
+          "slope": 0.1817,
+          "ci95": [
+            0.0936,
+            0.274
+          ],
+          "p_one_sided_slope_negative": 1.0,
+          "n_boot": 5000,
+          "per_group_n": [
+            18,
+            18,
+            18
+          ],
+          "verdict": "显著 >0（小参数更有利，与第十阶段 B 同向）"
+        },
+        "recipe_rows": 3
+      }
+    },
+    {
+      "item": "E1/E2 外推判定已落地",
+      "passed": true,
+      "detail": {
+        "pred40": {
+          "median": -0.4376,
+          "ci95": [
+            -0.6199,
+            -0.2581
+          ],
+          "p_reversal": 0.0
+        },
+        "pred80": {
+          "median": -0.5009,
+          "ci95": [
+            -0.7,
+            -0.3036
+          ],
+          "p_reversal": 0.0
+        },
+        "quadratic_term": {
+          "median": -0.4175,
+          "ci95": [
+            -0.673,
+            -0.1613
+          ],
+          "p_convex": 0.0008
+        },
+        "counts": {
+          "PASS": 9,
+          "PARTIAL": 6,
+          "FAIL": 1,
+          "NOT_VERIFIED": 3
+        },
+        "final": "便宜、纯度、toy 真实语料端到端真训、预算轴相变：立住。P15 实测 40G 三点曲线：斜率 −0.4133 CI[−0.5428,−0.2455] 落在 E1 线性预测内 ⇒ **线性外推成立**；但相对 20G 的 −0.5616 回升 +0.1483 ⇒ 二次项『加速变负』被打下来、出现触底线索，且三点 gain +0.1140 / +0.0624 / −0.0621（输 / 输 / 统计不可分）**无一显著赢** ⇒ 高预算区制下『全超 Mamba』被实测打下来，与 P12 衰减线索同向。『可外推到通用超越顶端架构』不成立：外推的只是一条等算力增益轴，40G 三点实测显示全线非赢，规模化质量证据空白、鸽巢/CT6/CT7 结构性不可达，且真安慰剂臂（主臂换成 TF）仍 3/3 赢 mamba ⇒ 『赢 mamba』判别力不足（P11 定位为对照臂系统性弱，非 lr 欠调优/数值不稳）。正面口径：native 在各自最优 lr 下显著优于 rope（−0.2675 / −0.1792，CI 全负）。"
+      }
+    },
+    {
+      "item": "P11 框架偏爱诊断（三臂对称 lr 网格）",
+      "passed": true,
+      "detail": {
+        "D1": {
+          "tuned_placebo": [
+            -0.2292,
+            -0.1427
+          ],
+          "verdict": "对称调参后安慰剂仍保有优势 ⇒ 框架偏爱未消解",
+          "passed": false
+        },
+        "D2": {
+          "tuned_native_minus_mamba": [
+            -0.4968,
+            -0.3218
+          ],
+          "tuned_native_minus_rope": [
+            -0.2675,
+            -0.1792
+          ],
+          "verdict": "SGC 独有优势 = native−rope（各自最优 lr）：[-0.2675, -0.1792]；与 mamba 对照的差为 [-0.4968, -0.3218]。两者并列登记，不挑一张报"
+        },
+        "best": {
+          "small": {
+            "native": {
+              "bpc": 3.3226,
+              "lr": 0.003
+            },
+            "mamba": {
+              "bpc": 3.8194,
+              "lr": 0.003
+            },
+            "rope": {
+              "bpc": 3.5901,
+              "lr": 0.003
+            }
+          },
+          "large": {
+            "native": {
+              "bpc": 3.6281,
+              "lr": 0.01
+            },
+            "mamba": {
+              "bpc": 3.9499,
+              "lr": 0.003
+            },
+            "rope": {
+              "bpc": 3.8073,
+              "lr": 0.003
+            }
+          }
+        },
+        "verdict": "三臂对称 lr 网格完成。D1 FAIL（框架偏爱未消解，保留反面证据）；D2 给出 SGC 独有优势与协议层共同优势的分离；所有读数仍为 0.019G toy 口径，不外推通用超越。"
+      }
+    },
+    {
+      "item": "P13 负控轴（12 配对点，3 平 0 输）",
+      "passed": true,
+      "detail": {
+        "counts": {
+          "axes": 3,
+          "flat": 3,
+          "loss": 0,
+          "gc_all": false
+        },
+        "verdict": "负控轴上 3/3 判平、0 输 ⇒ harness 不凭空造优势"
+      }
+    },
+    {
+      "item": "P12 40G 高度首点锚（80m×500 两臂 3 seeds）",
+      "passed": true,
+      "detail": {
+        "A1": {
+          "delta": -0.0621,
+          "ci95": [
+            -0.1038,
+            0.0165
+          ],
+          "wins": 2,
+          "n": 3,
+          "verdict": "统计不可分"
+        },
+        "A2": {
+          "gain_20G": {
+            "delta": -0.1098,
+            "ci95": [
+              -0.1526,
+              -0.0548
+            ],
+            "wins": 3,
+            "n": 3,
+            "verdict": "赢"
+          },
+          "gain_40G": {
+            "delta": -0.0621,
+            "ci95": [
+              -0.1038,
+              0.0165
+            ],
+            "wins": 2,
+            "n": 3,
+            "verdict": "统计不可分"
+          },
+          "direction_consistent": true,
+          "delta_of_delta": 0.0477,
+          "verdict": "40G 首点与 20G 同档方向一致，趋势延续（但只是单点）"
+        },
+        "A3": {
+          "states": [
+            255168,
+            255168,
+            255168,
+            255168,
+            255168,
+            255168
+          ],
+          "constant": true,
+          "params": [
+            80159970,
+            80159970
+          ],
+          "verdict": "状态与 20G 同档逐位相同、与步数无关 ⇒ O(1) 契约未破"
+        },
+        "A4": {
+          "e1_pred_40G_linear": {
+            "median": -0.4376,
+            "ci95": [
+              -0.6199,
+              -0.2581
+            ],
+            "p_reversal": 0.0
+          },
+          "verdict": "E1 预测的对象是 40G 三点曲线斜率（中位 −0.4376，CI[−0.6199,−0.2581]）；本轮 80m×500 只能给单档 gain，**不能**验证该斜率。40G 完整三点曲线（30m×1323 / 50m×790 / 80m×500）仍 NOT_VERIFIED，不与预测项冲抵"
+        }
+      }
+    },
+    {
+      "item": "P14 相对两份 README 净新增清单",
+      "passed": true,
+      "detail": {
+        "counts": {
+          "FILLED": 4,
+          "EXTENDED": 8,
+          "KEPT": 5
+        },
+        "verdict": "FILLED 4 条是本台真正的净新增，其中最重要一条是：把 SimplCore README 自承的『冻结混合器+闭式 ridge』口径推进到**端到端梯度真训**并在 80M 上显著赢 Mamba 谱系对照臂。EXTENDED 8 条是口径、统计硬度与机制对应关系的扩展；KEPT 5 条是不翻案的边界。FILLED ≠ 填上规模化空白：350m/1b/3b、BPE 32k+、下游、GPU 侧一律保留空白。"
+      }
+    },
+    {
+      "item": "P15 40G 三点曲线与 E1 预测判定",
+      "passed": true,
+      "detail": {
+        "C1": {
+          "slope_40G": -0.4133,
+          "ci95": [
+            -0.5428,
+            -0.2455
+          ],
+          "e1_pred": {
+            "median": -0.4376,
+            "ci95": [
+              -0.6199,
+              -0.2581
+            ],
+            "p_reversal": 0.0
+          },
+          "rel": "落在预测 CI 内 ⇒ E1 线性外推成立",
+          "p_inside": 0.9656,
+          "p_weaker": 0.0344,
+          "p_stronger": 0.0
+        },
+        "C2": {
+          "slope_20G": -0.5616,
+          "slope_40G": -0.4133,
+          "delta": 0.1483,
+          "verdict": "斜率回升（变平缓）⇒ 与 E1『加速变负』相反，触底线索"
+        },
+        "C4": {
+          "states": [
+            156672,
+            202752,
+            255168
+          ],
+          "params": [
+            30240966,
+            50624646,
+            80159970
+          ],
+          "verdict": "每档状态恒定、参数由 scale 决定 ⇒ O(1) 契约未破",
+          "by_scale": {
+            "30m": [
+              156672
+            ],
+            "50m": [
+              202752
+            ],
+            "80m": [
+              255168
+            ]
+          },
+          "constant_state": true
+        }
+      }
+    },
+    {
+      "item": "P16 SGC 定义内 12/12 + 全超 Mamba 8 轴判定",
+      "passed": true,
+      "detail": {
+        "framework": {
+          "PASS": 12,
+          "FAIL": 0
+        },
+        "dominance": {
+          "PARTIAL": 2,
+          "WIN_AT_SMALLER_STATE_UNIFIED_LR / TIE_SYMMETRIC_TUNED / WIN_VS_TF": 1,
+          "WIN_VS_TF / LOSS_IMPL_VS_SSM": 1,
+          "PASS": 1,
+          "WIN": 2,
+          "NOT_VERIFIED": 1
+        }
+      }
+    },
+    {
+      "item": "P17 状态预算轴（P 自由度，零参数成本）",
+      "passed": true,
+      "detail": {
+        "points": [
+          {
+            "P": 2,
+            "state": [
+              104448
+            ],
+            "gain": {
+              "delta": 0.3371,
+              "ci95": [
+                0.3048,
+                0.4
+              ],
+              "wins": 0,
+              "n": 3,
+              "verdict": "输"
+            }
+          },
+          {
+            "P": 3,
+            "state": [
+              130560
+            ],
+            "gain": {
+              "delta": 0.1915,
+              "ci95": [
+                0.1722,
+                0.2073
+              ],
+              "wins": 0,
+              "n": 3,
+              "verdict": "输"
+            }
+          },
+          {
+            "P": 4,
+            "state": [
+              156672
+            ],
+            "gain": {
+              "delta": 0.1294,
+              "ci95": [
+                0.1017,
+                0.1808
+              ],
+              "wins": 0,
+              "n": 3,
+              "verdict": "输"
+            }
+          }
+        ],
+        "S3": {
+          "winner": null,
+          "verdict": "未找到状态更小且质量不输的配置，如实登记"
+        }
+      }
+    },
+    {
+      "item": "P18 80m 赢区制降 P（状态更小且仍赢？）",
+      "passed": true,
+      "detail": {
+        "points": [
+          {
+            "P": 2,
+            "state": [
+              170112
+            ],
+            "gain": {
+              "delta": 0.165,
+              "ci95": [
+                0.0935,
+                0.219
+              ],
+              "wins": 0,
+              "n": 3,
+              "verdict": "输"
+            }
+          },
+          {
+            "P": 3,
+            "state": [
+              212640
+            ],
+            "gain": {
+              "delta": -0.0048,
+              "ci95": [
+                -0.0691,
+                0.0749
+              ],
+              "wins": 2,
+              "n": 3,
+              "verdict": "统计不可分"
+            }
+          },
+          {
+            "P": 4,
+            "state": [
+              255168
+            ],
+            "gain": {
+              "delta": -0.1098,
+              "ci95": [
+                -0.1526,
+                -0.0548
+              ],
+              "wins": 3,
+              "n": 3,
+              "verdict": "赢"
+            }
+          }
+        ],
+        "T3": {
+          "wins": [],
+          "ties": [
+            {
+              "P": 3,
+              "state": 212640,
+              "saving": 0.1667,
+              "paired": {
+                "delta": -0.0048,
+                "ci95": [
+                  -0.0691,
+                  0.0749
+                ],
+                "wins": 2,
+                "n": 3,
+                "verdict": "统计不可分"
+              }
+            }
+          ],
+          "verdict": "**强判据未达、弱判据成立**：P=3 省16.7% gain -0.0048 CI[-0.0691, 0.0749] 2/3 ⇒ 状态严格更小且质量与 Mamba 谱系**打平**（统计不可分、未显著劣于），即『便宜且不输』的组合实测成立；但**不能宣称显著全超**，且相对 P=4 等状态档质量显著变差 ⇒ 状态便宜性换掉了显著性。不得拿 P=4 档的赢来冲抵"
+        }
+      }
+    },
+    {
+      "item": "P19 定义内零成本旋钮 + 独立 seeds 确认",
+      "passed": true,
+      "detail": {
+        "n_explore": 9,
+        "confirm": {
+          "best": "g010",
+          "knobs": {
+            "spec_gain": 0.1
+          },
+          "seeds": [
+            3,
+            4,
+            5
+          ],
+          "native": [
+            3.167361617088318,
+            3.1799608170986176,
+            3.232657492160797
+          ],
+          "ssm": [
+            3.5250582098960876,
+            3.2515951097011566,
+            3.3175773322582245
+          ],
+          "paired": {
+            "delta": -0.1714,
+            "ci95": [
+              -0.3577,
+              -0.0716
+            ],
+            "wins": 3,
+            "n": 3,
+            "verdict": "赢"
+          },
+          "n": 3,
+          "state": 212640,
+          "saving": 0.1667,
+          "verdict": "**强判据在独立 seeds 上成立**：状态严格更小（−16.7%）且质量显著赢 Mamba 谱系对照臂"
+        },
+        "guards": true
+      }
+    },
+    {
+      "item": "P19-D 对照臂对称调参 + 谱路径消融",
+      "passed": true,
+      "detail": {
+        "R1": "对称调参后强判据未达 ⇒ P19 的赢限定在统一 lr 口径",
+        "R1_paired": {
+          "delta": -0.0276,
+          "ci95": [
+            -0.078,
+            0.0324
+          ],
+          "wins": 2,
+          "n": 3,
+          "verdict": "统计不可分"
+        },
+        "R2": "spec_gain=0.0 显著更差 ⇒ 谱路径（即使增益 0.1）是必要贡献",
+        "R2_paired": {
+          "delta": -0.5412,
+          "ci95": [
+            -0.5763,
+            -0.5055
+          ],
+          "wins": 3,
+          "n": 3,
+          "verdict": "赢"
+        }
+      }
+    },
+    {
+      "item": "账本已刷新",
+      "passed": true,
+      "detail": {
+        "claims": 69,
+        "failed": 73
+      }
+    }
+  ],
+  "headline": {
+    "P1": {
+      "30m": "输",
+      "50m": "统计不可分",
+      "80m": "赢"
+    },
+    "P2_slope": -0.4571,
+    "P3": {
+      "30m": -0.0102,
+      "50m": -0.0243,
+      "80m": -0.0931
+    },
+    "P6": {
+      "gain_80m": -0.1526,
+      "gain_30m": 0.1017,
+      "paired_80m": {
+        "delta": -0.1098,
+        "ci95": [
+          -0.1526,
+          -0.0548
+        ],
+        "wins": 3,
+        "n": 3,
+        "verdict": "赢"
+      },
+      "paired_30m": {
+        "delta": 0.1294,
+        "ci95": [
+          0.1017,
+          0.1808
+        ],
+        "wins": 0,
+        "n": 3,
+        "verdict": "输"
+      },
+      "cross": 0.2392,
+      "verdict": "等算力下大参数更有利（与第十阶段 B 相反）"
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "title": "EasyCore / SimplCore README 口径对照清单",
+  "counts": {
+    "已做": 13,
+    "部分": 7,
+    "未做": 0,
+    "NOT_VERIFIED": 3
+  },
+  "rows": [
+    {
+      "src": "EasyCore",
+      "item": "--verify 9/9 自包含断言（doctor/verify）",
+      "status": "部分",
+      "local": "guards_iso.json 三档训练臂守护 ALL_PASS",
+      "note": "本台无 easycore 包；9 条断言的覆盖对照见报告 §7.1，静态权重账本/字典满秩/真流式净内存未覆盖"
+    },
+    {
+      "src": "EasyCore",
+      "item": "18 seeds / 84 配对 / 12 负控",
+      "status": "部分",
+      "local": "P11 将 0.019G 曲线升到 18 seeds；P10 将 20G 曲线升到 6 seeds",
+      "note": "0.019G 单曲线已达 18 seeds，但 84 配对 / 12 负控轴的完整规格仍未做；其余预算曲线仍为 3 或 6 seeds"
+    },
+    {
+      "src": "EasyCore",
+      "item": "Holm / Bonferroni 校正",
+      "status": "已做",
+      "local": "stats_iso.json holm（5 检验，3/5 通过）；P5_holm（9 检验 5/9）",
+      "note": "检验数远少于其 72 实质轴"
+    },
+    {
+      "src": "EasyCore",
+      "item": "安慰剂（主臂换成 TF）",
+      "status": "已做",
+      "local": "placebo_lab.json（主臂换 rope、对照仍 mamba，同协议 18 点）+ stats_iso.json 符号置换负控 p=0.0004",
+      "note": "本轮补齐：真安慰剂臂已跑。但仅 3 轴 ×3 seeds，未复现其 22赢/47平/3输 的完整规格；符号置换负控与真安慰剂并列登记"
+    },
+    {
+      "src": "EasyCore",
+      "item": "FULL_WIN=False（仍差 1 轴）",
+      "status": "部分",
+      "local": "本台从不报 FULL_WIN；30m/50m 输或统计不可分、0.019G 三点全劣",
+      "note": "对应『赢是预算区制依赖』的限定，但判定体系不同，不冒充等价"
+    },
+    {
+      "src": "EasyCore",
+      "item": "便宜性双账本（静态权重 + 动态状态）",
+      "status": "已做",
+      "local": "C2_cheap 状态轴 3.5×@128 → 223.77×@8192；stream_mem_lab.json 静态权重账本 native 203,912 / rope 202,368 / mamba 202,752 B（fp32）",
+      "note": "本轮补齐静态权重账本；但规格是 V=65,d=48 tiny 档，与 EasyCore 的 79,360 < 82,440 B 不同量级/不同配置，只作同参数对照不冒充等价"
+    },
+    {
+      "src": "EasyCore",
+      "item": "真流式 L=8192 净内存增量 0 KB / TF O(L²) 拟合",
+      "status": "部分",
+      "local": "stream_mem_lab.json：逐 token 流式 L=8192，L=1024→8192 RSS 增量恒 0，与整段 FFT 前向对偶 1.83e-6",
+      "note": "本轮补齐『真流式』半边；TF 净 RSS 二次拟合 R²、墙钟交叉点 L≈512、TF O(L²) 拟合仍未做同口径复测"
+    },
+    {
+      "src": "EasyCore",
+      "item": "NOT_VERIFIED 清单（16-op 契约/C 参考后端/PyTorch oracle/compile/CUDA Graph/bf16/campaign）",
+      "status": "NOT_VERIFIED",
+      "local": "本台为纯 NumPy CPU 训练台",
+      "note": "全部保持 NOT_VERIFIED；16-op 契约与 GPU 侧一律不宣称"
+    },
+    {
+      "src": "EasyCore",
+      "item": "toy 定位：V=65/256/1024 合成 bigram、800 步、非 SOTA、非可用模型",
+      "status": "部分",
+      "local": "240KB 真实 Tiny Shakespeare char / V=65 / 250~660 步",
+      "note": "本台是真实文本端到端梯度真训，口径比其合成 bigram 更接近 LM 建模，但仍非 SOTA、非可用模型"
+    },
+    {
+      "src": "EasyCore",
+      "item": "docs/ 与 evidence/ 是会话内实测记录、非动态产物",
+      "status": "已做",
+      "local": "本台所有 JSON 由 iso_scale.py / summarize_iso.py / stats_iso.py 动态生成",
+      "note": "本台结果与复现命令同包交付，可重跑；harness 外部数据底座依赖问题不适用"
+    },
+    {
+      "src": "SimplCore",
+      "item": "唯一主名 sgc + sgc_h_long_enabled 原地融入",
+      "status": "已做",
+      "local": "主配置 spec_gain=0.25/θ0.4–0.8/blend/write/kernel_norm/ρ=1 总线原地保留",
+      "note": "本台为 numpy tape 最小可运行实例，不是 torch 注册表逐位副本；主名不动"
+    },
+    {
+      "src": "SimplCore",
+      "item": "纯度：无 Q/K/V、无 softmax 打分、无 (L,L)、LTI 与 Mamba 可分",
+      "status": "已做",
+      "local": "guards_iso.json AST PURE / LTI(a,b 全常数) / FFT-IIR 对偶 / 等参数等状态 ssm_ltv",
+      "note": "与输入依赖 LTV 严格可分"
+    },
+    {
+      "src": "SimplCore",
+      "item": "等预算配对 bootstrap CI / 预注册证伪",
+      "status": "已做",
+      "local": "P1 配对 CI、P2/P3/P6/P7/P8/P9 预注册判据、P5 Holm",
+      "note": "预注册写死在 summarize_iso.py，不事后挑口径"
+    },
+    {
+      "src": "SimplCore",
+      "item": "任务相关旋钮『两台各自成立、不得互相冲抵或挑一张报』",
+      "status": "已做",
+      "local": "P6 与第十阶段 B、P8/P9 预算轴、失败配置台账均并列登记",
+      "note": "sidecar_gain≤0、0.019G 三点全劣、5G 斜率不显著等反向读数全部保留"
+    },
+    {
+      "src": "SimplCore",
+      "item": "冻结混合器 + 闭式 ridge 读出头 ≠ 端到端梯度真训",
+      "status": "已做",
+      "local": "本台全部为端到端梯度+Adam+密集 CE 真训",
+      "note": "本台结论不与其 §1.1 机制对照互相冲抵；两套口径并列"
+    },
+    {
+      "src": "SimplCore",
+      "item": "350m/1b/3b 未真训、FLORES/XTREME/MMLU 空白、规模化实证轴仍空白",
+      "status": "NOT_VERIFIED",
+      "local": "最大 80,159,970 参数 / 240KB char / 250~660 步 / 3~6 seeds",
+      "note": "**本轮没有填上这一空白**；P10 只是统计硬度升级，不是规模化"
+    },
+    {
+      "src": "SimplCore",
+      "item": "configs/**/*.yaml 是唯一真源、规模只由配置文件决定",
+      "status": "部分",
+      "local": "iso_scale.py SCALES 表决定 d/hdim；config_recipe.json 把 lr×规模交互写成机器可读配方表",
+      "note": "本台为独立实验台，不接其 YAML 注册表；配方表不冒充其『唯一真源』，只把对称调参实测的最优 lr 显式化"
+    },
+    {
+      "src": "SimplCore",
+      "item": "退役旋钮明确报错而非静默忽略 / 别名 sgc-h 只读",
+      "status": "部分",
+      "local": "关 sidecar 逐位回原臂（0.0）；无新增 mixer 后缀名",
+      "note": "本台未实现其 torch 注册表与退役报错机制；改名/后缀扩散均未发生"
+    },
+    {
+      "src": "SimplCore",
+      "item": "鸽巢 / CT6 / CT7 / B1 / B4、固定状态 O(d) 饱和、1M token SNR<1",
+      "status": "NOT_VERIFIED",
+      "local": "报告 §8 列为不翻案边界",
+      "note": "本轮不产出新定理，不翻案"
+    },
+    {
+      "src": "SimplCore",
+      "item": "云端 96k/128k 反例、FIX_GAIN lr 翻盘、sgc-h 判输口径不变",
+      "status": "已做",
+      "local": "报告 §8 与失败配置台账保留；P3 对称调参给出同向口径",
+      "note": "各自成立，不互相冲抵"
+    },
+    {
+      "src": "EasyCore",
+      "item": "独立品牌复刻 + MITNC-1.0 许可 + 源引用保真（tools/build_easycore.py 替换规则与保护列表）",
+      "status": "已做",
+      "local": "报告 §8 命名治理：本台主名 mixer: sgc 不动、P19/P20 所有旋钮为 SGC50M.__init__ 已有 kwarg 原地调；未另起品牌、未改许可、未扩散后缀名；源仓库类名与路径引用不改写",
+      "note": "EasyCore 走『另起仓库换品牌』路线；本台遵循 SimplCore NAMING_POLICY 走『原地改同一份、缺省行为逐位不变』路线，两条路线各自成立，不互相冲抵；本轮贴回的两份 README 全文已据此复核"
+    },
+    {
+      "src": "SimplCore",
+      "item": "NAMING_POLICY：禁『字母+数字』迭代命名、每次只推最好的那份、缺省行为逐位不变",
+      "status": "已做",
+      "local": "报告 §8 与交付清单：P15–P20 为实验编号而非架构后缀，spec_gain/P/θ/ρ 全部不进公共 API 新键；关 sidecar 逐位回原臂（0.0）",
+      "note": "P20 只改 lr 与定义内 kwarg，无新 mixer 名、无新注册表项"
+    },
+    {
+      "src": "SimplCore",
+      "item": "『建议还是去用 Mamba』/ 优于 Transformer 是机制层结构性质",
+      "status": "已做",
+      "local": "报告 §8 与结论速览：赢是预算区制依赖，不是架构普遍性质",
+      "note": "不外推为 SOTA 或通用替代"
+    }
+  ],
+  "snapshot": {
+    "EasyCore": {
+      "url": "https://github.com/kino-koki/EasyCore",
+      "commits": 5,
+      "latest": "32e6ef0 · Dec 23, 2026 · docs: align README license/status claims with MITNC-1.0 LICENSE",
+      "license": "MITNC-1.0 (MIT + NO CLAUDE License, LicenseRef-MITNC-1.0)，非 OSI 开源",
+      "license_note": "README 称源仓库 kino-koki/SimplCore 的 GitHub 侧栏历史标签曾为 Apache-2.0、当前许可以其仓库内 LICENSE 为准即 MITNC-1.0"
+    },
+    "SimplCore": {
+      "url": "https://github.com/kino-koki/SimplCore",
+      "commits": 12,
+      "latest": "c7c8c56 · Dec 17, 2026 · chore(manifest): refresh SHA-256 entries",
+      "sidebar_license": "Apache-2.0 license",
+      "license_note": "侧栏标签与 EasyCore README 对源仓库当前许可的描述存在标签/内容口径差异；以各自仓库内 LICENSE 为准，本台不判定许可归属"
+    },
+    "revision": "此前会话记为 EasyCore 2 commits / 77 文件；本次贴回全文页面元信息为 5 commits，读数修订，不删不藏",
+    "usage": "两份 README 全文贴回后重新核对 §8 命名与治理、NOT_VERIFIED 清单、任务相关旋钮纪律；本台主名 mixer: sgc 不动、许可不动、源引用不改写"
+  },
+  "note": "『已做』指本台有实测文件且判据通过，不等于达到对方规格；『部分』指口径不同或带限定；『NOT_VERIFIED』与『未做』一律不冒充。本台为纯 NumPy CPU 端到端训练台，与两份 README 的 torch / 自包含验证 / 18-seed 判定 / 大规模真训均非同一层级。"
+}

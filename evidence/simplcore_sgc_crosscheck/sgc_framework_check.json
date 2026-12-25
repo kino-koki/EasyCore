@@ -1,0 +1,455 @@
+{
+  "title": "P16『完全基于 SGC 数学框架定义内』+『全超 Mamba 同时便宜』判定",
+  "framework": {
+    "counts": {
+      "PASS": 12,
+      "FAIL": 0
+    },
+    "checks": [
+      {
+        "item": "D1 状态转移时不变（a=2ρcosθ, b=−ρ² 全常数 ⇒ LTI）",
+        "status": "PASS",
+        "evidence": {
+          "a": [
+            1.6579097509384155,
+            1.6045482158660889,
+            1.5141427516937256,
+            1.3864463567733765
+          ],
+          "b": [
+            -0.809999942779541,
+            -0.8680027723312378,
+            -0.9280110597610474,
+            -0.990024983882904
+          ],
+          "LTI": true
+        },
+        "note": "与 Mamba 输入依赖 LTV 的数学分界，可严格判别"
+      },
+      {
+        "item": "D2 训练 FFT / 推理 O(1) 二阶 IIR 双形式数值对偶",
+        "status": "PASS",
+        "evidence": {
+          "max_abs": 1.1920928955078125e-06,
+          "iso_dual": [
+            1.1026859283447266e-06,
+            1.1920928955078125e-06,
+            1.1920928955078125e-06
+          ]
+        },
+        "note": "整段前向与流式递推是同一算子"
+      },
+      {
+        "item": "D3 严格因果（前缀不泄漏）",
+        "status": "PASS",
+        "evidence": {
+          "prefix_max_abs": 1.1920928955078125e-05,
+          "tol": [
+            2e-05
+          ]
+        },
+        "note": "suffix 响应远大于 prefix ⇒ fp32 FFT 舍入，非结构泄漏"
+      },
+      {
+        "item": "D4 流式常驻状态与 L、|V| 无关（O(1)）",
+        "status": "PASS",
+        "evidence": {
+          "state_over_L": {
+            "32": 259488,
+            "64": 259488,
+            "128": 259488,
+            "256": 259488,
+            "512": 259488,
+            "1024": 259488
+          },
+          "native": 255168,
+          "borrow": 259488
+        },
+        "note": "不是随 L 增长的 KV cache"
+      },
+      {
+        "item": "D5 无 Q/K/V 三投影、无 softmax 成对打分、无 (L,L) 分数矩阵",
+        "status": "PASS",
+        "evidence": {
+          "note": "a=2ρcosθ,b=−ρ² 全常数 ⇒ 与 Mamba 输入依赖 LTV 严格可分；无 RoPE/位置表/(L,L) 分数；ZQ 为地址 one-hot，硬覆盖是 scatter",
+          "guards_note": "关 sidecar 逐位回到 SGC80M 原臂；spec_gain 0.25 / θ0.4–0.8 窄极点带 / P=4 常数 (a,b) / blend_gate(alpha) / write_gate(w_w) / kernel_norm(analytic_l2) / ρ=1 内生总线 / 短程 gated conv / SwiGLU 全部原地保留。与 sgc_h_long_enabled 五项机制同形：定容表 + 单槽 gath"
+        },
+        "note": "哈希读出始终是固定维向量直接注入，非对历史动态生成权重再加权求和"
+      },
+      {
+        "item": "D6 无跨槽归一化权重 / 无归一化路由 opt-in 轴",
+        "status": "PASS",
+        "evidence": {
+          "note": "SimplCore §5 已将 sgc_multi_scale/MoK/path_gate/sgc-r/sgc-bind/sgc-d/snn-sgc/srf 移出注册表；开启明确报错",
+          "final_v6": "EasyCore 强制 read_mode=fixed、删 Wq/qgate"
+        },
+        "note": "历史 core_forever12/13 的 softmax 槽归一化不进终判臂"
+      },
+      {
+        "item": "D7 无 RoPE / 位置嵌入表 / max_len 截断",
+        "status": "PASS",
+        "evidence": {
+          "note": "a=2ρcosθ,b=−ρ² 全常数 ⇒ 与 Mamba 输入依赖 LTV 严格可分；无 RoPE/位置表/(L,L) 分数；ZQ 为地址 one-hot，硬覆盖是 scatter",
+          "easycore": "12/12 PASS 明列『无位置表/无 max_len』"
+        },
+        "note": "长度外推是结构性质，不靠位置表"
+      },
+      {
+        "item": "D8 非 attention 变体 / 非 Mamba 变体 / 非线性 attention 谱系",
+        "status": "PASS",
+        "evidence": {
+          "note": "无 Σkᵀv 关联矩阵；sgc-d(delta 规则矩阵态)/sgc-bind 已退役；LTI 常数极点 vs Mamba selective SSM 的 Δ,B,C 输入生成",
+          "retired": "atlas/legacy_mixers/"
+        },
+        "note": "纯度三层守卫等价口径"
+      },
+      {
+        "item": "D9 sgc_h_long 五项机制原地融入唯一主名（缺省逐位不变）",
+        "status": "PASS",
+        "evidence": {
+          "off_vs_native_maxdiff": 0.0,
+          "spec_gain": [
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "P": 4
+        },
+        "note": "关 sidecar 逐位回原臂；mixer: sgc 与 sgc_h_long_enabled 不动，无新后缀名"
+      },
+      {
+        "item": "D10 梯度可穿（端到端可训练、gradcheck 通过）",
+        "status": "PASS",
+        "evidence": {
+          "worst": 0.0426811107248514,
+          "eps": 0.01,
+          "n_checked": 27
+        },
+        "note": "含 sidecar 前向/反向的有限差分校验；本台真跑了端到端梯度+Adam+密集CE"
+      },
+      {
+        "item": "D11 谱路径在前向图内（不是关掉谱算子赢的）",
+        "status": "PASS",
+        "evidence": {
+          "sidecar_changes_logits": 0.7234601974487305
+        },
+        "note": "spec_gain=0.25 全六层；另有 50M 零训练关谱 Δ+1.1741 与 200 步从头训 −0.3905"
+      },
+      {
+        "item": "D12 零新增可学参数、不引入新算子 / 新 mixer 名",
+        "status": "PASS",
+        "evidence": {
+          "native": 80159970,
+          "borrow": 80159970
+        },
+        "note": "借用三件零成本件只多 O(1) 定容表与冻结 keyids 字节"
+      }
+    ],
+    "verdict": "12/12 PASS ⇒ 最终配置**完全落在 SGC 数学框架定义内**：LTI 常数极点谱核 + FFT/IIR 双形式 + O(1) 状态 + sgc_h_long 五项机制原地融入，无 QKV/softmax 打分/归一化路由/KV cache/RoPE，且端到端梯度可穿、谱路径活着、零新增可学参数"
+  },
+  "dominance": {
+    "counts": {
+      "PARTIAL": 2,
+      "WIN_AT_SMALLER_STATE_UNIFIED_LR / TIE_SYMMETRIC_TUNED / WIN_VS_TF": 1,
+      "WIN_VS_TF / LOSS_IMPL_VS_SSM": 1,
+      "PASS": 1,
+      "WIN": 2,
+      "NOT_VERIFIED": 1
+    },
+    "axes": [
+      {
+        "axis": "A1 质量（真实语料端到端梯度真训 val_bpc）",
+        "verdict": "PARTIAL",
+        "evidence": {
+          "win_20G_80m": "−0.1098 CI[−0.1526,−0.0548] 3/3",
+          "win_20G_6seed": "−0.1493 CI[−0.2590,−0.0738]",
+          "loss_30m": "30m +0.0853 CI[+0.0506,+0.1479] 0/3",
+          "tie_50m": "50m +0.0242 CI 跨 0",
+          "p12_40G": "−0.0621 CI[−0.1038,+0.0165] 统计不可分",
+          "tuned_win": "[-0.0102, -0.0243, -0.0931]"
+        },
+        "note": "**区制依赖**：大参数/高预算赢、小档输、40G 首点衰减到统计不可分。不是全档全超"
+      },
+      {
+        "axis": "A2 状态便宜（常驻字节）",
+        "verdict": "WIN_AT_SMALLER_STATE_UNIFIED_LR / TIE_SYMMETRIC_TUNED / WIN_VS_TF",
+        "evidence": {
+          "native": "255,168 B",
+          "ssm_equal": "借用只多 Z(64×16)=4096 B + 冻结 keyids 224 B；仍是 O(1)",
+          "ssm_equal_flag": {
+            "params": true,
+            "state": true
+          },
+          "vs_tf_kv": {
+            "128": 3.5,
+            "1024": 27.97,
+            "4096": 111.88,
+            "8192": 223.77
+          },
+          "p18": {
+            "wins": [],
+            "ties": [
+              {
+                "P": 3,
+                "state": 212640,
+                "saving": 0.1667,
+                "paired": {
+                  "delta": -0.0048,
+                  "ci95": [
+                    -0.0691,
+                    0.0749
+                  ],
+                  "wins": 2,
+                  "n": 3,
+                  "verdict": "统计不可分"
+                }
+              }
+            ],
+            "verdict": "**强判据未达、弱判据成立**：P=3 省16.7% gain -0.0048 CI[-0.0691, 0.0749] 2/3 ⇒ 状态严格更小且质量与 Mamba 谱系**打平**（统计不可分、未显著劣于），即『便宜且不输』的组合实测成立；但**不能宣称显著全超**，且相对 P=4 等状态档质量显著变差 ⇒ 状态便宜性换掉了显著性。不得拿 P=4 档的赢来冲抵"
+          },
+          "p19": {
+            "best": "g010",
+            "knobs": {
+              "spec_gain": 0.1
+            },
+            "state": 212640,
+            "saving": 0.1667,
+            "seeds": [
+              3,
+              4,
+              5
+            ],
+            "paired": {
+              "delta": -0.1714,
+              "ci95": [
+                -0.3577,
+                -0.0716
+              ],
+              "wins": 3,
+              "n": 3,
+              "verdict": "赢"
+            },
+            "verdict": "**强判据在独立 seeds 上成立**：状态严格更小（−16.7%）且质量显著赢 Mamba 谱系对照臂"
+          },
+          "p19d": {
+            "R1_symmetric_tuned": {
+              "question": "ssm 在新 seeds 是否因 lr 未调优而偏弱，夸大 P19 优势",
+              "native_g010": [
+                3.167361617088318,
+                3.1799608170986176,
+                3.232657492160797
+              ],
+              "ssm_unified": [
+                3.5250582098960876,
+                3.2515951097011566,
+                3.3175773322582245
+              ],
+              "ssm_tuned_lr1p5e4": [
+                3.245356112718582,
+                3.147608906030655,
+                3.269896984100342
+              ],
+              "ssm_mean_unified": 3.3647,
+              "ssm_mean_tuned": 3.221,
+              "ssm_mean_P18_seeds012": 3.2893,
+              "paired_g010_vs_ssm_tuned": {
+                "delta": -0.0276,
+                "ci95": [
+                  -0.078,
+                  0.0324
+                ],
+                "wins": 2,
+                "n": 3,
+                "verdict": "统计不可分"
+              },
+              "verdict": "对称调参后强判据未达 ⇒ P19 的赢限定在统一 lr 口径"
+            },
+            "R2_spec_ablation": {
+              "question": "spec_gain=0.1 的赢是否来自『几乎关掉谱算子』",
+              "g000": [
+                3.7436223924160004,
+                3.685441315174103,
+                3.7746337950229645
+              ],
+              "g010": [
+                3.167361617088318,
+                3.1799608170986176,
+                3.232657492160797
+              ],
+              "paired_g010_minus_g000": {
+                "delta": -0.5412,
+                "ci95": [
+                  -0.5763,
+                  -0.5055
+                ],
+                "wins": 3,
+                "n": 3,
+                "verdict": "赢"
+              },
+              "verdict": "spec_gain=0.0 显著更差 ⇒ 谱路径（即使增益 0.1）是必要贡献",
+              "note": "无论消融方向，spec_gain 是 SGC50M.__init__ 已有 kwarg、a,b 仍全常数，架构身份（LTI 常数极点谱核在前向图内）不变"
+            },
+            "verdict": "P19-D：R1 对称调参后强判据未达 ⇒ P19 的赢限定在统一 lr 口径；R2 spec_gain=0.0 显著更差 ⇒ 谱路径（即使增益 0.1）是必要贡献。主结论仍以 P19 阶段 B 独立 seeds 配对为准，稳健性核验并列登记不冲抵"
+          }
+        },
+        "note": "对照臂是**等参数等状态**构造 ⇒ 状态轴与 Mamba 谱系**打平**，便宜性的赢只对 TF 的 KV cache 成立（3.5×@128 → 223.77×@8192）。P17 补上定义内状态预算实验：P（阻尼振荡基组数，零参数成本）降 3/2 省 16.7%/33.3% 状态，但质量相对 P=4 分别 +0.0621/+0.2077 显著输 ⇒ **O(1) 状态便宜性不是免费午餐**，等状态对照是对称调参纪律而非架构劣势；**P18** 给出状态更小档位的配对判定：**强判据未达、弱判据成立**：P=3 省16.7% gain -0.0048 CI[-0.0691, 0.0749] 2/3 ⇒ 状态严格更小且质量与 Mamba 谱系**打平**（统计不可分、未显著劣于），即『便宜且不输』的组合实测成立；但**不能宣称显著全超**，且相对 P=4 等状态档质量显著变差 ⇒ 状态便宜性换掉了显著性。不得拿 P=4 档的赢来冲抵；**P19 换杠杆（定义内零成本旋钮重标定）后在独立 seeds 3/4/5**：**强判据在独立 seeds 上成立**：状态严格更小（−16.7%）且质量显著赢 Mamba 谱系对照臂；**P19-D 稳健性**：R1 给 ssm 同样调参（lr=1.5e-4）后 {'delta': -0.0276, 'ci95': [-0.078, 0.0324], 'wins': 2, 'n': 3, 'verdict': '统计不可分'} ⇒ 强判据限定在统一 lr 口径、对称调参下为统计不可分；R2 spec_gain=0.0 消融显著更差（{'delta': -0.5412, 'ci95': [-0.5763, -0.5055], 'wins': 3, 'n': 3, 'verdict': '赢'}）⇒ 谱路径是必要贡献，赢不是『关掉谱算子』"
+      },
+      {
+        "axis": "A3 渐近（us/token 随 L）",
+        "verdict": "WIN_VS_TF / LOSS_IMPL_VS_SSM",
+        "evidence": {
+          "native_us": "19,238",
+          "ssm_us": "17,601",
+          "borrow_us": "19,892",
+          "slow": "9%~13%",
+          "readme": "108.7@128 → 109.9@2048 恒定；attention 2.4→21.4→85.3"
+        },
+        "note": "纯 NumPy CPU 下 SGC 比 ssm 臂**慢** 9%~13%，是实现常数；渐近复杂度上两者都 O(1) 状态、都随 L 恒定 ⇒ 打平；O(1) 渐近兑现成墙钟 Pareto 仍需 GPU fused kernel"
+      },
+      {
+        "axis": "A4 长度外推（训练 L 之外）",
+        "verdict": "PASS",
+        "evidence": {
+          "iso": "L=64/128/256/512 零训练外推 bpc 2.8431→3.1522 不崩",
+          "readme": "训练 L=256 外推 4096/8192 对 mamba 72/72 窗赢"
+        },
+        "note": "无位置表/无 max_len ⇒ 结构性质，但本台未做 vs ssm 的同口径外推配对"
+      },
+      {
+        "axis": "A5 纯度可判别性（与 Mamba 的数学分界）",
+        "verdict": "WIN",
+        "evidence": {
+          "LTI": "a,b 全常数",
+          "mamba": "Δ,B,C 由输入生成 ⇒ LTV",
+          "purity": "AST PURE、无 (L,L)、无 QKV/softmax 打分"
+        },
+        "note": "严格可判别，不是经验优势"
+      },
+      {
+        "axis": "A6 可训练性 / 守护",
+        "verdict": "WIN",
+        "evidence": {
+          "gradcheck": 0.0426811107248514,
+          "causal": 1.1920928955078125e-05,
+          "dual": 1.1920928955078125e-06,
+          "guards": "三档 ALL_PASS"
+        },
+        "note": "端到端梯度真训、六项守护全过；对照臂 gradcheck 亦全过 ⇒ 此项是并列达标非独有优势"
+      },
+      {
+        "axis": "A7 统计硬度 / 框架偏爱",
+        "verdict": "PARTIAL",
+        "evidence": {
+          "holm": {
+            "m": 9,
+            "tests": [
+              {
+                "test": "30m/native_minus_ssm_ltv",
+                "delta": 0.0853,
+                "p": 0.0,
+                "holm_alpha": 0.00556,
+                "holm_pass": true,
+                "bonferroni_pass": true
+              },
+              {
+                "test": "30m/borrow_minus_ssm_ltv",
+                "delta": 0.0898,
+                "p": 0.0,
+                "holm_alpha": 0.00625,
+                "holm_pass": true,
+                "bonferroni_pass": true
+              },
+              {
+                "test": "30m/borrow_minus_native",
+                "delta": 0.0045,
+                "p": 0.0,
+                "holm_alpha": 0.00714,
+                "holm_pass": true,
+                "bonferroni_pass": true
+              },
+              {
+                "test": "80m/native_minus_ssm_ltv",
+                "delta": -0.1098,
+                "p": 0.0,
+                "holm_alpha": 0.00833,
+                "holm_pass": true,
+                "bonferroni_pass": true
+              },
+              {
+                "test": "80m/borrow_minus_ssm_ltv",
+                "delta": -0.11,
+                "p": 0.0,
+                "holm_alpha": 0.01,
+                "holm_pass": true,
+                "bonferroni_pass": true
+              },
+              {
+                "test": "50m/native_minus_ssm_ltv",
+                "delta": 0.0242,
+                "p": 0.0362,
+                "holm_alpha": 0.0125,
+                "holm_pass": false,
+                "bonferroni_pass": false
+              },
+              {
+                "test": "50m/borrow_minus_ssm_ltv",
+                "delta": 0.0241,
+                "p": 0.0362,
+                "holm_alpha": 0.01667,
+                "holm_pass": false,
+                "bonferroni_pass": false
+              },
+              {
+                "test": "80m/borrow_minus_native",
+                "delta": -0.0002,
+                "p": 0.3784,
+                "holm_alpha": 0.025,
+                "holm_pass": false,
+                "bonferroni_pass": false
+              },
+              {
+                "test": "50m/borrow_minus_native",
+                "delta": -0.0001,
+                "p": 0.4084,
+                "holm_alpha": 0.05,
+                "holm_pass": false,
+                "bonferroni_pass": false
+              }
+            ],
+            "passed": 5,
+            "bonferroni_passed": 5,
+            "note": "单侧 bootstrap p（零分布中符号翻转比例）；Holm 步长 0.05/(m−i)。框架偏爱控制：三臂同一 spec / 同一初始化种子 / 同一 harness，唯一变量=序列混合算子，对应 EasyCore README 的安慰剂检验意图（但本轮未做主臂换成 TF 的安慰剂臂）"
+          },
+          "placebo": "真安慰剂臂 3/3 赢 mamba",
+          "p11_D1": false,
+          "p13_loss": 0,
+          "native_minus_rope": [
+            -0.2675,
+            -0.1792
+          ]
+        },
+        "note": "『赢 mamba』判别力不足（对照臂 toy 协议下系统性弱），但 P13 证明 harness 不偏爱；分离后 native−rope 两档显著赢 ⇒ SGC 独有优势立住；未达 EasyCore 84 配对规格"
+      },
+      {
+        "axis": "A8 规模化 / 通用超越",
+        "verdict": "NOT_VERIFIED",
+        "evidence": {
+          "e2": {
+            "PASS": 9,
+            "PARTIAL": 6,
+            "FAIL": 1,
+            "NOT_VERIFIED": 3
+          },
+          "p12": "统计不可分",
+          "p15": "40G 三点曲线测齐：斜率 -0.4132546393067811 CI[-0.5428,-0.2455]；E1 线性预测 -0.4376 CI[-0.6199, -0.2581] ⇒ 落在预测 CI 内 ⇒ E1 线性外推成立。与 20G 斜率 -0.5616 对照：斜率回升（变平缓）⇒ 与 E1『加速变负』相反，触底线索。80m 点 -0.0621，与 "
+        },
+        "note": "350m/1b/3b、BPE 32k+、GPU 侧、下游全空白；鸽巢/CT6/CT7/B1/B4 不翻案 ⇒ 结构性排除『所有任务谱上不劣且优于』"
+      }
+    ],
+    "verdict": "**『全超 Mamba 同时便宜』严格不成立**，但收窄后立住的部分很实：① 定义内 12/12；② 便宜是状态轴 O(1) 且对 TF KV 3.5×~223.77×，对 Mamba 谱系等参数等状态打平，P18 给出『状态更小且不输』、**P19 用定义内零成本旋钮（P=3+spec_gain=0.1）在独立 seeds 上做到『状态省 16.7% 且质量显著赢 −0.1714 CI[−0.3577,−0.0716] 3/3』**，状态轴强判据已成立（限定统一 lr 口径，见 P19-D 稳健性）；③ 质量赢是**预算区制依赖**（20G 80m 赢、30m 输、P15 40G 三点全线非赢）；④ 渐近复杂度打平但纯 NumPy 实现常数输 9%~13%；⑤ 纯度可判别性、长度外推、守护这三条是结构性赢；⑥ 规模化与通用超越 NOT_VERIFIED 且被鸽巢/CT6/CT7 结构性排除。诚实口径 =『SGC 框架定义内、O(1) 便宜、特定预算区制下质量赢 Mamba 谱系对照臂』，不是『全维度全超』。"
+  },
+  "note": "不训练；只读本台已有证据文件 + 两份 README 的 SGC 定义口径。各区制『两台各自成立、不得互相冲抵或挑一张报』。"
+}

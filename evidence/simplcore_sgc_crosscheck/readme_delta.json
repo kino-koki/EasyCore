@@ -1,0 +1,167 @@
+{
+  "title": "P14 相对两份 README 全文的净新增清单",
+  "counts": {
+    "FILLED": 4,
+    "EXTENDED": 9,
+    "KEPT": 5
+  },
+  "rows": [
+    {
+      "cls": "FILLED",
+      "src": "SimplCore README §1.1『没有做到的』",
+      "item": "「质量结论只成立于冻结混合器 + 闭式 ridge 读出头，不是端到端梯度真训」",
+      "ours": "240KB 真实 Tiny Shakespeare char、50M→80M、端到端梯度 + Adam(warmup+cosine) + 密集 CE、3/6 seeds 配对；80M 对 Mamba 谱系对照臂 −0.1098 CI[−0.1526,−0.0548] 3/3，6-seed 复验 −0.1493 CI[−0.2590,−0.0738]",
+      "note": "**本台最重要的一条净新增**：把 README 自承的机制对照推进到端到端梯度真训。但仍是 V=65 char / 240KB / 单卡 CPU toy，不是 350m from-scratch A/B"
+    },
+    {
+      "cls": "FILLED",
+      "src": "EasyCore README『明确 NOT_VERIFIED』",
+      "item": "静态权重账本（ cheaper_static 79,360 B < TF 82,440 B）与真流式 L=8192 净内存增量 0 KB",
+      "ours": "C55：真流式逐 token 到 L=8192 期间 RSS 增量恒 0、与整段 FFT 前向对偶 1.83e-6；静态权重账本落地",
+      "note": "纯 NumPy CPU 口径；不是 GPU 显存/bf16"
+    },
+    {
+      "cls": "FILLED",
+      "src": "EasyCore README『全轴判定』",
+      "item": "12 负控轴（12 平 0 输 ⇒ 不是框架偏爱）",
+      "ours": "P13 negative_controls.json：12 配对点（3 轴 × 4 seeds），无信号 token 流，3 汇总轴 3 平 0 输，各臂 bpc≈6.02 = log2(65) 理论地板",
+      "note": "本台自有 12 轴定义，与 EasyCore 非逐位复现"
+    },
+    {
+      "cls": "FILLED",
+      "src": "SimplCore README『统计硬度』/ EasyCore『18 seeds』",
+      "item": "极低预算区制 3 seeds 的「统计不可分」是平还是欠功效",
+      "ours": "0.019G 曲线 3→18 seeds，斜率由 +0.2518 CI 跨 0 升为 +0.1817 CI[+0.0908,+0.2735] 显著 >0",
+      "note": "原结论是欠功效；仍只有 3 档 × 18 seeds，不是 84 配对"
+    },
+    {
+      "cls": "EXTENDED",
+      "src": "SimplCore README『等预算配对 bootstrap CI / 预注册证伪』",
+      "item": "单档或两点等预算对照",
+      "ours": "P1–P10：三档主网格 + 对称调参 10 点 + 等算力三点曲线 + 四个预算高度 (0.019G/5G/10G/20G) + P10 6-seed + P11 三臂对称 lr 网格 54 点 + P13 负控 12 点",
+      "note": "把「增益是否衰减到 0 或反转」从一句判据变成可复跑的实验矩阵"
+    },
+    {
+      "cls": "EXTENDED",
+      "src": "EasyCore README『便宜性双账本』/ SimplCore『状态 65.7×/131×』",
+      "item": "状态轴便宜性",
+      "ours": "三档常驻状态 160,992 / 207,072 / 259,488 B 五档 L 恒定；vs TF KV 3.5×@128 → 223.77×@8192；等参数等状态 ssm_ltv 对照臂",
+      "note": "纯 NumPy 下 us/token 比 ssm 臂慢 9%~13%，是实现常数非复杂度；与 README 自承一致"
+    },
+    {
+      "cls": "EXTENDED",
+      "src": "EasyCore README『FULL_WIN=False，仍差 1 轴』",
+      "item": "把「赢」放在多重比较与负控下看",
+      "ours": "P5 Holm 5/9；stats_iso Holm 3/5；符号置换负控 p=0.0004；P11 定位「赢 mamba」判别力不足；E1/E2 拆成 17 条必要条件",
+      "note": "不报 FULL_WIN；结论收窄为「预算区制依赖的参数–步数分配律」"
+    },
+    {
+      "cls": "EXTENDED",
+      "src": "SimplCore README『任务相关旋钮，两台各自成立、不得互相冲抵』",
+      "item": "不同区制的结论并列",
+      "ours": "P6 与第十阶段 B、P8/P9 预算轴、P10 6-seed CI 未收窄、P11 D1 FAIL、sidecar 在 char-LM 净负、真安慰剂臂反面证据，全部并列登记不挑一张报",
+      "note": "这一条是把 README 的纪律**执行**了，不是新增主张"
+    },
+    {
+      "cls": "EXTENDED",
+      "src": "SimplCore README §4『模型规模只由配置文件决定』",
+      "item": "lr × 规模交互",
+      "ours": "C56 写成机器可读配方：native 30m/50m 6e-4、80m 3e-4；ssm 30m/50m 3e-4、80m 1.5e-4",
+      "note": "本台为独立实验台，不接其 YAML 注册表"
+    },
+    {
+      "cls": "EXTENDED",
+      "src": "SimplCore README §1.1 五项机制之『高频碰撞槽选择性淘汰』",
+      "item": "「同 key 复现只加固、稀有精确绑定 freq=1 永不淘汰」是淘汰规则",
+      "ours": "独立实验把它量化成**相变律 z = P/√((P+F)/VV) ≥ 4**，并证「复现是唯一状态无关的内生证据预算」：复现次数 1→2→4 把 EM 0.2778→0.8194→1.0000 而状态一格不涨",
+      "note": "把 README 的淘汰规则升成一等预算调度轴（B 内生化）；仍是合成 MQAR 口径"
+    },
+    {
+      "cls": "EXTENDED",
+      "src": "EasyCore README『纯粹 LTI 谱卷积单独做不到精确检索』",
+      "item": "O(1) 状态作为选择性寻址器 + sidecar 精确引用",
+      "ours": "早期实验独立复现「真实臂崩因不是表满（occ 82/128）而是 freq_max 323 淹没选择性淘汰」；并把 EasyCore 的标记感知地址 / sidecar 直达 logits / 训练期门参与三件零成本件借入 SimplCore 的 50M/80M 端到端真训台，零新增参数、+1.69% 状态",
+      "note": "借用件在真实 char-LM 台 sidecar_gain≤0、统计不可分 ⇒ 零代价但非质量贡献；赢属于原生谱主干，两台各自成立不冲抵"
+    },
+    {
+      "cls": "EXTENDED",
+      "src": "SimplCore README §1『M=64 阻尼振荡基 / num_bases=32』",
+      "item": "基组数只是推荐配方，未作为状态预算轴做过配对实验",
+      "ours": "P17：P 不进参数 spec ⇒ 零参数成本的状态预算旋钮；30m×660 扫 P=2/3/4，状态 104,448/130,560/156,672 B 三档参数逐位相同、a,b 仍全常数（LTI）；但 gain vs P=4 +0.2077/+0.0621 均显著输 ⇒ 状态-质量 Pareto 明确",
+      "note": "对应 P16 的 A2：等状态对照臂是对称调参纪律，不是架构劣势；与固定状态负载 O(d) 饱和的定理级边界同向"
+    },
+    {
+      "cls": "EXTENDED",
+      "src": "SimplCore README §1.1『任务相关旋钮，两台各自成立、不得互相冲抵』",
+      "item": "旋钮口径只在召回台/真实语料台之间做过对照，未把 num_bases/spec_gain 作为零参数状态预算与增益的联合调度轴",
+      "ours": "P17/P18/P19/P19-D：P（阻尼振荡基组数）与 spec_gain/gain_c/θ/ρ 全是SGC50M.__init__ 已有 kwarg、不进参数 spec 不进 state_bytes；80m 赢区制三档 Pareto（P=4 赢 −0.1098 / P=3 省 16.7% 打平 / P=2 省 33.3% 输），重标定 spec_gain=0.1 后独立 seeds 3/4/5 强判据成立（−0.1714 3/3），对称调参退化为统计不可分、谱路径消融 −0.5412 证明谱算子是必要贡献",
+      "note": "把『旋钮各自成立』从免责声明升级成可测的多轴调度律；仍限定统一 lr 口径、char-LM toy、3 seeds；鸽巢/CT6/CT7 不翻案"
+    },
+    {
+      "cls": "KEPT",
+      "src": "SimplCore README『没有做到的』",
+      "item": "350m/1b/3b 未真训、FLORES/XTREME/MMLU 空白、规模化实证轴仍空白",
+      "ours": "**保持空白**，本台最大 80,159,970 参数 / 240KB char / 3~6 seeds",
+      "note": "E2 的 4 条 NOT_VERIFIED 全部保留"
+    },
+    {
+      "cls": "KEPT",
+      "src": "SimplCore README『定理级边界』",
+      "item": "固定状态负载超 O(d) 饱和、1M token 单层精确检索 SNR<1；鸽巢 / CT6 / CT7 / B1 / B4",
+      "ours": "不翻案；E2 唯一 FAIL 即结构性不可达",
+      "note": "本轮不产出新定理"
+    },
+    {
+      "cls": "KEPT",
+      "src": "两份 README 的定位声明",
+      "item": "「不是可用模型、不是 SOTA」「建议还是去用 Mamba」「优于 Transformer 是机制层结构性质」",
+      "ours": "赢是**预算区制依赖**，不是架构普遍性质；不外推通用超越顶端架构",
+      "note": "E1 统计外推只支持一条等算力增益轴的趋势延续"
+    },
+    {
+      "cls": "KEPT",
+      "src": "EasyCore README『明确 NOT_VERIFIED』",
+      "item": "16-op 契约 / C 参考后端 / PyTorch 冻结 oracle / torch.compile / CUDA Graph / bf16 / campaign 闸门 / 1B×24h",
+      "ours": "全部保持 NOT_VERIFIED",
+      "note": "本台纯 NumPy CPU 训练台，无 torch/GPU"
+    },
+    {
+      "cls": "KEPT",
+      "src": "SimplCore README §5 与 EasyCore『纯度』",
+      "item": "退役旋钮明确报错、无 Q/K/V / softmax 打分 / (L,L) / RoPE / 随 L 增长 KV；LTI 与 Mamba 可分",
+      "ours": "三档守护 ALL_PASS；mixer: sgc 与 sgc_h_long_enabled 不动；无新增后缀名",
+      "note": "纯度一条没破"
+    }
+  ],
+  "evidence_snapshot": {
+    "final_verify": true,
+    "checks": 24,
+    "stage15_rows": 247,
+    "alignment": {
+      "已做": 11,
+      "部分": 7,
+      "未做": 0,
+      "NOT_VERIFIED": 3
+    },
+    "e2": {
+      "PASS": 9,
+      "PARTIAL": 6,
+      "FAIL": 1,
+      "NOT_VERIFIED": 3
+    },
+    "p11_d1_pass": false,
+    "p13_loss": 0,
+    "p12": {
+      "delta": -0.0621,
+      "ci95": [
+        -0.1038,
+        0.0165
+      ],
+      "wins": 2,
+      "n": 3,
+      "verdict": "统计不可分"
+    }
+  },
+  "verdict": "FILLED 4 条是本台真正的净新增，其中最重要一条是：把 SimplCore README 自承的『冻结混合器+闭式 ridge』口径推进到**端到端梯度真训**并在 80M 上显著赢 Mamba 谱系对照臂。EXTENDED 9 条是口径、统计硬度与机制对应关系的扩展；KEPT 5 条是不翻案的边界。FILLED ≠ 填上规模化空白：350m/1b/3b、BPE 32k+、下游、GPU 侧一律保留空白。",
+  "note": "以用户贴出的 EasyCore / SimplCore README 全文为尺；只读本台已有证据文件，不训练。"
+}
