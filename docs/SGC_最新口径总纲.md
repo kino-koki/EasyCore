@@ -90,3 +90,10 @@ eval 途中 n_batch=6 终值 8、**3 seeds 配对 (0,1,2)**、统一 lr=3e-4。
 - FULL_WIN = **False**
 - 结论：全面超越 Mamba 未成立或仅部分成立；按 G1–G6 分项登记，不挑档、不冲抵、不包装
 - 逐项读数与报告见 `evidence/simplcore_sgc_crosscheck/P22_正式50M端到端对照报告.md` 与 `p22_official_50m.json`。
+
+## 8. P23 结果索引（append-only，不改 §5 预注册判据）
+
+- g\* = **0.1**（阶段 A 独立 tune seed 标定）
+- FULL_MAMBA_WIN_50M = **False**
+- 结论：50M 正式档全面超越 Mamba 谱系未成立；按 G1'–G6' 分项登记，与 P22 及 P7/P8/P15 相变律并列，不冲抵、不挑档
+- 逐项读数见 `evidence/simplcore_sgc_crosscheck/P23_正式50M定义内选型报告.md` 与 `p23_official.json`。

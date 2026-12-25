@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "protocol": "P23_50M_in_framework_selection",
+    "arm": "superpose",
+    "spec_gain": 0.4,
+    "seed": 3,
+    "lr": 0.0003,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128
+    },
+    "superpose_kw": {
+      "gate": "all",
+      "tau": 0.5,
+      "use_gate": true,
+      "H": 8,
+      "dbeta": 2.0,
+      "addr_mode": "mark",
+      "read_prev": true
+    },
+    "params": 50624646,
+    "state_bytes": 171232,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char / V=65 / held-out 10%",
+    "training": "端到端梯度+Adam+密集CE，纯 NumPy CPU",
+    "note": "唯一变量=spec_gain(定义内 kwarg)/arm/seed；与 P22 逐位同口径"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 9.4192,
+      "sec_per_step": 2.667
+    },
+    {
+      "step": 25,
+      "train_bpc": 7.2533,
+      "sec_per_step": 1.084
+    },
+    {
+      "step": 50,
+      "train_bpc": 6.0895,
+      "sec_per_step": 1.03
+    },
+    {
+      "step": 75,
+      "train_bpc": 4.4971,
+      "sec_per_step": 1.026
+    },
+    {
+      "step": 100,
+      "train_bpc": 4.3233,
+      "sec_per_step": 1.024
+    },
+    {
+      "step": 125,
+      "train_bpc": 4.066,
+      "sec_per_step": 1.027
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.7615,
+      "sec_per_step": 1.022
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.7224,
+      "sec_per_step": 1.024
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.574,
+      "sec_per_step": 1.021
+    },
+    {
+      "step": 225,
+      "train_bpc": 3.455,
+      "sec_per_step": 1.023
+    },
+    {
+      "step": 250,
+      "train_bpc": 3.4184,
+      "sec_per_step": 1.022
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 4.8292
+    },
+    {
+      "step": 100,
+      "val_bpc": 4.1467
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.7294
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.5079
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.4102
+    }
+  ],
+  "wall_s": 256.0,
+  "final": {
+    "val_bpc": 3.560594320297241,
+    "generation": {
+      "chars": 248,
+      "words": 46,
+      "real_word_ratio": 0.5652,
+      "distinct1": 0.8478,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceed.r  Co tis heeeltl yall Ailor ma cone W hreou, Thoir me thy souance y th"
+    },
+    "real_word_ratio": 0.5652,
+    "us_per_token": 8000.0
+  }
+}

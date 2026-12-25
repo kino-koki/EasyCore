@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "protocol": "P23_50M_in_framework_selection",
+    "arm": "native",
+    "spec_gain": 0.1,
+    "seed": 6,
+    "lr": 0.0003,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128
+    },
+    "superpose_kw": null,
+    "params": 50624646,
+    "state_bytes": 168960,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char / V=65 / held-out 10%",
+    "training": "端到端梯度+Adam+密集CE，纯 NumPy CPU",
+    "note": "唯一变量=spec_gain(定义内 kwarg)/arm/seed；与 P22 逐位同口径"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 8.7917,
+      "sec_per_step": 2.567
+    },
+    {
+      "step": 25,
+      "train_bpc": 6.4311,
+      "sec_per_step": 1.05
+    },
+    {
+      "step": 50,
+      "train_bpc": 4.5707,
+      "sec_per_step": 1.022
+    },
+    {
+      "step": 75,
+      "train_bpc": 3.9222,
+      "sec_per_step": 1.025
+    },
+    {
+      "step": 100,
+      "train_bpc": 3.4935,
+      "sec_per_step": 1.023
+    },
+    {
+      "step": 125,
+      "train_bpc": 3.5486,
+      "sec_per_step": 1.019
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.4332,
+      "sec_per_step": 1.014
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.2664,
+      "sec_per_step": 1.013
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.2441,
+      "sec_per_step": 1.011
+    },
+    {
+      "step": 225,
+      "train_bpc": 3.1834,
+      "sec_per_step": 1.012
+    },
+    {
+      "step": 250,
+      "train_bpc": 2.9826,
+      "sec_per_step": 1.012
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 4.1186
+    },
+    {
+      "step": 100,
+      "val_bpc": 3.6582
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.311
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.1377
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.0446
+    }
+  ],
+  "wall_s": 253.5,
+  "final": {
+    "val_bpc": 3.1385923326015472,
+    "generation": {
+      "chars": 248,
+      "words": 44,
+      "real_word_ratio": 0.5909,
+      "distinct1": 0.8636,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceedess fo tose, heivens, o anessin ale have witit mer: Ale thuriping hawell"
+    },
+    "real_word_ratio": 0.5909,
+    "us_per_token": 7921.9
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "title": "P23 50M 正式档定义内选型 + 独立 seeds 确认",
+  "prereg": "SGC_P23预注册.md（e7a95e4 推送，产物生成前固定）",
+  "cfg": {
+    "V": 65,
+    "d": 704,
+    "hdim": 2816,
+    "N": 6,
+    "P": 3,
+    "K": 3,
+    "L": 128
+  },
+  "g_grid": [
+    0.1,
+    0.25,
+    0.4
+  ],
+  "tune_seed": 3,
+  "test_seeds": [
+    4,
+    5,
+    6
+  ],
+  "steps": 250,
+  "lr": 0.0003,
+  "stageA": {
+    "0.1": 3.1946,
+    "0.25": 3.2781,
+    "0.4": 3.5606
+  },
+  "arms": {
+    "native": {
+      "params": 50624646,
+      "state_bytes": 168960,
+      "vals": [
+        3.1559,
+        3.2599,
+        3.1386
+      ],
+      "mean": 3.1848
+    },
+    "superpose": {
+      "params": 50624646,
+      "state_bytes": 171232,
+      "vals": [
+        3.1566,
+        3.2244,
+        3.1377
+      ],
+      "mean": 3.1729
+    },
+    "ssm_ltv": {
+      "params": 50624646,
+      "state_bytes": 202752,
+      "vals": [
+        3.1447,
+        3.3747,
+        3.1667
+      ],
+      "mean": 3.2287
+    }
+  },
+  "checks": {
+    "G1_质量显著赢": {
+      "paired": {
+        "delta": -0.0558,
+        "ci95": [
+          -0.1503,
+          0.012
+        ],
+        "wins": 2,
+        "n": 3,
+        "verdict": "统计不可分"
+      },
+      "passed": false
+    },
+    "G2_更便宜且不输": {
+      "state_superpose": 171232,
+      "state_ssm": 202752,
+      "cheaper_or_equal": true,
+      "superpose_minus_native": {
+        "delta": -0.0119,
+        "ci95": [
+          -0.0354,
+          0.0007
+        ],
+        "wins": 2,
+        "n": 3,
+        "verdict": "统计不可分"
+      },
+      "passed": true
+    },
+    "G3_定义内守护": {
+      "ALL_PASS": true,
+      "params_identical": true,
+      "passed": true
+    },
+    "G4_真学到": {
+      "first_eval_bpc": 4.2953,
+      "drop": 1.1224,
+      "real_word_ratio": 0.6341,
+      "passed": true
+    },
+    "G5_对称调参": {
+      "note": "沿用 P22 已测 ssm lr 网格（best_lr=3e-4），P23 统一 lr 即 ssm 自身最优",
+      "best_lr": "0.0003",
+      "paired": {
+        "delta": -0.0558,
+        "ci95": [
+          -0.1503,
+          0.012
+        ],
+        "wins": 2,
+        "n": 3,
+        "verdict": "统计不可分"
+      },
+      "passed": true,
+      "significant_win": false
+    },
+    "G6_叠加贡献": {
+      "paired": {
+        "delta": -0.0119,
+        "ci95": [
+          -0.0354,
+          0.0007
+        ],
+        "wins": 2,
+        "n": 3,
+        "verdict": "统计不可分"
+      },
+      "significant_gain": false,
+      "significantly_worse": false,
+      "tie": true
+    }
+  },
+  "FULL_MAMBA_WIN_50M": false,
+  "verdict": "50M 正式档全面超越 Mamba 谱系未成立；按 G1'–G6' 分项登记，与 P22 及 P7/P8/P15 相变律并列，不冲抵、不挑档",
+  "g_star": 0.1
+}
