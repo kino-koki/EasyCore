@@ -1,0 +1,86 @@
+# SGC 最新口径总纲（单一真源 · 2026-12-26）
+
+> 本文件是**所有交付文档的最新口径权威**：旧报告数值与结论逐字保留（append-only），
+> 只在顶部加口径版本声明指向本文件；本文件列出截至 P22 预注册前已确定、
+> 已限定、未验证的全部结论。不改写任何仓库的 README / LICENSE / 品牌 / 包名。
+
+## 1. 基线与版本
+
+| 项 | 值 |
+|---|---|
+| SimplCore 云端 HEAD | `09239bb`（2026-12-20 `arch_v4` 学内容修复 / 66/66 门禁；tree `f677744`） |
+| EasyCore 云端 HEAD | 本轮推送后见 `git log`（P21 归档为 `316f839`） |
+| 拉取方式 | git pack 流截断 ⇒ codeload 源码包 + `--filter=blob:none` fetch 双通道 |
+| 主名 | `mixer: sgc` 不动；NAMING_POLICY「原地改这一份、缺省逐位不变」 |
+| 许可口径 | EasyCore README 记 MITNC-1.0；SimplCore 侧栏 Apache-2.0 标签与仓内 LICENSE 描述存在差异，按各自仓内 LICENSE 为准，本台不判定归属 |
+
+## 2. 家族收口（云端最新版已满足）
+
+`registry.py::SGC_FAMILY` 单真源只剩 **5 项**：`sgc`（唯一主名，`sgc_u_*` / `sgc_h_long_*` 原地融入）、
+`sgc-h` / `sgc-h-long`（兼容别名）、`sgc-nogate` / `sgc-nolocal`（消融）。
+`sgc-d` / `sgc-bind` / `sgc-r` / `snn-sgc` / `srf` / `sgc_multi_scale` / MoK / `path_gate`
+全部在 `atlas/legacy_mixers/` 与 git 历史，开启明确报错。
+**本轮不做破坏性清库推送**（会切断证据链，且本地 pack 已损坏）。
+
+## 3. 叠加模式（P21）：定义内 9 项守护
+
+三路同时常开 + 常数闭式选型，`logits = lg_A + gate ⊙ direct_B`：
+- **路 A** 谱主干（LTI 阻尼振荡基、FFT/IIR 双形式、P=3/spec_gain=0.1 最优 kwarg）
+- **路 B** 定容表 sidecar（J=64、单槽 gather、`E[:,:H]` 直达 logits；`sgc_h_long_enabled` 同形）
+- **路 C** 5 参数闭式触发门 + 弃答契约（f1 合法性守卫、f2 冷存最优相似度唯一判别力，τ=0.5；0 MAC / 0 参数 / 0 状态）
+
+`p21_guards.json` **9 项 ALL_PASS**：零新增参数（95,106 逐位相同）、状态六档恒定、
+LTI、FFT/IIR 对偶 5.96e-7、因果前缀 8.34e-7、缺省回 native 0.0、gradcheck 0.0470、
+AST 纯度命中 []、**gate 全开 gradcheck（C9）**。
+
+**本轮修掉一处真缺陷并登记**（不删不藏）：`SuperposedSGC.forward` 原先只写
+`cache["superpose"]`，父类 `sidecar_bwd` 依赖 `cache["sidecar"]` ⇒ 梯度链与前向
+`gate⊙direct` 不一致（gate 关闭时 sidecar 梯度仍回传/或不回传）。修正为把 `g` 折进
+`info["uk"]` 再写 `cache["sidecar"]`，并新增 C9 在 `use_gate=False` 下专门覆盖 sidecar
+梯度链。修后 9/9 PASS。
+
+## 4. 已确定 / 已限定 / 未验证
+
+**已确定**：便宜（状态 O(1) 与 L、|V| 无关；vs TF KV 3.5×@128 → 223.77×@8192）；
+纯度（`a,b` 全常数 LTI，无 QKV / softmax 打分 / (L,L) / RoPE / 随 L 增长 KV）；
+真实语料端到端梯度真训（240KB Shakespeare char / V=65）；谱路径在 80M 是必要贡献
+（−0.5412 CI 全负 3/3）；预算轴相变（0.019G→5G→10G→20G 斜率单调下降，40G 三点实测
+−0.4133 落在 E1 线性预测内）；P19 统一 lr 口径下状态省 16.7% 且显著赢 ssm_ltv
+（−0.1714 CI[−0.3577,−0.0716] 3/3）。
+
+**已限定**：P19-D / P20 完整对称调参后 −0.0276 CI 跨 0 ⇒ 强判据只在统一 lr 口径成立，
+对称调参下退化为「更便宜且不输」；赢是预算区制依赖（0.019G 三点全劣、40G 三点全线非赢）；
+纯 NumPy 墙钟 SGC 比 ssm 慢 9%~13%（实现常数）；赢属于原生谱主干，sidecar 在真实 char-LM 台净负。
+
+**未验证（NOT_VERIFIED）**：三路叠加的端到端质量实证（P22 之前）；
+350m/1b/3b、BPE 32k+、GPU 吞吐/bf16/fused kernel、下游与多语言；
+真安慰剂臂（主臂换成 TF）与 18-seed / Holm 规格（本台 3~6 seeds、Holm 3/5~5/9）；
+40G/80G 完整曲线；鸽巢 / CT6 / CT7 / B1 / B4 / 固定状态 O(d) 饱和 / 1M token SNR<1 不翻案；
+「可外推到通用超越顶端架构」不成立。
+
+## 5. P22 预注册判据（产物生成前固定，append-only）
+
+**正式配置**：50M 档 `V=65, d=704, hdim=2816, N=6, P=3, K=3, L=128, spec_gain=0.1`；
+240KB Tiny Shakespeare char、90/10 held-out、250 步、端到端梯度 + Adam
+（warmup20 + cosine min_lr=3e-5）、grad clip 1.0、rng(seed+31337)、
+eval 途中 n_batch=6 终值 8、**3 seeds 配对 (0,1,2)**、统一 lr=3e-4。
+三臂 `native` / `superpose` / `ssm_ltv`（Mamba 谱系 LTV）唯一变量；参数 spec
+逐位相同 **50,624,646**；状态 native 168,960 / superpose **171,232** / ssm_ltv **202,752 B**
+（叠加臂比 Mamba 谱系省 15.6%）。叠加臂 kwarg：`gate="all", tau=0.5, use_gate=True, H=8, dbeta=2.0`。
+
+| 判据 | 规则 |
+|---|---|
+| **G1 质量显著赢** | Δ(superpose − ssm_ltv) 配对 bootstrap CI95 上界 < 0 且 3/3 seeds 赢 |
+| **G2 更便宜且不输** | superpose 状态 ≤ ssm_ltv；Δ(superpose − native) 无显著劣化（CI 下界 ≤ 0） |
+| **G3 定义内守护** | `p21_guards.json` 9 项 ALL_PASS |
+| **G4 真学到** | val bpc 下降 ≥1.0；`real_word_ratio` ≥0.5；生成样本可读 |
+| **G5 对称调参** | ssm 取自身最优 lr（网格 1.5e-4 / 3e-4 / 6e-4）后 Δ 不显著为正；仍显著赢 ⇒ FULL_MAMBA_WIN 候选 |
+| **G6 叠加贡献** | superpose vs native 配对：显著优 ⇒ 叠加有效；统计不可分 ⇒ 零代价、未借到增益；显著劣 ⇒ 如实登记 |
+
+**FULL_WIN（"全面超越 Mamba"）= G1 ∧ G2 ∧ G3 ∧ G4 ∧ G5(显著赢) ∧ G6(不劣)**。
+否则按分项如实登记，**不挑档、不冲抵、不包装**。判据在任何 P22 训练产物生成前已写入本文件并推送。
+
+## 6. 文档更新口径
+
+旧报告一律 append-only：数值与结论不改，只在顶部加「口径版本声明」指向本文件。
+机器可读清单见 `口径更新清单.json`。

@@ -25,3 +25,9 @@
 - `判定_d64.json`
 
 共 21 个 JSON。
+
+## 跨仓证据归档
+
+- `simplcore_sgc_crosscheck/`：SimplCore 侧会话内实测读数与守护（16 个 JSON + 叠加原型 + 口径总纲 + 工程档案）；
+  与 `easycore/` 包的自包含 `--verify` 9 断言、18-seed 判定**不是同一层级、不互相冲抵**。
+  机器可读更新清单见 `simplcore_sgc_crosscheck/口径更新清单.json`。

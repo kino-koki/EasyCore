@@ -71,6 +71,14 @@
       "banned_hits": [],
       "no_LxL_matrix": true,
       "passed": true
+    },
+    "C9_gated_gradcheck": {
+      "worst": 0.031681227829621274,
+      "n_checked": 21,
+      "eps": 0.01,
+      "tol": 0.1,
+      "passed": true,
+      "note": "use_gate=False（全注入）⇒ sidecar 梯度非零，验证 gate 折进 uk 后的反向链"
     }
   },
   "verdict": "P21 六项守护 + 纯度/gradcheck 全过 ⇒ 叠加模式完全在 SGC 数学框架定义内，零新增参数、状态 O(1) 恒定、LTI 与 Mamba 可分、缺省逐位兼容",

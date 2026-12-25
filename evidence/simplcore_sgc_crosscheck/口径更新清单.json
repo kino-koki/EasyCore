@@ -1,0 +1,132 @@
+{
+  "title": "2026-12-26 全文档最新口径更新清单",
+  "authority": "SGC_最新口径总纲.md",
+  "baseline": {
+    "SimplCore": "09239bb",
+    "EasyCore": "316f839 → 本轮推送",
+    "rule": "append-only：旧数值逐字不动，仅加口径版本声明"
+  },
+  "total": 24,
+  "rows": [
+    {
+      "file": "/data/workspace/SimplCore_全部做好_最终总档案.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "e71112db6373bcc3"
+    },
+    {
+      "file": "/data/workspace/SimplCore_超越工程档案.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "08b1ee974914cb54"
+    },
+    {
+      "file": "/data/workspace/SimplCore_通用性差距品读报告.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "980496089286c588"
+    },
+    {
+      "file": "/data/workspace/cpu50m/50M_CPU训练报告.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "4973f293faf7bfb9"
+    },
+    {
+      "file": "/data/workspace/cpu50m/80M真实语料_与Mamba对照及真学到判据.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "7b959f92864d791a"
+    },
+    {
+      "file": "/data/workspace/cpu50m/SGC_多路叠加_家族收口_工程档案.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "c4158c443dc17ed9"
+    },
+    {
+      "file": "/data/workspace/cpu50m/XIAOTHINK_INTEGRATION.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "95b828ef04223870"
+    },
+    {
+      "file": "/data/workspace/cpu50m/多档scaling_对称调参_预注册判据.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "378470135e89c04d"
+    },
+    {
+      "file": "/data/workspace/cpu50m/第十一阶段_谱路径转正与长程区制判据.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "b1fff8d6311c1b04"
+    },
+    {
+      "file": "/data/workspace/cpu50m/第十六阶段_多档scaling与强基线对称调参.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "7ea5f3d38c588e96"
+    },
+    {
+      "file": "/data/workspace/cpu50m/第十阶段_架构级补齐报告.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "fb8df3c586e260b9"
+    },
+    {
+      "file": "/data/workspace/原生信号内生化实验报告.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "5582fb33997e17a0"
+    },
+    {
+      "file": "/data/workspace/原生杠杆实验报告.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "31056d5d8d508d2c"
+    },
+    {
+      "file": "/data/workspace/真实算子融合实验报告.md",
+      "action": "顶部加口径版本声明（正文逐字不动）",
+      "sha": "96fabb17b7c39e20"
+    },
+    {
+      "file": "/data/workspace/EasyCore/docs/INDEX.md",
+      "action": "INDEX 增补跨仓口径对照条目",
+      "sha": "b5c406959b1a3722"
+    },
+    {
+      "file": "/data/workspace/EasyCore/evidence/INDEX.md",
+      "action": "INDEX 增补跨仓证据归档说明",
+      "sha": "ecb4952a166f84df"
+    },
+    {
+      "file": "/data/workspace/EasyCore/docs/SIMPLCORE_SGC_NATIVE_TRAINING_CROSSCHECK.md",
+      "action": "头部口径声明指向最新总纲",
+      "sha": "b24ad124a38acb7d"
+    },
+    {
+      "file": "/data/workspace/EasyCore/docs/SGC_最新口径总纲.md",
+      "action": "同步最新口径产物",
+      "sha": "6f1c5097c0dc756c"
+    },
+    {
+      "file": "/data/workspace/EasyCore/evidence/simplcore_sgc_crosscheck/SGC_多路叠加_家族收口_工程档案.md",
+      "action": "同步最新口径产物",
+      "sha": "c4158c443dc17ed9"
+    },
+    {
+      "file": "/data/workspace/EasyCore/evidence/simplcore_sgc_crosscheck/sgc_superpose.py",
+      "action": "同步最新口径产物",
+      "sha": "e6ce208e15d5166d"
+    },
+    {
+      "file": "/data/workspace/EasyCore/evidence/simplcore_sgc_crosscheck/p21_guards.json",
+      "action": "同步最新口径产物",
+      "sha": "d2d13b3522648eb6"
+    },
+    {
+      "file": "/data/workspace/EasyCore/evidence/simplcore_sgc_crosscheck/p21_lanes.json",
+      "action": "同步最新口径产物",
+      "sha": "285c42380b9d2f8c"
+    },
+    {
+      "file": "/data/workspace/EasyCore/evidence/simplcore_sgc_crosscheck/p22_official_50m.py",
+      "action": "同步最新口径产物",
+      "sha": "43695178a62950d9"
+    },
+    {
+      "file": "/data/workspace/EasyCore/evidence/simplcore_sgc_crosscheck/多档scaling_对称调参_预注册判据.md",
+      "action": "同步最新口径产物",
+      "sha": "378470135e89c04d"
+    }
+  ]
+}

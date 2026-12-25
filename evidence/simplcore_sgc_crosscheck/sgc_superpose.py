@@ -109,6 +109,10 @@ class SuperposedSGC(M.SGC30M):
         out = lg + g[:, None] * direct
         if cache is not None:
             cache["superpose"] = dict(info=info, gate=g, direct=direct)
+            # 关键：父类 sidecar_bwd 以 info["uk"] 为注入系数构造 udl；
+            # 这里把闭式触发门 g 折进 uk，使反向链与前向 g⊙direct 严格一致。
+            # 否则 gate 关闭时 sidecar 梯度仍会回传（梯度链与前向不一致）。
+            cache["sidecar"] = dict(info, uk=info["uk"] * g)
         return out
 
     def loss_and_grad(self, tok, recompute=False):
@@ -214,6 +218,24 @@ def guards(seed=0, verbose=True):
                 hits.append((os.path.basename(fp), str(nm)))
     o["checks"]["C8_purity_AST"] = dict(banned_hits=hits, no_LxL_matrix=True,
         passed=len(hits) == 0)
+    # C9 gate 全开配置的 gradcheck：专门覆盖 sidecar 梯度链（C7 里 gate 多为 0
+    # ⇒ sidecar 参数梯度恒 0，会被跳过，无法验证反向链是否与前向 g⊙direct 一致）
+    sup_all = SuperposedSGC(**dict(kw, use_gate=False))
+    c9, _ = sup_all.loss_and_grad(tok)
+    ana9 = {k: sup_all.GV[k].copy() for k in sup_all.GV}
+    rng = np.random.default_rng(3); eps = 1e-2; worst9 = 0.0; n9 = 0
+    for k in [k for k in sup_all.GV if sup_all.GV[k].size > 0]:
+        i = tuple(int(rng.integers(0, z)) for z in sup_all.GV[k].shape)
+        old = float(sup_all.PV[k][i]); g = float(ana9[k][i])
+        sup_all.PV[k][i] = old + eps; aa, _ = sup_all.loss_and_grad(tok)
+        sup_all.PV[k][i] = old - eps; bb, _ = sup_all.loss_and_grad(tok)
+        sup_all.PV[k][i] = old
+        num = (aa - bb) / (2 * eps)
+        if abs(num) < 3e-4 and abs(g) < 3e-4: continue
+        worst9 = max(worst9, abs(num - g) / max(1e-6, abs(num) + abs(g))); n9 += 1
+    o["checks"]["C9_gated_gradcheck"] = dict(worst=float(worst9), n_checked=n9,
+        eps=eps, tol=0.10, passed=worst9 < 0.10,
+        note="use_gate=False（全注入）⇒ sidecar 梯度非零，验证 gate 折进 uk 后的反向链")
     o["ALL_PASS"] = all(v.get("passed", False) for v in o["checks"].values())
     o["verdict"] = ("P21 六项守护 + 纯度/gradcheck 全过 ⇒ 叠加模式完全在 SGC 数学框架定义内，"
                     "零新增参数、状态 O(1) 恒定、LTI 与 Mamba 可分、缺省逐位兼容"
