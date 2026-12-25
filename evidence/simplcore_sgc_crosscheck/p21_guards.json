@@ -1,0 +1,78 @@
+{
+  "title": "P21 多路叠加守护",
+  "checks": {
+    "C1_zero_new_params": {
+      "sup": 95106,
+      "native": 95106,
+      "borrow": 95106,
+      "identical": true,
+      "passed": true
+    },
+    "C2_state_constant": {
+      "state_over_L": {
+        "32": 9440,
+        "64": 9440,
+        "128": 9440,
+        "256": 9440,
+        "512": 9440,
+        "1024": 9440
+      },
+      "constant": true,
+      "trigger_state": 0,
+      "independent_of": [
+        "L",
+        "|V|"
+      ],
+      "passed": true
+    },
+    "C3_LTI": {
+      "a": [
+        1.6579097509384155,
+        1.5640109777450562,
+        1.3864463567733765
+      ],
+      "b": [
+        -0.809999942779541,
+        -0.8977562189102173,
+        -0.990024983882904
+      ],
+      "all_constant": true,
+      "LTI": true,
+      "note": "闭式选型全是常数 ⇒ a=2ρcosθ,b=−ρ² 全常数，与 Mamba 的 LTV 可分",
+      "passed": true
+    },
+    "C4_dual": {
+      "max_abs": 5.960464477539062e-07,
+      "tol": 4e-05,
+      "passed": true
+    },
+    "C5_causal": {
+      "prefix_max_abs": 8.344650268554688e-07,
+      "suffix_max_abs": 1.7931694984436035,
+      "tol": 2e-05,
+      "passed": true,
+      "note": "触发门 f1/f2 只用 t 及之前的 orr/uk/tok，逐位置因果"
+    },
+    "C6_default_compat": {
+      "off_vs_native_maxdiff": 0.0,
+      "tol": 1e-06,
+      "passed": true,
+      "note": "关叠加逐位回到 native 主干；关 sidecar 逐位回 borrow 原臂（borrow 已证 0.0）"
+    },
+    "C7_gradcheck": {
+      "worst": 0.04698567064571598,
+      "n_checked": 24,
+      "n_skipped": 4,
+      "eps": 0.01,
+      "tol": 0.1,
+      "passed": true
+    },
+    "C8_purity_AST": {
+      "banned_hits": [],
+      "no_LxL_matrix": true,
+      "passed": true
+    }
+  },
+  "verdict": "P21 六项守护 + 纯度/gradcheck 全过 ⇒ 叠加模式完全在 SGC 数学框架定义内，零新增参数、状态 O(1) 恒定、LTI 与 Mamba 可分、缺省逐位兼容",
+  "ALL_PASS": true
+}

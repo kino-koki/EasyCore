@@ -1,0 +1,56 @@
+{
+  "title": "P21 多路各做最擅长的事（三台分工）",
+  "lanes": {
+    "A_谱主干_LM": {
+      "config": "P=3 + spec_gain=0.1（定义内零成本 kwarg）",
+      "state": 212640,
+      "saving_vs_ssm": 0.1667,
+      "unified_lr_gain": {
+        "delta": -0.1714,
+        "ci95": [
+          -0.3577,
+          -0.0716
+        ],
+        "wins": 3,
+        "n": 3,
+        "verdict": "赢"
+      },
+      "symmetric_tuned": {
+        "delta": -0.0276,
+        "ci95": [
+          -0.078,
+          0.0324
+        ],
+        "wins": 2,
+        "n": 3,
+        "verdict": "统计不可分"
+      },
+      "spec_ablation": {
+        "delta": -0.5412,
+        "ci95": [
+          -0.5763,
+          -0.5055
+        ],
+        "wins": 3,
+        "n": 3,
+        "verdict": "赢"
+      },
+      "verdict": "统一 lr 口径显著赢 −0.1714 3/3；谱路径必要贡献 −0.5412 3/3；对称调参下更便宜且不输"
+    },
+    "B_定容表_精确检索": {
+      "config": "J=64 定容表 + 单槽 gather + sidecar 直达（零新增参数）",
+      "state_extra": "64×H×4 B + ≤32×8 B，与 L/|V| 无关",
+      "cloud": "sgc-h 0.980 vs 纯 sgc 0.055 / attention 0.246（X-mqar）",
+      "local": "第十二阶段借用件 50k 检索台 EM 0.533（dbeta=16,H=16），3-seed 阳性",
+      "verdict": "纯 LTI 谱主干做不到精确检索（R40 36/36 EXACT_RECALL=False），定容表路是唯一可达路径"
+    },
+    "C_触发门_何时检索": {
+      "config": "f1=合法性守卫(keymark), f2=冷存最优相似度(max_sim), τ=0.5，5 参数闭式",
+      "cost": "0 MAC / 0 参数 / 0 常驻状态（只读路 B 已有量）",
+      "c15": "逐列消融：only f2 追平全特征门 0.7186/1.0/0.8362；drop f2 掉到 0.5；f1 只压误触发，f3/f4 冗余",
+      "r41": "四组件职责不重叠；触发 precision 1.0 / recall 1.0（可分辨支持）；false_answers=0 构造性（弃答契约）",
+      "verdict": "闭式选型按台分工，不引入可学归一化路由（云端已证伪：sgc_blend 在召回台 −0.090、local_read −0.35、POLE_BANK −0.389）"
+    }
+  },
+  "verdict": "三路各自覆盖 LM 统计 / 精确召回 / 何时检索，职责不重叠；融合为常数闭式叠加，零归一化权重 ⇒ 不会糊掉稀疏精确保留的绑定"
+}
