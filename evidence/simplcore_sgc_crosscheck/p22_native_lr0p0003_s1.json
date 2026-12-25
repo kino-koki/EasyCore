@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "protocol": "P22_official_50M",
+    "scale": "50m",
+    "arm": "native",
+    "lr": 0.0003,
+    "seed": 1,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128,
+      "spec_gain": 0.1
+    },
+    "superpose_kw": null,
+    "params": 50624646,
+    "state_bytes": 168960,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char, V=65, held-out 10%",
+    "training": "端到端梯度+Adam(warmup20+cosine min 3e-5)+密集CE；纯numpy/CPU",
+    "note": "唯一变量=arm/lr/seed；三臂同 spec 同初始化种子"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 8.9926,
+      "sec_per_step": 2.848
+    },
+    {
+      "step": 25,
+      "train_bpc": 6.5778,
+      "sec_per_step": 1.076
+    },
+    {
+      "step": 50,
+      "train_bpc": 4.6216,
+      "sec_per_step": 1.036
+    },
+    {
+      "step": 75,
+      "train_bpc": 3.7696,
+      "sec_per_step": 1.033
+    },
+    {
+      "step": 100,
+      "train_bpc": 3.631,
+      "sec_per_step": 1.032
+    },
+    {
+      "step": 125,
+      "train_bpc": 3.4073,
+      "sec_per_step": 1.033
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.3705,
+      "sec_per_step": 1.033
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.1839,
+      "sec_per_step": 1.032
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.1043,
+      "sec_per_step": 1.027
+    },
+    {
+      "step": 225,
+      "train_bpc": 3.0364,
+      "sec_per_step": 1.028
+    },
+    {
+      "step": 250,
+      "train_bpc": 2.9887,
+      "sec_per_step": 1.024
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 4.3794
+    },
+    {
+      "step": 100,
+      "val_bpc": 3.8221
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.605
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.3558
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.294
+    }
+  ],
+  "wall_s": 256.5,
+  "final": {
+    "val_bpc": 3.176452398300171,
+    "generation": {
+      "chars": 248,
+      "words": 46,
+      "real_word_ratio": 0.6522,
+      "distinct1": 0.8261,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceedess ho tinen: Thy, year anesed hange.  CORIUS: Mener I hist sold fe you "
+    },
+    "real_word_ratio": 0.6522,
+    "us_per_token": 8015.6
+  }
+}

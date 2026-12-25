@@ -1,0 +1,185 @@
+{
+  "title": "P22 正式 50M 端到端训练：三路叠加 SGC vs Mamba 谱系对照",
+  "protocol": {
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128,
+      "spec_gain": 0.1
+    },
+    "steps": 250,
+    "L": 128,
+    "lr": 0.0003,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "lr_grid": [
+      0.00015,
+      0.0003,
+      0.0006
+    ],
+    "superpose_kw": {
+      "gate": "all",
+      "tau": 0.5,
+      "use_gate": true,
+      "H": 8,
+      "dbeta": 2.0,
+      "addr_mode": "mark",
+      "read_prev": true
+    },
+    "corpus": "240KB Tiny Shakespeare char / V=65 / held-out 10%",
+    "training": "端到端梯度+Adam+密集CE，纯 NumPy CPU",
+    "note": "预注册判据在产物生成前固定，见 SGC_最新口径总纲.md §5"
+  },
+  "arms": {
+    "native": {
+      "params": 50624646,
+      "state_bytes": 168960,
+      "vals": [
+        3.2288,
+        3.1765,
+        3.2804
+      ],
+      "rwr": [
+        0.6304,
+        0.6522,
+        0.6222
+      ],
+      "mean": 3.2286
+    },
+    "superpose": {
+      "params": 50624646,
+      "state_bytes": 171232,
+      "vals": [
+        3.231,
+        3.1761,
+        3.278
+      ],
+      "rwr": [
+        0.6667,
+        0.7174,
+        0.5435
+      ],
+      "mean": 3.2284
+    },
+    "ssm_ltv": {
+      "params": 50624646,
+      "state_bytes": 202752,
+      "vals": [
+        3.2568,
+        3.1428,
+        3.1835
+      ],
+      "rwr": [
+        0.7727,
+        0.7381,
+        0.7111
+      ],
+      "mean": 3.1943
+    }
+  },
+  "guards": {
+    "source": "p21_guards.json（叠加臂定义内 9 项）",
+    "ALL_PASS": true,
+    "checks": {
+      "C1_zero_new_params": true,
+      "C2_state_constant": true,
+      "C3_LTI": true,
+      "C4_dual": true,
+      "C5_causal": true,
+      "C6_default_compat": true,
+      "C7_gradcheck": true,
+      "C8_purity_AST": true,
+      "C9_gated_gradcheck": true
+    }
+  },
+  "checks": {
+    "G1_质量显著赢": {
+      "paired": {
+        "delta": 0.034,
+        "ci95": [
+          -0.0257,
+          0.0945
+        ],
+        "wins": 1,
+        "n": 3,
+        "verdict": "统计不可分"
+      },
+      "passed": false,
+      "rule": "CI95 上界<0 且 3/3 seeds 赢"
+    },
+    "G2_更便宜且不输": {
+      "state_superpose": 171232,
+      "state_ssm": 202752,
+      "cheaper_or_equal": true,
+      "superpose_minus_native": {
+        "delta": -0.0002,
+        "ci95": [
+          -0.0024,
+          0.0022
+        ],
+        "wins": 2,
+        "n": 3,
+        "verdict": "统计不可分"
+      },
+      "passed": true,
+      "rule": "状态 ≤ ssm 且叠加相对 native 无显著劣化（CI 下界 ≤0）"
+    },
+    "G3_定义内守护": {
+      "ALL_PASS": true,
+      "passed": true,
+      "rule": "9 项 ALL_PASS"
+    },
+    "G4_真学到": {
+      "first_eval_bpc": 4.2324,
+      "drop": 1.004,
+      "real_word_ratio": 0.6425333333333333,
+      "passed": true,
+      "rule": "val bpc 下降 ≥1.0 且 real_word_ratio ≥0.5"
+    },
+    "G5_对称调参": {
+      "ssm_lr_grid": {
+        "0.00015": 3.199,
+        "0.0003": 3.1943,
+        "0.0006": 3.3329
+      },
+      "best_lr": "0.0003",
+      "paired": {
+        "delta": 0.034,
+        "ci95": [
+          -0.0257,
+          0.0945
+        ],
+        "wins": 1,
+        "n": 3,
+        "verdict": "统计不可分"
+      },
+      "passed": true,
+      "significant_win": false,
+      "rule": "ssm 取自身最优 lr 后 Δ 不显著为正；显著赢 ⇒ FULL_MAMBA_WIN 候选"
+    },
+    "G6_叠加贡献": {
+      "paired": {
+        "delta": -0.0002,
+        "ci95": [
+          -0.0024,
+          0.0022
+        ],
+        "wins": 2,
+        "n": 3,
+        "verdict": "统计不可分"
+      },
+      "significant_gain": false,
+      "tie": true,
+      "note": "显著优 ⇒ 叠加有效；统计不可分 ⇒ 零代价、未借到增益；显著劣 ⇒ 如实登记"
+    }
+  },
+  "verdict": "全面超越 Mamba 未成立或仅部分成立；按 G1–G6 分项登记，不挑档、不冲抵、不包装",
+  "FULL_WIN": false
+}

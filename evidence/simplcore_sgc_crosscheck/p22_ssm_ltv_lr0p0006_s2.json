@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "protocol": "P22_official_50M",
+    "scale": "50m",
+    "arm": "ssm_ltv",
+    "lr": 0.0006,
+    "seed": 2,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128,
+      "spec_gain": 0.1
+    },
+    "superpose_kw": null,
+    "params": 50624646,
+    "state_bytes": 202752,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char, V=65, held-out 10%",
+    "training": "端到端梯度+Adam(warmup20+cosine min 3e-5)+密集CE；纯numpy/CPU",
+    "note": "唯一变量=arm/lr/seed；三臂同 spec 同初始化种子"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 9.1404,
+      "sec_per_step": 2.601
+    },
+    {
+      "step": 25,
+      "train_bpc": 6.1988,
+      "sec_per_step": 1.091
+    },
+    {
+      "step": 50,
+      "train_bpc": 4.3415,
+      "sec_per_step": 1.061
+    },
+    {
+      "step": 75,
+      "train_bpc": 3.9558,
+      "sec_per_step": 1.063
+    },
+    {
+      "step": 100,
+      "train_bpc": 3.7642,
+      "sec_per_step": 1.051
+    },
+    {
+      "step": 125,
+      "train_bpc": 3.6131,
+      "sec_per_step": 1.051
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.5385,
+      "sec_per_step": 1.049
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.4235,
+      "sec_per_step": 1.044
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.2554,
+      "sec_per_step": 1.04
+    },
+    {
+      "step": 225,
+      "train_bpc": 3.3528,
+      "sec_per_step": 1.037
+    },
+    {
+      "step": 250,
+      "train_bpc": 3.3198,
+      "sec_per_step": 1.035
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 4.0474
+    },
+    {
+      "step": 100,
+      "val_bpc": 3.8583
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.6291
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.538
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.4653
+    }
+  ],
+  "wall_s": 259.3,
+  "final": {
+    "val_bpc": 3.339720129966736,
+    "generation": {
+      "chars": 248,
+      "words": 45,
+      "real_word_ratio": 0.6667,
+      "distinct1": 0.8222,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceed times The dellethey co andeneim dim. I doourd mes o he thord's heads pe"
+    },
+    "real_word_ratio": 0.6667,
+    "us_per_token": 8103.1
+  }
+}

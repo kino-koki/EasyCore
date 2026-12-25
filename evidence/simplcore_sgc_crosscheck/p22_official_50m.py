@@ -96,16 +96,8 @@ def train(arm, lr, seed):
     log["wall_s"] = round(time.perf_counter() - t0, 1)
     gen = S.generate(m, text, "First Citizen:\nBefore we proceed")
     log["final"] = dict(val_bpc=S.eval_bpc(m, va, 8, seed), generation=gen)
-    # 真学到判据的粗指标：生成中真实英文词占比（沿用 80M 报告口径）
-    import re
-    words = re.findall(r"[A-Za-z]{3,}", gen)
-    log["final"]["real_word_ratio"] = round(
-        sum(1 for w in words if w.lower() in
-            {"the", "and", "you", "for", "that", "with", "this", "have", "from",
-             "not", "but", "what", "all", "are", "was", "his", "her", "they",
-             "speak", "hear", "before", "first", "citizen", "proceed", "shall",
-             "will", "would", "there", "their", "which", "when", "then", "than"})
-        / max(1, len(words)), 4)
+    # 真学到判据：S.generate 返回的真实词表覆盖率（沿用 80M 报告口径）
+    log["final"]["real_word_ratio"] = gen["real_word_ratio"]
     log["final"]["us_per_token"] = round(log["wall_s"] * 1e6 / (STEPS * L), 1)
     json.dump(log, open(p, "w"), ensure_ascii=False, indent=2)
     print(f"[{t}] FINAL val_bpc {log['final']['val_bpc']:.4f} "
@@ -147,7 +139,9 @@ def summarize():
                 vs.append(v); o["arms"][arm]["vals"].append(round(v, 4))
                 p = f"{OUT}/{tag(arm, LR, s)}.json"
                 d = json.load(open(p))
-                o["arms"][arm]["rwr"].append(d["final"]["real_word_ratio"])
+                # G4 沿用历史口径：S.generate 返回的真实词表覆盖率
+                # （final["real_word_ratio"] 是另一粗指标，不进判据）
+                o["arms"][arm]["rwr"].append(d["final"]["generation"]["real_word_ratio"])
                 st.append(d["meta"]["state_bytes"])
         o["arms"][arm]["mean"] = round(float(np.mean(vs)), 4) if vs else None
     # 守护（50M 配置的零训练静态守护；9 项由 p21_guards.json 复用 + 本台参数账）

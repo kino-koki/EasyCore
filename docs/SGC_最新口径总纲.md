@@ -84,3 +84,9 @@ eval 途中 n_batch=6 终值 8、**3 seeds 配对 (0,1,2)**、统一 lr=3e-4。
 
 旧报告一律 append-only：数值与结论不改，只在顶部加「口径版本声明」指向本文件。
 机器可读清单见 `口径更新清单.json`。
+
+## 7. P22 结果索引（训练完成后追加，不改 §5 预注册判据）
+
+- FULL_WIN = **False**
+- 结论：全面超越 Mamba 未成立或仅部分成立；按 G1–G6 分项登记，不挑档、不冲抵、不包装
+- 逐项读数与报告见 `evidence/simplcore_sgc_crosscheck/P22_正式50M端到端对照报告.md` 与 `p22_official_50m.json`。

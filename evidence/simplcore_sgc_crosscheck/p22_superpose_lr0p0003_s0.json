@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "protocol": "P22_official_50M",
+    "scale": "50m",
+    "arm": "superpose",
+    "lr": 0.0003,
+    "seed": 0,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128,
+      "spec_gain": 0.1
+    },
+    "superpose_kw": {
+      "gate": "all",
+      "tau": 0.5,
+      "use_gate": true,
+      "H": 8,
+      "dbeta": 2.0,
+      "addr_mode": "mark",
+      "read_prev": true
+    },
+    "params": 50624646,
+    "state_bytes": 171232,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char, V=65, held-out 10%",
+    "training": "端到端梯度+Adam(warmup20+cosine min 3e-5)+密集CE；纯numpy/CPU",
+    "note": "唯一变量=arm/lr/seed；三臂同 spec 同初始化种子"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 8.4673,
+      "sec_per_step": 2.744
+    },
+    {
+      "step": 25,
+      "train_bpc": 6.5154,
+      "sec_per_step": 1.098
+    },
+    {
+      "step": 50,
+      "train_bpc": 4.5213,
+      "sec_per_step": 1.053
+    },
+    {
+      "step": 75,
+      "train_bpc": 3.8888,
+      "sec_per_step": 1.045
+    },
+    {
+      "step": 100,
+      "train_bpc": 3.6181,
+      "sec_per_step": 1.03
+    },
+    {
+      "step": 125,
+      "train_bpc": 3.497,
+      "sec_per_step": 1.027
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.382,
+      "sec_per_step": 1.026
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.3058,
+      "sec_per_step": 1.027
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.1572,
+      "sec_per_step": 1.027
+    },
+    {
+      "step": 225,
+      "train_bpc": 3.0969,
+      "sec_per_step": 1.031
+    },
+    {
+      "step": 250,
+      "train_bpc": 3.0183,
+      "sec_per_step": 1.029
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 4.2324
+    },
+    {
+      "step": 100,
+      "val_bpc": 3.7453
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.4301
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.3029
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.2254
+    }
+  ],
+  "wall_s": 257.9,
+  "final": {
+    "val_bpc": 3.231044828891754,
+    "generation": {
+      "chars": 248,
+      "words": 45,
+      "real_word_ratio": 0.6667,
+      "distinct1": 0.8667,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceed wides The hare yout fo an, see all m ther witand.   MARILILIA: O ifs se"
+    },
+    "real_word_ratio": 0.6667,
+    "us_per_token": 8059.4
+  }
+}
