@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "protocol": "P25_12seed_statistical_power",
+    "arm": "superpose",
+    "spec_gain": 0.1,
+    "seed": 12,
+    "lr": 0.0003,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128
+    },
+    "params": 50624646,
+    "state_bytes": 171232,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char / V=65 / held-out 10%",
+    "training": "端到端梯度+Adam+密集CE，纯 NumPy CPU",
+    "note": "唯一变量=arm/seed；与 P24 逐位同口径，不加机制不改判据"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 8.9591
+    },
+    {
+      "step": 25,
+      "train_bpc": 6.64
+    },
+    {
+      "step": 50,
+      "train_bpc": 4.5144
+    },
+    {
+      "step": 75,
+      "train_bpc": 3.8794
+    },
+    {
+      "step": 100,
+      "train_bpc": 3.5282
+    },
+    {
+      "step": 125,
+      "train_bpc": 3.4838
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.4162
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.29
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.12
+    },
+    {
+      "step": 225,
+      "train_bpc": 3.121
+    },
+    {
+      "step": 250,
+      "train_bpc": 2.9542
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 4.5252
+    },
+    {
+      "step": 100,
+      "val_bpc": 3.7667
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.4773
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.4696
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.302
+    }
+  ],
+  "wall_s": 389.4,
+  "final": {
+    "val_bpc": 3.1575405597686768,
+    "generation": {
+      "chars": 248,
+      "words": 48,
+      "real_word_ratio": 0.6458,
+      "distinct1": 0.8333,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceed wn it tizen: Thy sugen arstiin alonc theres: be wel me thy sotar, ay th"
+    },
+    "real_word_ratio": 0.6458
+  }
+}

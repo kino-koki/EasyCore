@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "protocol": "P25_12seed_statistical_power",
+    "arm": "ssm_ltv",
+    "spec_gain": 0.1,
+    "seed": 10,
+    "lr": 0.0003,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128
+    },
+    "params": 50624646,
+    "state_bytes": 202752,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char / V=65 / held-out 10%",
+    "training": "端到端梯度+Adam+密集CE，纯 NumPy CPU",
+    "note": "唯一变量=arm/seed；与 P24 逐位同口径，不加机制不改判据"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 8.8161
+    },
+    {
+      "step": 25,
+      "train_bpc": 6.0438
+    },
+    {
+      "step": 50,
+      "train_bpc": 4.5035
+    },
+    {
+      "step": 75,
+      "train_bpc": 3.8256
+    },
+    {
+      "step": 100,
+      "train_bpc": 3.6667
+    },
+    {
+      "step": 125,
+      "train_bpc": 3.5261
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.3436
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.3399
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.1991
+    },
+    {
+      "step": 225,
+      "train_bpc": 3.0507
+    },
+    {
+      "step": 250,
+      "train_bpc": 3.02
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 3.9666
+    },
+    {
+      "step": 100,
+      "val_bpc": 3.5334
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.2509
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.1429
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.0516
+    }
+  ],
+  "wall_s": 366.7,
+  "final": {
+    "val_bpc": 3.1045035421848297,
+    "generation": {
+      "chars": 248,
+      "words": 47,
+      "real_word_ratio": 0.7447,
+      "distinct1": 0.8511,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceed wind, Whe hard yout blad my ou all icomes, sofede, and thour the ily sh"
+    },
+    "real_word_ratio": 0.7447
+  }
+}

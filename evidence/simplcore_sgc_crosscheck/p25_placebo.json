@@ -1,0 +1,106 @@
+{
+  "title": "P25-A3 真安慰剂臂 6-seed 统计硬度",
+  "prereg": "SGC_P25预注册.md §1",
+  "protocol": "placebo_lab 既有协议：240KB Shakespeare char / L=64 / B=1 / lr=3e-3 / small(800 步,d32) large(220 步,d64) / 对照臂 mamba",
+  "seeds": [
+    0,
+    1,
+    2,
+    10,
+    11,
+    12
+  ],
+  "levels": [
+    "small",
+    "large"
+  ],
+  "checks": {
+    "rope_minus_mamba_small": {
+      "paired": {
+        "delta": -0.2771,
+        "ci95": [
+          -0.3308,
+          -0.2247
+        ],
+        "wins": 6,
+        "n": 6,
+        "verdict": "赢"
+      },
+      "n": 6,
+      "note": "CI95 上界<0 ⇒ 换主臂仍显著赢 mamba ⇒ 框架偏爱疑云成立；CI 跨 0 ⇒ 疑云被削弱"
+    },
+    "rope_minus_mamba_large": {
+      "paired": {
+        "delta": -0.1421,
+        "ci95": [
+          -0.1878,
+          -0.0984
+        ],
+        "wins": 6,
+        "n": 6,
+        "verdict": "赢"
+      },
+      "n": 6,
+      "note": "CI95 上界<0 ⇒ 换主臂仍显著赢 mamba ⇒ 框架偏爱疑云成立；CI 跨 0 ⇒ 疑云被削弱"
+    }
+  },
+  "groups": {
+    "small_S_012": {
+      "delta": -0.2292,
+      "ci95": [
+        -0.2893,
+        -0.1808
+      ],
+      "wins": 3,
+      "n": 3,
+      "verdict": "赢"
+    },
+    "small_S_10_12": {
+      "delta": -0.3249,
+      "ci95": [
+        -0.3894,
+        -0.2756
+      ],
+      "wins": 3,
+      "n": 3,
+      "verdict": "赢"
+    },
+    "large_S_012": {
+      "delta": -0.1427,
+      "ci95": [
+        -0.2241,
+        -0.0584
+      ],
+      "wins": 3,
+      "n": 3,
+      "verdict": "赢"
+    },
+    "large_S_10_12": {
+      "delta": -0.1415,
+      "ci95": [
+        -0.1937,
+        -0.0975
+      ],
+      "wins": 3,
+      "n": 3,
+      "verdict": "赢"
+    }
+  },
+  "holm": {
+    "tests": [
+      "rope_minus_mamba_small",
+      "rope_minus_mamba_large"
+    ],
+    "pvals": [
+      1e-06,
+      1e-06
+    ],
+    "reject": [
+      true,
+      true
+    ],
+    "alpha": 0.05,
+    "note": "z 由 bootstrap CI 宽度反推 se；主判定以 CI 是否含 0 为准"
+  },
+  "verdict": "**框架偏爱疑云成立**：换成 TF/RoPE 主臂仍显著赢 mamba ⇒「赢 mamba」判别力不足，不能用来论证 SGC 架构优越"
+}

@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "protocol": "P25_12seed_statistical_power",
+    "arm": "native",
+    "spec_gain": 0.1,
+    "seed": 10,
+    "lr": 0.0003,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128
+    },
+    "params": 50624646,
+    "state_bytes": 168960,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char / V=65 / held-out 10%",
+    "training": "端到端梯度+Adam+密集CE，纯 NumPy CPU",
+    "note": "唯一变量=arm/seed；与 P24 逐位同口径，不加机制不改判据"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 9.0038
+    },
+    {
+      "step": 25,
+      "train_bpc": 6.3255
+    },
+    {
+      "step": 50,
+      "train_bpc": 4.8206
+    },
+    {
+      "step": 75,
+      "train_bpc": 3.9707
+    },
+    {
+      "step": 100,
+      "train_bpc": 3.6239
+    },
+    {
+      "step": 125,
+      "train_bpc": 3.4645
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.3445
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.3701
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.2659
+    },
+    {
+      "step": 225,
+      "train_bpc": 3.113
+    },
+    {
+      "step": 250,
+      "train_bpc": 3.0737
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 4.2847
+    },
+    {
+      "step": 100,
+      "val_bpc": 3.5408
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.379
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.2809
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.2255
+    }
+  ],
+  "wall_s": 390.6,
+  "final": {
+    "val_bpc": 3.254733294248581,
+    "generation": {
+      "chars": 248,
+      "words": 47,
+      "real_word_ratio": 0.5745,
+      "distinct1": 0.8298,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceed willo the dellly, youn ardone f come Wefors: anding me thur. the m y sh"
+    },
+    "real_word_ratio": 0.5745
+  }
+}

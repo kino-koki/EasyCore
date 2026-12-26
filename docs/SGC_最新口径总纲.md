@@ -156,3 +156,11 @@ eval 途中 n_batch=6 终值 8、**3 seeds 配对 (0,1,2)**、统一 lr=3e-4。
 - FULL_MAMBA_WIN_50M_6SEED = **False**
 - 结论：**6-seed 方向由 P23 的 −0.0558 翻正为 +0.0144，但 CI 跨 0、统计不可分** ⇒ P23 的 3-seed 负方向是评估噪声；补统计强度后仍无证据支持「50M 档全面超越 Mamba 谱系」，也不宣称显著劣。与云端 V7继续8「4-seed 排名基本是评估噪声」同向，按 H1–H6 分项登记，不冲抵、不挑档
 - 逐项读数见 `evidence/simplcore_sgc_crosscheck/P24_正式50M统计强度报告.md` 与 `p24_official.json`；云端证据只读快照见 `cloud_2a90288_evidence/`。
+
+## 11. P25 结果索引（append-only，不改 §5 预注册判据）
+
+- **A 类五项真跑完成**：16-op 契约 / csrc fp32 CPU 参考后端（含 25/25 全算子套件）/ 真安慰剂臂 / 扩独立 seeds 配对 CI + Holm / 正式档便宜性零训练守护（ALL_PASS）。
+- A4 主判定：Δ +0.0420, CI95 [-0.0194,+0.0983], 2/9 赢, 统计不可分；FULL_MAMBA_WIN_50M = **False**
+- A3：**框架偏爱疑云成立**：换成 TF/RoPE 主臂仍显著赢 mamba ⇒「赢 mamba」判别力不足，不能用来论证 SGC 架构优越
+- A6 CPU torch 侧仍 **NOT_VERIFIED**（磁盘 500M 装不全）；B 类物理/结构性不可达逐条见报告 §5。
+- 逐项读数见 `evidence/simplcore_sgc_crosscheck/P25_剩余项实证报告.md` 与 `p25_*.json`。

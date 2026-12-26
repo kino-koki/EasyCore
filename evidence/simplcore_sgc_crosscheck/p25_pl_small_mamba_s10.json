@@ -1,0 +1,18 @@
+{
+  "arm": "mamba",
+  "d": 32,
+  "hdim": 56,
+  "steps": 800,
+  "seed": 10,
+  "params": 23296,
+  "nonembed": 21216,
+  "state_bytes": 512,
+  "approx_budget": 16972800,
+  "val_bpc": 3.600189725557963,
+  "gradcheck": {
+    "passed": true,
+    "worst": 0.011910713036966877
+  },
+  "wall_s": 70.2,
+  "level": "small"
+}

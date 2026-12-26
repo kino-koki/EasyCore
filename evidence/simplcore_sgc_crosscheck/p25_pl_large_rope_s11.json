@@ -1,0 +1,18 @@
+{
+  "arm": "rope",
+  "d": 64,
+  "hdim": 112,
+  "steps": 220,
+  "seed": 11,
+  "params": 88448,
+  "nonembed": 84288,
+  "state_bytes": 65536,
+  "approx_budget": 18543360,
+  "val_bpc": 3.9811511039733887,
+  "gradcheck": {
+    "passed": true,
+    "worst": 0.04272515593986165
+  },
+  "wall_s": 1.0,
+  "level": "large"
+}

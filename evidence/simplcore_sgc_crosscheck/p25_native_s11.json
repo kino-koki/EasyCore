@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "protocol": "P25_12seed_statistical_power",
+    "arm": "native",
+    "spec_gain": 0.1,
+    "seed": 11,
+    "lr": 0.0003,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128
+    },
+    "params": 50624646,
+    "state_bytes": 168960,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char / V=65 / held-out 10%",
+    "training": "端到端梯度+Adam+密集CE，纯 NumPy CPU",
+    "note": "唯一变量=arm/seed；与 P24 逐位同口径，不加机制不改判据"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 9.1049
+    },
+    {
+      "step": 25,
+      "train_bpc": 6.5499
+    },
+    {
+      "step": 50,
+      "train_bpc": 4.4956
+    },
+    {
+      "step": 75,
+      "train_bpc": 3.5565
+    },
+    {
+      "step": 100,
+      "train_bpc": 3.7489
+    },
+    {
+      "step": 125,
+      "train_bpc": 3.5035
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.3551
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.2063
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.1859
+    },
+    {
+      "step": 225,
+      "train_bpc": 3.1592
+    },
+    {
+      "step": 250,
+      "train_bpc": 3.0696
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 4.6137
+    },
+    {
+      "step": 100,
+      "val_bpc": 4.1889
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.9135
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.6466
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.5202
+    }
+  ],
+  "wall_s": 378.7,
+  "final": {
+    "val_bpc": 3.5549805760383606,
+    "generation": {
+      "chars": 248,
+      "words": 44,
+      "real_word_ratio": 0.7273,
+      "distinct1": 0.7955,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceed won w the finoty. That at withe cong Wees, so shioud.  SICINIUS: I you "
+    },
+    "real_word_ratio": 0.7273
+  }
+}

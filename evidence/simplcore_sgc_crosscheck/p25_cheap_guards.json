@@ -1,0 +1,87 @@
+{
+  "title": "P25-A5 正式 50M 档便宜性定义内零训练守护",
+  "prereg": "SGC_P25预注册.md §3",
+  "cfg": {
+    "V": 65,
+    "d": 704,
+    "hdim": 2816,
+    "N": 6,
+    "P": 3,
+    "K": 3,
+    "L": 128,
+    "spec_gain": 0.1
+  },
+  "superpose_kw": {
+    "gate": "all",
+    "tau": 0.5,
+    "use_gate": true,
+    "H": 8,
+    "dbeta": 2.0
+  },
+  "checks": {
+    "D1_state_constant": {
+      "state_over_L": {
+        "32": 171232,
+        "64": 171232,
+        "128": 171232,
+        "256": 171232,
+        "512": 171232,
+        "1024": 171232
+      },
+      "state_over_V": {
+        "65": 171232,
+        "256": 171232
+      },
+      "superpose_state": 171232,
+      "native_state": 168960,
+      "trigger_state": 0,
+      "constant": true,
+      "passed": true
+    },
+    "D2_default_compat": {
+      "off_vs_native_maxdiff": 0.0,
+      "gate_all_off_vs_native_maxdiff": 0.0,
+      "tol": 1e-06,
+      "passed": true,
+      "note": "关叠加 0.0；触发门全关（弃答契约）亦逐位回谱主干"
+    },
+    "D3_dual": {
+      "max_abs": 1.3969838619232178e-06,
+      "tol": 1e-05,
+      "passed": true
+    },
+    "D4_causal": {
+      "prefix_max_abs": 9.5367431640625e-06,
+      "suffix_max_abs": 10.509492874145508,
+      "tol": 1e-05,
+      "passed": true
+    },
+    "D5_real_stream_memory": {
+      "scale": "50M 正式档 d=704 / P=3",
+      "steps": 1024,
+      "rss_delta_kb": 0.0,
+      "state_bytes": 171232,
+      "passed": true,
+      "note": "逐 token 只保留 O(1) 状态；RSS 增量含 numpy 临时分配噪声。L=8192 小配置实测另见 stream_mem_lab.json（不同层级，不冲抵）"
+    },
+    "D6_LTI_purity": {
+      "a": [
+        1.6579097509384155,
+        1.5640109777450562,
+        1.3864463567733765
+      ],
+      "b": [
+        -0.809999942779541,
+        -0.8977562189102173,
+        -0.990024983882904
+      ],
+      "all_constant": true,
+      "ast_banned_hits": [],
+      "p21_ALL_PASS": true,
+      "no_LxL_matrix": true,
+      "passed": true
+    }
+  },
+  "ALL_PASS": true,
+  "note": "ALL_PASS ⇒ 本台 50M 正式档口径下「主干便宜」是真跑守护，不是开放项；但**不等于**云端 docs/cloud_train/CLOUD_FAST_REPORT.md 的 torch 主干严格等价展平（后者 3/3 长度不收敛，仍是开放工程项）。两台各自成立、不冲抵。"
+}

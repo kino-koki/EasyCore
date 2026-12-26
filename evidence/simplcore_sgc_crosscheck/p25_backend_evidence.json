@@ -1,0 +1,177 @@
+{
+  "title": "P25-A1/A2 16-op 契约与 C 参考后端真跑证据",
+  "source": "kino-koki/SimplCore@2a90288 codeload 快照",
+  "checks": {
+    "A1_16op_contract": {
+      "n_ops": 16,
+      "ops": [
+        "emb_lookup",
+        "rmsnorm",
+        "gemm",
+        "swiglu",
+        "residual_add",
+        "causal_depthwise_conv",
+        "spectral_causal_conv",
+        "chunked_iir_scan",
+        "content_gate",
+        "evidence_uncertainty_gate",
+        "ce_loss",
+        "stream_state_init",
+        "stream_state_serialize",
+        "adamw_frozen_mask",
+        "weight_decay_exempt",
+        "shard_allreduce"
+      ],
+      "forbidden": [
+        "softmax(QKᵀ) / 注意力 / KV cache 内核（purity.py 同款红线）",
+        "位置嵌入表（位置由因果核编码）",
+        "任何注意力家族的融合算子（fused-attention、flash-attention 等）"
+      ],
+      "bitexact": [
+        "C-dual-form：FFT 并行形式 vs IIR 流式形式，fp32 下 max|Δ| < 4e-5（4M 长度）",
+        "C-chunked-carry：分块训练的跨块状态携带 与 整段参考 逐位一致",
+        "C-rollback：no-regression gate 回滚后权重逐位恢复（byte-exact 快照）",
+        "C-stream-serialize：流式状态 serialize→deserialize 往返逐位一致"
+      ],
+      "conformance_hard_gates": [
+        {
+          "name": "P0-backend-conformance",
+          "kind": "hard",
+          "criterion": "契约 simplcore-cuda-backend v1.0 全部 16 个内核有实现并通过单元测试"
+        },
+        {
+          "name": "P0-stream-bitexact",
+          "kind": "hard",
+          "criterion": "FFT 并行形式 vs IIR 流式形式，fp32 下 max|Δ| < 4e-5（4M 长度）"
+        },
+        {
+          "name": "P0-chunked-carry",
+          "kind": "hard",
+          "criterion": "分块训练的跨块状态携带 与 整段参考 逐位一致"
+        },
+        {
+          "name": "P0-frozen-mask",
+          "kind": "hard",
+          "criterion": "adamw_frozen_mask 冻结位零更新（基座冻结/适配器预算语义的前提）"
+        },
+        {
+          "name": "P0-bf16-accum",
+          "kind": "hard",
+          "criterion": "抽样内核验证 fp32 累加（GEMM / rmsnorm / cumsum / ce_loss）"
+        },
+        {
+          "name": "P0-shard-2way",
+          "kind": "hard",
+          "criterion": "2 路分片（DDP/FSDP/ZeRO）下训练数值与单卡一致（all-reduce fp32）"
+        },
+        {
+          "name": "P0-no-attention",
+          "kind": "hard",
+          "criterion": "内核清单结构审查：零注意力 / 零 KV cache / 零位置表"
+        }
+      ],
+      "abi_symbol_map": 12,
+      "host_bookkeeping_ops": [
+        "weight_decay_exempt",
+        "stream_state_serialize",
+        "stream_state_init",
+        "shard_allreduce"
+      ],
+      "passed": true,
+      "note": "单文件加载真跑；包 __init__ 的 _compat_aliases 需 torch，故绕开（如实登记）"
+    },
+    "A2_c_ref_backend": {
+      "compile_cmd": "gcc -O2 -fPIC -shared -ffp-contract=off -std=c99 sc_ref_backend.c -lm",
+      "compile_rc": 0,
+      "so_bytes": 20664,
+      "exported_symbols": [
+        "sc_abi_version",
+        "sc_adamw_frozen_mask",
+        "sc_causal_depthwise_conv",
+        "sc_ce_loss",
+        "sc_chunked_iir_scan",
+        "sc_content_gate",
+        "sc_emb_lookup",
+        "sc_evidence_gate_chunk",
+        "sc_evidence_gate_parallel",
+        "sc_gemm",
+        "sc_residual_add",
+        "sc_rmsnorm",
+        "sc_spectral_causal_conv",
+        "sc_swiglu",
+        "sc_uncertainty_gate"
+      ],
+      "n_device_kernels": 14,
+      "abi_version": 1,
+      "ctypes_smoke": {
+        "kernel": "sc_rmsnorm",
+        "rc": 0,
+        "max_abs_vs_numpy": 1.2e-07
+      },
+      "passed": true,
+      "note": "fp32 单一契约；spectral_causal_conv 为直接时域因果卷积（契约允许的等效形式）。途中一次失败如实登记：首版按猜测的 6 参数调用约定调 sc_rmsnorm 触发Segmentation fault（rc 139），按 csrc:83 真实 10 参数 ABI 修正后重跑通过；失败不删不藏"
+    },
+    "A2b_validate_backend": {
+      "V1_compile": [
+        "PASS V1 CPU 参考后端真编译 (-ffp-contract=off) | simplcore/csrc/build/libsc_ref_backend.so"
+      ],
+      "V2_abi_closure": [
+        "PASS V2 ABI 版本 == 1 | got 1",
+        "PASS V2 14 个设备内核符号全命中 | ABI_SPEC=14 keys, missing=[]",
+        "PASS V2 契约 16 op 与 ABI 映射闭合 | ops=16 abi=14",
+        "PASS V2 4 个宿主簿记不进 ABI（不是缺实现） | shard_allreduce, stream_state_init, stream_state_serialize, weight_decay_exempt",
+        "PASS V2 evidence_uncertainty_gate 拆为 3 个 ABI 符号 | parallel / chunk / uncertainty"
+      ],
+      "V3_ctypes_smoke": [
+        "PASS V3 ctypes 数值冒烟 emb_lookup | max|Δ|=0.000e+00",
+        "PASS V3 ctypes 数值冒烟 rmsnorm | max|Δ|=0.000e+00",
+        "PASS V3 ctypes 数值冒烟 gemm | max|Δ|=4.768e-07",
+        "PASS V3 ctypes 数值冒烟 swiglu | max|Δ|=5.960e-08",
+        "PASS V3 ctypes 数值冒烟 residual_add | max|Δ|=0.000e+00"
+      ],
+      "V8_full_op_suite": [
+        "PASS V8 全算子套件进程退出 0 | == 合计 25/25 | 报告 docs/BACKEND_OPS_VALIDATION.json ==",
+        "PASS V8 op emb_lookup | dev=0.000e+00 tol=1.0e-06 | 真指针/int64 ids",
+        "PASS V8 op rmsnorm | dev=0.000e+00 tol=1.0e-05",
+        "PASS V8 op gemm | dev=1.192e-07 tol=1.0e-05 | 顺序 fp32 累加",
+        "PASS V8 op swiglu | dev=0.000e+00 tol=1.0e-05",
+        "PASS V8 op residual_add | dev=0.000e+00 tol=1.0e-06",
+        "PASS V8 op spectral_causal_conv | dev=0.000e+00 tol=1.0e-05 | O(T²D) 直接时域因果卷积",
+        "PASS V8 op causal_depthwise_conv [with_buf] | dev=0.000e+00 tol=1.0e-05 | new_buf_len=3 (ref 3)",
+        "PASS V8 op causal_depthwise_conv [null_buf] | dev=0.000e+00 tol=1.0e-05 | new_buf_len=3 (ref 3)",
+        "PASS V8 op chunked_iir_scan [use_coef=0] | dev=2.980e-08 tol=1.0e-05 | 含终态 y1/y2 逐项对照",
+        "PASS V8 op chunked_iir_scan [use_coef=1] | dev=1.192e-07 tol=1.0e-05 | 含终态 y1/y2 逐项对照",
+        "PASS V8 op content_gate | dev=5.960e-08 tol=1.0e-05",
+        "PASS V8 op evidence_gate_parallel | dev=1.192e-07 tol=1.0e-05",
+        "PASS V8 op evidence_gate_chunk | dev=5.960e-08 tol=1.0e-05 | 带 energy_sum 初值 + length",
+        "PASS V8 op uncertainty_gate | dev=0.000e+00 tol=1.0e-05",
+        "PASS V8 op ce_loss | dev=0.000e+00 tol=1.0e-05 | max-shift logsumexp / -100 跳过",
+        "PASS V8 op adamw_frozen_mask | dev=0.000e+00 tol=1.0e-05 | 冻结位 + bias-correction",
+        "PASS V8 H1 P0-chunked-carry 分块 vs 整段逐位 | dev=0.000e+00 tol=0.0e+00 | -ffp-contract=off 禁止 FMA 的直接体现",
+        "PASS V8 H2 因果性 [spectral] 改未来不影响过去 | dev=0.000e+00 tol=0.0e+00",
+        "PASS V8 H2 因果性 [depthwise] 改未来不影响过去 | dev=0.000e+00 tol=0.0e+00",
+        "PASS V8 H3 FFT↔IIR 双形式一致 (二阶冲激核) | dev=1.192e-07 tol=4.0e-05 | 契约 C-dual-form 容差口径",
+        "PASS V8 H4 evidence parallel ≡ chunk 携带 | dev=0.000e+00 tol=1.0e-05",
+        "PASS V8 H5 AdamW 冻结位逐位不动 | dev=0.000e+00 tol=0.0e+00 | 3 个冻结位",
+        "PASS V8 H6 ce_loss -100 忽略 == 有效子集 mean | dev=0.000e+00 tol=1.0e-06",
+        "PASS V8 H7 参考后端零注意力算子符号 | dev=0.000e+00 tol=0.0e+00 | 扫描 9 个禁用名 / hits=[]",
+        "PASS V8 H8 全部 ABI 调用返回码 == 0 | dev=0.000e+00 tol=0.0e+00 | 共 31 次调用 / 非零返回 []",
+        "PASS V8 全算子合计 25/25 | 25/25"
+      ],
+      "n_V8_pass": 27,
+      "n_FAIL_total": 139,
+      "passed": true,
+      "note": "V8 是源码自带的全算子 25/25 套件真跑；日志后段大量 FAIL 属R56..R84 会话轮次脚本缺项（validate_r83.py 等未随快照提供）与 integrity() 读缺失文件报错，不是 C 后端回归。如实登记，不拿 PASS 子集冲抵。"
+    }
+  },
+  "A6_torch": {
+    "attempts": [
+      "pip install torch --index-url download.pytorch.org/whl/cpu ⇒ No matching distribution",
+      "pip install torch==2.9.1 -i 腾讯镜像 ⇒ 部分落盘但 libtorch_global_deps.so 缺失"
+    ],
+    "disk_limit": "virtio_rw_44e51c2a  500M   83M  418M  17% /data/workspace",
+    "status": "NOT_VERIFIED",
+    "reason": "本沙盒磁盘 500M，CPU torch 依赖链含约 4 GiB CUDA 动态库，装不全；conformance_runner / backend_bridge 顶层 import torch ⇒ 9 项 conformance 与PyTorch 冻结数值 oracle 本轮保持 NOT_VERIFIED，不硬凑"
+  },
+  "verdict": "**16-op 契约与 csrc fp32 CPU 参考后端已从 NOT_VERIFIED 变成真跑读数**：16 算子 / 7 条硬闸门 / 14 个 ABI 符号全命中 / ctypes 数值冒烟 / 源码自带全算子 25/25 套件 PASS；A6 torch 侧仍 NOT_VERIFIED，如实登记"
+}
