@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "protocol": "P24_statistical_power_extension",
+    "arm": "ssm_ltv",
+    "spec_gain": 0.1,
+    "seed": 9,
+    "lr": 0.0003,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128
+    },
+    "superpose_kw": null,
+    "params": 50624646,
+    "state_bytes": 202752,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char / V=65 / held-out 10%",
+    "training": "端到端梯度+Adam+密集CE，纯 NumPy CPU",
+    "note": "唯一变量=arm/seed；与 P23 逐位同口径，不加机制不改判据"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 8.8094,
+      "sec_per_step": 2.335
+    },
+    {
+      "step": 25,
+      "train_bpc": 6.1841,
+      "sec_per_step": 1.64
+    },
+    {
+      "step": 50,
+      "train_bpc": 4.8003,
+      "sec_per_step": 1.508
+    },
+    {
+      "step": 75,
+      "train_bpc": 3.7851,
+      "sec_per_step": 1.499
+    },
+    {
+      "step": 100,
+      "train_bpc": 3.6561,
+      "sec_per_step": 1.527
+    },
+    {
+      "step": 125,
+      "train_bpc": 3.5071,
+      "sec_per_step": 1.539
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.2754,
+      "sec_per_step": 1.535
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.2654,
+      "sec_per_step": 1.525
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.2011,
+      "sec_per_step": 1.504
+    },
+    {
+      "step": 225,
+      "train_bpc": 2.9641,
+      "sec_per_step": 1.497
+    },
+    {
+      "step": 250,
+      "train_bpc": 2.9225,
+      "sec_per_step": 1.486
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 4.2131
+    },
+    {
+      "step": 100,
+      "val_bpc": 3.888
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.5283
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.2313
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.1216
+    }
+  ],
+  "wall_s": 373.1,
+  "final": {
+    "val_bpc": 3.007469058036804,
+    "generation": {
+      "chars": 248,
+      "words": 46,
+      "real_word_ratio": 0.6304,
+      "distinct1": 0.8696,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceed with ash han, owity com mere, fake icon, prit plone He thy pou mal well"
+    },
+    "real_word_ratio": 0.6304,
+    "us_per_token": 11659.4
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "protocol": "云端最新主干版本（HEAD 6f30157）真训：3-seed 配对复核",
+  "head": "6f30157",
+  "config": "configs/ci/tiny.yaml（测试夹具，禁止质量宣称）",
+  "torch": "2.9.1+cu128 / cuda_available=False",
+  "seeds": [
+    1337,
+    1234,
+    1235
+  ],
+  "n_boot": 2000,
+  "boot_seed": 20261226,
+  "runs": {
+    "cloud_demo": {
+      "tag": "cloud_demo",
+      "best_val_loss": 2.6617856366293773,
+      "val_ppl": 14.32183988157424,
+      "wall_s": 16.9,
+      "params": 505794,
+      "tokens": 102400,
+      "steps": 200,
+      "final_train_loss": 2.6276,
+      "first_val_loss": 4.0525,
+      "last_val_loss": 2.6618,
+      "tokens_per_s": 6059.171597633137,
+      "n_eval": 10,
+      "config_snapshot": null
+    },
+    "cloud_main": {
+      "tag": "cloud_main",
+      "best_val_loss": 3.195638656616211,
+      "val_ppl": 24.425768390525093,
+      "wall_s": 206.7,
+      "params": 510406,
+      "tokens": 102400,
+      "steps": 200,
+      "final_train_loss": 3.1515,
+      "first_val_loss": 4.0656,
+      "last_val_loss": 3.1956,
+      "tokens_per_s": 495.40396710208034,
+      "n_eval": 10,
+      "config_snapshot": null
+    },
+    "cloud_base_s1234": {
+      "tag": "cloud_base_s1234",
+      "best_val_loss": 2.6560705048697337,
+      "val_ppl": 14.240222129867758,
+      "wall_s": 16.1,
+      "params": 505794,
+      "tokens": 102400,
+      "steps": 200,
+      "final_train_loss": 2.622,
+      "first_val_loss": 4.0577,
+      "last_val_loss": 2.6561,
+      "tokens_per_s": 6360.248447204968,
+      "n_eval": 10,
+      "config_snapshot": null
+    },
+    "cloud_main_s1234": {
+      "tag": "cloud_main_s1234",
+      "best_val_loss": 3.202446154185704,
+      "val_ppl": 24.59261400570672,
+      "wall_s": 209.2,
+      "params": 510406,
+      "tokens": 102400,
+      "steps": 200,
+      "final_train_loss": 3.1661,
+      "first_val_loss": 4.0551,
+      "last_val_loss": 3.2024,
+      "tokens_per_s": 489.48374760994267,
+      "n_eval": 10,
+      "config_snapshot": null
+    },
+    "cloud_base_s1235": {
+      "tag": "cloud_base_s1235",
+      "best_val_loss": 2.6599115303584506,
+      "val_ppl": 14.295024367051557,
+      "wall_s": 17.5,
+      "params": 505794,
+      "tokens": 102400,
+      "steps": 200,
+      "final_train_loss": 2.6171,
+      "first_val_loss": 4.0358,
+      "last_val_loss": 2.6599,
+      "tokens_per_s": 5851.428571428572,
+      "n_eval": 10,
+      "config_snapshot": null
+    },
+    "cloud_main_s1235": {
+      "tag": "cloud_main_s1235",
+      "best_val_loss": 3.205104555402483,
+      "val_ppl": 24.65807801695348,
+      "wall_s": 204.6,
+      "params": 510406,
+      "tokens": 102400,
+      "steps": 200,
+      "final_train_loss": 3.1669,
+      "first_val_loss": 4.0724,
+      "last_val_loss": 3.2051,
+      "tokens_per_s": 500.4887585532747,
+      "n_eval": 10,
+      "config_snapshot": null
+    }
+  },
+  "paired": {
+    "best_val_loss": {
+      "delta": 0.5418072314489457,
+      "ci95": [
+        0.5338530199868337,
+        0.5463756493159702
+      ],
+      "excludes_zero": true,
+      "per_seed_delta": [
+        0.533853,
+        0.546376,
+        0.545193
+      ]
+    },
+    "val_ppl": {
+      "delta": 10.27312467823058,
+      "ci95": [
+        10.103928508950853,
+        10.363053649901921
+      ],
+      "excludes_zero": true,
+      "per_seed_delta": [
+        10.103929,
+        10.352392,
+        10.363054
+      ]
+    },
+    "final_train_loss": {
+      "delta": 0.5392666666666668,
+      "ci95": [
+        0.5238999999999998,
+        0.5497999999999998
+      ],
+      "excludes_zero": true,
+      "per_seed_delta": [
+        0.5239,
+        0.5441,
+        0.5498
+      ]
+    },
+    "wall_s": {
+      "delta": 190.0,
+      "ci95": [
+        187.1,
+        193.1
+      ],
+      "excludes_zero": true,
+      "per_seed_delta": [
+        189.8,
+        193.1,
+        187.1
+      ]
+    },
+    "tokens_per_s": {
+      "delta": -5595.15738100046,
+      "ci95": [
+        -5870.7646995950245,
+        -5350.939812875296
+      ],
+      "excludes_zero": true,
+      "per_seed_delta": [
+        -5563.767631,
+        -5870.7647,
+        -5350.939813
+      ]
+    }
+  },
+  "verdict": {
+    "switch_effective": true,
+    "wall_ratio": 12.287128712871288,
+    "tokpers_ratio": 12.300483375842045,
+    "val_loss_ci_excludes_zero": true,
+    "all_seeds_done": true
+  }
+}

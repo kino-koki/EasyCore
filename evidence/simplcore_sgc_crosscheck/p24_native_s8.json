@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "protocol": "P24_statistical_power_extension",
+    "arm": "native",
+    "spec_gain": 0.1,
+    "seed": 8,
+    "lr": 0.0003,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128
+    },
+    "superpose_kw": null,
+    "params": 50624646,
+    "state_bytes": 168960,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char / V=65 / held-out 10%",
+    "training": "端到端梯度+Adam+密集CE，纯 NumPy CPU",
+    "note": "唯一变量=arm/seed；与 P23 逐位同口径，不加机制不改判据"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 9.389,
+      "sec_per_step": 2.49
+    },
+    {
+      "step": 25,
+      "train_bpc": 6.5528,
+      "sec_per_step": 1.604
+    },
+    {
+      "step": 50,
+      "train_bpc": 4.7449,
+      "sec_per_step": 1.548
+    },
+    {
+      "step": 75,
+      "train_bpc": 3.8391,
+      "sec_per_step": 1.555
+    },
+    {
+      "step": 100,
+      "train_bpc": 3.5206,
+      "sec_per_step": 1.544
+    },
+    {
+      "step": 125,
+      "train_bpc": 3.5351,
+      "sec_per_step": 1.575
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.35,
+      "sec_per_step": 1.57
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.307,
+      "sec_per_step": 1.569
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.1181,
+      "sec_per_step": 1.558
+    },
+    {
+      "step": 225,
+      "train_bpc": 3.042,
+      "sec_per_step": 1.557
+    },
+    {
+      "step": 250,
+      "train_bpc": 3.0323,
+      "sec_per_step": 1.55
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 3.9739
+    },
+    {
+      "step": 100,
+      "val_bpc": 3.4499
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.1915
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.1266
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.0175
+    }
+  ],
+  "wall_s": 389.3,
+  "final": {
+    "val_bpc": 3.021134465932846,
+    "generation": {
+      "chars": 248,
+      "words": 41,
+      "real_word_ratio": 0.7073,
+      "distinct1": 0.8537,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceed willod th dear yous an apltion, Bupa takngot, MENENIUS: Hus.   First o "
+    },
+    "real_word_ratio": 0.7073,
+    "us_per_token": 12165.6
+  }
+}

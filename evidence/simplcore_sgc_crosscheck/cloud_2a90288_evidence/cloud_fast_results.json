@@ -1,0 +1,164 @@
+{
+  "protocol": "让便宜也变正且副作用全消除：F1/F2 三 seed + P1-P6 判据",
+  "head": "4cb277a",
+  "config": "configs/ci/tiny.yaml 测试夹具（禁止质量宣称）",
+  "seeds": [
+    1337,
+    1234,
+    1235
+  ],
+  "n_boot": 2000,
+  "boot_seed": 20261226,
+  "arms": {
+    "base": [
+      2.6617856366293773,
+      2.6560705048697337,
+      2.6599115303584506
+    ],
+    "main_1_1_table": [
+      3.195638656616211,
+      3.202446154185704,
+      3.205104555402483
+    ],
+    "D1_blend1": [
+      2.650885922568185,
+      2.6546931947980608,
+      2.660014731543405
+    ],
+    "F1_sgc_h_native": [
+      2.6907585007803783,
+      2.684638295854841,
+      2.6793747629438127
+    ],
+    "F2_sgc_h_basescale1": [
+      2.6619103976658414,
+      2.6398702348981584,
+      2.6675983497074673
+    ]
+  },
+  "walls": {
+    "base": [
+      16.9,
+      16.1,
+      17.5
+    ],
+    "main": [
+      206.7,
+      209.2,
+      204.6
+    ],
+    "D1": [
+      187.5,
+      191.5,
+      188.0
+    ],
+    "F1": [
+      21.8,
+      20.0,
+      20.0
+    ],
+    "F2": [
+      21.6,
+      22.3,
+      26.2
+    ]
+  },
+  "wall_ratio": {
+    "main_vs_base": 12.287128712871288,
+    "D1_vs_base": 11.227722772277229,
+    "F1_vs_base": 1.2237623762376237,
+    "F2_vs_base": 1.3881188118811885
+  },
+  "paired": {
+    "main-base": {
+      "delta": 0.5418072314489457,
+      "ci95": [
+        0.5338530199868337,
+        0.5463756493159702
+      ],
+      "excludes_zero": true,
+      "per_seed": [
+        0.533853,
+        0.546376,
+        0.545193
+      ]
+    },
+    "D1-base": {
+      "delta": -0.004057940982636676,
+      "ci95": [
+        -0.010899714061192167,
+        0.00010320118495421582
+      ],
+      "excludes_zero": false,
+      "per_seed": [
+        -0.0109,
+        -0.001377,
+        0.000103
+      ]
+    },
+    "F1-base": {
+      "delta": 0.025667962573823644,
+      "ci95": [
+        0.01946323258536209,
+        0.028972864151000977
+      ],
+      "excludes_zero": true,
+      "per_seed": [
+        0.028973,
+        0.028568,
+        0.019463
+      ]
+    },
+    "F2-base": {
+      "delta": -0.0027962298620312076,
+      "ci95": [
+        -0.01620026997157531,
+        0.007686819349016716
+      ],
+      "excludes_zero": false,
+      "per_seed": [
+        0.000125,
+        -0.0162,
+        0.007687
+      ]
+    },
+    "F2-D1": {
+      "delta": 0.0012617111206054688,
+      "ci95": [
+        -0.014822959899902344,
+        0.01102447509765625
+      ],
+      "excludes_zero": false,
+      "per_seed": [
+        0.011024,
+        -0.014823,
+        0.007584
+      ]
+    }
+  },
+  "gates": {
+    "P1_wall_le_1.5x": true,
+    "P2_quality_CI_includes_zero": true,
+    "P3_purity": true,
+    "P4_duality": true,
+    "P5_state_and_no_loop": true,
+    "P6_default_bitwise": true,
+    "validate_imports_8": "PASS (cloud_final_validate.log)",
+    "verify_pipeline_quick": "5/5 PASS + 2 SKIP (cloud_final_verify.log)",
+    "all_six": true
+  },
+  "flat_attempt": {
+    "protocol": "线 B：转正主干严格等价展平（不改仓库源码）",
+    "result": "不动点迭代 3/3 长度 (L=16,32,64) 均不收敛，flat_forward 返回 None 回退逐步；未硬凑",
+    "files": [
+      "fast_long_hash.py",
+      "flat_check.py"
+    ],
+    "note": "§1.1 主干 sgc_h_long_enabled=true 的逐步循环训练侧退化仍是开放工程项"
+  },
+  "readme_mismatch": {
+    "a": "README §1.1 称 sgc-h / sgc-h-long 兼容别名「指向同一实现」；代码 _build_sgc_h 用 HashAddressedSGC（无五项机制），_build_sgc_h_long 用 LongContextHashSGC（五项机制）",
+    "b": "README §1.1 第一项严格逐槽校验门含 0.5/sqrt(td) 基线；LongContextHashMemory 构造未传 check_bias ⇒ 实际 bias=0（gain=12 生效）"
+  },
+  "note": "tiny fixture only; README full text, two-bench knob table, true-training gaps unchanged; F2 is §6 native alias path, NOT §1.1 main trunk."
+}

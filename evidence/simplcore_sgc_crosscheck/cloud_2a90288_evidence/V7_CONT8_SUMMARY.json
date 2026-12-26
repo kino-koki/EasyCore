@@ -1,0 +1,384 @@
+{
+  "protocol": "V7 继续8 统计强度复核汇总（不改变任何模型/判据）",
+  "stats": {
+    "gen_seeds": [
+      7,
+      11,
+      23,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73
+    ],
+    "n_boot": 2000,
+    "boot_seed": 20261226,
+    "s3_all_bitwise": true,
+    "arms": {
+      "v7_style": {
+        "trigram": 0.144367,
+        "trigram_ci": [
+          0.116791,
+          0.170152
+        ],
+        "old4_trigram": 0.1399
+      },
+      "A": {
+        "trigram": 0.156575,
+        "trigram_ci": [
+          0.132261,
+          0.181434
+        ],
+        "old4_trigram": 0.14655
+      },
+      "B": {
+        "trigram": 0.159158,
+        "trigram_ci": [
+          0.125688,
+          0.190892
+        ],
+        "old4_trigram": 0.11695
+      },
+      "C": {
+        "trigram": 0.159308,
+        "trigram_ci": [
+          0.132036,
+          0.184317
+        ],
+        "old4_trigram": 0.1583
+      },
+      "D": {
+        "trigram": 0.145642,
+        "trigram_ci": [
+          0.123289,
+          0.167388
+        ],
+        "old4_trigram": 0.13765
+      },
+      "E": {
+        "trigram": 0.149783,
+        "trigram_ci": [
+          0.11695,
+          0.178417
+        ],
+        "old4_trigram": 0.187625
+      },
+      "F": {
+        "trigram": 0.156742,
+        "trigram_ci": [
+          0.141943,
+          0.172453
+        ],
+        "old4_trigram": 0.147625
+      },
+      "G": {
+        "trigram": 0.122058,
+        "trigram_ci": [
+          0.097073,
+          0.150185
+        ],
+        "old4_trigram": 0.153725
+      },
+      "H": {
+        "trigram": 0.14965,
+        "trigram_ci": [
+          0.123499,
+          0.173864
+        ],
+        "old4_trigram": 0.14135
+      },
+      "I": {
+        "trigram": 0.147142,
+        "trigram_ci": [
+          0.116813,
+          0.180652
+        ],
+        "old4_trigram": 0.1343
+      },
+      "J": {
+        "trigram": 0.182525,
+        "trigram_ci": [
+          0.152023,
+          0.216327
+        ],
+        "old4_trigram": 0.1428
+      },
+      "K": {
+        "trigram": 0.152025,
+        "trigram_ci": [
+          0.122898,
+          0.179893
+        ],
+        "old4_trigram": 0.168425
+      },
+      "L": {
+        "trigram": 0.177475,
+        "trigram_ci": [
+          0.150864,
+          0.20428
+        ],
+        "old4_trigram": 0.1818
+      },
+      "M": {
+        "trigram": 0.112842,
+        "trigram_ci": [
+          0.095074,
+          0.136176
+        ],
+        "old4_trigram": 0.0934
+      }
+    },
+    "pairs": {
+      "E-L": {
+        "corpus_3gram_overlap": {
+          "delta": -0.027692,
+          "ci": [
+            -0.072626,
+            0.017852
+          ],
+          "excludes_zero": false
+        },
+        "corpus_bigram_overlap": {
+          "delta": -0.018775,
+          "ci": [
+            -0.086903,
+            0.074577
+          ],
+          "excludes_zero": false
+        },
+        "real_word_ratio": {
+          "delta": 0.019833,
+          "ci": [
+            -0.022677,
+            0.072003
+          ],
+          "excludes_zero": false
+        }
+      },
+      "E-K": {
+        "corpus_3gram_overlap": {
+          "delta": -0.002242,
+          "ci": [
+            -0.046475,
+            0.04016
+          ],
+          "excludes_zero": false
+        },
+        "corpus_bigram_overlap": {
+          "delta": 0.026342,
+          "ci": [
+            -0.046226,
+            0.097395
+          ],
+          "excludes_zero": false
+        },
+        "real_word_ratio": {
+          "delta": 0.013083,
+          "ci": [
+            -0.022625,
+            0.051192
+          ],
+          "excludes_zero": false
+        }
+      },
+      "L-K": {
+        "corpus_3gram_overlap": {
+          "delta": 0.02545,
+          "ci": [
+            -0.012226,
+            0.066551
+          ],
+          "excludes_zero": false
+        },
+        "corpus_bigram_overlap": {
+          "delta": 0.045117,
+          "ci": [
+            -0.027995,
+            0.121821
+          ],
+          "excludes_zero": false
+        },
+        "real_word_ratio": {
+          "delta": -0.00675,
+          "ci": [
+            -0.062893,
+            0.043136
+          ],
+          "excludes_zero": false
+        }
+      },
+      "G-H": {
+        "corpus_3gram_overlap": {
+          "delta": -0.027592,
+          "ci": [
+            -0.055514,
+            0.003028
+          ],
+          "excludes_zero": false
+        },
+        "corpus_bigram_overlap": {
+          "delta": -0.096883,
+          "ci": [
+            -0.171282,
+            -0.021758
+          ],
+          "excludes_zero": true
+        },
+        "real_word_ratio": {
+          "delta": -0.058825,
+          "ci": [
+            -0.118061,
+            -0.007773
+          ],
+          "excludes_zero": true
+        }
+      },
+      "M-K": {
+        "corpus_3gram_overlap": {
+          "delta": -0.039183,
+          "ci": [
+            -0.071203,
+            -0.006359
+          ],
+          "excludes_zero": true
+        },
+        "corpus_bigram_overlap": {
+          "delta": -0.0631,
+          "ci": [
+            -0.158059,
+            0.015417
+          ],
+          "excludes_zero": false
+        },
+        "real_word_ratio": {
+          "delta": -0.050075,
+          "ci": [
+            -0.129791,
+            0.016529
+          ],
+          "excludes_zero": false
+        }
+      },
+      "M-H": {
+        "corpus_3gram_overlap": {
+          "delta": -0.036808,
+          "ci": [
+            -0.066676,
+            -0.011664
+          ],
+          "excludes_zero": true
+        },
+        "corpus_bigram_overlap": {
+          "delta": -0.0946,
+          "ci": [
+            -0.162656,
+            -0.02695
+          ],
+          "excludes_zero": true
+        },
+        "real_word_ratio": {
+          "delta": -0.055242,
+          "ci": [
+            -0.122945,
+            -0.00222
+          ],
+          "excludes_zero": true
+        }
+      },
+      "L-M": {
+        "corpus_3gram_overlap": {
+          "delta": 0.064633,
+          "ci": [
+            0.023832,
+            0.10224
+          ],
+          "excludes_zero": true
+        },
+        "corpus_bigram_overlap": {
+          "delta": 0.108217,
+          "ci": [
+            0.03675,
+            0.172779
+          ],
+          "excludes_zero": true
+        },
+        "real_word_ratio": {
+          "delta": 0.043325,
+          "ci": [
+            0.00209,
+            0.089304
+          ],
+          "excludes_zero": true
+        }
+      }
+    }
+  },
+  "seed_checks": {
+    "L_11": {
+      "val_bpt_6000": 5.328897,
+      "gains": {
+        "L0.h_g": 1.202495,
+        "L1.h_g": 1.5379,
+        "L0.h_c": -0.576463,
+        "L1.h_c": 0.161565
+      }
+    },
+    "L_12": {
+      "val_bpt_6000": 5.38323,
+      "gains": {
+        "L0.h_g": 1.746425,
+        "L1.h_g": 2.146279,
+        "L0.h_c": -0.804897,
+        "L1.h_c": -0.081203
+      }
+    },
+    "L_13": {
+      "val_bpt_6000": 5.297,
+      "gains": {
+        "L0.h_g": 1.78949,
+        "L1.h_g": 2.475682,
+        "L0.h_c": -0.542936,
+        "L1.h_c": 0.16011
+      }
+    },
+    "M_11": {
+      "val_bpt_6000": 5.322619,
+      "gains": {
+        "L0.h_g": 1.803521,
+        "L1.h_g": 1.914009,
+        "L0.h_c": -0.877,
+        "L0.h_p": -0.268161,
+        "L1.h_c": 0.165281,
+        "L1.h_p": 0.308066
+      }
+    },
+    "M_12": {
+      "val_bpt_6000": 5.232659,
+      "gains": {
+        "L0.h_g": 1.104943,
+        "L1.h_g": 1.071113,
+        "L0.h_c": -0.783774,
+        "L0.h_p": -0.229361,
+        "L1.h_c": 0.00815,
+        "L1.h_p": 0.16919
+      }
+    },
+    "M_13": {
+      "val_bpt_6000": 5.246092,
+      "gains": {
+        "L0.h_g": 1.436894,
+        "L1.h_g": 2.061907,
+        "L0.h_c": -0.670264,
+        "L0.h_p": -0.134466,
+        "L1.h_c": 0.064034,
+        "L1.h_p": 0.160263
+      }
+    }
+  },
+  "s1_s2": "L/M 各 3/3 seed 全 PASS；seed=11 6000步曲线与正式档逐位差 0.0",
+  "note": "Q1-Q6 and L5 unchanged; numpy historical branch, not mainline sgc evidence."
+}

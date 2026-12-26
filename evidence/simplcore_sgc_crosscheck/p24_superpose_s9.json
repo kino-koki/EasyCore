@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "protocol": "P24_statistical_power_extension",
+    "arm": "superpose",
+    "spec_gain": 0.1,
+    "seed": 9,
+    "lr": 0.0003,
+    "cfg": {
+      "V": 65,
+      "d": 704,
+      "hdim": 2816,
+      "N": 6,
+      "P": 3,
+      "K": 3,
+      "L": 128
+    },
+    "superpose_kw": {
+      "gate": "all",
+      "tau": 0.5,
+      "use_gate": true,
+      "H": 8,
+      "dbeta": 2.0,
+      "addr_mode": "mark",
+      "read_prev": true
+    },
+    "params": 50624646,
+    "state_bytes": 171232,
+    "steps": 250,
+    "L": 128,
+    "corpus": "240KB Tiny Shakespeare char / V=65 / held-out 10%",
+    "training": "端到端梯度+Adam+密集CE，纯 NumPy CPU",
+    "note": "唯一变量=arm/seed；与 P23 逐位同口径，不加机制不改判据"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": 9.0437,
+      "sec_per_step": 2.245
+    },
+    {
+      "step": 25,
+      "train_bpc": 6.448,
+      "sec_per_step": 1.523
+    },
+    {
+      "step": 50,
+      "train_bpc": 4.5717,
+      "sec_per_step": 1.479
+    },
+    {
+      "step": 75,
+      "train_bpc": 3.8298,
+      "sec_per_step": 1.501
+    },
+    {
+      "step": 100,
+      "train_bpc": 3.669,
+      "sec_per_step": 1.511
+    },
+    {
+      "step": 125,
+      "train_bpc": 3.5182,
+      "sec_per_step": 1.532
+    },
+    {
+      "step": 150,
+      "train_bpc": 3.3552,
+      "sec_per_step": 1.527
+    },
+    {
+      "step": 175,
+      "train_bpc": 3.3191,
+      "sec_per_step": 1.534
+    },
+    {
+      "step": 200,
+      "train_bpc": 3.2212,
+      "sec_per_step": 1.534
+    },
+    {
+      "step": 225,
+      "train_bpc": 3.0183,
+      "sec_per_step": 1.539
+    },
+    {
+      "step": 250,
+      "train_bpc": 2.9922,
+      "sec_per_step": 1.536
+    }
+  ],
+  "evals": [
+    {
+      "step": 50,
+      "val_bpc": 4.2889
+    },
+    {
+      "step": 100,
+      "val_bpc": 3.8937
+    },
+    {
+      "step": 150,
+      "val_bpc": 3.6639
+    },
+    {
+      "step": 200,
+      "val_bpc": 3.4177
+    },
+    {
+      "step": 250,
+      "val_bpc": 3.2898
+    }
+  ],
+  "wall_s": 385.8,
+  "final": {
+    "val_bpc": 3.1395211815834045,
+    "generation": {
+      "chars": 248,
+      "words": 49,
+      "real_word_ratio": 0.6327,
+      "distinct1": 0.8163,
+      "sample": " any further, hear me speak.  All: Speak, speak.  First Citizen: You are all resolved rather to First Citizen: Before we proceed wines Ton inotes sul s an, the all o te with' perer me thy, so me, y se"
+    },
+    "real_word_ratio": 0.6327,
+    "us_per_token": 12056.2
+  }
+}

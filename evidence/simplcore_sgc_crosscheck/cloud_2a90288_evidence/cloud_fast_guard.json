@@ -1,0 +1,45 @@
+{
+  "P3_purity": {
+    "config_mixer": "sgc-h",
+    "no_forbidden_modules": true,
+    "no_pairwise_softmax_in_src": true,
+    "no_qkv_in_src": true,
+    "no_rope_in_src": true,
+    "hash_read_is_fixed_dim_vector": true,
+    "kernel_time_invariant": true,
+    "no_growing_kv": true,
+    "passed": true
+  },
+  "P4_duality": {
+    "full_vs_chunk_max_abs": 0.0,
+    "full_vs_stream_max_abs": 3.725290298461914e-09,
+    "threshold": 6e-07,
+    "passed": true
+  },
+  "P5_state": {
+    "bytes_per_batch": [
+      34432,
+      34432,
+      34432,
+      34432
+    ],
+    "independent_of_L": true,
+    "passed": true
+  },
+  "P5_no_step_loop": {
+    "forward_has_for_t": false,
+    "forward_uses_cummin_gather": true,
+    "passed": true,
+    "hash_addressed_memory_forward_is_flat": true
+  },
+  "P6_unchanged": {
+    "hsgc.py": "733962bd9465cda0",
+    "sgc_h_long.py": "f0bf2a90f5dc33bb",
+    "registry.py": "21708ea8dfc7e987",
+    "config.py": "1063780af9ab3612",
+    "tiny.yaml": "d7dc6b9d123f9c7d",
+    "README.md": "92229f9d40222d3c",
+    "NAMING_POLICY.md": "bb3cdf28b403b0ba",
+    "repo_source_unmodified": true
+  }
+}

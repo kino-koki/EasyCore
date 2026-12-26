@@ -1,0 +1,167 @@
+{
+  "title": "P24 50M 正式档补统计强度：6-seed 配对确认",
+  "prereg": "SGC_P24预注册.md（b09166c 推送，产物生成前固定）",
+  "g_star": 0.1,
+  "cfg": {
+    "V": 65,
+    "d": 704,
+    "hdim": 2816,
+    "N": 6,
+    "P": 3,
+    "K": 3,
+    "L": 128
+  },
+  "new_seeds": [
+    7,
+    8,
+    9
+  ],
+  "all_seeds": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "steps": 250,
+  "lr": 0.0003,
+  "arms": {
+    "native": {
+      "params": 50624646,
+      "state_bytes": 168960,
+      "vals": [
+        3.1559,
+        3.2599,
+        3.1386,
+        3.3684,
+        3.0211,
+        3.1386
+      ],
+      "mean": 3.1804
+    },
+    "superpose": {
+      "params": 50624646,
+      "state_bytes": 171232,
+      "vals": [
+        3.1566,
+        3.2244,
+        3.1377,
+        3.3652,
+        3.0241,
+        3.1395
+      ],
+      "mean": 3.1746
+    },
+    "ssm_ltv": {
+      "params": 50624646,
+      "state_bytes": 202752,
+      "vals": [
+        3.1447,
+        3.3747,
+        3.1667,
+        3.3276,
+        2.9401,
+        3.0075
+      ],
+      "mean": 3.1602
+    }
+  },
+  "checks": {
+    "H1_质量显著赢": {
+      "paired": {
+        "delta": 0.0144,
+        "ci95": [
+          -0.0597,
+          0.0805
+        ],
+        "wins": 2,
+        "n": 6,
+        "verdict": "统计不可分"
+      },
+      "rule": "6-seed CI95 上界<0 且 ≥5/6 赢",
+      "passed": false
+    },
+    "H2_更便宜且不输": {
+      "state_superpose": 171232,
+      "state_ssm": 202752,
+      "cheaper_or_equal": true,
+      "superpose_minus_native": {
+        "delta": -0.0058,
+        "ci95": [
+          -0.018,
+          0.0013
+        ],
+        "wins": 3,
+        "n": 6,
+        "verdict": "统计不可分"
+      },
+      "passed": true
+    },
+    "H3_定义内守护": {
+      "ALL_PASS": true,
+      "params_identical": true,
+      "passed": true
+    },
+    "H4_真学到": {
+      "mean_drop": 1.0798,
+      "real_word_ratio": 0.6555,
+      "n": 6,
+      "passed": true
+    },
+    "H5_对称调参": {
+      "note": "P22 已测 ssm lr 网格 best_lr=3e-4，即本台统一 lr；H1 即对称口径",
+      "best_lr": "0.0003",
+      "paired": {
+        "delta": 0.0144,
+        "ci95": [
+          -0.0597,
+          0.0805
+        ],
+        "wins": 2,
+        "n": 6,
+        "verdict": "统计不可分"
+      },
+      "passed": false
+    },
+    "H6_叠加贡献": {
+      "paired": {
+        "delta": -0.0058,
+        "ci95": [
+          -0.018,
+          0.0013
+        ],
+        "wins": 3,
+        "n": 6,
+        "verdict": "统计不可分"
+      },
+      "significant_gain": false,
+      "tie": true,
+      "significantly_worse": false
+    }
+  },
+  "groups": {
+    "S_A_456": {
+      "delta": -0.0558,
+      "ci95": [
+        -0.1503,
+        0.012
+      ],
+      "wins": 2,
+      "n": 3,
+      "verdict": "统计不可分"
+    },
+    "S_B_789": {
+      "delta": 0.0846,
+      "ci95": [
+        0.0376,
+        0.1321
+      ],
+      "wins": 0,
+      "n": 3,
+      "verdict": "输"
+    }
+  },
+  "FULL_MAMBA_WIN_50M_6SEED": false,
+  "verdict": "**6-seed 方向由 P23 的 −0.0558 翻正为 +0.0144，但 CI 跨 0、统计不可分** ⇒ P23 的 3-seed 负方向是评估噪声；补统计强度后仍无证据支持「50M 档全面超越 Mamba 谱系」，也不宣称显著劣。与云端 V7继续8「4-seed 排名基本是评估噪声」同向，按 H1–H6 分项登记，不冲抵、不挑档"
+}
