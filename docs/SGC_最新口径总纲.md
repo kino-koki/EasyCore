@@ -8,9 +8,10 @@
 
 | 项 | 值 |
 |---|---|
-| SimplCore 云端 HEAD | `09239bb`（2026-12-20 `arch_v4` 学内容修复 / 66/66 门禁；tree `f677744`） |
-| EasyCore 云端 HEAD | 本轮推送后见 `git log`（P21 归档为 `316f839`） |
-| 拉取方式 | git pack 流截断 ⇒ codeload 源码包 + `--filter=blob:none` fetch 双通道 |
+| SimplCore 云端 HEAD | **`2a90288`**（2026-12-26 `ls-remote` 实测；本地快照 `simplcore_cloud_latest/`，1972 文件） |
+| 历史基线 | `c7c8c56`（用户贴来的 GitHub 网页缓存快照）→ `09239bb`（上一轮本台拉取）→ `6f30157`（云端 `docs/cloud_train/` 报告所记 HEAD）→ `2a90288`；四者为不同时间点的同一主干，**不互相冲抵** |
+| EasyCore 云端 HEAD | 本轮推送后见 `git log`（P23 结果 `341166b`；P24 预注册与结果另计） |
+| 拉取方式 | git pack 流截断 ⇒ codeload 源码包（21 MB / 1972 文件）+ `--filter=blob:none` fetch 双通道；带 `Authorization` 头的 codeload 返回 404，改用直连 |
 | 主名 | `mixer: sgc` 不动；NAMING_POLICY「原地改这一份、缺省逐位不变」 |
 | 许可口径 | EasyCore README 记 MITNC-1.0；SimplCore 侧栏 Apache-2.0 标签与仓内 LICENSE 描述存在差异，按各自仓内 LICENSE 为准，本台不判定归属 |
 
@@ -97,3 +98,54 @@ eval 途中 n_batch=6 终值 8、**3 seeds 配对 (0,1,2)**、统一 lr=3e-4。
 - FULL_MAMBA_WIN_50M = **False**
 - 结论：50M 正式档全面超越 Mamba 谱系未成立；按 G1'–G6' 分项登记，与 P22 及 P7/P8/P15 相变律并列，不冲抵、不挑档
 - 逐项读数见 `evidence/simplcore_sgc_crosscheck/P23_正式50M定义内选型报告.md` 与 `p23_official.json`。
+
+## 9. 云端 `2a90288` 新增证据的交叉核对（2026-12-26，append-only）
+
+最新版相对本台上一轮快照 `09239bb` **净增 17 个文件、无删除**，全部在 `docs/`：
+`cloud_train/`（README + 3 组预注册/报告/读数 + `cloud_train_collect.py`）与
+`v7_only_add/V7继续8*`（统计强度复核 + 脚本 + `V7_CONT8_SUMMARY.json`）。
+`registry.py::SGC_FAMILY` 仍是 §2 的 5 项，未变；`CHANGELOG.md` 顶部仍是
+2026-12-20 `arch_v4` 学内容修复 / 66/66 门禁。
+
+### 9.1 首次真 torch 主干端到端真训（`docs/cloud_train/`）
+
+- 环境补齐 `torch==2.9.1+cu128`（CPU），`validate_imports.py` **8/8 PASS**、
+  `verify_pipeline.py --quick` **5/5 PASS + 2 SKIP**（教师侧/语料侧缺料记 SKIP）；
+  ⇒ README「本环境无 torch、`validate_imports.py` 未运行」的表述**已被云端实测部分填平**，
+  全量 pytest 仍未跑。
+- `configs/ci/tiny.yaml` **测试夹具口径**（README §4 明令任何质量数字都不能用它声称），
+  char 词表 64、200 步、102,400 token 预算；不构成质量结论，也不改变
+  「`general-*` 配方 / 350m/1b/3b 端到端真训尚未执行」。
+- **关键负面**：`sgc_h_long_enabled=true` + 建模台旋钮表在端到端真训下
+  `main−base` val_loss **+0.5418 CI[+0.5339,+0.5464] 3/3 同号**、训练侧慢 **12.29×**。
+  诊断（`CLOUD_DIAG_*`）：主因是**建模台常数增益旋钮搬到端到端真训的幅度失配**
+  （`local_read_gain=4` 贡献 +0.5115，占 94%；`sgc_blend=0.1` 实为把谱态主输出乘 0.1）；
+  构建器硬编码 `linear`+`analytic_l2`，故「唯一变量是开关」纠正为
+  「CLI 唯一变量 + 两处固定差异」。
+  修正档 D1（谱态满幅、常数增益全关）**Δ −0.0041 CI[−0.0109,+0.0001] 统计持平**，
+  但不宣称优于；等计算量档 D5 负向结论更强。
+- 便宜转正（`CLOUD_FAST_*`）：P1–P6 六项全过，12.29× → **1.39×**、
+  F2−base Δ −0.0028 CI[−0.0162,+0.0077] 持平、对偶 0.0 / 3.73e-09、
+  状态 34,432 B 恒定、缺省逐位不变。**但 F2 是 §6 历史协议别名路径，不是 §1.1 转正主干**；
+  主干严格等价展平（不动点迭代）3/3 长度不收敛、如实留档，
+  「主干本身便宜仍是开放工程项」。
+
+### 9.2 V7 继续·8：统计强度复核（`docs/v7_only_add/`）
+
+**本轮不加任何机制，只补统计强度**：生成 seeds 4→12、十四档配对 bootstrap CI，
+发现 4-seed 排名基本是**评估噪声**（7 个关键对仅 3 对在 3gram 上可分；
+「E 最好」「G 差于 H」「L 优于 K」全部不可分并须收回）。S3 逐位核验
+前 4 seed 与既有 json 一致，证明不是脚本漂移。
+
+### 9.3 与本台的关系（同向、不冲抵）
+
+- **幅度失配两台同向**：云端 `local_read_gain=4` 是端到端真训负向主因；
+  本台叠加臂用 `dbeta=2.0` 且把 `gate` 折进 `uk`，与 native 逐位近似
+  （P22 −0.0002 / P23 −0.0119，均统计不可分）⇒ **借对了零成本件，没有把常数增益搬错台**。
+- **「赢属于原生谱主干、sidecar 在真实 char-LM 台净负」** 与云端 D1「常数增益全关后统计持平、
+  不宣称优于」是同一结论的两种实现层级。
+- **统计强度优先**：云端 V7继续8 与 `README` 的「3 seeds、配对 bootstrap CI、
+  不得挑一张报」，正是本台 P23 的 3-seed CI 跨 0 之后的下一步依据
+  ⇒ P24 定为**补统计强度（扩独立 seeds），不加机制、不改判据、不调参**。
+- 口径边界不变：云端 tiny 夹具 torch 真训与本台 240KB char / 50M / 纯 NumPy 真训
+  是不同层级，**各自成立、不得互相冲抵或挑一张报**；规模化空白、鸽巢/CT6/CT7/B1/B4 不翻案。
