@@ -1,0 +1,73 @@
+{
+  "mode": "icsp_free",
+  "V": 65,
+  "D": 32,
+  "M": 16,
+  "J": 64,
+  "H": 8,
+  "checks": {
+    "dual": {
+      "PASS": true,
+      "detail": "max|F|=4.44e-16 max|logits|=8.88e-16"
+    },
+    "state_constant": {
+      "PASS": true,
+      "detail": "state_bytes=13312 B (L=64..1024, V=65/96)"
+    },
+    "gate_identity": {
+      "PASS": true,
+      "detail": "max_err=0.00e+00"
+    },
+    "gate_bound": {
+      "PASS": true,
+      "detail": "max=0.249988 at KL=0.700 (ln2=0.693)"
+    },
+    "zero_param": {
+      "PASS": true,
+      "detail": "frozen=12000 trainable=0 deterministic=True"
+    },
+    "purity": {
+      "PASS": true,
+      "detail": "hits=[]"
+    },
+    "causal": {
+      "PASS": true,
+      "detail": "prefix_max_diff=0.00e+00"
+    },
+    "in_context_gain": {
+      "PASS": true,
+      "detail": "bpc=[5.7468, 5.6862, 5.7947] vs uniform=6.0224, gain=[0.2755, 0.3361, 0.2277]"
+    },
+    "prompt_icl": {
+      "PASS": true,
+      "detail": "0-shot=5.8771 → with-prompt=5.6688"
+    },
+    "length_extrap": {
+      "PASS": true,
+      "detail": "windows=[5.8696, 5.8846, 5.6688] state=13312 B"
+    }
+  },
+  "negative_results": {
+    "in_context_gain_bpc": [
+      5.7468,
+      5.6862,
+      5.7947
+    ],
+    "prompt_icl_bpc": [
+      5.8771,
+      5.6688
+    ],
+    "random_corpus_bpc": 6.1821,
+    "uniform_baseline": 6.0224,
+    "random_corpus_note": "随机语料上退化到 6.1821 vs 均匀基线 6.0224：能力来自上下文自带统计，无信息源时不超过 chance（与 No-Free-Lunch 一致）"
+  },
+  "meta": {
+    "note": "合成 token 流、零训练、零 checkpoint、纯 NumPy；toy 机制层判定，不是质量结论、不外推到规模化",
+    "self_contained": true,
+    "generated_by": "python -m easycore --verify-icsp --json",
+    "commit_note": "会话内实测记录，不是动态生成的产物"
+  },
+  "ALL_PASS": true,
+  "state_bytes": 13312,
+  "frozen_params": 12000
+}

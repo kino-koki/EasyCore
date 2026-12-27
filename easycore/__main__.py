@@ -24,6 +24,13 @@ def main():
         from easycore import verify
         print(json.dumps(verify.run(verbose=False), indent=1, ensure_ascii=False))
         return 0
+    if '--verify-icsp' in a:
+        from easycore import verify_icsp
+        as_json = '--json' in a
+        r = verify_icsp.run(verbose=not as_json)
+        if as_json:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
     return 0
 
 

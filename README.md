@@ -106,6 +106,36 @@ content_gate/local/out_proj/残差齐全、
 - 源仓库的 `purity.py` / `SimplCoreConfig.validate()`（源仓库类名，仅作引用；本仓库做了等价源码静态扫描）
 - campaign 硬停闸门 / 显存账本 / 1B×24h
 
+## 免预训练模式（opt-in，ICSP-FREE）
+
+**新增的独立开关，不改动上述任何既有实现、判定或结论。** 把「无需预训练即可工作」
+落在 EasyCore 自身已有的三件原生东西上：冻结的阻尼振荡基谱态（与 `verify.stream`
+同式 IIR）、自研选择性寻址器 `Z(J,H)` 的 O(1) 定容表、以及冻结词表转置的零参数
+解码 `√D·(F/‖F‖)@Eᵀ`；再叠加解析互补门 `c = α(1−α)`
+（`α = 1−exp(−KL(p‖U))`），得到 `logits = c·spec + Jeffreys 因果计数先验`。
+
+零梯度、零权重优化、零下游拟合、零上游训练、不加载 checkpoint；权重由架构内
+确定性 PRNG 展开，种子固定为架构常数（每任务预付 0 bit）。**能力来自上下文自带的
+统计，不是权重学会的**：结构化 bigram 合成语料上 3/3 seed 优于均匀基线
+（bpc 5.6862~5.7947 vs 6.0224），in-context 示例注入后 5.8771 → 5.6688；
+随机语料上则退化到 6.1821（负结果已登记，不删不藏），与「信息源擦除则回到
+chance」一致。
+
+```bash
+python -m easycore --verify          # 既有 9 项，不受影响
+python -m easycore --verify-icsp     # 新增 10 项 + 负结果登记，ALL_PASS=True
+```
+
+新增文件：`easycore/icsp_free.py`、`easycore/verify_icsp.py`、
+`docs/ICSP_FREE_PRETRAIN.md`、`evidence/icsp_free_pretrain.json`；
+`easycore/__main__.py` 只增加 `--verify-icsp` 分支。
+实测读数：流式 ↔ 整窗矩阵对偶 max|logits|=8.88e−16、状态恒 13,312 B
+（L=64..1024、V=65/96）、门恒等式误差 0、纯度扫描 0 命中、严格因果前缀差 0。
+
+口径与本仓库「实验阶段定位」完全一致：toy 机制层对照，不是可用模型、不是
+SOTA 声明；不宣称规模化质量、不宣称超过官方 Mamba；与 18-seed 全轴判定是
+两台各自成立的口径，不互相冲抵、不挑一张报。详见 `docs/ICSP_FREE_PRETRAIN.md`。
+
 ## 目录结构
 
 ```
