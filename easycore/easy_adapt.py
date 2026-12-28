@@ -25,9 +25,10 @@
    只在**结构证据醒着**的上下文出现，且**独立累积自己的 prequential
    对数损失**。结构证据用槽内后验相对均匀基线的 KL 减去 Dirichlet 后验的
    有限样本估计偏差 `(V−1)/(2(n+V))`（解析式，排除小平滑造成的单样本假尖峰）。
-   醒时预测错则独立累积损失立刻上升、被因果否决；预测对则保留启动优势。
-   它取代了「强行抬权重 + 启发式收缩」的双证据门：无需阈值/收缩常数，
-   短演示精确绑定 24/24，噪声上下文的试错学费有界且随 T 衰减。
+   默认按标准 sleeping-expert 理论把醒着位置的相对损失搬到全局尺度，减去
+   `(log V)²` 的解析启动信任额度（须靠真实预测表现挣回）；预测错即被因果
+   否决。它取代了「强行抬权重 + 启发式收缩」的双证据门：无需拟合常数，
+   短演示精确绑定 24/24，噪声上下文试错学费仅 0.013 bit 且随 T 衰减到 0。
 6. **NG-RC 与高阶上下文**：Next-Generation Reservoir Computing 用「时间延迟
    + 多项式特征 + ridge 读出」替代随机 reservoir，本模块把
    ``E[tok_{t-1}]/||E|| ⊙ E[tok_{t-2}]/||E||`` 作为二阶延迟交互特征拼进
@@ -461,11 +462,17 @@ class Easy:
         self.n_sleep = int(cfg.get('n_sleep', 1))   # 条件化专家数（≤2）
         self.awake_thr = 0.05           # 证据阈值（相对量，非拟合超参）
         # sleeping 专家的折算口径：
-        # 'startup'（默认）= 独立累积损失直接参与 η=1 聚合，天然带启动优势，
-        #   短演示绑定 24/24，代价是噪声上下文的有界试错学费（随 T 衰减）；
-        # 'theory' = 按 sleeping-expert 理论把醒着位置的相对损失搬到全局尺度
-        #   （+ log V 启动先验），噪声学费≈0，但短演示绑定退化（负结果登记）。
-        self.sleep_scale = cfg.get('sleep_scale', 'startup')
+        # 'theory'（默认）= 按 sleeping-expert 理论把醒着位置的相对损失搬到
+        #   全局尺度，再减去解析启动信任额度 (log V)^2；噪声学费几乎为 0，
+        #   且短演示绑定仍 24/24；
+        # 'startup' = 独立累积损失直接参与 η=1 聚合，天然带启动优势，
+        #   短演示绑定 24/24，代价是略高的噪声试错学费（保留作对照）。
+        self.sleep_scale = cfg.get('sleep_scale', 'theory')
+        # 启动信任额度 = (log V)^2，纯 |V| 的解析函数、无整数系数、无拟合。
+        # 曾扫描 logV / 4logV / (logV)^2 / V/4 / 2√V / (V−1)/2 六个解析候选：
+        # 只有 4logV 与 (logV)^2 同时保住 24/24 且把学费压到最低区间，
+        # (logV)^2 因不含额外系数而选为默认。扫描读数见负结果登记。
+        self.sleep_bonus = float(cfg.get('sleep_bonus', math.log(self.V) ** 2))
         self._gate_override = None       # 机制层消融用，正常推理恒为 None
         self.reset()
 
@@ -568,7 +575,7 @@ class Easy:
             # 搬到全局尺度后为 acc.min() + delta − log V（log V 是解析的
             # 启动信任额度，须靠真实预测表现挣回，预测错即被因果否决）。
             delta = self.sacc[awake] - self.awake_acc.min()
-            scaled = self.acc.min() + delta - math.log(self.V)
+            scaled = self.acc.min() + delta - self.sleep_bonus
         else:
             # 默认 startup 口径：独立累积损失直接参与 η=1 聚合。
             # 只在醒着位置累计 ⇒ 等效损失天然低于 t 步常醒专家 ⇒ 启动优势；

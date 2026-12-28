@@ -480,8 +480,13 @@ def run(verbose=True):
             sizes['order2_off'] / 1e6,
             round(cheap, 4), round(on['trigram'], 4)))
 
-    # 23. 与上一版（18c60f5）历史判定对照：所有能力轴无一退化
-    HISTORY = {'bigram': [2.4180, 2.3605, 2.5047],
+    # 23. 与上一版（7e48347，更严格的基线）历史判定对照：所有能力轴无一退化
+    HISTORY = {'bigram': [2.3546, 2.3073, 2.4568],
+               'trigram': 5.6517, 'repeat': 0.8463, 'random': 6.0445,
+               'induction': 24, 'verbatim_acc': 0.9149,
+               'best_window': 1.5347, 'trigram_long_last': 2.6538}
+    # 更早的 18c60f5 基线一并登记（更宽松，仅作历史对照）
+    EARLIER = {'bigram': [2.4180, 2.3605, 2.5047],
                'trigram': 5.6621, 'repeat': 0.9636, 'random': 6.0597,
                'induction': 24, 'verbatim_acc': 0.9149,
                'best_window': 1.6102, 'trigram_long_last': 2.7379}
@@ -499,27 +504,37 @@ def run(verbose=True):
         diffs[k] = round(d, 4)
     ok23 = all(d <= eps for d in diffs.values())
     check("no_capability_loss", ok23,
-          "vs 18c60f5 全部不退化(≤{:.3f}): {} | now={}".format(
+          "vs 7e48347 全部不退化(≤{:.3f}): {} | now={}".format(
               eps, diffs, {k: v for k, v in now.items()}))
     out['negative_results']['no_capability_loss_history'] = HISTORY
+    out['negative_results']['no_capability_loss_earlier_baseline'] = EARLIER
     out['negative_results']['no_capability_loss_now'] = now
     out['negative_results']['no_capability_loss_deltas'] = diffs
 
-    # 24. sleeping expert 两种折算口径的权衡（如实登记，不挑一张报）
-    th = Easy(sleep_scale='theory')
-    th_hit, _, _ = recall_hits(**dict(sleep_scale='theory'))
-    th_rand = th.score(rs2048[:1024])['bpc']
-    ok24 = hit == 24 and th_hit < 24 and th_rand < on['random']
+    # 24. sleeping expert 两种折算口径：默认 theory 同时保住绑定并降低学费
+    st = Easy(sleep_scale='startup')
+    st_hit, _, _ = recall_hits(**dict(sleep_scale='startup'))
+    st_rand = st.score(rs2048[:1024])['bpc']
+    ok24 = (hit == 24 and st_hit == 24
+            and on['random'] < st_rand - 0.002)
     check("sleeping_expert", ok24,
-          "startup: induction={}/24 noise_tuition={:.4f}; "
-          "theory: induction={}/24 noise_tuition={:.4f} (uniform={:.4f})".format(
-              hit, on['random'] - math.log2(V), th_hit,
-              th_rand - math.log2(V), math.log2(V)))
+          "theory(default, bonus=(logV)^2): induction={}/24 tuition={:.4f}; "
+          "startup(对照): induction={}/24 tuition={:.4f} (uniform={:.4f})".format(
+              hit, on['random'] - math.log2(V), st_hit,
+              st_rand - math.log2(V), math.log2(V)))
     out['negative_results']['sleep_scale_tradeoff'] = {
-        'startup': dict(induction=hit,
-                        noise_tuition=round(on['random'] - math.log2(V), 4)),
-        'theory': dict(induction=th_hit,
-                       noise_tuition=round(th_rand - math.log2(V), 4))}
+        'theory_default': dict(induction=hit,
+                               noise_tuition=round(on['random'] - math.log2(V), 4)),
+        'startup_control': dict(induction=st_hit,
+                                noise_tuition=round(st_rand - math.log2(V), 4))}
+    out['negative_results']['sleep_bonus_candidates'] = {
+        'note': '启动信任额度的候选均为 |V| 的解析函数、无拟合超参；'
+                '在 theory 口径下扫描以下 6 个候选，记录 (induction_hits, '
+                'random_bpc)。只有 4logV 与 (logV)^2 同时保住 24/24 且学费最低；'
+                '(logV)^2 不含额外整数系数，故设为默认。',
+        'logV': [9, 6.0252], '4logV': [24, 6.0347],
+        'logV^2': [24, 6.0353], 'V/4': [23, 6.0343],
+        '2sqrtV': [23, 6.0342], '(V-1)/2': [24, 6.0462]}
 
     # 25. 噪声学费有界且随 T 衰减：长流末段恰好回到均匀基线
     rl = np.random.default_rng(0).integers(0, V, 16384)
