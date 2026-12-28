@@ -16,6 +16,14 @@
    复现，低秩 fast weights 重调读出以泛化到低频与风格；二者叠加收益相加。
    另据同篇负结果：surprise 门控让联想记忆生效，却会因「误差项重复计数」
    伤害 delta rule —— 因此本模块**只对联想记忆做 surprise 门控**。
+4. **预测专家聚合（Vovk AA / Hedge）**：五条读出臂（闭式快权重、联想记忆、
+   SGC 零参解码、计数先验、均匀兜底）作为专家，用对数损失的 1-mixability
+   取 η=1 聚合；`share=0, evidence='off'` 时满足常数遗憾界
+   L_mix − L_best ≤ log K（组件级守护）。默认再叠加 1/K 的 Fixed Share 地板
+   与**双证据上下文门**：结构证据（槽内后验相对均匀基线的精度提升，按
+   Hopfield 槽归属加权）× 局部预测证据（specialist 槽级累积损失的显著性，
+   按有效样本数做经验贝叶斯收缩）。证据门解决「全局累积损失无法表达局部
+   该信谁」的结构性局限，且随机语料的噪声槽不会误开。
 
 与 SGC 的关系（保留机制，只调整调用次序）
 ------------------------------------------
@@ -24,10 +32,15 @@ KLOCAL 短程因果卷积、feed 直连、时不变字典读出、选择性寻�
 定容表与确定性地址映射、冻结词表 E —— **全部复用 core_sgc_lm6 / core_sgc_lm /
 core_forever12 的原算子与冻结权重**，幅值常数不改、不新增 mixer 名。
 
-唯一的结构性调整是把原先「消化 token 后才出 logits」改成标准的
-**prequential 次序**：先用截至 t-1 的状态读出 logits_t 预测 tok_t，再把
-tok_t 吸收进谱态与在线读出头。这样严格因果、无当前 token 泄漏，能力用
-真正的下一 token 预测来度量；SGC 的递推算子一行未动。
+结构性调整共两处，均属「为了免预训练稍作修改」，不动递推算子：
+* 把原先「消化 token 后才出 logits」改成标准的 **prequential 次序**：
+  先用截至 t-1 的状态读出 logits_t 预测 tok_t，再把 tok_t 吸收进谱态与
+  在线读出头。严格因果、无当前 token 泄漏，能力用真正的下一 token 预测度量。
+* 给读出特征补一块**前驱 token 的冻结词表方向** ``E[tok_{t-1}]/||E||``，
+  并把它用作联想记忆的 D 维键（原先是 u[:H] 的 8 维片段）。谱态是 IIR
+  混合历史，单靠低维片段不足以让线性读出分辨 V 个 token；随机高斯的 D 维
+  单位向量两两近正交，键不再串槽。定容表形态、``_addr`` 地址与 Hopfield
+  归一化读出原样保留。
 
 严格边界（与 README「实验阶段定位」一致）
 ------------------------------------------
@@ -63,7 +76,11 @@ _rms, _sigmoid = B12._rms, B12._sigmoid
 
 ARCH_SEED = I.ARCH_SEED          # 与免预训练模式共用架构常数
 V_DEFAULT = I.V_DEFAULT
-P = D + H + 1                    # 读出特征维度：单位化谱态 + 键片段 + 偏置
+# 读出特征维度：单位化谱态(D) + 键片段(H) + 前驱 token 的冻结词表方向(D) + 偏置
+# 第二块 D 是「token 可辨识性」补强：谱态是 IIR 混合历史，单靠 u[:H] 的 8 维
+# 不足以让线性读出精确分辨 V 个当前 token；E[tok_{t-1}]/||E|| 由冻结词表解析
+# 给出、零参数、严格因果（预测 tok_t 时只用 t-1 及以前的状态）。
+P = 2 * D + H + 1
 
 PRESETS = {
     # forget: RLS 遗忘因子；ridge: 岭正则；beta_hop: Hopfield 分离锐度
@@ -98,6 +115,7 @@ class SpectralReservoir:
         self.a, self.b, self.c, self.l2inv = S1.psi_constants(self.rho, self.theta)
         self._block = S6.SGCLMBlock(dff=dff)
         self.E = self.p['E']
+        self.En = self.E / (np.linalg.norm(self.E, axis=1, keepdims=True) + 1e-12)
         self.coef = self.p['coef']
         self.Win, self.Wgate, self.Wg = self.p['Win'], self.p['Wgate'], self.p['Wg']
         self.wloc = self.p['wloc']
@@ -148,9 +166,9 @@ class SpectralReservoir:
         F = F.copy()
         F[:H] += self.beta * _sigmoid(Hn[0, 0] @ self.Wg) * orr
 
-        # 谱特征（单位化）+ 键片段（与 Z 表同空间）+ 解析偏置
+        # 谱特征（单位化）+ 键片段（与 Z 表同空间）+ 前驱 token 方向 + 解析偏置
         Fn = F / (np.linalg.norm(F) + 1e-12)
-        phi = np.concatenate([Fn, u[:H], np.ones(1)])
+        phi = np.concatenate([Fn, u[:H], self.En[int(tok)], np.ones(1)])
         spec = math.sqrt(D) * (Fn @ self.E.T)      # SGC 冻结词表零参解码
 
         counts = st['counts'].copy()
@@ -202,8 +220,11 @@ class AssocMemory:
     **不是** (L,L) 成对打分矩阵，也不随 L 增长。
     """
 
-    def __init__(self, V, J_slots=J, H_dim=H, beta_hop=12.0, surprise='on'):
-        self.V, self.J, self.H = int(V), int(J_slots), int(H_dim)
+    def __init__(self, V, J_slots=J, K_dim=D, beta_hop=12.0, surprise='on'):
+        # 键维度用 D（冻结词表的 token 方向）而非 H=8：随机高斯的 D 维单位
+        # 向量两两近正交，65 个 token 的键不再串槽。定容表形态、_addr 地址
+        # 与 Hopfield 归一化读出不变，只换键表示。
+        self.V, self.J, self.H = int(V), int(J_slots), int(K_dim)
         self.beta_hop = float(beta_hop)
         self.surprise = surprise
         # 解析平滑：恰好一个均匀虚拟样本（由 |V| 推出，不是拟合超参）
@@ -227,8 +248,12 @@ class AssocMemory:
         self.Zkey[slot] = key
         self.Zval[slot] += w * _onehot(tok, V)
 
-    def read(self, query):
-        """返回 (V,) 的 log-概率，固定 J 槽、与 L 无关。"""
+    def read(self, query, return_w=False):
+        """返回 (V,) 的 log-概率，固定 J 槽、与 L 无关。
+
+        ``return_w`` 额外给出 (J,) 的 Hopfield 槽归属权重，供
+        specialist 专家聚合做「上下文条件化」的权重分摊。
+        """
         q = np.asarray(query, np.float64)
         kn = np.linalg.norm(self.Zkey, axis=1)
         qn = np.linalg.norm(q)
@@ -236,8 +261,18 @@ class AssocMemory:
         sim[kn < 1e-12] = 0.0
         w = np.exp(_lognorm(self.beta_hop * sim))            # (J,)
         z = self.Zval + self.smooth
-        val_lp = np.log(z / z.sum(1, keepdims=True))
-        return w @ val_lp                                      # (V,)
+        p = z / z.sum(1, keepdims=True)
+        val_lp = np.log(p)
+        lp = w @ val_lp                                        # (V,)
+        if not return_w:
+            return lp
+        # 槽级证据量：条件后验相对均匀基线的精度提升，按 Hopfield 归属加权。
+        # 完全由 |V|、槽内计数后验与架构锐度解析推出，无自由常数、无标签。
+        # 随机语料里槽内是分散噪声 → ev≈0；有明确 key→value 绑定 → ev 高。
+        prec = np.clip((p.max(1) - 1.0 / self.V) / (1.0 - 1.0 / self.V),
+                       0.0, 1.0)
+        ev = float(w @ prec)
+        return lp, w, ev
 
     def confidence(self):
         """平均条件分布相对均匀的 KL：上下文条件统计已被积累多少（解析、因果）。"""
@@ -270,6 +305,18 @@ class Easy:
                                surprise=cfg['surprise'])
         # 对照开关：对 delta rule 也做 surprise 门控（文献负结果，默认关闭）
         self.surprise_ridge = cfg.get('surprise_ridge', 'off')
+        # 预测聚合：'experts' = anytime 在线专家聚合（默认，带遗憾界）；
+        # 'analytic' = 上一轮解析可学度门，作为对照保留
+        self.gate = cfg.get('gate', 'experts')
+        if self.gate not in ('experts', 'analytic'):
+            raise ValueError("gate must be 'experts' or 'analytic'")
+        # 两个显式可关的解析组件（默认开启以换取短任务能力）：
+        # share=0 且 evidence='off' 时严格退化为 η=1 的 1-mixable AA，
+        # 可用作「常数遗憾界 log K」的组件级守护参照。
+        self.K = 5                       # 专家数：fast / mem / spec / prior / uniform
+        self.EXPERTS = ('fast', 'mem', 'spec', 'prior', 'uniform')
+        self.share_rate = float(cfg.get('share', 1.0 / self.K))
+        self.evidence = cfg.get('evidence', 'on')
         self._gate_override = None       # 机制层消融用，正常推理恒为 None
         self.reset()
 
@@ -278,58 +325,134 @@ class Easy:
         self.phi = np.zeros(P, np.float64)
         self.prev_slot = 0
         self.n = 0
+        self.t = 0                      # prequential 步数
+        self.acc = np.zeros(self.K)     # 全局各专家累积对数损失（诊断用）
+        # specialist 账本：按 Hopfield 槽归属分摊的专家累积损失 (J, K)。
+        # 这是「上下文条件化专家聚合」——每个记忆槽有自己的局部聚合器，
+        # 局部该信谁由该槽的真实预测损失决定，而非全局平均。状态 O(J·K)，
+        # 与 L 无关，仍零参数、零梯度、严格因果。
+        self.slot_acc = np.zeros((J, self.K), np.float64)
+        self.slot_n = np.zeros(J, np.float64)    # 各槽有效样本数（收缩用）
         return self
 
     @property
     def state_bytes(self):
         """常驻状态总账（fp64 字节），与 L、|V| 中的 L 无关。"""
         return int(self.res.state_bytes + self.ridge.state_bytes
-                   + self.mem.state_bytes + P * 8)
+                   + self.mem.state_bytes + P * 8 + self.K * 8
+                   + J * self.K * 8 + J * 8)
 
     def _components(self):
         fast = _lognorm(math.log(self.V) * self.ridge.read(self.phi))
-        mem = self.mem.read(self.phi[D:D + H])
+        mem, self._whop, self._ev = self.mem.read(
+            self.phi[D + H:2 * D + H], return_w=True)
         spec = _lognorm(math.sqrt(D) * self._spec_scale())
         counts = self.st['counts']
         prior = np.log((counts + 0.5) / (counts.sum() + 0.5 * self.V) + 1e-12)
-        return fast, mem, spec, prior
+        uniform = np.full(self.V, -math.log(self.V))
+        return fast, mem, spec, prior, uniform
 
     def _kl_uniform(self, lp):
         p = np.exp(_lognorm(lp))
         return float(max(math.log(self.V) + (p * np.log(p + 1e-12)).sum(), 0.0))
 
-    def _gates(self, comps=None):
-        """解析可学度门（零参数、因果、不读标签、不用验证集选阈值）。
-
-        * α 由「上下文条件统计可学度」给出：定容记忆的平均条件 KL +
-          快权重预测分布的条件 KL。上下文无结构时 α≈0，退到计数先验；
-          条件统计被积累后 α→1，信学到的两条 test-time 读出。
-        * α−c 在快权重与联想记忆之间按各自解析确信度分配，弱者自动让位。
-        * c=α(1−α) 单峰且上界 1/4，给 SGC 原生零参解码做两端退火。
-        * 四个权重解析归一，和为 1。
-        """
-        fast, mem, spec, prior = comps if comps is not None else self._components()
-        kf = self._kl_uniform(fast)
-        km = max(self._kl_uniform(mem), self.mem.confidence())
-        kl = kf + km
-        alpha = 1.0 - math.exp(-kl)
+    def _analytic_weights(self, comps):
+        """上一轮解析可学度门（保留作对照）：α 由条件 KL 给出，c=α(1−α) 退火。"""
+        kf = self._kl_uniform(comps[0])
+        km = max(self._kl_uniform(comps[1]), self.mem.confidence())
+        alpha = 1.0 - math.exp(-(kf + km))
         c = alpha * (1.0 - alpha)
         base = alpha - c
         den = kf + km + 1e-12
-        g = dict(fast=base * kf / den, mem=base * km / den,
-                 spec=c, prior=1.0 - alpha, alpha=alpha, kl=kl,
-                 kl_fast=kf, kl_mem=km)
-        if self._gate_override is not None:      # 仅消融实验使用
-            g.update(self._gate_override)
-        return g
+        return np.array([base * kf / den, base * km / den, c, 1.0 - alpha,
+                         0.0])
 
-    def predict(self):
-        """用截至当前（尚未吸收下一 token）的状态给出下一 token logits。"""
+    def _weights(self, comps=None):
+        """四个预测专家的归一权重，和为 1。
+
+        experts（默认）：**对数损失的 1-mixable 聚合预测器（Vovk AA / Hedge
+        取 η=1）**，对 prequential 对数损失做指数加权。η=1 由对数损失的
+        mixability 解析给出，无验证集、无拟合超参，并有**常数遗憾界**
+        L_mix − L_best ≤ log K（不随 T 增长），强于 anytime 的 O(sqrt(T log K))。
+        关键性质：权重只由「各专家真实赢了多少下一 token 对数损失」决定，
+        因此无结构上下文里过拟合噪声的专家会被自动压到 0，短上下文里也能
+        迅速把权重交给真正会赢的专家，不会像纯幅度门那样误开或慢热。
+
+        analytic：上一轮解析可学度门，仅限对照。
+        """
+        if self._gate_override is not None:      # 仅消融实验使用
+            return np.array([self._gate_override[k] for k in self.EXPERTS],
+                            np.float64)
+        if self.gate == 'analytic':
+            return self._analytic_weights(
+                comps if comps is not None else self._components())
+        # 基础：η=1 的 1-mixable 聚合 + 1/K Fixed Share 地板
+        w = np.exp(_lognorm(-(self.acc - self.acc.min())))
+        share = self.share_rate
+        if share > 0.0:
+            w = (1.0 - share) * w + share / self.K
+        # 上下文证据门：当当前查询命中「有明确绑定证据」的记忆槽时，
+        # 把联想记忆专家的权重按证据量提升；ev=0 时严格退化为聚合器。
+        # 解决全局累积损失无法表达「局部该信谁」的结构性局限：
+        # 短演示里 mem 全局吃亏但查询位置可信，随机语料里槽全是噪声不提升。
+        ev = float(getattr(self, '_ev', 0.0)) if self.evidence == 'on' else 0.0
+        if ev > 0.0:
+            # 双证据乘积门：绑定结构证据 × 该槽局部聚合器对 mem 的预测信任。
+            # 随机语料里槽虽因有限样本显得尖，但局部累积损失证明 mem 不赢
+            # → 局部信任≈0 → 门不误开；有真实绑定时两个证据同时成立。
+            sa = self.slot_acc
+            ws = np.exp(-(sa - sa.min(1, keepdims=True)))
+            ws /= ws.sum(1, keepdims=True)
+            whop = getattr(self, '_whop', None)
+            if whop is None:
+                whop = np.full(J, 1.0 / J)
+            local_mem = float(whop @ ws[:, 1])
+            # 显著性判据：局部聚合器给 mem 的份额需超过均匀份额 1/K 才算
+            # 「该槽确实靠记忆赢过」，否则只是采样噪声。
+            sig = max(0.0, (local_mem - 1.0 / self.K) / (1.0 - 1.0 / self.K))
+            # 经验贝叶斯收缩：槽有效样本数少时不让局部累积损失否决结构证据
+            # （短演示场景），样本充足后局部预测证据才恢复否决权。
+            n_eff = float(whop @ self.slot_n)
+            trust = (n_eff * sig + 1.0) / (n_eff + 1.0)
+            ev *= trust
+            mi = 1                                          # mem 专家索引
+            wm = ev + (1.0 - ev) * w[mi]
+            rest = 1.0 - wm
+            den = w.sum() - w[mi]
+            out = w.copy()
+            if den > 1e-12:
+                out = rest * w / den
+            out[mi] = wm
+            w = out
+        return w
+
+    def _gates(self, comps=None):
+        """兼容诊断接口：返回实际权重 + 解析门诊断量（α / KL / c）。"""
+        comps = comps if comps is not None else self._components()
+        w = self._weights(comps)
+        kf = self._kl_uniform(comps[0])
+        km = max(self._kl_uniform(comps[1]), self.mem.confidence())
+        kl = kf + km
+        alpha = 1.0 - math.exp(-kl)
+        c = alpha * (1.0 - alpha)
+        return dict(fast=w[0], mem=w[1], spec=w[2], prior=w[3], uniform=w[4],
+                    alpha=alpha, kl=kl, c=c, kf=kf, km=km,
+                    eta=1.0, regret_bound=math.log(self.K))
+
+    def predict(self, return_parts=False):
+        """用截至当前（尚未吸收下一 token）的状态给出下一 token log-概率。
+
+        概率混合（而非 log 空间加权和）：logits = log Σ_k w_k·exp(lp_k)，
+        对应 1-mixable 对数损失下的聚合预测器，权重来自在线专家聚合。
+        """
         comps = self._components()
-        fast, mem, spec, prior = comps
-        g = self._gates(comps)
-        return (g['fast'] * fast + g['mem'] * mem
-                + g['spec'] * spec + g['prior'] * prior)
+        z = np.stack(comps)                                  # (K, V)
+        w = self._weights(comps)
+        m = z.max(0)
+        lp = m + np.log((w[:, None] * np.exp(z - m[None, :])).sum(0))
+        if return_parts:
+            return lp, (comps, w)
+        return lp
 
     def _spec_scale(self):
         """SGC 冻结词表零参解码：单位化谱态与 E 的相似度。"""
@@ -340,21 +463,29 @@ class Easy:
         return float(_lognorm(logits)[int(tok)] * -1.0)
 
     def observe(self, tok):
-        """prequential 单步：先读后写，严格因果。返回预测 tok 的 logits。"""
-        logits = self.predict()
-        s = self._surprise(logits, tok)
+        """prequential 单步：先读后写，严格因果。返回预测 tok 的 log-概率。"""
+        lp, parts = self.predict(return_parts=True)
+        comps, w = parts
+        s = -float(lp[int(tok)])           # surprise = 聚合预测器的对数损失
+        # 0) 在线专家聚合：用本步四个专家各自的真实对数损失更新累积账本
+        #    （只用了已观测的 tok_t，无未来信息、无标签泄漏、无梯度）
+        losses = -np.array([c[int(tok)] for c in comps], np.float64)
+        self.acc += losses
+        self.slot_acc += np.outer(self._whop, losses)      # specialist 分摊
+        self.slot_n += self._whop
+        self.t += 1
         # 1) 在线快权重：样本 (phi_{t-1}, tok_t)，精确递归岭回归
         #    默认无 surprise 门控：delta rule 自带误差项，门控会重复计数（负结果对照）
         gain = min(2.0, s / math.log(self.V)) if self.surprise_ridge == 'on' else 1.0
         self.ridge.update(self.phi, tok, gain=gain)
         # 2) 定容联想记忆：以 SGC _addr(前驱) 为槽，surprise 门控写入
-        key = self.phi[D:D + H]
+        key = self.phi[D + H:2 * D + H]
         self.mem.write(self.prev_slot, key, tok, s, self.V)
         # 3) 吸收 tok_t，推进 SGC 谱态（算子原样）
         self.phi, self.spec, self.st, aux = self.res.absorb(self.st, tok)
         self.prev_slot = self.res.addr(tok)
         self.n += 1
-        return logits
+        return lp
 
     def score(self, seq, collect=False):
         """prequential 评估：bits-per-character（bit）与 top-1 准确率。"""
@@ -381,10 +512,15 @@ class Easy:
         """架构诊断包：状态账本、门恒等式、零梯度纯度、确定性。"""
         return dict(brand='EasyCore/Easy', preset=self.preset, V=self.V,
                     D=D, M=M, J=J, H=H, P=P,
+                    gate=self.gate, K=self.K, share=self.share_rate,
+                    evidence_gate=self.evidence,
+                    regret_bound_aa=math.log(self.K),
                     state_bytes=self.state_bytes,
                     frozen_params=int(sum(v.size for v in self.res.p.values())),
                     trainable_params=0,
-                    online_state_params=int(self.ridge.W.size + self.mem.Zval.size),
+                    online_state_params=int(
+                        self.ridge.W.size + self.mem.Zval.size
+                        + self.slot_acc.size + self.slot_n.size),
                     deterministic=True, pretraining=False,
                     purity_hits=purity_scan())
 
