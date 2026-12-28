@@ -55,6 +55,36 @@ python -m easycore --verify-json # 输出完整 JSON 结果
 [PASS] state_constant        与 L、|V| 无关
 ```
 
+## 免预训练强能力模式：Easy（Reservoir + 在线闭式快权重）
+
+> 增量模式，不改既有架构与判定。详见 `docs/EASY_RESERVOIR.md`，
+> 判定数据 `evidence/easy_reservoir.json`，复现 `python -m easycore --verify-easy`。
+
+在冻结 SGC 谱态之上补上最成熟的免预训练范式：**Reservoir Computing 的闭式
+ridge 读出**（这里是精确递归岭回归 / fast weights）+ **固定 J 槽联想记忆**，
+按解析门融合。SGC 的阻尼振荡基字典、二阶 IIR、`Z(J,H)` 选择性寻址器原样复用，
+只把调用次序改成严格因果的 prequential（先读后写）。无离线预训练、无梯度、
+无优化器、无 checkpoint、无验证集调参；唯一的「学习」是推理流上的闭式最小
+二乘与计数累积。
+
+```python
+from easycore import Easy
+m = Easy()                    # 零配置
+for tok in seq: m.observe(tok)
+logits = m.predict()          # 下一 token 预测
+r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
+```
+
+合成 token 流上（V=65，均匀基线 6.0224）：结构化 bigram **2.42~2.61 bpc**
+（既有零参解码 5.62~5.70，理论熵下界 1.3567）、top-1 约 **0.44**、
+in-context 精确联想绑定 **24/24**、长窗末段 1.7247 bpc，常驻状态恒
+**86,048 B** 与 L 无关。14 条断言 `ALL_PASS=True`；既有 9 项 `--verify`
+与 10 项 `--verify-icsp` 仍全过。
+
+负结果同样登记：随机语料退化到 6.5808（门误开过拟合噪声），记忆饱和后完整
+融合比纯记忆臂差 0.0499 bit，叠加收益只在记忆不饱和与分布漂移场景成立。
+本模式仍是 **toy 机制层对照**，不是可用模型、不是 SOTA 声明，不外推到规模化。
+
 ## 便宜性：两个账本都便宜
 
 | 账本 | EasyCore | 完整 Transformer (V=65) |

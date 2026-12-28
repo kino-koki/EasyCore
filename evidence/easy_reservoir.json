@@ -1,0 +1,129 @@
+{
+ "mode": "easy_reservoir",
+ "V": 65,
+ "D": 32,
+ "M": 16,
+ "J": 64,
+ "H": 8,
+ "P": 41,
+ "checks": {
+  "sgc_operator": {
+   "PASS": true,
+   "detail": "max|phi-F/||F|||=0.00e+00 frozen_params_identical=True"
+  },
+  "rls_identity": {
+   "PASS": true,
+   "detail": "max|W_stream - (Phi^T Phi + lambda I)^-1 Phi^T Y|=1.05e-15"
+  },
+  "no_gradient": {
+   "PASS": true,
+   "detail": "purity_hits=[] trainable=0 pretraining=False frozen=12000 online_state=6825"
+  },
+  "deterministic": {
+   "PASS": true,
+   "detail": "bpc=6.215098 twice"
+  },
+  "gate_identities": {
+   "PASS": true,
+   "detail": "c_max=0.249988@KL=0.700 sum_w=1.000000000000 |alpha+e^-kl-1|=0.00e+00"
+  },
+  "prequential_causal": {
+   "PASS": true,
+   "detail": "prefix_max_diff=0.00e+00"
+  },
+  "o1_state": {
+   "PASS": true,
+   "detail": "state_bytes=86048 B (L=64..1024)"
+  },
+  "in_context_gain": {
+   "PASS": true,
+   "detail": "bpc=[2.466, 2.4224, 2.6075] vs uniform=6.0224 vs zero_param=[5.7036, 5.6156, 5.6878]"
+  },
+  "induction_recall": {
+   "PASS": true,
+   "detail": "exact_recall=24/24 mean_logp[target]=-1.657 (chance=-4.174)"
+  },
+  "mixture_additivity": {
+   "PASS": true,
+   "detail": "short full=4.6601<best=4.6832 | drift full=3.5774<best=3.6560 | saturated full=2.4744 best=2.4245"
+  },
+  "length_extrap": {
+   "PASS": true,
+   "detail": "windows=[4.4193, 3.518, 2.0802, 1.7247] state=86048 B"
+  },
+  "prompt_icl": {
+   "PASS": true,
+   "detail": "0-shot=3.4246 → with-prompt=2.0892"
+  },
+  "surprise_control": {
+   "PASS": true,
+   "detail": "mem_on=2.6376 mem_off=2.5150 delta_on=2.5114 (delta 门控在本语料未复现文献伤害效应)"
+  },
+  "sgc_native_intact": {
+   "PASS": true,
+   "detail": "verify_9=True verify_icsp_10=True"
+  }
+ },
+ "negative_results": {
+  "in_context_gain_bpc": [
+   2.466,
+   2.4224,
+   2.6075
+  ],
+  "zero_param_baseline_bpc": [
+   5.7036,
+   5.6156,
+   5.6878
+  ],
+  "uniform_baseline": 6.0224,
+  "induction_hits": 24,
+  "mixture_ablation_bpc": {
+   "full": 2.4744,
+   "fast_only": 4.8315,
+   "mem_only": 2.4245,
+   "spec_only": 6.2134,
+   "prior_only": 5.7525
+  },
+  "mixture_ablation_short_bpc": {
+   "full": 4.6601,
+   "fast_only": 5.3726,
+   "mem_only": 4.6832,
+   "spec_only": 6.1641,
+   "prior_only": 5.9875
+  },
+  "mixture_ablation_drift_bpc": {
+   "full": 3.5774,
+   "fast_only": 4.9166,
+   "mem_only": 3.656,
+   "spec_only": 6.1693,
+   "prior_only": 5.9649
+  },
+  "mixture_saturation_note": "记忆饱和的长上下文里完整融合比纯记忆臂差 0.0500 bit（登记，不隐藏）：非参数表已覆盖全部转移后，参数化快权重只剩轻微拖累；叠加收益出现在记忆不饱和与分布漂移场景",
+  "length_window_bpc": [
+   4.4193,
+   3.518,
+   2.0802,
+   1.7247
+  ],
+  "prompt_icl_bpc": [
+   3.4246,
+   2.0892
+  ],
+  "surprise_control_bpc": {
+   "memory_gate_on": 2.6376,
+   "memory_gate_off": 2.515,
+   "delta_gate_on": 2.5114
+  },
+  "surprise_control_note": "文献报告 surprise 门控让联想记忆生效却伤害 delta rule（误差项重复计数）；本结构化 bigram 语料上记忆门控无益（2.6376 vs 2.515），delta 门控亦未复现伤害（2.5114 vs 2.515）——只登记对照读数，不继承该云端实证结论",
+  "random_corpus_bpc": 6.5808,
+  "random_corpus_note": "随机语料上退化到 6.5808 vs 均匀基线 6.0224：无结构上下文时条件统计只是采样噪声，门误开导致过拟合噪声（与 No-Free-Lunch 一致）；能力来自上下文自带统计，不是无中生有",
+  "not_done": "本轮未做：端到端梯度真训对照、跨语料复现、TOST 统计等价检验、18-seed 全轴判定、规模化训练、GPU 吞吐/显存/FLOPs"
+ },
+ "meta": {
+  "note": "合成 token 流、免预训练、零 checkpoint、纯 NumPy；toy 机制层判定，不是质量结论、不外推到规模化",
+  "self_contained": true,
+  "architecture": "reservoir_computing + online_closed_form_fast_weights + fixed_size_associative_memory"
+ },
+ "state_bytes": 86048,
+ "ALL_PASS": true
+}

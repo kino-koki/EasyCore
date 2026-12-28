@@ -31,6 +31,23 @@ def main():
         if as_json:
             print(json.dumps(r, indent=1, ensure_ascii=False))
         return 0 if r['ALL_PASS'] else 1
+    if '--verify-easy' in a:
+        from easycore import verify_easy
+        as_json = '--json' in a
+        r = verify_easy.run(verbose=not as_json)
+        if as_json:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
+    if '--easy-demo' in a:
+        from easycore import Easy
+        import numpy as np
+        rng = np.random.default_rng(1)
+        seq, _ = __import__('easycore.easy_adapt', fromlist=['bigram_seq']).bigram_seq(rng, 512)
+        m = Easy()
+        r = m.score(seq)
+        print('Easy(preset={}) bpc={:.4f} acc={:.4f} state={} B'.format(
+            m.preset, r['bpc'], r['accuracy'], r['state_bytes']))
+        return 0
     return 0
 
 
