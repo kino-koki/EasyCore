@@ -5,7 +5,8 @@
  "M": 16,
  "J": 64,
  "H": 8,
- "P": 73,
+ "P": 105,
+ "K": 6,
  "checks": {
   "sgc_operator": {
    "PASS": true,
@@ -13,19 +14,19 @@
   },
   "rls_identity": {
    "PASS": true,
-   "detail": "max|W_stream - (Phi^T Phi + lambda I)^-1 Phi^T Y|=1.19e-15"
+   "detail": "max|W_stream - (Phi^T Phi + lambda I)^-1 Phi^T Y|=1.11e-15"
   },
   "no_gradient": {
    "PASS": true,
-   "detail": "purity_hits=[] trainable=0 pretraining=False frozen=12000 online_state=9289"
+   "detail": "purity_hits=[] trainable=0 pretraining=False frozen=12000 online_state=277673 K=6"
   },
   "deterministic": {
    "PASS": true,
-   "detail": "bpc=6.129830 twice"
+   "detail": "bpc=6.123208 twice"
   },
   "gate_identities": {
    "PASS": true,
-   "detail": "c_max=0.249988@KL=0.700 sum_w(5)=1.000000000000 |alpha+e^-kl-1|=0.00e+00"
+   "detail": "c_max=0.249988@KL=0.700 sum_w(6)=1.000000000000 |alpha+e^-kl-1|=0.00e+00"
   },
   "prequential_causal": {
    "PASS": true,
@@ -33,31 +34,31 @@
   },
   "o1_state": {
    "PASS": true,
-   "detail": "state_bytes=147528 B (L=64..1024)"
+   "detail": "state_bytes=4437600 B (L=64..1024)"
   },
   "in_context_gain": {
    "PASS": true,
-   "detail": "bpc=[2.4577, 2.411, 2.5609] vs uniform=6.0224 vs zero_param=[5.7036, 5.6156, 5.6878] vs theory=[1.3567, 1.3556, 1.3755]"
+   "detail": "bpc=[2.418, 2.3605, 2.5047] vs uniform=6.0224 vs zero_param=[5.7036, 5.6156, 5.6878] vs theory=[1.3567, 1.3556, 1.3755]"
   },
   "induction_recall": {
    "PASS": true,
-   "detail": "exact_recall=24/24 mean_logp[target]=-1.511 (chance=-4.174)"
+   "detail": "exact_recall=24/24 mean_logp[target]=-1.463 (chance=-4.174)"
   },
   "mixture_additivity": {
    "PASS": true,
-   "detail": "drift full=3.5491<best=3.5910 | short full=4.6300 best=4.5940 | saturated full=2.4473 best=2.3894"
+   "detail": "drift full=3.4837<best=3.5368 | short full=4.5287 best=4.4315 | saturated full=2.4000 best=2.3486"
   },
   "length_extrap": {
    "PASS": true,
-   "detail": "windows=[4.3545, 3.4753, 2.0219, 1.7201] state=147528 B"
+   "detail": "windows=[4.2058, 3.3867, 2.0089, 1.676] state=4437600 B"
   },
   "prompt_icl": {
    "PASS": true,
-   "detail": "0-shot=3.4060 → with-prompt=2.0724"
+   "detail": "0-shot=3.3302 → with-prompt=2.0304"
   },
   "surprise_control": {
    "PASS": true,
-   "detail": "mem_on=2.5363 mem_off=2.4876 delta_on=2.4849 (delta 门控在本语料未复现文献伤害效应)"
+   "detail": "mem_on=2.4780 mem_off=2.4250 delta_on=2.4244 (delta 门控在本语料未复现文献伤害效应)"
   },
   "sgc_native_intact": {
    "PASS": true,
@@ -65,26 +66,42 @@
   },
   "aa_regret_bound": {
    "PASS": true,
-   "detail": "regret={'bigram': 1.609438, 'random': 1.609438} ≤ logK=1.609438 (bigram/random, T=2048)"
+   "detail": "regret={'bigram': 1.791759, 'random': 1.791759} ≤ logK=1.791759 (bigram/random, T=2048)"
   },
   "evidence_gate": {
    "PASS": true,
-   "detail": "induction default=24/24 aa_only=9/24 no_evidence=12/24; random default=6.0654 aa_only=6.0242 (代价=0.0412<0.1)"
+   "detail": "induction default=24/24 aa_only=9/24 no_evidence=10/24; random default=6.0597 aa_only=6.0246 (代价=0.0351<0.1)"
   },
   "analytic_vs_experts": {
    "PASS": true,
-   "detail": "{'bigram': {'experts': 2.4578, 'analytic': 2.5087}, 'random': {'experts': 6.0739, 'analytic': 6.7784}} (experts ≤ analytic on both)"
+   "detail": "{'bigram': {'experts': 2.4181, 'analytic': 2.4985}, 'random': {'experts': 6.0597, 'analytic': 6.7555}} (experts ≤ analytic on both)"
   },
   "window_convergence": {
    "PASS": true,
-   "detail": "best_256_window=1.6062 theory=1.3567 gap=0.2495 windows=[3.9653, 2.0665, 1.914, 1.9546, 1.8523, 1.6062, 1.6176, 1.7682]"
+   "detail": "best_256_window=1.6102 theory=1.3567 gap=0.2535 windows=[3.933, 2.0671, 1.9154, 1.9531, 1.8519, 1.6102, 1.6184, 1.7706]"
+  },
+  "order2_gain": {
+   "PASS": true,
+   "detail": "on={'trigram': 5.6621, 'repeat': 0.9636, 'bigram': 2.4181, 'random': 6.0597} off={'trigram': 5.9702, 'repeat': 1.4002, 'bigram': 2.4279, 'random': 6.0588}"
+  },
+  "verbatim_recall": {
+   "PASS": true,
+   "detail": "repeat top1_acc=0.9149 bpc=0.9636 (chance=0.0154)"
+  },
+  "higher_order_convergence": {
+   "PASS": true,
+   "detail": "T=16384 windows(2048)=[5.3429, 4.5738, 4.0587, 3.5991, 3.3973, 3.0343, 2.9121, 2.7379] first→last=5.3429→2.7379 theory=1.3525 monotone=7/7"
+  },
+  "state_tradeoff": {
+   "PASS": true,
+   "detail": "sizes={'fast': 474720, 'balanced': 4437600, 'strong': 4437600, 'order2_off': 210528} | fast trigram=5.9408 bigram=2.4512 (vs balanced 5.6621/2.4181)"
   }
  },
  "negative_results": {
   "in_context_gain_bpc": [
-   2.4577,
-   2.411,
-   2.5609
+   2.418,
+   2.3605,
+   2.5047
   ],
   "zero_param_baseline_bpc": [
    5.7036,
@@ -99,89 +116,127 @@
   "uniform_baseline": 6.0224,
   "induction_hits": 24,
   "mixture_ablation_bpc": {
-   "full": 2.4473,
-   "fast": 4.4823,
-   "mem": 2.3894,
+   "full": 2.4,
+   "fast": 4.4423,
+   "mem": 2.3486,
+   "mem2": 3.1125,
    "spec": 6.2134,
    "prior": 5.7525,
    "uniform": 6.0224
   },
   "mixture_ablation_short_bpc": {
-   "full": 4.63,
-   "fast": 5.1715,
-   "mem": 4.594,
+   "full": 4.5287,
+   "fast": 5.1703,
+   "mem": 4.4315,
+   "mem2": 5.2813,
    "spec": 6.1641,
    "prior": 5.9875,
    "uniform": 6.0224
   },
   "mixture_ablation_drift_bpc": {
-   "full": 3.5491,
-   "fast": 4.5302,
-   "mem": 3.591,
+   "full": 3.4837,
+   "fast": 4.5017,
+   "mem": 3.5368,
+   "mem2": 3.8635,
    "spec": 6.1693,
    "prior": 5.9649,
    "uniform": 6.0224
   },
-  "share_cost_note": "Fixed Share 地板(1/K)与上下文证据门保留了非最优专家的份额，短/饱和场景完整融合分别比最佳单臂差 0.0360/0.0579 bit（如实登记）；叠加净收益出现在分布漂移场景",
+  "share_cost_note": "Fixed Share 地板(1/K)与上下文证据门保留非最优专家份额，短/饱和场景完整融合分别比最佳单臂差 0.0972/0.0514 bit（如实登记）；叠加净收益出现在分布漂移场景",
   "length_window_bpc": [
-   4.3545,
-   3.4753,
-   2.0219,
-   1.7201
+   4.2058,
+   3.3867,
+   2.0089,
+   1.676
   ],
   "prompt_icl_bpc": [
-   3.406,
-   2.0724
+   3.3302,
+   2.0304
   ],
   "surprise_control_bpc": {
-   "memory_gate_on": 2.5363,
-   "memory_gate_off": 2.4876,
-   "delta_gate_on": 2.4849
+   "memory_gate_on": 2.478,
+   "memory_gate_off": 2.425,
+   "delta_gate_on": 2.4244
   },
-  "surprise_control_note": "文献报告 surprise 门控让联想记忆生效却伤害 delta rule（误差项重复计数）；本结构化 bigram 语料上记忆门控无益（2.5363 vs 2.4876），delta 门控亦未复现伤害（2.4849 vs 2.4876）——只登记对照读数，不继承该云端实证结论",
+  "surprise_control_note": "文献报告 surprise 门控让联想记忆生效却伤害 delta rule（误差项重复计数）；本架构上记忆门控无益（2.478 vs 2.425），delta 门控亦未复现伤害（2.4244 vs 2.425）；默认关闭，只登记对照读数，不继承该云端实证结论",
   "aa_regret": {
-   "bigram": 1.609438,
-   "random": 1.609438
+   "bigram": 1.791759,
+   "random": 1.791759
   },
-  "aa_regret_bound": 1.609438,
+  "aa_regret_bound": 1.791759,
   "evidence_gate_ablation": {
    "default": 24,
    "aa_only": 9,
-   "no_evidence": 12,
-   "random_default": 6.0654,
-   "random_aa_only": 6.0242,
-   "random_cost": 0.0412
+   "no_evidence": 10,
+   "random_default": 6.0597,
+   "random_aa_only": 6.0246,
+   "random_cost": 0.0351
   },
   "analytic_vs_experts_bpc": {
    "bigram": {
-    "experts": 2.4578,
-    "analytic": 2.5087
+    "experts": 2.4181,
+    "analytic": 2.4985
    },
    "random": {
-    "experts": 6.0739,
-    "analytic": 6.7784
+    "experts": 6.0597,
+    "analytic": 6.7555
    }
   },
   "window_bpc": [
-   3.9653,
-   2.0665,
-   1.914,
-   1.9546,
-   1.8523,
-   1.6062,
-   1.6176,
-   1.7682
+   3.933,
+   2.0671,
+   1.9154,
+   1.9531,
+   1.8519,
+   1.6102,
+   1.6184,
+   1.7706
   ],
-  "window_theory_gap": 0.2495,
-  "random_corpus_bpc": 6.0654,
-  "random_corpus_note": "随机语料 6.0654 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0431 bit 属有界的份额代价与初期瞬态，不再是上一轮解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",
-  "not_done": "本轮未做：端到端梯度真训对照、跨语料复现、TOST 统计等价检验、18-seed 全轴判定、规模化训练、GPU 吞吐/显存/FLOPs"
+  "window_theory_gap": 0.2535,
+  "order2_ablation_bpc": {
+   "on": {
+    "trigram": 5.6621,
+    "repeat": 0.9636,
+    "bigram": 2.4181,
+    "random": 6.0597
+   },
+   "off": {
+    "trigram": 5.9702,
+    "repeat": 1.4002,
+    "bigram": 2.4279,
+    "random": 6.0588
+   }
+  },
+  "trigram_theory_bpc": 1.3525,
+  "order2_note": "1024 步二阶语料仅覆盖 4225 个 (t-2,t-1) 上下文的一小部分，绝对 bpc 仍高是**样本量**限制而非架构上限，见 higher_order_convergence 长流读数",
+  "verbatim_accuracy": 0.9149,
+  "trigram_long_window_bpc": [
+   5.3429,
+   4.5738,
+   4.0587,
+   3.5991,
+   3.3973,
+   3.0343,
+   2.9121,
+   2.7379
+  ],
+  "trigram_long_theory_bpc": 1.3525,
+  "state_tradeoff_bytes": {
+   "fast": 474720,
+   "balanced": 4437600,
+   "strong": 4437600,
+   "order2_off": 210528
+  },
+  "state_tradeoff_note": "默认 balanced 的 J²=4096 双射二阶槽把常驻状态抬到 4.438 MB；fast 档 (j2_root=16) 降到 0.475 MB、order2='off' 降到 0.211 MB，代价是二阶能力下降（fast trigram 5.9408 vs 5.6621）。状态仍与 L 无关，但**随 |V| 与槽数变化**，不宣称与 |V| 无关",
+  "random_corpus_bpc": 6.0597,
+  "random_corpus_note": "随机语料 6.0597 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0373 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",
+  "not_done": "本轮未做：端到端梯度真训对照、跨语料复现、TOST 统计等价检验、18-seed 全轴判定、规模化训练、GPU 吞吐/显存/FLOPs；三阶及以上上下文未实现（槽数按 J² 解析给出，继续升阶需显式扩表）"
  },
  "meta": {
   "note": "合成 token 流、免预训练、零 checkpoint、纯 NumPy；toy 机制层判定，不是质量结论、不外推到规模化",
   "self_contained": true,
-  "architecture": "reservoir_computing + online_closed_form_fast_weights + fixed_size_associative_memory + 1-mixable_specialist_aggregation + two_evidence_contextual_gate"
+  "architecture": "reservoir_computing + NG-RC_polynomial_features + online_closed_form_fast_weights + fixed_size_1st_and_2nd_order_associative_memory + 1-mixable_specialist_aggregation + two_evidence_contextual_gate"
  },
- "state_bytes": 147528,
+ "state_bytes": 4437600,
  "ALL_PASS": true
 }

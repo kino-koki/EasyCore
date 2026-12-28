@@ -40,9 +40,10 @@ def main():
         return 0 if r['ALL_PASS'] else 1
     if '--easy-demo' in a:
         from easycore import Easy
+        from easycore.easy_adapt import bigram_seq
         import numpy as np
         rng = np.random.default_rng(1)
-        seq, _ = __import__('easycore.easy_adapt', fromlist=['bigram_seq']).bigram_seq(rng, 512)
+        seq, _ = bigram_seq(rng, 512)
         m = Easy()
         r = m.score(seq)
         print('Easy(preset={}) bpc={:.4f} acc={:.4f} state={} B'.format(

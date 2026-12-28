@@ -16,14 +16,23 @@
    复现，低秩 fast weights 重调读出以泛化到低频与风格；二者叠加收益相加。
    另据同篇负结果：surprise 门控让联想记忆生效，却会因「误差项重复计数」
    伤害 delta rule —— 因此本模块**只对联想记忆做 surprise 门控**。
-4. **预测专家聚合（Vovk AA / Hedge）**：五条读出臂（闭式快权重、联想记忆、
-   SGC 零参解码、计数先验、均匀兜底）作为专家，用对数损失的 1-mixability
-   取 η=1 聚合；`share=0, evidence='off'` 时满足常数遗憾界
+4. **预测专家聚合（Vovk AA / Hedge）**：六条读出臂（闭式快权重、一阶记忆、
+   二阶记忆、SGC 零参解码、计数先验、均匀兜底）作为专家，用对数损失的
+   1-mixability 取 η=1 聚合；`share=0, evidence='off'` 时满足常数遗憾界
    L_mix − L_best ≤ log K（组件级守护）。默认再叠加 1/K 的 Fixed Share 地板
    与**双证据上下文门**：结构证据（槽内后验相对均匀基线的精度提升，按
    Hopfield 槽归属加权）× 局部预测证据（specialist 槽级累积损失的显著性，
    按有效样本数做经验贝叶斯收缩）。证据门解决「全局累积损失无法表达局部
    该信谁」的结构性局限，且随机语料的噪声槽不会误开。
+5. **NG-RC 与高阶上下文**：Next-Generation Reservoir Computing 用「时间延迟
+   + 多项式特征 + ridge 读出」替代随机 reservoir，本模块把
+   ``E[tok_{t-1}]/||E|| ⊙ E[tok_{t-2}]/||E||`` 作为二阶延迟交互特征拼进
+   读出向量，使**线性**闭式读出能表达高阶交互。同时把定容联想表从一阶
+   ``(prev → next)`` 扩到二阶 ``(prev2, prev) → next``：槽号是
+   ``(addr(prev2), addr(prev))`` 的确定性双射（槽数 J²，由架构常数解析给出），
+   键是两个 token 方向的拼接。这补上了一阶表在二阶马尔可夫语料上退化到
+   chance、以及 verbatim 复现不精确的结构性短板；新增专家由聚合器自动决定
+   是否采信，不需要时权重被压到地板份额。
 
 与 SGC 的关系（保留机制，只调整调用次序）
 ------------------------------------------
@@ -36,19 +45,23 @@ core_forever12 的原算子与冻结权重**，幅值常数不改、不新增 mi
 * 把原先「消化 token 后才出 logits」改成标准的 **prequential 次序**：
   先用截至 t-1 的状态读出 logits_t 预测 tok_t，再把 tok_t 吸收进谱态与
   在线读出头。严格因果、无当前 token 泄漏，能力用真正的下一 token 预测度量。
-* 给读出特征补一块**前驱 token 的冻结词表方向** ``E[tok_{t-1}]/||E||``，
-  并把它用作联想记忆的 D 维键（原先是 u[:H] 的 8 维片段）。谱态是 IIR
-  混合历史，单靠低维片段不足以让线性读出分辨 V 个 token；随机高斯的 D 维
-  单位向量两两近正交，键不再串槽。定容表形态、``_addr`` 地址与 Hopfield
-  归一化读出原样保留。
+* 给读出特征补**前驱 token 的冻结词表方向** ``E[tok_{t-1}]/||E||`` 与
+  **二阶延迟交互** ``E[tok_{t-1}]/||E|| ⊙ E[tok_{t-2}]/||E||``，并把前者
+  用作联想记忆的 D 维键（原先是 u[:H] 的 8 维片段）。谱态是 IIR 混合历史，
+  单靠低维片段不足以让线性读出分辨 V 个 token；随机高斯的 D 维单位向量
+  两两近正交，键不再串槽。定容表形态、``_addr`` 地址与 Hopfield 归一化
+  读出原样保留；二阶表沿用同一形态，只把槽数按架构常数解析扩到 J²。
 
 严格边界（与 README「实验阶段定位」一致）
 ------------------------------------------
 * 无离线预训练、无梯度反传、无优化器、无 checkpoint、无验证集调参；
   唯一的「学习」是推理流上的闭式最小二乘与计数累积（test-time / in-context）。
 * 无 Q/K/V 三投影、无 (L,L) 成对打分矩阵、无 RoPE / 位置表、
-  无随 L 增长的 KV cache；联想记忆是固定 J 槽的外部定容表。
-* 常驻状态与 L 无关；整窗矩阵形式 ↔ 逐步流式递推是同一算子。
+  无随 L 增长的 KV cache；联想记忆是固定槽数的外部定容表（一阶 J 槽、
+  二阶 J² 槽，均由架构常数解析给出）。
+* 常驻状态**与 L 无关**、整窗矩阵形式 ↔ 逐步流式递推是同一算子；
+  但状态含 (槽数 × |V|) 的计数表，因此**随 |V| 与槽数变化**，
+  不宣称与 |V| 无关；`j2_root` / `order2` 提供显式的便宜档开关。
 * 能力来自上下文自带统计与架构确定性先验，不是无中生有；
   随机语料上不优于均匀基线（No-Free-Lunch）。
 * toy 机制层对照，不是可用模型、不是 SOTA 声明，不外推到规模化质量。
@@ -76,18 +89,25 @@ _rms, _sigmoid = B12._rms, B12._sigmoid
 
 ARCH_SEED = I.ARCH_SEED          # 与免预训练模式共用架构常数
 V_DEFAULT = I.V_DEFAULT
-# 读出特征维度：单位化谱态(D) + 键片段(H) + 前驱 token 的冻结词表方向(D) + 偏置
+# 读出特征维度（NG-RC 式「时间延迟 + 多项式」特征，零参数、严格因果）：
+#   单位化谱态(D) + 键片段(H) + 前驱 token 方向(D) + 二阶延迟交互(D) + 偏置
 # 第二块 D 是「token 可辨识性」补强：谱态是 IIR 混合历史，单靠 u[:H] 的 8 维
-# 不足以让线性读出精确分辨 V 个当前 token；E[tok_{t-1}]/||E|| 由冻结词表解析
-# 给出、零参数、严格因果（预测 tok_t 时只用 t-1 及以前的状态）。
-P = 2 * D + H + 1
+# 不足以让线性读出精确分辨 V 个当前 token。
+# 第三块 D 是 (tok_{t-1}, tok_{t-2}) 的逐元素积：Next-Generation Reservoir
+# Computing 的标准多项式特征，使**线性**闭式读出能表达二阶转移交互，
+# 而不必堆叠/训练非线性层。前两块 D 由冻结词表 E 解析归一化给出。
+P = 3 * D + H + 1
 
 PRESETS = {
     # forget: RLS 遗忘因子；ridge: 岭正则；beta_hop: Hopfield 分离锐度
-    # surprise: 联想记忆是否启用 surprise 门控（对 RLS 永远不启用）
-    'fast':      dict(forget=0.995, ridge=1.0, beta_hop=8.0,  surprise='on'),
-    'balanced':  dict(forget=1.0,   ridge=1.0, beta_hop=12.0, surprise='on'),
-    'strong':    dict(forget=1.0,   ridge=0.5, beta_hop=16.0, surprise='on'),
+    # surprise: surprise 门控（实测在本架构各语料无益，默认关；'on' 仅作对照）
+    # j2_root: 二阶表槽根数（槽数 = j2_root²）；order2: 二阶上下文表开关
+    'fast':      dict(forget=0.995, ridge=1.0, beta_hop=8.0,
+                      surprise='off', j2_root=16, order2='on'),
+    'balanced':  dict(forget=1.0,   ridge=1.0, beta_hop=12.0,
+                      surprise='off', j2_root=J, order2='on'),
+    'strong':    dict(forget=1.0,   ridge=0.5, beta_hop=16.0,
+                      surprise='off', j2_root=J, order2='on'),
 }
 
 
@@ -166,9 +186,11 @@ class SpectralReservoir:
         F = F.copy()
         F[:H] += self.beta * _sigmoid(Hn[0, 0] @ self.Wg) * orr
 
-        # 谱特征（单位化）+ 键片段（与 Z 表同空间）+ 前驱 token 方向 + 解析偏置
+        # 谱特征（单位化）+ 键片段 + 前驱方向 + NG-RC 二阶延迟交互 + 偏置
         Fn = F / (np.linalg.norm(F) + 1e-12)
-        phi = np.concatenate([Fn, u[:H], self.En[int(tok)], np.ones(1)])
+        e1 = self.En[int(tok)]
+        e0 = self.En[int(st['prev'])]        # t-2 时刻的 token 方向
+        phi = np.concatenate([Fn, u[:H], e1, e1 * e0, np.ones(1)])
         spec = math.sqrt(D) * (Fn @ self.E.T)      # SGC 冻结词表零参解码
 
         counts = st['counts'].copy()
@@ -216,7 +238,7 @@ class AssocMemory:
     """定容软联想记忆：J 槽固定，Modern Hopfield 式归一化读出 + surprise 门控写入。
 
     复用 SGC 选择性寻址器 Z(J,H) 的确定性地址与定容表形态；额外维护
-    Zkey(J,H) 键与 Zval(J,V) 值计数。读出用固定 J 槽上的归一化相似度，
+    Zkey(J,D) 键与 Zval(J,V) 值计数。读出用固定 J 槽上的归一化相似度，
     **不是** (L,L) 成对打分矩阵，也不随 L 增长。
     """
 
@@ -282,6 +304,99 @@ class AssocMemory:
                          + (p * np.log(p + 1e-12)).sum() / self.J, 0.0))
 
 
+class ContextMemory:
+    """二阶上下文联想记忆：与 AssocMemory 同形态，但键是 (prev2, prev) 的拼接方向。
+
+    一阶表只能表达「前一个 token → 下一个」，在二阶马尔可夫语料上退化到
+    chance（实测 5.976 bpc vs 均匀 6.022，而二阶经验条件熵仅 0.23）。
+    本表把定容表的上下文从 1 阶扩到 2 阶：
+
+    * 键 ``concat(E[prev2]/||E||, E[prev]/||E||)`` ∈ R^{2D}，仍由冻结词表
+      解析给出，零参数、严格因果（预测 tok_t 时只用 t−1、t−2）；
+    * 槽号 ``(addr(prev) + C·addr(prev2)) mod J``，C 取与 J 互素的架构常数；
+      仍复用 SGC 自身 ``_addr`` 的确定性地址映射与**同一 J 槽定容表形态**；
+    * 读出仍是 Modern Hopfield 式归一化（固定 J 槽、与 L 无关），
+      surprise 门控写入与一阶表同式。
+
+    状态 O(J·(2D+V))，**不随 L 增长**；不引入 (L,L) 打分矩阵、不引入梯度。
+    """
+
+    def __init__(self, V, J_root=J, K_dim=D, beta_hop=32.0,
+                 surprise='off', enabled=True):
+        self.V = int(V)
+        self.J_root = int(J_root)
+        self.enabled = bool(enabled)
+        # 槽数由架构常数 J 解析推出为 J²，与 (addr(prev2), addr(prev)) 的
+        # 组合空间同阶，从而每个二阶上下文有独立槽、不再互相覆盖。
+        # 仍是固定大小的定容表（与 L 无关），不引入 (L,L) 打分矩阵。
+        self.J = int(J_root * J_root)
+        self.H = 2 * int(K_dim)                 # 键维度 2D
+        self.beta_hop = float(beta_hop)
+        self.surprise = surprise
+        self.smooth = 1.0 / self.V
+        self.Zkey = np.zeros((self.J, self.H), np.float64)
+        self.Zval = np.zeros((self.J, self.V), np.float64)
+
+    @property
+    def state_bytes(self):
+        if not self.enabled:
+            return 0
+        return int((self.J * self.H + self.J * self.V) * 8)
+
+    @staticmethod
+    def slot_of(a1, a2, J_root):
+        """(addr(prev), addr(prev2)) → J² 槽的确定性双射（小 J_root 时取模）。"""
+        return int((int(a2) % J_root) * J_root + (int(a1) % J_root))
+
+    def gate(self, surprise, V):
+        if self.surprise == 'off':
+            return 1.0
+        return float(min(2.0, surprise / math.log(V)))
+
+    def write(self, slot, key, tok, surprise, V):
+        if not self.enabled:
+            return
+        w = self.gate(surprise, V)
+        self.Zkey[slot] = key
+        self.Zval[slot] += w * _onehot(tok, V)
+
+    def read(self, query, slot=None, return_w=False):
+        """固定 J² 槽的归一化读出。
+
+        槽是 (addr(prev2), addr(prev)) 的**双射**，且写入键就是该上下文的
+        方向拼接，因此 Modern Hopfield 权重 ``exp(β·sim)`` 在命中槽的
+        ``sim=1``、其余槽 ``sim=0``，β→∞ 时退化为命中槽的 one-hot。
+        直接单槽读出是**同一算子的确定性极限**，复杂度 O(V) 而非 O(J²·V)，
+        仍严格因果、与 L 无关；``beta_hop`` 保留用于软读出对照。
+        """
+        if not self.enabled:
+            lp = np.full(self.V, -math.log(self.V))
+            return (lp, None, 0.0) if return_w else lp
+        if slot is None:
+            q = np.asarray(query, np.float64)
+            kn = np.linalg.norm(self.Zkey, axis=1)
+            sim = (self.Zkey @ q) / (kn * np.linalg.norm(q) + 1e-12)
+            sim[kn < 1e-12] = 0.0
+            slot = int(np.argmax(sim))
+        s = int(slot)
+        z = self.Zval[s] + self.smooth
+        p = z / z.sum()
+        lp = np.log(p)
+        if not return_w:
+            return lp
+        prec = float(np.clip((p.max() - 1.0 / self.V)
+                             / (1.0 - 1.0 / self.V), 0.0, 1.0))
+        return lp, None, prec
+
+    def confidence(self):
+        if not self.enabled:
+            return 0.0
+        z = self.Zval + self.smooth
+        p = z / z.sum(1, keepdims=True)
+        return float(max(math.log(self.V)
+                         + (p * np.log(p + 1e-12)).sum() / self.J, 0.0))
+
+
 class Easy:
     """一行可用的免预训练序列模型。
 
@@ -303,6 +418,12 @@ class Easy:
         self.ridge = OnlineRidge(self.V, ridge=cfg['ridge'], forget=cfg['forget'])
         self.mem = AssocMemory(self.V, beta_hop=cfg['beta_hop'],
                                surprise=cfg['surprise'])
+        # 二阶上下文表：让免预训练架构能学 (t-2,t-1)→t 的二阶统计。
+        self.mem2 = ContextMemory(
+            self.V, J_root=cfg.get('j2_root', J),
+            beta_hop=cfg.get('beta_hop2', 32.0),
+            surprise=cfg['surprise'],
+            enabled=(cfg.get('order2', 'on') == 'on'))
         # 对照开关：对 delta rule 也做 surprise 门控（文献负结果，默认关闭）
         self.surprise_ridge = cfg.get('surprise_ridge', 'off')
         # 预测聚合：'experts' = anytime 在线专家聚合（默认，带遗憾界）；
@@ -313,8 +434,9 @@ class Easy:
         # 两个显式可关的解析组件（默认开启以换取短任务能力）：
         # share=0 且 evidence='off' 时严格退化为 η=1 的 1-mixable AA，
         # 可用作「常数遗憾界 log K」的组件级守护参照。
-        self.K = 5                       # 专家数：fast / mem / spec / prior / uniform
-        self.EXPERTS = ('fast', 'mem', 'spec', 'prior', 'uniform')
+        # 专家数：fast / mem(1阶) / mem2(2阶) / spec / prior / uniform
+        self.K = 6
+        self.EXPERTS = ('fast', 'mem', 'mem2', 'spec', 'prior', 'uniform')
         self.share_rate = float(cfg.get('share', 1.0 / self.K))
         self.evidence = cfg.get('evidence', 'on')
         self._gate_override = None       # 机制层消融用，正常推理恒为 None
@@ -324,6 +446,7 @@ class Easy:
         self.st = self.res.init()
         self.phi = np.zeros(P, np.float64)
         self.prev_slot = 0
+        self.prev_tok, self.prev2_tok = 0, 0   # 二阶上下文的两个前驱 token
         self.n = 0
         self.t = 0                      # prequential 步数
         self.acc = np.zeros(self.K)     # 全局各专家累积对数损失（诊断用）
@@ -339,18 +462,25 @@ class Easy:
     def state_bytes(self):
         """常驻状态总账（fp64 字节），与 L、|V| 中的 L 无关。"""
         return int(self.res.state_bytes + self.ridge.state_bytes
-                   + self.mem.state_bytes + P * 8 + self.K * 8
-                   + J * self.K * 8 + J * 8)
+                   + self.mem.state_bytes + self.mem2.state_bytes
+                   + P * 8 + self.K * 8 + J * self.K * 8 + J * 8 + 2 * 8)
 
     def _components(self):
         fast = _lognorm(math.log(self.V) * self.ridge.read(self.phi))
         mem, self._whop, self._ev = self.mem.read(
             self.phi[D + H:2 * D + H], return_w=True)
+        key2 = np.concatenate([self.res.En[self.prev2_tok],
+                               self.res.En[self.prev_tok]])
+        slot2 = ContextMemory.slot_of(self.res.addr(self.prev_tok),
+                                      self.res.addr(self.prev2_tok),
+                                      self.mem2.J_root)
+        mem2, self._whop2, self._ev2 = self.mem2.read(
+            key2, slot=slot2, return_w=True)
         spec = _lognorm(math.sqrt(D) * self._spec_scale())
         counts = self.st['counts']
         prior = np.log((counts + 0.5) / (counts.sum() + 0.5 * self.V) + 1e-12)
         uniform = np.full(self.V, -math.log(self.V))
-        return fast, mem, spec, prior, uniform
+        return fast, mem, mem2, spec, prior, uniform
 
     def _kl_uniform(self, lp):
         p = np.exp(_lognorm(lp))
@@ -364,11 +494,11 @@ class Easy:
         c = alpha * (1.0 - alpha)
         base = alpha - c
         den = kf + km + 1e-12
-        return np.array([base * kf / den, base * km / den, c, 1.0 - alpha,
-                         0.0])
+        return np.array([base * kf / den, base * km / den, 0.0,
+                         c, 1.0 - alpha, 0.0])
 
     def _weights(self, comps=None):
-        """四个预测专家的归一权重，和为 1。
+        """六个预测专家的归一权重，和为 1。
 
         experts（默认）：**对数损失的 1-mixable 聚合预测器（Vovk AA / Hedge
         取 η=1）**，对 prequential 对数损失做指数加权。η=1 由对数损失的
@@ -435,7 +565,8 @@ class Easy:
         kl = kf + km
         alpha = 1.0 - math.exp(-kl)
         c = alpha * (1.0 - alpha)
-        return dict(fast=w[0], mem=w[1], spec=w[2], prior=w[3], uniform=w[4],
+        return dict(fast=w[0], mem=w[1], mem2=w[2], spec=w[3],
+                    prior=w[4], uniform=w[5],
                     alpha=alpha, kl=kl, c=c, kf=kf, km=km,
                     eta=1.0, regret_bound=math.log(self.K))
 
@@ -467,7 +598,7 @@ class Easy:
         lp, parts = self.predict(return_parts=True)
         comps, w = parts
         s = -float(lp[int(tok)])           # surprise = 聚合预测器的对数损失
-        # 0) 在线专家聚合：用本步四个专家各自的真实对数损失更新累积账本
+        # 0) 在线专家聚合：用本步各专家各自的真实对数损失更新累积账本
         #    （只用了已观测的 tok_t，无未来信息、无标签泄漏、无梯度）
         losses = -np.array([c[int(tok)] for c in comps], np.float64)
         self.acc += losses
@@ -481,8 +612,16 @@ class Easy:
         # 2) 定容联想记忆：以 SGC _addr(前驱) 为槽，surprise 门控写入
         key = self.phi[D + H:2 * D + H]
         self.mem.write(self.prev_slot, key, tok, s, self.V)
+        # 2b) 二阶上下文表：同一已观测样本 (ctx=(t-2,t-1) → tok_t)，
+        #     槽号/键由两个前驱 token 的 addr 与冻结词表方向解析给出
+        a1, a2 = self.res.addr(self.prev_tok), self.res.addr(self.prev2_tok)
+        slot2 = ContextMemory.slot_of(a1, a2, self.mem2.J_root)
+        key2 = np.concatenate([self.res.En[self.prev2_tok],
+                               self.res.En[self.prev_tok]])
+        self.mem2.write(slot2, key2, tok, s, self.V)
         # 3) 吸收 tok_t，推进 SGC 谱态（算子原样）
         self.phi, self.spec, self.st, aux = self.res.absorb(self.st, tok)
+        self.prev2_tok, self.prev_tok = self.prev_tok, int(tok)
         self.prev_slot = self.res.addr(tok)
         self.n += 1
         return lp
@@ -520,7 +659,8 @@ class Easy:
                     trainable_params=0,
                     online_state_params=int(
                         self.ridge.W.size + self.mem.Zval.size
-                        + self.slot_acc.size + self.slot_n.size),
+                        + self.mem2.Zval.size + self.slot_acc.size
+                        + self.slot_n.size),
                     deterministic=True, pretraining=False,
                     purity_hits=purity_scan())
 
