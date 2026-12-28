@@ -58,17 +58,22 @@ python -m easycore --verify-json # 输出完整 JSON 结果
 ## 免预训练强能力模式：Easy（Reservoir + 在线闭式快权重）
 
 > 增量模式，不改既有架构与判定。详见 `docs/EASY_RESERVOIR.md`，
-> 判定数据 `evidence/easy_reservoir.json`，复现 `python -m easycore --verify-easy`。
+> 判定数据 `evidence/easy_reservoir.json`，复现 `python -m easycore --verify-easy`；
+> 真实文本评测 `evidence/real_text_eval.json`，复现 `python -m easycore --real-eval`。
 
 在冻结 SGC 谱态之上补上最成熟的免预训练范式：**Reservoir Computing 的闭式
 ridge 读出**（这里是精确递归岭回归 / fast weights）+ **NG-RC 二阶延迟多项式
 特征** + **一阶/二阶定容联想记忆**，再用 **1-mixable 预测专家聚合 +
-sleeping contextual expert**融合六条常醒读出臂与一条条件化读出臂。SGC 的阻尼振荡基字典、二阶 IIR、`Z(J,H)` 选择性
-寻址器原样复用；调用层只做两处调整：改成严格因果的 prequential（先读后写），
-并给读出与联想键补前驱 token 的冻结词表方向（token 可辨识性）。二阶表沿用
-同一定容表形态，槽号是 `(addr(prev2),addr(prev))` 的双射（J² 槽，由架构常数
-解析给出）。无离线预训练、无梯度、无优化器、无 checkpoint、无验证集调参；
-唯一的「学习」是推理流上的闭式最小二乘、计数累积与预测专家聚合。
+sleeping contextual expert** 融合七条常醒读出臂与一条条件化读出臂。SGC 的
+阻尼振荡基字典、二阶 IIR、`Z(J,H)` 选择性寻址器原样复用；调用层只做两处
+调整：改成严格因果的 prequential（先读后写），并给读出与联想键补前驱 token
+的冻结词表方向。二阶表沿用同一定容表形态，槽号是 `(prev2, prev)` 的双射
+（**V² 槽，由词表规模解析给出**，避免真实字符表大于 J=64 时串槽）。
+另新增一条**分层回退插值专家**：同一组计数表、不同读出口径
+（trigram → bigram → unigram → uniform，浓度 V/V/1 全由 |V| 解析给出），
+交给聚合器按真实表现选。无离线预训练、无梯度、无优化器、无 checkpoint、
+无验证集调参；唯一的「学习」是推理流上的闭式最小二乘、计数累积与预测专家
+聚合。详见 `docs/EASY_RESERVOIR.md`。
 
 ```python
 from easycore import Easy
@@ -78,24 +83,45 @@ logits = m.predict()          # 下一 token 预测
 r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
 ```
 
-合成 token 流上（V=65，均匀基线 6.0224）：结构化 bigram **2.31~2.46 bpc**
+合成 token 流上（V=65，均匀基线 6.0224）：结构化 bigram **2.29~2.36 bpc**
 （既有零参解码 5.62~5.70，理论熵下界 1.356~1.376）、in-context 精确联想
-绑定 **24/24**、重复语料 verbatim 复现 **0.8347 bpc / top-1 0.9149**、
-二阶语料 16384 长流分窗单调收敛 **5.3334 → 2.6538**（理论熵 1.3525）、
-2048-token 最佳 256 窗 **1.5347 bpc**。常驻状态恒 **4,437,664 B** 与 L 无关。
-25 条断言 `ALL_PASS=True`，含与上一版逐轴回归的 `no_capability_loss`（8 个
-能力轴全部不退化）；纯 AA 组件满足常数遗憾界 `log6=1.791759`（实测取等）；
-既有 9 项 `--verify` 与 10 项 `--verify-icsp` 仍全过。
+绑定 **24/24**、重复语料 verbatim 复现 **0.8487 bpc / top-1 0.9045**、
+二阶语料 16384 长流分窗单调收敛 **5.3199 → 2.6068**（理论熵 1.3525）、
+2048-token 最佳 256 窗 **1.5077 bpc**。常驻状态恒 **4,572,160 B** 与 L 无关。
+26 条断言 `ALL_PASS=True`，含 `no_capability_loss`（与上一版逐轴回归，无实质
+退化）与 `real_text_learning`；纯 AA 组件满足常数遗憾界 `log7=1.945910`
+（实测取等）；既有 9 项 `--verify` 与 10 项 `--verify-icsp` 仍全过。
 
-权衡同样如实登记：默认档的 J²=4096 二阶槽把状态抬到 4.438 MB，`fast` 档
-0.475 MB、`order2='off'` 0.211 MB 可按需降本，代价是二阶能力下降；状态与 L
-无关但随 |V| 与槽数变化，不宣称与 |V| 无关。随机语料 6.0353（与均匀差
-0.013，属 sleeping expert 在噪声上下文的有界试错学费，16384 长流首窗之后
-全等于 6.0224）；默认 `sleep_scale='theory'` 折算用 `(log V)²` 解析启动额度，
-`sleep_scale='startup'` 对照学费 0.022；常数遗憾界只在 `share=0,
-evidence='off'` 的纯 AA 组件上成立；文献 surprise
-伤害 delta rule 的效应在本语料未复现。本模式仍是 **toy 机制层对照**，不是
-可用模型、不是 SOTA 声明，不外推到规模化。
+### 真实文本评测：到底有没有学到东西
+
+`harness/real_text_eval.py` 用**系统里真实存在的文本**（英文 pydoc 文档、
+真实 Python 源码）做字符级 prequential 评测，数据 `evidence/real_text_eval.json`，
+复现 `python -m easycore --real-eval`。基线同样免预训练、同样在线计数，
+且**对平滑系数 α 逐一扫描取最优**以排除伪优势。L=16384 结果：
+
+| 语料 | 均匀 | 最优 trigram（公平基线） | **Easy** | 增益 |
+|---|---:|---:|---:|---:|
+| 英文散文 (V=85) | 6.4094 | 3.2391 | **3.0498** | **−0.1893** |
+| Python 源码 (V=84) | 6.3923 | 3.0519 | **2.8544** | **−0.1975** |
+
+学习曲线从首窗 `3.56/3.81` 降到最佳窗 `2.86/2.89`（L=8192 分四窗）。
+**结论是确实学到了东西**，且优于把平滑调到最优的同类在线计数模型；增益来自
+精确 V² 定容表 + 分层回退插值读出。**如实登记**：真实文本上末步聚合权重
+全给 `back` 专家，RLS 快权重、SGC 零参解码等其余臂都不贡献正增益
+（D=32 < V 的低维线性读出容量不足），不冒领 "reservoir 在真实文本上学到
+东西"；SGC 递推算子与定容表形态仍完整保留。仅报 α=0.5 基线会夸大优势约
+3 倍，所有 α 读数已登记。
+
+权衡同样如实登记：默认档 V² 双射二阶槽让状态随 |V| 变化（V=65 时 4.572 MB，
+V=85 时 8.87 MB），`fast` 档约 0.476 MB、`order2='off'` 约 0.212 MB 可按需
+降本，代价是二阶能力下降；状态与 L 无关但**随 |V| 与槽数变化，不宣称与 |V|
+无关**，字节级 V=256 时 V² 槽约 160 MB 不适用。随机语料 6.0473（与均匀差
+0.025，属 sleeping expert 在噪声上下文的有界试错学费，16384 长流首窗之后
+全等于 6.0224）；相对上一版有 3 个合成轴 <0.015 bit 的微幅波动与 −1.04 个
+百分点准确率，换来真实文本的实质增益，逐轴差值全部登记。常数遗憾界只在
+`share=0, evidence='off'` 的纯 AA 组件上成立；文献 surprise 伤害 delta rule
+的效应在本语料未复现。本模式仍是 **toy 机制层对照**，不是可用模型、不是
+SOTA 声明，不外推到规模化。
 
 ## 便宜性：两个账本都便宜
 

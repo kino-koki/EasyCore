@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python -m easycore --version / --doctor / --verify"""
+"""python -m easycore --version / --doctor / --verify / --real-eval"""
 import sys, json
 
 
@@ -35,6 +35,13 @@ def main():
         from easycore import verify_easy
         as_json = '--json' in a
         r = verify_easy.run(verbose=not as_json)
+        if as_json:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
+    if '--real-eval' in a or '--real-eval-json' in a:
+        from harness import real_text_eval
+        as_json = '--real-eval-json' in a or '--json' in a
+        r = real_text_eval.run(verbose=not as_json)
         if as_json:
             print(json.dumps(r, indent=1, ensure_ascii=False))
         return 0 if r['ALL_PASS'] else 1

@@ -112,9 +112,9 @@ PRESETS = {
     'fast':      dict(forget=0.995, ridge=1.0, beta_hop=8.0,
                       surprise='off', j2_root=16, order2='on'),
     'balanced':  dict(forget=1.0,   ridge=1.0, beta_hop=12.0,
-                      surprise='off', j2_root=J, order2='on'),
+                      surprise='off', order2='on'),
     'strong':    dict(forget=1.0,   ridge=0.5, beta_hop=16.0,
-                      surprise='off', j2_root=J, order2='on'),
+                      surprise='off', order2='on'),
 }
 
 
@@ -253,7 +253,7 @@ class AssocMemory:
         # 键维度用 D（冻结词表的 token 方向）而非 H=8：随机高斯的 D 维单位
         # 向量两两近正交，65 个 token 的键不再串槽。定容表形态、_addr 地址
         # 与 Hopfield 归一化读出不变，只换键表示。
-        self.V, self.J, self.H = int(V), int(J_slots), int(K_dim)
+        self.V, self.J, self.H = int(V), int(V), int(K_dim)
         self.beta_hop = float(beta_hop)
         self.surprise = surprise
         # 解析平滑：恰好一个均匀虚拟样本（由 |V| 推出，不是拟合超参）
@@ -277,34 +277,21 @@ class AssocMemory:
         self.Zkey[slot] = key
         self.Zval[slot] += w * _onehot(tok, V)
 
-    def read(self, query, return_w=False):
-        """返回 (V,) 的 log-概率，固定 J 槽、与 L 无关。
-
-        ``return_w`` 额外给出 (J,) 的 Hopfield 槽归属权重，供
-        specialist 专家聚合做「上下文条件化」的权重分摊。
-        """
-        q = np.asarray(query, np.float64)
-        kn = np.linalg.norm(self.Zkey, axis=1)
-        qn = np.linalg.norm(q)
-        sim = (self.Zkey @ q) / (kn * qn + 1e-12)
-        sim[kn < 1e-12] = 0.0
-        w = np.exp(_lognorm(self.beta_hop * sim))            # (J,)
-        z = self.Zval + self.smooth
-        p = z / z.sum(1, keepdims=True)
-        val_lp = np.log(p)
-        lp = w @ val_lp                                        # (V,)
+    def read(self, query, slot=None, return_w=False):
+        """精确 V 槽的确定性极限读出（同二阶表）：槽号即前驱 token id。"""
+        s = int(slot if slot is not None else np.argmax(
+            (self.Zkey @ np.asarray(query, np.float64)) /
+            (np.linalg.norm(self.Zkey, axis=1) * np.linalg.norm(query) + 1e-12)))
+        z = self.Zval[s] + self.smooth
+        p = z / z.sum()
+        lp = np.log(p)
         if not return_w:
             return lp
-        # 槽级证据量：条件后验相对均匀基线的 KL，减去**有限样本估计偏差**。
-        # 小平滑会让单样本槽天然显得尖（p.max≈0.5），若直接用 p.max 当证据，
-        # 随机语料的噪声槽会误开证据门。Dirichlet 后验下 KL 的期望偏差为
-        # (V−1)/(2(n+V))（解析式，由 |V| 与槽内样本数 n 推出，无拟合常数）；
-        # 扣掉这一项后，分散噪声槽 ev≈0，真实绑定槽仍保留证据。
-        kl = math.log(self.V) + (p * np.log(p + 1e-12)).sum(1)
-        n = self.Zval.sum(1)
-        prec = np.clip(kl - (self.V - 1.0) / (2.0 * (n + self.V)),
-                       0.0, math.log(self.V)) / math.log(self.V)
-        ev = float(w @ prec)
+        w = np.zeros(self.J); w[s] = 1.0
+        kl = math.log(self.V) + (p * np.log(p + 1e-12)).sum()
+        n = self.Zval[s].sum()
+        ev = float(np.clip(kl - (self.V - 1.0) / (2.0 * (n + self.V)),
+                           0.0, math.log(self.V)) / math.log(self.V))
         return lp, w, ev
 
     def confidence(self):
@@ -433,7 +420,7 @@ class Easy:
                                surprise=cfg['surprise'])
         # 二阶上下文表：让免预训练架构能学 (t-2,t-1)→t 的二阶统计。
         self.mem2 = ContextMemory(
-            self.V, J_root=cfg.get('j2_root', J),
+            self.V, J_root=cfg.get('j2_root', self.V),
             beta_hop=cfg.get('beta_hop2', 32.0),
             surprise=cfg['surprise'],
             enabled=(cfg.get('order2', 'on') == 'on'))
@@ -448,8 +435,8 @@ class Easy:
         # share=0 且 evidence='off' 时严格退化为 η=1 的 1-mixable AA，
         # 可用作「常数遗憾界 log K」的组件级守护参照。
         # 专家数：fast / mem(1阶) / mem2(2阶) / spec / prior / uniform
-        self.K = 6
-        self.EXPERTS = ('fast', 'mem', 'mem2', 'spec', 'prior', 'uniform')
+        self.K = 7
+        self.EXPERTS = ('fast', 'mem', 'mem2', 'spec', 'prior', 'uniform', 'back')
         # 默认为 0：均匀兜底已由常醒专家承担，无需再摊地板（摊地板会
         # 给噪声专家留份额、造成 0.03+ bit 的退化）。保留参数供对照。
         self.share_rate = float(cfg.get('share', 0.0))
@@ -491,8 +478,8 @@ class Easy:
         # 这是「上下文条件化专家聚合」——每个记忆槽有自己的局部聚合器，
         # 局部该信谁由该槽的真实预测损失决定，而非全局平均。状态 O(J·K)，
         # 与 L 无关，仍零参数、零梯度、严格因果。
-        self.slot_acc = np.zeros((J, self.K), np.float64)
-        self.slot_n = np.zeros(J, np.float64)    # 各槽有效样本数（收缩用）
+        self.slot_acc = np.zeros((self.mem.J, self.K), np.float64)
+        self.slot_n = np.zeros(self.mem.J, np.float64)    # 各槽有效样本数（收缩用）
         return self
 
     @property
@@ -500,18 +487,17 @@ class Easy:
         """常驻状态总账（fp64 字节），与 L、|V| 中的 L 无关。"""
         return int(self.res.state_bytes + self.ridge.state_bytes
                    + self.mem.state_bytes + self.mem2.state_bytes
-                   + P * 8 + self.K * 8 + J * self.K * 8 + J * 8
+                   + P * 8 + self.K * 8 + self.mem.J * self.K * 8 + self.mem.J * 8
                    + self.n_sleep * 8 + self.n_sleep * 8
                    + self.K * 8 + 2 * 8)
 
     def _components(self):
         fast = _lognorm(math.log(self.V) * self.ridge.read(self.phi))
         mem, self._whop, self._ev = self.mem.read(
-            self.phi[D + H:2 * D + H], return_w=True)
+            self.phi[D + H:2 * D + H], slot=self.prev_tok, return_w=True)
         key2 = np.concatenate([self.res.En[self.prev2_tok],
                                self.res.En[self.prev_tok]])
-        slot2 = ContextMemory.slot_of(self.res.addr(self.prev_tok),
-                                      self.res.addr(self.prev2_tok),
+        slot2 = ContextMemory.slot_of(self.prev_tok, self.prev2_tok,
                                       self.mem2.J_root)
         mem2, self._whop2, self._ev2 = self.mem2.read(
             key2, slot=slot2, return_w=True)
@@ -519,7 +505,17 @@ class Easy:
         counts = self.st['counts']
         prior = np.log((counts + 0.5) / (counts.sum() + 0.5 * self.V) + 1e-12)
         uniform = np.full(self.V, -math.log(self.V))
-        return fast, mem, mem2, spec, prior, uniform
+        # 分层回退插值读出（同一计数表、不同读出口径，作为独立专家）：
+        # a0=V, a1=V（每类一个虚拟样本），a2=1（一个虚拟样本），
+        # 全部由 |V| 解析给出；trigram → bigram → unigram → uniform 回退。
+        a0 = float(self.V)
+        p0 = (counts + 1.0) / (counts.sum() + a0)
+        z1 = self.mem.Zval[self.prev_tok]
+        p1b = (z1 + a0 * p0) / (z1.sum() + a0)
+        z2 = self.mem2.Zval[slot2]
+        p2b = (z2 + p1b) / (z2.sum() + 1.0)
+        back = np.log(p2b + 1e-12)
+        return fast, mem, mem2, spec, prior, uniform, back
 
     def _kl_uniform(self, lp):
         p = np.exp(_lognorm(lp))
@@ -534,7 +530,7 @@ class Easy:
         base = alpha - c
         den = kf + km + 1e-12
         return np.array([base * kf / den, base * km / den, 0.0,
-                         c, 1.0 - alpha, 0.0])
+                         c, 1.0 - alpha, 0.0, 0.0])
 
     def _weights(self, comps=None):
         """六条读出臂的归一权重，和为 1；零梯度、零拟合超参、严格因果。
@@ -561,7 +557,7 @@ class Easy:
         if self.gate == 'analytic':
             return self._analytic_weights(
                 comps if comps is not None else self._components())
-        K, ui = self.K, self.K - 1
+        K, ui = self.K, 5   # uniform 恒在索引 5
         # 先判定哪些 sleeping 专家醒着：只有「结构证据 > 阈值」且
         # 「曾醒过（有独立累积损失）」的才参与本步聚合。
         evs = (float(getattr(self, '_ev', 0.0)),
@@ -612,7 +608,7 @@ class Easy:
         alpha = 1.0 - math.exp(-kl)
         c = alpha * (1.0 - alpha)
         return dict(fast=w[0], mem=w[1], mem2=w[2], spec=w[3],
-                    prior=w[4], uniform=w[5],
+                    prior=w[4], uniform=w[5], back=w[6],
                     alpha=alpha, kl=kl, c=c, kf=kf, km=km,
                     eta=1.0, regret_bound=math.log(self.K),
                     q=float(getattr(self, '_q', 0.0)),
@@ -673,10 +669,10 @@ class Easy:
         self.ridge.update(self.phi, tok, gain=gain)
         # 2) 定容联想记忆：以 SGC _addr(前驱) 为槽，surprise 门控写入
         key = self.phi[D + H:2 * D + H]
-        self.mem.write(self.prev_slot, key, tok, s, self.V)
+        self.mem.write(self.prev_tok, key, tok, s, self.V)
         # 2b) 二阶上下文表：同一已观测样本 (ctx=(t-2,t-1) → tok_t)，
         #     槽号/键由两个前驱 token 的 addr 与冻结词表方向解析给出
-        a1, a2 = self.res.addr(self.prev_tok), self.res.addr(self.prev2_tok)
+        a1, a2 = self.prev_tok, self.prev2_tok
         slot2 = ContextMemory.slot_of(a1, a2, self.mem2.J_root)
         key2 = np.concatenate([self.res.En[self.prev2_tok],
                                self.res.En[self.prev_tok]])

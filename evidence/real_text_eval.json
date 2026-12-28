@@ -1,0 +1,127 @@
+{
+ "mode": "real_text_prequential",
+ "L": 16384,
+ "alphas_scanned": [
+  0.01,
+  0.05,
+  0.1,
+  0.5,
+  1.0
+ ],
+ "corpora": {
+  "english_prose": {
+   "V": 85,
+   "chars": 16384,
+   "baselines": {
+    "uniform": 6.4094,
+    "unigram": 4.664,
+    "unigram_alpha_sweep": {
+     "0.01": 4.6805,
+     "0.05": 4.6701,
+     "0.1": 4.6665,
+     "0.5": 4.664,
+     "1.0": 4.6683
+    },
+    "bigram": 3.7477,
+    "bigram_alpha_sweep": {
+     "0.01": 3.803,
+     "0.05": 3.7477,
+     "0.1": 3.7526,
+     "0.5": 3.8955,
+     "1.0": 4.0398
+    },
+    "trigram": 3.2391,
+    "trigram_alpha_sweep": {
+     "0.01": 3.2492,
+     "0.05": 3.2391,
+     "0.1": 3.3398,
+     "0.5": 3.8965,
+     "1.0": 4.2627
+    },
+    "aa_ngram": 3.2392
+   },
+   "easy_bpc": 3.0498,
+   "fair_baseline_bpc": 3.2391,
+   "gain_over_fair": 0.1893,
+   "quarters_bpc": [
+    3.2167,
+    2.9376,
+    2.8494,
+    3.1953
+   ],
+   "state_bytes": 8871520,
+   "elapsed_s": 8.8,
+   "no_pretrain": true,
+   "final_expert_weights": {
+    "fast": 0.0,
+    "mem": 0.0,
+    "mem2": 0.0,
+    "spec": 0.0,
+    "prior": 0.0,
+    "uniform": 0.0,
+    "back": 1.0
+   }
+  },
+  "python_code": {
+   "V": 84,
+   "chars": 16384,
+   "baselines": {
+    "uniform": 6.3923,
+    "unigram": 4.9479,
+    "unigram_alpha_sweep": {
+     "0.01": 4.967,
+     "0.05": 4.9565,
+     "0.1": 4.9526,
+     "0.5": 4.9479,
+     "1.0": 4.9495
+    },
+    "bigram": 3.7052,
+    "bigram_alpha_sweep": {
+     "0.01": 3.7704,
+     "0.05": 3.7052,
+     "0.1": 3.7122,
+     "0.5": 3.8821,
+     "1.0": 4.0453
+    },
+    "trigram": 3.0519,
+    "trigram_alpha_sweep": {
+     "0.01": 3.0519,
+     "0.05": 3.0695,
+     "0.1": 3.1888,
+     "0.5": 3.7876,
+     "1.0": 4.1623
+    },
+    "aa_ngram": 3.052
+   },
+   "easy_bpc": 2.8544,
+   "fair_baseline_bpc": 3.0519,
+   "gain_over_fair": 0.1975,
+   "quarters_bpc": [
+    3.3527,
+    3.1281,
+    2.5128,
+    2.424
+   ],
+   "state_bytes": 8611104,
+   "elapsed_s": 8.9,
+   "no_pretrain": true,
+   "final_expert_weights": {
+    "fast": 0.0,
+    "mem": 0.0,
+    "mem2": 0.0,
+    "spec": 0.0,
+    "prior": 0.0,
+    "uniform": 0.0,
+    "back": 1.0
+   }
+  }
+ },
+ "note": "真实系统文本、字符级、严格 prequential、零离线训练；基线平滑系数取最优以排除伪优势",
+ "checks": {
+  "LEARNING_CURVE": true,
+  "BEATS_UNIFORM": true,
+  "BEATS_FAIR_BASELINE": true,
+  "NO_PRETRAIN": true
+ },
+ "ALL_PASS": true
+}
