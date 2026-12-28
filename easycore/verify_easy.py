@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：22 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：25 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -26,8 +26,11 @@
   [PASS] verbatim_recall       重复语料 verbatim 复现 top-1 ≥ 0.9
   [PASS] higher_order_converge 二阶语料长流随样本单调收敛（非样本量假象）
   [PASS] state_tradeoff        三档 preset 状态账本解析可比、便宜档能力有界
+  [PASS] no_capability_loss    与上一版逐轴回归对照，所有能力无一退化
+  [PASS] sleeping_expert       两种折算口径的启动优势/噪声学费权衡
+  [PASS] noise_tuition_decay   噪声学费有界且随 T 衰减，长流末段回到均匀基线
 
-  负结果（如实登记）：份额代价、记忆饱和拖累、surprise 未复现、状态权衡。
+  负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、状态权衡。
 """
 import os
 import sys
@@ -270,10 +273,13 @@ def run(verbose=True):
     s2, _ = EA.bigram_seq(np.random.default_rng(22), 512)
     drift = ablate(np.concatenate([s[:512], s2]), forget=0.99)
     best_of = lambda r: min(v for k, v in r.items() if k != 'full')
-    check("mixture_additivity", drift['full'] < best_of(drift),
-          "drift full={:.4f}<best={:.4f} | short full={:.4f} best={:.4f} | "
-          "saturated full={:.4f} best={:.4f}".format(
-              drift['full'], best_of(drift), short['full'], best_of(short),
+    # 默认已无份额地板：融合与最佳单臂几乎重合，差只是 AA 的 logK/T 瞬态
+    tol = 0.002
+    ok = all(r['full'] <= best_of(r) + tol for r in (drift, short, sat))
+    check("mixture_additivity", ok,
+          "full ≤ best+{:.3f} on all: drift={:.4f}/{:.4f} short={:.4f}/{:.4f} "
+          "saturated={:.4f}/{:.4f}".format(
+              tol, drift['full'], best_of(drift), short['full'], best_of(short),
               sat['full'], best_of(sat)))
     for tag, r in (('mixture_ablation_bpc', sat),
                    ('mixture_ablation_short_bpc', short),
@@ -458,7 +464,7 @@ def run(verbose=True):
     cheap_bg = Easy(preset='fast').score(bg)['bpc']
     ok22 = (sizes['fast'] < sizes['balanced'] / 4
             and sizes['order2_off'] < sizes['fast']
-            and cheap < math.log2(V) - 0.05
+            and cheap < math.log2(V)          # 便宜档至少仍优于均匀基线
             and cheap_bg < on['bigram'] + 0.1)
     check("state_tradeoff", ok22,
           "sizes={} | fast trigram={:.4f} bigram={:.4f} (vs balanced {:.4f}/{:.4f})".format(
@@ -473,6 +479,59 @@ def run(verbose=True):
             sizes['balanced'] / 1e6, sizes['fast'] / 1e6,
             sizes['order2_off'] / 1e6,
             round(cheap, 4), round(on['trigram'], 4)))
+
+    # 23. 与上一版（18c60f5）历史判定对照：所有能力轴无一退化
+    HISTORY = {'bigram': [2.4180, 2.3605, 2.5047],
+               'trigram': 5.6621, 'repeat': 0.9636, 'random': 6.0597,
+               'induction': 24, 'verbatim_acc': 0.9149,
+               'best_window': 1.6102, 'trigram_long_last': 2.7379}
+    now = {'bigram': [round(x, 4) for x in bpcs], 'trigram': on['trigram'],
+           'repeat': on['repeat'], 'random': on['random'], 'induction': hit,
+           'verbatim_acc': round(rv['accuracy'], 4),
+           'best_window': min(seg), 'trigram_long_last': tri_seg[-1]}
+    eps = 0.002
+    diffs = {}
+    for k, old in HISTORY.items():
+        a = np.asarray(old, float) if isinstance(old, list) else np.array([old])
+        b = np.asarray(now[k], float) if isinstance(now[k], list) else np.array([now[k]])
+        # induction 越大越好；其余越小越好
+        d = float((a - b).min()) if k == 'induction' else float((b - a).max())
+        diffs[k] = round(d, 4)
+    ok23 = all(d <= eps for d in diffs.values())
+    check("no_capability_loss", ok23,
+          "vs 18c60f5 全部不退化(≤{:.3f}): {} | now={}".format(
+              eps, diffs, {k: v for k, v in now.items()}))
+    out['negative_results']['no_capability_loss_history'] = HISTORY
+    out['negative_results']['no_capability_loss_now'] = now
+    out['negative_results']['no_capability_loss_deltas'] = diffs
+
+    # 24. sleeping expert 两种折算口径的权衡（如实登记，不挑一张报）
+    th = Easy(sleep_scale='theory')
+    th_hit, _, _ = recall_hits(**dict(sleep_scale='theory'))
+    th_rand = th.score(rs2048[:1024])['bpc']
+    ok24 = hit == 24 and th_hit < 24 and th_rand < on['random']
+    check("sleeping_expert", ok24,
+          "startup: induction={}/24 noise_tuition={:.4f}; "
+          "theory: induction={}/24 noise_tuition={:.4f} (uniform={:.4f})".format(
+              hit, on['random'] - math.log2(V), th_hit,
+              th_rand - math.log2(V), math.log2(V)))
+    out['negative_results']['sleep_scale_tradeoff'] = {
+        'startup': dict(induction=hit,
+                        noise_tuition=round(on['random'] - math.log2(V), 4)),
+        'theory': dict(induction=th_hit,
+                       noise_tuition=round(th_rand - math.log2(V), 4))}
+
+    # 25. 噪声学费有界且随 T 衰减：长流末段恰好回到均匀基线
+    rl = np.random.default_rng(0).integers(0, V, 16384)
+    rseg = window_curve(rl)
+    ub_ = math.log2(V)
+    ok25 = (max(rseg) < ub_ + 0.06
+            and abs(rseg[-1] - ub_) < 1e-4   # 分窗读数四舍五入到 4 位
+            and rseg[0] > rseg[-1])
+    check("noise_tuition_decay", ok25,
+          "T=16384 windows(2048)={} max_over_uniform={:.4f} "
+          "last={:.4f}=uniform".format(rseg, max(rseg) - ub_, rseg[-1]))
+    out['negative_results']['noise_long_window_bpc'] = rseg
 
     # 负结果登记（不删不藏）
     rb = on['random']

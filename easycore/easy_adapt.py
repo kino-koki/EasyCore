@@ -19,12 +19,16 @@
 4. **预测专家聚合（Vovk AA / Hedge）**：六条读出臂（闭式快权重、一阶记忆、
    二阶记忆、SGC 零参解码、计数先验、均匀兜底）作为专家，用对数损失的
    1-mixability 取 η=1 聚合；`share=0, evidence='off'` 时满足常数遗憾界
-   L_mix − L_best ≤ log K（组件级守护）。默认再叠加 1/K 的 Fixed Share 地板
-   与**双证据上下文门**：结构证据（槽内后验相对均匀基线的精度提升，按
-   Hopfield 槽归属加权）× 局部预测证据（specialist 槽级累积损失的显著性，
-   按有效样本数做经验贝叶斯收缩）。证据门解决「全局累积损失无法表达局部
-   该信谁」的结构性局限，且随机语料的噪声槽不会误开。
-5. **NG-RC 与高阶上下文**：Next-Generation Reservoir Computing 用「时间延迟
+   L_mix − L_best ≤ log K（组件级守护，实测取等）。均匀兜底由常醒专家承担，
+   **不再摊 1/K 地板**（摊地板会给噪声专家留份额、造成 0.03+ bit 退化）。
+5. **Sleeping contextual experts**：额外 1 个条件化专家与一阶记忆臂同预测，
+   只在**结构证据醒着**的上下文出现，且**独立累积自己的 prequential
+   对数损失**。结构证据用槽内后验相对均匀基线的 KL 减去 Dirichlet 后验的
+   有限样本估计偏差 `(V−1)/(2(n+V))`（解析式，排除小平滑造成的单样本假尖峰）。
+   醒时预测错则独立累积损失立刻上升、被因果否决；预测对则保留启动优势。
+   它取代了「强行抬权重 + 启发式收缩」的双证据门：无需阈值/收缩常数，
+   短演示精确绑定 24/24，噪声上下文的试错学费有界且随 T 衰减。
+6. **NG-RC 与高阶上下文**：Next-Generation Reservoir Computing 用「时间延迟
    + 多项式特征 + ridge 读出」替代随机 reservoir，本模块把
    ``E[tok_{t-1}]/||E|| ⊙ E[tok_{t-2}]/||E||`` 作为二阶延迟交互特征拼进
    读出向量，使**线性**闭式读出能表达高阶交互。同时把定容联想表从一阶
@@ -55,7 +59,8 @@ core_forever12 的原算子与冻结权重**，幅值常数不改、不新增 mi
 严格边界（与 README「实验阶段定位」一致）
 ------------------------------------------
 * 无离线预训练、无梯度反传、无优化器、无 checkpoint、无验证集调参；
-  唯一的「学习」是推理流上的闭式最小二乘与计数累积（test-time / in-context）。
+  唯一的「学习」是推理流上的闭式最小二乘、计数累积与预测专家聚合
+  （test-time / in-context）；所有权重由架构常数确定性展开。
 * 无 Q/K/V 三投影、无 (L,L) 成对打分矩阵、无 RoPE / 位置表、
   无随 L 增长的 KV cache；联想记忆是固定槽数的外部定容表（一阶 J 槽、
   二阶 J² 槽，均由架构常数解析给出）。
@@ -63,7 +68,8 @@ core_forever12 的原算子与冻结权重**，幅值常数不改、不新增 mi
   但状态含 (槽数 × |V|) 的计数表，因此**随 |V| 与槽数变化**，
   不宣称与 |V| 无关；`j2_root` / `order2` 提供显式的便宜档开关。
 * 能力来自上下文自带统计与架构确定性先验，不是无中生有；
-  随机语料上不优于均匀基线（No-Free-Lunch）。
+  随机语料上以均匀基线为下界，仅付有界、随 T 衰减的试错学费
+  （No-Free-Lunch / sleeping-expert 遗憾口径）。
 * toy 机制层对照，不是可用模型、不是 SOTA 声明，不外推到规模化质量。
 
 只依赖 NumPy 与 easycore 包内模块，完全自包含。
@@ -288,11 +294,15 @@ class AssocMemory:
         lp = w @ val_lp                                        # (V,)
         if not return_w:
             return lp
-        # 槽级证据量：条件后验相对均匀基线的精度提升，按 Hopfield 归属加权。
-        # 完全由 |V|、槽内计数后验与架构锐度解析推出，无自由常数、无标签。
-        # 随机语料里槽内是分散噪声 → ev≈0；有明确 key→value 绑定 → ev 高。
-        prec = np.clip((p.max(1) - 1.0 / self.V) / (1.0 - 1.0 / self.V),
-                       0.0, 1.0)
+        # 槽级证据量：条件后验相对均匀基线的 KL，减去**有限样本估计偏差**。
+        # 小平滑会让单样本槽天然显得尖（p.max≈0.5），若直接用 p.max 当证据，
+        # 随机语料的噪声槽会误开证据门。Dirichlet 后验下 KL 的期望偏差为
+        # (V−1)/(2(n+V))（解析式，由 |V| 与槽内样本数 n 推出，无拟合常数）；
+        # 扣掉这一项后，分散噪声槽 ev≈0，真实绑定槽仍保留证据。
+        kl = math.log(self.V) + (p * np.log(p + 1e-12)).sum(1)
+        n = self.Zval.sum(1)
+        prec = np.clip(kl - (self.V - 1.0) / (2.0 * (n + self.V)),
+                       0.0, math.log(self.V)) / math.log(self.V)
         ev = float(w @ prec)
         return lp, w, ev
 
@@ -384,8 +394,10 @@ class ContextMemory:
         lp = np.log(p)
         if not return_w:
             return lp
-        prec = float(np.clip((p.max() - 1.0 / self.V)
-                             / (1.0 - 1.0 / self.V), 0.0, 1.0))
+        kl = math.log(self.V) + (p * np.log(p + 1e-12)).sum()
+        n = self.Zval[s].sum()
+        prec = float(np.clip(kl - (self.V - 1.0) / (2.0 * (n + self.V)),
+                             0.0, math.log(self.V)) / math.log(self.V))
         return lp, None, prec
 
     def confidence(self):
@@ -437,8 +449,23 @@ class Easy:
         # 专家数：fast / mem(1阶) / mem2(2阶) / spec / prior / uniform
         self.K = 6
         self.EXPERTS = ('fast', 'mem', 'mem2', 'spec', 'prior', 'uniform')
-        self.share_rate = float(cfg.get('share', 1.0 / self.K))
+        # 默认为 0：均匀兜底已由常醒专家承担，无需再摊地板（摊地板会
+        # 给噪声专家留份额、造成 0.03+ bit 的退化）。保留参数供对照。
+        self.share_rate = float(cfg.get('share', 0.0))
         self.evidence = cfg.get('evidence', 'on')
+        # Sleeping contextual experts（sleeping/specialist experts 框架）：
+        # 每个条件化专家与一条记忆臂同预测，但只在「有结构证据的上下文」醒来，
+        # 且**独立累积自己的 prequential 对数损失**。醒时预测错则累积损失立刻
+        # 上升、被聚合器压回；预测对则保留权重。把「强行抬权重」换成
+        # 「有理论保证的、可被因果验证否决的启动优势」，去掉启发式收缩。
+        self.n_sleep = int(cfg.get('n_sleep', 1))   # 条件化专家数（≤2）
+        self.awake_thr = 0.05           # 证据阈值（相对量，非拟合超参）
+        # sleeping 专家的折算口径：
+        # 'startup'（默认）= 独立累积损失直接参与 η=1 聚合，天然带启动优势，
+        #   短演示绑定 24/24，代价是噪声上下文的有界试错学费（随 T 衰减）；
+        # 'theory' = 按 sleeping-expert 理论把醒着位置的相对损失搬到全局尺度
+        #   （+ log V 启动先验），噪声学费≈0，但短演示绑定退化（负结果登记）。
+        self.sleep_scale = cfg.get('sleep_scale', 'startup')
         self._gate_override = None       # 机制层消融用，正常推理恒为 None
         self.reset()
 
@@ -449,7 +476,10 @@ class Easy:
         self.prev_tok, self.prev2_tok = 0, 0   # 二阶上下文的两个前驱 token
         self.n = 0
         self.t = 0                      # prequential 步数
-        self.acc = np.zeros(self.K)     # 全局各专家累积对数损失（诊断用）
+        self.acc = np.zeros(self.K)     # 全局各专家累积对数损失
+        self.sacc = np.zeros(self.n_sleep)   # sleeping 专家独立累积损失
+        self.sleep_n = np.zeros(self.n_sleep)  # 各 sleeping 专家醒过的次数
+        self.awake_acc = np.zeros(self.K)   # 常醒专家在「醒着位置」的累积损失
         # specialist 账本：按 Hopfield 槽归属分摊的专家累积损失 (J, K)。
         # 这是「上下文条件化专家聚合」——每个记忆槽有自己的局部聚合器，
         # 局部该信谁由该槽的真实预测损失决定，而非全局平均。状态 O(J·K)，
@@ -463,7 +493,9 @@ class Easy:
         """常驻状态总账（fp64 字节），与 L、|V| 中的 L 无关。"""
         return int(self.res.state_bytes + self.ridge.state_bytes
                    + self.mem.state_bytes + self.mem2.state_bytes
-                   + P * 8 + self.K * 8 + J * self.K * 8 + J * 8 + 2 * 8)
+                   + P * 8 + self.K * 8 + J * self.K * 8 + J * 8
+                   + self.n_sleep * 8 + self.n_sleep * 8
+                   + self.K * 8 + 2 * 8)
 
     def _components(self):
         fast = _lognorm(math.log(self.V) * self.ridge.read(self.phi))
@@ -498,17 +530,23 @@ class Easy:
                          c, 1.0 - alpha, 0.0])
 
     def _weights(self, comps=None):
-        """六个预测专家的归一权重，和为 1。
+        """六条读出臂的归一权重，和为 1；零梯度、零拟合超参、严格因果。
 
-        experts（默认）：**对数损失的 1-mixable 聚合预测器（Vovk AA / Hedge
-        取 η=1）**，对 prequential 对数损失做指数加权。η=1 由对数损失的
-        mixability 解析给出，无验证集、无拟合超参，并有**常数遗憾界**
-        L_mix − L_best ≤ log K（不随 T 增长），强于 anytime 的 O(sqrt(T log K))。
-        关键性质：权重只由「各专家真实赢了多少下一 token 对数损失」决定，
-        因此无结构上下文里过拟合噪声的专家会被自动压到 0，短上下文里也能
-        迅速把权重交给真正会赢的专家，不会像纯幅度门那样误开或慢热。
-
-        analytic：上一轮解析可学度门，仅限对照。
+        1. **基础聚合（有理论保证）**：η=1 的 1-mixable 聚合（Vovk AA / Hedge）。
+           `share=0, evidence='off'` 时严格满足常数遗憾界
+           L_mix − L_best ≤ log K（不随 T 增长）。
+        2. **Sleeping contextual experts**：额外 2 个条件化专家，分别与
+           mem / mem2 同预测，但只在结构证据醒着时出现，且**独立累积**
+           自己的 prequential 损失。醒时预测错一次就被聚合器压回，
+           因此随机语料的噪声槽不会像「强行抬权重」那样持续误开；
+           短演示里唯一一次醒来且预测对，权重自然保留。
+           睡着时其份额按原比例归还给常醒专家，权重始终归一。
+        3. **安全兜底份额**：份额**只给均匀专家**（不是摊给全部 K 个），
+           且由归一化冗余度 q = clip(D/(n·logV) − sqrt(logK/(2n)), 0, 1)
+           自适应：D 为最佳专家相对均匀专家的累积优势。结构明显时
+           share→0（不拖累最佳专家），无结构/初期 share→1/K 且
+           w_AA 本身≈均匀 → 代价趋零。q 完全由 |V|、K、t、累积损失
+           解析推出，无验证集、无阈值拟合。
         """
         if self._gate_override is not None:      # 仅消融实验使用
             return np.array([self._gate_override[k] for k in self.EXPERTS],
@@ -516,45 +554,46 @@ class Easy:
         if self.gate == 'analytic':
             return self._analytic_weights(
                 comps if comps is not None else self._components())
-        # 基础：η=1 的 1-mixable 聚合 + 1/K Fixed Share 地板
-        w = np.exp(_lognorm(-(self.acc - self.acc.min())))
-        share = self.share_rate
+        K, ui = self.K, self.K - 1
+        # 先判定哪些 sleeping 专家醒着：只有「结构证据 > 阈值」且
+        # 「曾醒过（有独立累积损失）」的才参与本步聚合。
+        evs = (float(getattr(self, '_ev', 0.0)),
+               float(getattr(self, '_ev2', 0.0)))
+        awake = [i for i in range(self.n_sleep)
+                 if self.evidence == 'on' and evs[i] > self.awake_thr
+                 and self.sleep_n[i] > 0]
+        if self.sleep_scale == 'theory':
+            # 标准 sleeping-expert 折算：delta = sacc − min(awake_acc) 是
+            # 条件化专家在**同一批上下文**里比最佳常醒专家多损失多少；
+            # 搬到全局尺度后为 acc.min() + delta − log V（log V 是解析的
+            # 启动信任额度，须靠真实预测表现挣回，预测错即被因果否决）。
+            delta = self.sacc[awake] - self.awake_acc.min()
+            scaled = self.acc.min() + delta - math.log(self.V)
+        else:
+            # 默认 startup 口径：独立累积损失直接参与 η=1 聚合。
+            # 只在醒着位置累计 ⇒ 等效损失天然低于 t 步常醒专家 ⇒ 启动优势；
+            # 预测错则独立累积损失上升、被因果否决，不需要任何折算常数。
+            scaled = self.sacc[awake]
+        z = np.concatenate([-self.acc, -scaled])
+        w_all = np.exp(_lognorm(z))
+        w = w_all[:K].copy()
+        # 醒着的 sleeping 专家与对应记忆臂同预测，份额并入该臂；
+        # 睡着的不进 softmax，其份额天然留在常醒专家中。
+        for j, i in enumerate(awake):
+            w[1 + i] += w_all[K + j]
+        w /= w.sum()
+        # 安全兜底份额（只给均匀专家）
+        n = max(self.t, 1)
+        D = float(self.acc[ui] - self.acc.min())
+        q = max(0.0, min(1.0,
+                         D / (n * math.log(self.V))
+                         - math.sqrt(math.log(K) / (2.0 * n))))
+        share = self.share_rate * (1.0 - q)
+        self._q = q
         if share > 0.0:
-            w = (1.0 - share) * w + share / self.K
-        # 上下文证据门：当当前查询命中「有明确绑定证据」的记忆槽时，
-        # 把联想记忆专家的权重按证据量提升；ev=0 时严格退化为聚合器。
-        # 解决全局累积损失无法表达「局部该信谁」的结构性局限：
-        # 短演示里 mem 全局吃亏但查询位置可信，随机语料里槽全是噪声不提升。
-        ev = float(getattr(self, '_ev', 0.0)) if self.evidence == 'on' else 0.0
-        if ev > 0.0:
-            # 双证据乘积门：绑定结构证据 × 该槽局部聚合器对 mem 的预测信任。
-            # 随机语料里槽虽因有限样本显得尖，但局部累积损失证明 mem 不赢
-            # → 局部信任≈0 → 门不误开；有真实绑定时两个证据同时成立。
-            sa = self.slot_acc
-            ws = np.exp(-(sa - sa.min(1, keepdims=True)))
-            ws /= ws.sum(1, keepdims=True)
-            whop = getattr(self, '_whop', None)
-            if whop is None:
-                whop = np.full(J, 1.0 / J)
-            local_mem = float(whop @ ws[:, 1])
-            # 显著性判据：局部聚合器给 mem 的份额需超过均匀份额 1/K 才算
-            # 「该槽确实靠记忆赢过」，否则只是采样噪声。
-            sig = max(0.0, (local_mem - 1.0 / self.K) / (1.0 - 1.0 / self.K))
-            # 经验贝叶斯收缩：槽有效样本数少时不让局部累积损失否决结构证据
-            # （短演示场景），样本充足后局部预测证据才恢复否决权。
-            n_eff = float(whop @ self.slot_n)
-            trust = (n_eff * sig + 1.0) / (n_eff + 1.0)
-            ev *= trust
-            mi = 1                                          # mem 专家索引
-            wm = ev + (1.0 - ev) * w[mi]
-            rest = 1.0 - wm
-            den = w.sum() - w[mi]
-            out = w.copy()
-            if den > 1e-12:
-                out = rest * w / den
-            out[mi] = wm
-            w = out
-        return w
+            e = np.zeros(K); e[ui] = 1.0
+            w = (1.0 - share) * w + share * e
+        return w / w.sum()
 
     def _gates(self, comps=None):
         """兼容诊断接口：返回实际权重 + 解析门诊断量（α / KL / c）。"""
@@ -568,7 +607,11 @@ class Easy:
         return dict(fast=w[0], mem=w[1], mem2=w[2], spec=w[3],
                     prior=w[4], uniform=w[5],
                     alpha=alpha, kl=kl, c=c, kf=kf, km=km,
-                    eta=1.0, regret_bound=math.log(self.K))
+                    eta=1.0, regret_bound=math.log(self.K),
+                    q=float(getattr(self, '_q', 0.0)),
+                    sacc=np.round(self.sacc, 3).tolist(),
+                    awake=[float(getattr(self, '_ev', 0.0)) > self.awake_thr,
+                           float(getattr(self, '_ev2', 0.0)) > self.awake_thr])
 
     def predict(self, return_parts=False):
         """用截至当前（尚未吸收下一 token）的状态给出下一 token log-概率。
@@ -604,6 +647,18 @@ class Easy:
         self.acc += losses
         self.slot_acc += np.outer(self._whop, losses)      # specialist 分摊
         self.slot_n += self._whop
+        # sleeping 专家只在醒着的上下文累积自己的损失（因果可验证的否决权）
+        if self.evidence == 'on':
+            evs = (float(getattr(self, '_ev', 0.0)),
+                   float(getattr(self, '_ev2', 0.0)))
+            any_awake = any(evs[i] > self.awake_thr
+                            for i in range(self.n_sleep))
+            if any_awake:
+                self.awake_acc += losses
+            for i in range(self.n_sleep):
+                if evs[i] > self.awake_thr:
+                    self.sacc[i] += losses[1 + i]
+                    self.sleep_n[i] += 1.0
         self.t += 1
         # 1) 在线快权重：样本 (phi_{t-1}, tok_t)，精确递归岭回归
         #    默认无 surprise 门控：delta rule 自带误差项，门控会重复计数（负结果对照）
@@ -652,7 +707,8 @@ class Easy:
         return dict(brand='EasyCore/Easy', preset=self.preset, V=self.V,
                     D=D, M=M, J=J, H=H, P=P,
                     gate=self.gate, K=self.K, share=self.share_rate,
-                    evidence_gate=self.evidence,
+                    evidence_gate=self.evidence, sleep_scale=self.sleep_scale,
+                    n_sleep=self.n_sleep,
                     regret_bound_aa=math.log(self.K),
                     state_bytes=self.state_bytes,
                     frozen_params=int(sum(v.size for v in self.res.p.values())),
