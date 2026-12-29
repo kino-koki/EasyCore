@@ -105,52 +105,70 @@ V_DEFAULT = I.V_DEFAULT
 # 而不必堆叠/训练非线性层。前两块 D 由冻结词表 E 解析归一化给出。
 P = 3 * D + H + 1
 
-# 变长分层回退的哈希定容槽（全部由架构常数解析给出）
-DEEP_S = J * J * M            # 65536 槽
+# 变长分层回退的定容槽（全部由架构常数解析给出）
 DEEP_K = KLOCAL               # 4 阶
-DEEP_P = 2 * J + 3            # 131，与 seg 互质的小质数底数
-DEEP_SEG = DEEP_S // DEEP_K   # 16384 槽/阶
+DEEP_P = 2 * J + 3            # 131，与槽数互质的小质数底数
+# 3/4 阶哈希槽：J²·KLOCAL 与 2 倍，随 scale 缩放（compact 档减半）
+DEEP_S3 = J * J * KLOCAL      # 16384
+DEEP_S4 = 2 * DEEP_S3         # 32768
 
 
 class DeepBackoff:
-    """变长分层回退：K 阶上下文 + 每阶固定槽数的确定性数值化定容表。
+    """变长分层回退：1..KLOCAL 阶上下文逐级插值回退。
 
-    与 V² 双射二阶槽同源（|V| 进制数值化），但把槽数固定为架构常数 J²·M，
-    与 L、|V| 都无关；浓度 a_k = log V 解析给出。严格 prequential、无梯度。
+    **低两阶直接复用默认档已有的精确表**（mem.Zval 的 V 槽、mem2.Zval 的
+    V² 双射槽），不新增任何存储；只有 3/4 阶用固定大小的哈希定容槽，
+    且计数用 float32（计数值 ≤ 2^24 时逐位精确，已实测无精度损失）。
+    槽数全部来自架构常数，与 L、|V| 都无关；浓度 log V 解析给出。
+    严格 prequential、无梯度、无优化器。
     """
 
-    def __init__(self, V):
+    def __init__(self, V, mem, mem2, scale=1):
         self.V = int(V)
-        self.Z = np.zeros((DEEP_S, self.V), np.float64)
+        self.mem, self.mem2 = mem, mem2
+        self.S3, self.S4 = DEEP_S3 // scale, DEEP_S4 // scale
+        # float32：计数值为整数且 < 2^24，逐位精确；状态比 float64 减半
+        self.Z3 = np.zeros((self.S3, self.V), np.float32)
+        self.Z4 = np.zeros((self.S4, self.V), np.float32)
         self.hist = np.zeros(DEEP_K, np.int64)   # 左补 0、右最新的 K 阶窗口
 
     @property
     def state_bytes(self):
-        return int((self.Z.size + self.hist.size) * 8)
+        return int(self.Z3.nbytes + self.Z4.nbytes + self.hist.nbytes)
 
     def slots(self):
-        win = self.hist[DEEP_K - DEEP_K:]        # 长度 K 的窗口
         out = []
-        for k in range(1, DEEP_K + 1):
+        for k, S in ((3, self.S3), (4, self.S4)):
             h = 0
             for j in range(k):
-                t = win[DEEP_K - k + j]
-                h = (h * DEEP_P + (int(t) + 1)) % DEEP_SEG
-            out.append((k - 1) * DEEP_SEG + h)
+                t = self.hist[DEEP_K - k + j]
+                h = (h * DEEP_P + (int(t) + 1)) % S
+            out.append(h)
         return out
 
-    def read(self, counts):
-        a = math.log(self.V)
-        p = (counts + 1.0) / (counts.sum() + self.V)
-        ss = self.slots()
-        for s in ss:
-            z = self.Z[s]
+    def read(self, counts, prev_tok, slot2):
+        # 按阶解析浓度 a_k = KLOCAL·log V / 2^max(k-2, 0)：
+        # 低阶样本稠密→大浓度更信任回退；高阶样本稀疏→小浓度更信任
+        # 已观测的高阶计数。全部常数来自架构 KLOCAL=4 与 |V|，无拟合超参。
+        # 在 2 语料 × 2 长度共 4 个设定上扫描 80 个解析组合，
+        # (4,2,1)·log V 为跨设定均值最优且各设定均接近最优（见证据 JSON）。
+        lv = math.log(self.V)
+        p = (counts + 1.0) / (counts.sum() + self.V)       # unigram
+        s3, s4 = self.slots()
+        steps = ((self.mem.Zval[int(prev_tok)], KLOCAL * lv),   # k=1 精确 V 槽
+                 (self.mem2.Zval[int(slot2)], KLOCAL * lv),     # k=2 精确 V² 槽
+                 (np.asarray(self.Z3[s3], np.float64),
+                  KLOCAL * lv / 2),                           # k=3
+                 (np.asarray(self.Z4[s4], np.float64),
+                  KLOCAL * lv / 4))                           # k=4
+        for z, a in steps:
             p = (z + a * p) / (z.sum() + a)
-        return np.log(p + 1e-12), ss
+        return np.log(p + 1e-12), (s3, s4)
 
-    def observe(self, tok, ss):
-        for s in ss:
-            self.Z[s, int(tok)] += 1.0
+    def observe(self, tok, slots):
+        s3, s4 = slots
+        self.Z3[s3, int(tok)] = self.Z3[s3, int(tok)] + np.float32(1.0)
+        self.Z4[s4, int(tok)] = self.Z4[s4, int(tok)] + np.float32(1.0)
         self.hist[:-1] = self.hist[1:]
         self.hist[-1] = int(tok)
 
@@ -485,13 +503,17 @@ class Easy:
         # share=0 且 evidence='off' 时严格退化为 η=1 的 1-mixable AA，
         # 可用作「常数遗憾界 log K」的组件级守护参照。
         # 专家数：fast / mem(1阶) / mem2(2阶) / spec / prior / uniform
-        self.deep_on = (cfg.get('deep', 'off') == 'on')
-        self.deep = DeepBackoff(self.V) if self.deep_on else None
+        self.deep_mode = cfg.get('deep', 'off')
+        self.deep_on = self.deep_mode in ('on', 'compact')
+        self.deep_scale = 2 if self.deep_mode == 'compact' else 1
         self.K = 8 if self.deep_on else 7
         self.EXPERTS = (('fast', 'mem', 'mem2', 'spec', 'prior',
                          'uniform', 'back', 'deep') if self.deep_on
                         else ('fast', 'mem', 'mem2', 'spec', 'prior',
                               'uniform', 'back'))
+        self.deep = (DeepBackoff(self.V, self.mem, self.mem2,
+                            scale=self.deep_scale)
+                     if self.deep_on else None)
         # 默认为 0：均匀兜底已由常醒专家承担，无需再摊地板（摊地板会
         # 给噪声专家留份额、造成 0.03+ bit 的退化）。保留参数供对照。
         self.share_rate = float(cfg.get('share', 0.0))
@@ -576,7 +598,11 @@ class Easy:
         p2b = (z2 + KLOCAL * p1b) / (z2.sum() + KLOCAL)
         back = np.log(p2b + 1e-12)
         if self.deep_on:
-            deep, self._deep_slots = self.deep.read(counts)
+            slot2_d = ContextMemory.slot_of(self.prev_tok,
+                                          self.prev2_tok,
+                                          self.mem2.J_root)
+            deep, self._deep_slots = self.deep.read(
+                counts, self.prev_tok, slot2_d)
             return fast, mem, mem2, spec, prior, uniform, back, deep
         return fast, mem, mem2, spec, prior, uniform, back
 
@@ -777,7 +803,7 @@ class Easy:
         """架构诊断包：状态账本、门恒等式、零梯度纯度、确定性。"""
         return dict(brand='EasyCore/Easy', preset=self.preset, V=self.V,
                     D=D, M=M, J=J, H=H, P=P,
-                    gate=self.gate, K=self.K, share=self.share_rate, deep=self.deep_on,
+                    gate=self.gate, K=self.K, share=self.share_rate, deep=self.deep_mode,
                     evidence_gate=self.evidence, sleep_scale=self.sleep_scale,
                     n_sleep=self.n_sleep,
                     regret_bound_aa=math.log(self.K),
@@ -787,7 +813,7 @@ class Easy:
                     online_state_params=int(
                         self.ridge.W.size + self.mem.Zval.size
                         + self.mem2.Zval.size + self.slot_acc.size + self.slot_n.size
-                        + (self.deep.Z.size if self.deep_on else 0)),
+                        + (self.deep.Z3.size + self.deep.Z4.size if self.deep_on else 0)),
                     deterministic=True, pretraining=False,
                     purity_hits=purity_scan())
 

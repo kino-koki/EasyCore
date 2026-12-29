@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：27 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：28 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -31,6 +31,7 @@
   [PASS] noise_tuition_decay   噪声学费有界且随 T 衰减，长流末段回到均匀基线
   [PASS] real_text_learning    真实系统文本上优于公平最优基线且学习曲线下降
   [PASS] deep_backoff_option   可选 deep 档真文本增益且合成能力不失
+  [PASS] deep_compact_frontier compact 便宜档状态有上界且能力不失
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
   状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
@@ -632,6 +633,47 @@ def run(verbose=True):
     except Exception as exc:
         ok27, detail = False, 'deep harness unavailable: {}'.format(exc)
     check("deep_backoff_option", ok27, detail)
+
+    # 28. compact 档的状态-能力前沿：便宜档仍显著赢，且状态增量有解析上界
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        gains, over, rows = [], [], {}
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            mc, mb = Easy(V=VV, deep='compact'), Easy(V=VV)
+            lc, lb = [], []
+            for tt in sq:
+                pc, pb = mc.predict(), mb.predict()
+                lc.append(-pc[int(tt)] / math.log(2))
+                lb.append(-pb[int(tt)] / math.log(2))
+                mc.observe(int(tt)); mb.observe(int(tt))
+            g = float(np.mean(lb)) - float(np.mean(lc))
+            gains.append(g)
+            over.append(mc.state_bytes - mb.state_bytes)
+            rows[nm] = dict(gain=round(g, 4), overhead_bytes=int(over[-1]))
+        bd = [Easy(deep='compact').score(
+                  EA.bigram_seq(np.random.default_rng(s), 1024)[0])['bpc']
+              for s in (1, 2, 3)]
+        bb = [Easy().score(
+                  EA.bigram_seq(np.random.default_rng(s), 1024)[0])['bpc']
+              for s in (1, 2, 3)]
+        hc, _, _ = recall_hits(**dict(deep='compact'))
+        ok28 = (min(gains) >= 0.15 and max(over) <= 9_000_000
+                and max(np.array(bd) - np.array(bb)) <= 0.002
+                and hc == 24)
+        detail = ("gains={} overhead={} B synth_delta={} "
+                  "induction={}/24".format(
+                      {k: v['gain'] for k, v in rows.items()},
+                      max(over),
+                      [round(x - y, 4) for x, y in zip(bd, bb)], hc))
+        out['negative_results']['deep_compact_frontier'] = {
+            'gain_vs_default_8192': rows,
+            'synthetic_bigram': [round(x, 4) for x in bd],
+            'induction': hc}
+    except Exception as exc:
+        ok28, detail = False, 'compact harness unavailable: {}'.format(exc)
+    check("deep_compact_frontier", ok28, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']

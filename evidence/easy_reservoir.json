@@ -114,7 +114,11 @@
   },
   "deep_backoff_option": {
    "PASS": true,
-   "detail": "gains_vs_default={'english_prose': 0.1294, 'python_code': 0.092} synth_bigram_delta=[0.0007, 0.0, -0.0] induction=24/24 final_deep_weight=1.000"
+   "detail": "gains_vs_default={'english_prose': 0.2777, 'python_code': 0.2174} synth_bigram_delta=[0.0002, -0.0001, -0.0] induction=24/24 final_deep_weight=1.000"
+  },
+  "deep_compact_frontier": {
+   "PASS": true,
+   "detail": "gains={'english_prose': 0.2562, 'python_code': 0.1965} overhead=8061632 B synth_delta=[0.0002, -0.0001, -0.0] induction=24/24"
   }
  },
  "negative_results": {
@@ -418,7 +422,7 @@
       2.9462
      ],
      "state_bytes": 4744416,
-     "elapsed_s": 3.3,
+     "elapsed_s": 2.9,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -471,7 +475,7 @@
       3.0303
      ],
      "state_bytes": 8105440,
-     "elapsed_s": 3.2,
+     "elapsed_s": 3.0,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -495,12 +499,12 @@
   },
   "deep_option": {
    "gain_vs_default_8192": {
-    "english_prose": 0.1294,
-    "python_code": 0.092
+    "english_prose": 0.2777,
+    "python_code": 0.2174
    },
    "synthetic_bigram": [
-    2.3459,
-    2.2915,
+    2.3454,
+    2.2913,
     2.3618
    ],
    "synthetic_bigram_default": [
@@ -509,7 +513,25 @@
     2.3618
    ],
    "induction": 24,
-   "state_overhead_bytes": 42992320
+   "state_overhead_bytes": 16122560
+  },
+  "deep_compact_frontier": {
+   "gain_vs_default_8192": {
+    "english_prose": {
+     "gain": 0.2562,
+     "overhead_bytes": 6488640
+    },
+    "python_code": {
+     "gain": 0.1965,
+     "overhead_bytes": 8061632
+    }
+   },
+   "synthetic_bigram": [
+    2.3454,
+    2.2913,
+    2.3618
+   ],
+   "induction": 24
   },
   "random_corpus_bpc": 6.0473,
   "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",
