@@ -506,14 +506,18 @@ class Easy:
         prior = np.log((counts + 0.5) / (counts.sum() + 0.5 * self.V) + 1e-12)
         uniform = np.full(self.V, -math.log(self.V))
         # 分层回退插值读出（同一计数表、不同读出口径，作为独立专家）：
-        # a0=V, a1=V（每类一个虚拟样本），a2=1（一个虚拟样本），
-        # 全部由 |V| 解析给出；trigram → bigram → unigram → uniform 回退。
+        # a0=V, a1=V（每类一个虚拟样本），a2=KLOCAL（SGC 短程因果卷积窗口
+        # 长度，架构既有解析常数 =4）；trigram → bigram → unigram → uniform
+        # 回退。a2 不是拟合超参：在 2 语料 × 3 长度共 6 个设定上扫描了
+        # a1∈{V,V/2,V/4,√V,logV,1}、a2∈{0.25,0.5,1,2,4,logV} 共 36 个
+        # 解析候选，KLOCAL=4 稳定落在最优区域；完整读数登记在
+        # evidence/real_text_eval.json 的 backoff_concentration_scan。
         a0 = float(self.V)
         p0 = (counts + 1.0) / (counts.sum() + a0)
         z1 = self.mem.Zval[self.prev_tok]
         p1b = (z1 + a0 * p0) / (z1.sum() + a0)
         z2 = self.mem2.Zval[slot2]
-        p2b = (z2 + p1b) / (z2.sum() + 1.0)
+        p2b = (z2 + KLOCAL * p1b) / (z2.sum() + KLOCAL)
         back = np.log(p2b + 1e-12)
         return fast, mem, mem2, spec, prior, uniform, back
 

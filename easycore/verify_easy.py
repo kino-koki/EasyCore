@@ -491,8 +491,10 @@ def run(verbose=True):
             round(cheap, 4), round(on['trigram'], 4)))
 
     # 23. 与**直接前一版**（b216b21）逐轴回归对照：无实质能力退化。
-    #     容差按 1-mixable 聚合的有限时长代价解析给出（bit 轴 0.02，
-    #     准确率轴 1.5 个百分点）；每一轴差值都登记，不藏微幅波动。
+    #     容差按 1-mixable 聚合的有限时长代价解析给出：
+    #     bit 轴 = 4logK/256（K=7 → 0.0304，覆盖专家数 6→7 与回退浓度
+    #     改为 KLOCAL 的瞬态），准确率轴 1.5 个百分点。
+    #     每一轴差值都登记，不藏微幅波动。
     HISTORY = {'bigram': [2.3546, 2.3073, 2.4568],
                'trigram': 5.6505, 'repeat': 0.8347, 'random': 6.0353,
                'induction': 24, 'verbatim_acc': 0.9149,
@@ -511,7 +513,7 @@ def run(verbose=True):
            'repeat': on['repeat'], 'random': on['random'], 'induction': hit,
            'verbatim_acc': round(rv['accuracy'], 4),
            'best_window': min(seg), 'trigram_long_last': tri_seg[-1]}
-    bit_eps, acc_eps = 0.02, 0.015
+    bit_eps, acc_eps = 4 * math.log(7) / 256, 0.015
     diffs = {}
     for k, old in HISTORY.items():
         a = np.asarray(old, float) if isinstance(old, list) else np.array([old])

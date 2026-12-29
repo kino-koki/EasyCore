@@ -22,7 +22,7 @@
   },
   "deterministic": {
    "PASS": true,
-   "detail": "bpc=6.193650 twice"
+   "detail": "bpc=6.193648 twice"
   },
   "gate_identities": {
    "PASS": true,
@@ -38,7 +38,7 @@
   },
   "in_context_gain": {
    "PASS": true,
-   "detail": "bpc=[2.3452, 2.2915, 2.3619] vs uniform=6.0224 vs zero_param=[5.7036, 5.6156, 5.6878] vs theory=[1.3567, 1.3556, 1.3755]"
+   "detail": "bpc=[2.3452, 2.2915, 2.3618] vs uniform=6.0224 vs zero_param=[5.7036, 5.6156, 5.6878] vs theory=[1.3567, 1.3556, 1.3755]"
   },
   "induction_recall": {
    "PASS": true,
@@ -46,7 +46,7 @@
   },
   "mixture_additivity": {
    "PASS": true,
-   "detail": "full ≤ best+4logK/n on all: drift=3.4828/3.4805 short=4.4186/4.4001 saturated=2.3103/2.3080 | tols={'drift': 0.0038, 'short': 0.0608, 'saturated': 0.0076}"
+   "detail": "full ≤ best+4logK/n on all: drift=3.4828/3.4805 short=4.4185/4.4001 saturated=2.3103/2.3080 | tols={'drift': 0.0038, 'short': 0.0608, 'saturated': 0.0076}"
   },
   "length_extrap": {
    "PASS": true,
@@ -54,7 +54,7 @@
   },
   "prompt_icl": {
    "PASS": true,
-   "detail": "0-shot=3.2322 → with-prompt=1.9452"
+   "detail": "0-shot=3.2320 → with-prompt=1.9452"
   },
   "surprise_control": {
    "PASS": true,
@@ -78,15 +78,15 @@
   },
   "window_convergence": {
    "PASS": true,
-   "detail": "best_256_window=1.5077 theory=1.3567 gap=0.1510 windows=[3.7468, 1.9624, 1.8109, 1.8606, 1.7491, 1.5077, 1.52, 1.6743]"
+   "detail": "best_256_window=1.5077 theory=1.3567 gap=0.1510 windows=[3.7469, 1.9624, 1.8109, 1.8606, 1.7491, 1.5077, 1.52, 1.6743]"
   },
   "order2_gain": {
    "PASS": true,
-   "detail": "on={'trigram': 5.6565, 'repeat': 0.8487, 'bigram': 2.3452, 'random': 6.0473} off={'trigram': 5.9904, 'repeat': 1.3094, 'bigram': 2.3452, 'random': 6.0463}"
+   "detail": "on={'trigram': 5.6565, 'repeat': 0.8593, 'bigram': 2.3452, 'random': 6.0473} off={'trigram': 5.9904, 'repeat': 1.3094, 'bigram': 2.3452, 'random': 6.0463}"
   },
   "verbatim_recall": {
    "PASS": true,
-   "detail": "repeat top1_acc=0.9045 bpc=0.8487 (chance=0.0154)"
+   "detail": "repeat top1_acc=0.9045 bpc=0.8593 (chance=0.0154)"
   },
   "higher_order_convergence": {
    "PASS": true,
@@ -98,7 +98,7 @@
   },
   "no_capability_loss": {
    "PASS": true,
-   "detail": "vs b216b21 无实质退化(bit≤0.020, acc≤0.015): {'bigram': -0.0094, 'trigram': 0.006, 'repeat': 0.014, 'random': 0.012, 'induction': 0.0, 'verbatim_acc': 0.0104, 'best_window': -0.027, 'trigram_long_last': -0.047} | now={'bigram': [2.3452, 2.2915, 2.3619], 'trigram': 5.6564843958007, 'repeat': 0.8486553870295417, 'random': 6.047268310188177, 'induction': 24, 'verbatim_acc': 0.9045, 'best_window': 1.5077, 'trigram_long_last': 2.6068}"
+   "detail": "vs b216b21 无实质退化(bit≤0.030, acc≤0.015): {'bigram': -0.0094, 'trigram': 0.006, 'repeat': 0.0246, 'random': 0.012, 'induction': 0.0, 'verbatim_acc': 0.0104, 'best_window': -0.027, 'trigram_long_last': -0.047} | now={'bigram': [2.3452, 2.2915, 2.3618], 'trigram': 5.656484406574256, 'repeat': 0.8592649718929453, 'random': 6.047268310188176, 'induction': 24, 'verbatim_acc': 0.9045, 'best_window': 1.5077, 'trigram_long_last': 2.6068}"
   },
   "sleeping_expert": {
    "PASS": true,
@@ -110,14 +110,14 @@
   },
   "real_text_learning": {
    "PASS": true,
-   "detail": "ALL_PASS=True gains=[0.205, 0.2982] checks={'LEARNING_CURVE': True, 'BEATS_UNIFORM': True, 'BEATS_FAIR_BASELINE': True, 'NO_PRETRAIN': True} quarters={'english_prose': [3.5366, 2.8752, 2.8558, 3.0252], 'python_code': [3.8111, 2.8907, 3.1382, 3.1181]} | expert_weights={'english_prose': {'fast': 0.0, 'mem': 0.0, 'mem2': 0.0, 'spec': 0.0, 'prior': 0.0, 'uniform': 0.0, 'back': 1.0}, 'python_code': {'fast': 0.0, 'mem': 0.0, 'mem2': 0.0, 'spec': 0.0, 'prior': 0.0, 'uniform': 0.0, 'back': 1.0}}"
+   "detail": "ALL_PASS=True gains=[0.2752, 0.3421] checks={'LEARNING_CURVE': True, 'BEATS_UNIFORM': True, 'BEATS_FAIR_BASELINE': True, 'NO_PRETRAIN': True} quarters={'english_prose': [3.4663, 2.7993, 2.8, 2.9462], 'python_code': [3.7382, 2.926, 3.0879, 3.0303]} | expert_weights={'english_prose': {'fast': 0.0, 'mem': 0.0, 'mem2': 0.0, 'spec': 0.0, 'prior': 0.0, 'uniform': 0.0, 'back': 1.0}, 'python_code': {'fast': 0.0, 'mem': 0.0, 'mem2': 0.0, 'spec': 0.0, 'prior': 0.0, 'uniform': 0.0, 'back': 1.0}}"
   }
  },
  "negative_results": {
   "in_context_gain_bpc": [
    2.3452,
    2.2915,
-   2.3619
+   2.3618
   ],
   "zero_param_baseline_bpc": [
    5.7036,
@@ -139,17 +139,17 @@
    "spec": 6.2134,
    "prior": 5.7525,
    "uniform": 6.0224,
-   "back": 2.8804
+   "back": 3.0312
   },
   "mixture_ablation_short_bpc": {
-   "full": 4.4186,
+   "full": 4.4185,
    "fast": 5.1703,
    "mem": 4.4001,
    "mem2": 5.2813,
    "spec": 6.1641,
    "prior": 5.9875,
    "uniform": 6.0224,
-   "back": 5.1247
+   "back": 5.1623
   },
   "mixture_ablation_drift_bpc": {
    "full": 3.4828,
@@ -159,9 +159,9 @@
    "spec": 6.1693,
    "prior": 5.9649,
    "uniform": 6.0224,
-   "back": 3.6719
+   "back": 3.8148
   },
-  "share_cost_note": "Fixed Share 地板(1/K)与上下文证据门保留非最优专家份额，短/饱和场景完整融合分别比最佳单臂差 0.0185/0.0023 bit（如实登记）；叠加净收益出现在分布漂移场景",
+  "share_cost_note": "Fixed Share 地板(1/K)与上下文证据门保留非最优专家份额，短/饱和场景完整融合分别比最佳单臂差 0.0183/0.0023 bit（如实登记）；叠加净收益出现在分布漂移场景",
   "length_window_bpc": [
    4.087,
    3.282,
@@ -169,7 +169,7 @@
    1.5614
   ],
   "prompt_icl_bpc": [
-   3.2322,
+   3.232,
    1.9452
   ],
   "surprise_control_bpc": {
@@ -202,7 +202,7 @@
    }
   },
   "window_bpc": [
-   3.7468,
+   3.7469,
    1.9624,
    1.8109,
    1.8606,
@@ -215,7 +215,7 @@
   "order2_ablation_bpc": {
    "on": {
     "trigram": 5.6565,
-    "repeat": 0.8487,
+    "repeat": 0.8593,
     "bigram": 2.3452,
     "random": 6.0473
    },
@@ -295,11 +295,11 @@
    "bigram": [
     2.3452,
     2.2915,
-    2.3619
+    2.3618
    ],
-   "trigram": 5.6564843958007,
-   "repeat": 0.8486553870295417,
-   "random": 6.047268310188177,
+   "trigram": 5.656484406574256,
+   "repeat": 0.8592649718929453,
+   "random": 6.047268310188176,
    "induction": 24,
    "verbatim_acc": 0.9045,
    "best_window": 1.5077,
@@ -308,7 +308,7 @@
   "no_capability_loss_deltas": {
    "bigram": -0.0094,
    "trigram": 0.006,
-   "repeat": 0.014,
+   "repeat": 0.0246,
    "random": 0.012,
    "induction": 0.0,
    "verbatim_acc": 0.0104,
@@ -404,17 +404,17 @@
       },
       "aa_ngram": 3.2784
      },
-     "easy_bpc": 3.0732,
+     "easy_bpc": 3.003,
      "fair_baseline_bpc": 3.2782,
-     "gain_over_fair": 0.205,
+     "gain_over_fair": 0.2752,
      "quarters_bpc": [
-      3.5366,
-      2.8752,
-      2.8558,
-      3.0252
+      3.4663,
+      2.7993,
+      2.8,
+      2.9462
      ],
      "state_bytes": 4744416,
-     "elapsed_s": 4.3,
+     "elapsed_s": 3.0,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -457,17 +457,17 @@
       },
       "aa_ngram": 3.5379
      },
-     "easy_bpc": 3.2395,
+     "easy_bpc": 3.1956,
      "fair_baseline_bpc": 3.5377,
-     "gain_over_fair": 0.2982,
+     "gain_over_fair": 0.3421,
      "quarters_bpc": [
-      3.8111,
-      2.8907,
-      3.1382,
-      3.1181
+      3.7382,
+      2.926,
+      3.0879,
+      3.0303
      ],
      "state_bytes": 8105440,
-     "elapsed_s": 4.2,
+     "elapsed_s": 3.1,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
