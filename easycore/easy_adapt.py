@@ -146,7 +146,7 @@ class DeepBackoff:
             out.append(h)
         return out
 
-    def read(self, counts, prev_tok, slot2):
+    def read(self, counts, prev_tok, slot2, fam='base'):
         # 按阶解析浓度 a_k = KLOCAL·log V / 2^max(k-2, 0)：
         # 低阶样本稠密→大浓度更信任回退；高阶样本稀疏→小浓度更信任
         # 已观测的高阶计数。全部常数来自架构 KLOCAL=4 与 |V|，无拟合超参。
@@ -161,7 +161,11 @@ class DeepBackoff:
                   KLOCAL * lv / 2),                           # k=3
                  (np.asarray(self.Z4[s4], np.float64),
                   KLOCAL * lv / 4))                           # k=4
-        for z, a in steps:
+        for k, (z, a) in enumerate(steps, start=1):
+            # 'steep' 族：最高阶浓度再减半，更信任已观测的高阶计数。
+            # 与 'base' 共用同一组表，零新增存储；由聚合器按真实损失选。
+            if fam == 'steep' and k == DEEP_K:
+                a = a / 2.0
             p = (z + a * p) / (z.sum() + a)
         return np.log(p + 1e-12), (s3, s4)
 
@@ -502,13 +506,16 @@ class Easy:
         # 两个显式可关的解析组件（默认开启以换取短任务能力）：
         # share=0 且 evidence='off' 时严格退化为 η=1 的 1-mixable AA，
         # 可用作「常数遗憾界 log K」的组件级守护参照。
-        # 专家数：fast / mem(1阶) / mem2(2阶) / spec / prior / uniform
+        # 专家数：fast / mem(1阶) / mem2(2阶) / spec / prior /
+        # uniform / back；deep 档再加深回退的两个浓度族（共 9）。
         self.deep_mode = cfg.get('deep', 'off')
         self.deep_on = self.deep_mode in ('on', 'compact')
         self.deep_scale = 2 if self.deep_mode == 'compact' else 1
-        self.K = 8 if self.deep_on else 7
+        self.K = 9 if self.deep_on else 7
+        self.DEEP_FAMS = ('base', 'steep') if self.deep_on else ()
         self.EXPERTS = (('fast', 'mem', 'mem2', 'spec', 'prior',
-                         'uniform', 'back', 'deep') if self.deep_on
+                         'uniform', 'back', 'deep',
+                         'deep_steep') if self.deep_on
                         else ('fast', 'mem', 'mem2', 'spec', 'prior',
                               'uniform', 'back'))
         self.deep = (DeepBackoff(self.V, self.mem, self.mem2,
@@ -602,8 +609,11 @@ class Easy:
                                           self.prev2_tok,
                                           self.mem2.J_root)
             deep, self._deep_slots = self.deep.read(
-                counts, self.prev_tok, slot2_d)
-            return fast, mem, mem2, spec, prior, uniform, back, deep
+                counts, self.prev_tok, slot2_d, fam='base')
+            steep, _ = self.deep.read(
+                counts, self.prev_tok, slot2_d, fam='steep')
+            return (fast, mem, mem2, spec, prior, uniform,
+                    back, deep, steep)
         return fast, mem, mem2, spec, prior, uniform, back
 
     def _kl_uniform(self, lp):
@@ -623,7 +633,7 @@ class Easy:
         return np.array(w + [0.0] * (self.K - 7))
 
     def _weights(self, comps=None):
-        """六条读出臂的归一权重，和为 1；零梯度、零拟合超参、严格因果。
+        """各读出臂的归一权重，和为 1；零梯度、零拟合超参、严格因果。
 
         1. **基础聚合（有理论保证）**：η=1 的 1-mixable 聚合（Vovk AA / Hedge）。
            `share=0, evidence='off'` 时严格满足常数遗憾界
@@ -700,6 +710,7 @@ class Easy:
         return dict(fast=w[0], mem=w[1], mem2=w[2], spec=w[3],
                     prior=w[4], uniform=w[5], back=w[6],
                     deep=(float(w[7]) if self.deep_on else 0.0),
+                    deep_steep=(float(w[8]) if self.deep_on else 0.0),
                     alpha=alpha, kl=kl, c=c, kf=kf, km=km,
                     eta=1.0, regret_bound=math.log(self.K),
                     q=float(getattr(self, '_q', 0.0)),

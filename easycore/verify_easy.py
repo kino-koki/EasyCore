@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：28 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：29 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -32,6 +32,7 @@
   [PASS] real_text_learning    真实系统文本上优于公平最优基线且学习曲线下降
   [PASS] deep_backoff_option   可选 deep 档真文本增益且合成能力不失
   [PASS] deep_compact_frontier compact 便宜档状态有上界且能力不失
+  [PASS] deep_concentration_families 双浓度族零新增存储且不劣于单族
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
   状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
@@ -618,12 +619,14 @@ def run(verbose=True):
         hd, _, _ = recall_hits(**dict(deep='on'))
         # L=8192 短流口径：deep 优势刚开始显现，阈值取 0.08 bit；
         # 16k/65k 的更大增益由 harness 的 DEEP_BEATS_DEFAULT 覆盖。
+        gw = md._gates()
+        deep_w = float(gw.get('deep', 0.0)) + float(gw.get('deep_steep', 0.0))
         ok27 = (min(gains) >= 0.08 and synth_ok and hd == 24
-                and md._gates().get('deep', 0.0) >= 0.9)
+                and deep_w >= 0.9)
         detail = ("gains_vs_default={} synth_bigram_delta={} "
-                  "induction={}/24 final_deep_weight={:.3f}".format(
+                  "induction={}/24 final_deep_family_weight={:.3f}".format(
                       rows, [round(x - y, 4) for x, y in zip(bd, bb)],
-                      hd, float(md._gates().get('deep', 0.0))))
+                      hd, deep_w))
         out['negative_results']['deep_option'] = {
             'gain_vs_default_8192': rows,
             'synthetic_bigram': [round(x, 4) for x in bd],
@@ -674,6 +677,51 @@ def run(verbose=True):
     except Exception as exc:
         ok28, detail = False, 'compact harness unavailable: {}'.format(exc)
     check("deep_compact_frontier", ok28, detail)
+
+    # 29. 浓度族专家：零新增存储，且同代码内因果对照不劣于强制单族
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        from easycore.easy_adapt import DEEP_S3, DEEP_S4, DEEP_K
+        gains, rows = [], {}
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            mf = Easy(V=VV, deep='on')          # 双族，聚合器自选
+            mo = Easy(V=VV, deep='on')          # 强制只用 base 族
+            ov = {k: 0.0 for k in mo.EXPERTS}; ov['deep'] = 1.0
+            mo._gate_override = ov
+            lf, lo = [], []
+            for tt in sq:
+                pf, po = mf.predict(), mo.predict()
+                lf.append(-pf[int(tt)] / math.log(2))
+                lo.append(-po[int(tt)] / math.log(2))
+                mf.observe(int(tt)); mo.observe(int(tt))
+            g = float(np.mean(lo)) - float(np.mean(lf))
+            gains.append(g); rows[nm] = round(g, 4)
+        analytic = ((DEEP_S3 + DEEP_S4) * 85 * 4 + DEEP_K * 8)
+        mchk = Easy(V=85, deep='on')
+        zero_store = (mchk.deep.state_bytes == analytic)
+        sd = [Easy(deep='on').score(
+                  EA.bigram_seq(np.random.default_rng(s), 1024)[0])['bpc']
+              for s in (1, 2, 3)]
+        sb = [Easy().score(
+                  EA.bigram_seq(np.random.default_rng(s), 1024)[0])['bpc']
+              for s in (1, 2, 3)]
+        ok29 = (mchk.K == 9 and len(mchk.EXPERTS) == 9 and zero_store
+                and min(gains) >= -0.001 and max(gains) >= 0.004
+                and max(np.array(sd) - np.array(sb)) <= 0.002)
+        detail = ('K={} fam_gain_vs_forced_single={} zero_new_store={} '
+                  'deep_state={} B (analytic {})'.format(
+                      mchk.K, rows, zero_store,
+                      mchk.deep.state_bytes, analytic))
+        out['negative_results']['deep_concentration_families'] = {
+            'gain_vs_forced_single_8192': rows,
+            'deep_table_state_bytes': int(mchk.deep.state_bytes),
+            'analytic_state_bytes': int(analytic),
+            'experts': list(mchk.EXPERTS)}
+    except Exception as exc:
+        ok29, detail = False, 'family harness unavailable: {}'.format(exc)
+    check("deep_concentration_families", ok29, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']

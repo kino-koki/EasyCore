@@ -50,7 +50,7 @@
     3.1443
    ],
    "state_bytes": 8871520,
-   "elapsed_s": 6.0,
+   "elapsed_s": 6.6,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -103,7 +103,7 @@
     2.4013
    ],
    "state_bytes": 8611104,
-   "elapsed_s": 6.0,
+   "elapsed_s": 7.3,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -151,7 +151,7 @@
     "0.5": 3.4185,
     "1.0": 3.7128
    },
-   "elapsed_s": 17.2
+   "elapsed_s": 18.4
   },
   "python_code": {
    "V": 89,
@@ -176,7 +176,7 @@
     "0.5": 2.746,
     "1.0": 3.0082
    },
-   "elapsed_s": 17.4
+   "elapsed_s": 18.1
   }
  },
  "switch_drift": {
@@ -466,11 +466,11 @@
     "corpus": "english_prose",
     "L": 16384,
     "V": 85,
-    "easy_bpc": 2.6234,
+    "easy_bpc": 2.619,
     "default_bpc": 2.9875,
     "fair_baseline_bpc": 3.2391,
-    "gain_over_fair": 0.6157,
-    "gain_over_default": 0.3641,
+    "gain_over_fair": 0.6201,
+    "gain_over_default": 0.3686,
     "trigram_alpha_sweep": {
      "0.01": 3.2492,
      "0.05": 3.2391,
@@ -479,14 +479,14 @@
      "1.0": 4.2627
     },
     "windows_8192": [
-     2.7183,
-     2.5285
+     2.7075,
+     2.5304
     ],
-    "state_bytes": 25583928,
-    "state_overhead_bytes": 16712408,
+    "state_bytes": 25584624,
+    "state_overhead_bytes": 16713104,
     "history_bpc": 2.7617,
     "history_state_bytes": 53436728,
-    "gain_over_history": 0.1383,
+    "gain_over_history": 0.1427,
     "state_ratio_vs_history": 0.4788,
     "final_expert_weights": {
      "fast": 0.0,
@@ -496,9 +496,10 @@
      "prior": 0.0,
      "uniform": 0.0,
      "back": 0.0,
-     "deep": 1.0
+     "deep": 0.0,
+     "deep_steep": 1.0
     },
-    "elapsed_s": 14.5
+    "elapsed_s": 15.5
    },
    "compact/english_prose@16384": {
     "mode": "compact",
@@ -518,11 +519,11 @@
      "1.0": 4.2627
     },
     "windows_8192": [
-     2.7385,
-     2.5778
+     2.7356,
+     2.5807
     ],
-    "state_bytes": 17228088,
-    "state_overhead_bytes": 8356568,
+    "state_bytes": 17228784,
+    "state_overhead_bytes": 8357264,
     "history_bpc": 2.7617,
     "history_state_bytes": 53436728,
     "gain_over_history": 0.1035,
@@ -535,20 +536,21 @@
      "prior": 0.0,
      "uniform": 0.0,
      "back": 0.0,
-     "deep": 1.0
+     "deep": 1.0,
+     "deep_steep": 0.0
     },
-    "elapsed_s": 14.5
+    "elapsed_s": 15.5
    },
    "on/python_code@16384": {
     "mode": "on",
     "corpus": "python_code",
     "L": 16384,
     "V": 84,
-    "easy_bpc": 2.4942,
+    "easy_bpc": 2.4825,
     "default_bpc": 2.8244,
     "fair_baseline_bpc": 3.0519,
-    "gain_over_fair": 0.5577,
-    "gain_over_default": 0.3303,
+    "gain_over_fair": 0.5694,
+    "gain_over_default": 0.3419,
     "trigram_alpha_sweep": {
      "0.01": 3.0519,
      "0.05": 3.0695,
@@ -557,14 +559,14 @@
      "1.0": 4.1623
     },
     "windows_8192": [
-     2.979,
-     2.0093
+     2.962,
+     2.003
     ],
-    "state_bytes": 25126896,
-    "state_overhead_bytes": 16515792,
+    "state_bytes": 25127584,
+    "state_overhead_bytes": 16516480,
     "history_bpc": 2.6041,
     "history_state_bytes": 52652016,
-    "gain_over_history": 0.1099,
+    "gain_over_history": 0.1216,
     "state_ratio_vs_history": 0.4772,
     "final_expert_weights": {
      "fast": 0.0,
@@ -574,20 +576,21 @@
      "prior": 0.0,
      "uniform": 0.0,
      "back": 0.0,
-     "deep": 1.0
+     "deep": 0.0,
+     "deep_steep": 1.0
     },
-    "elapsed_s": 14.1
+    "elapsed_s": 15.5
    },
    "compact/python_code@16384": {
     "mode": "compact",
     "corpus": "python_code",
     "L": 16384,
     "V": 84,
-    "easy_bpc": 2.5278,
+    "easy_bpc": 2.5268,
     "default_bpc": 2.8244,
     "fair_baseline_bpc": 3.0519,
-    "gain_over_fair": 0.5241,
-    "gain_over_default": 0.2966,
+    "gain_over_fair": 0.5251,
+    "gain_over_default": 0.2977,
     "trigram_alpha_sweep": {
      "0.01": 3.0519,
      "0.05": 3.0695,
@@ -596,14 +599,14 @@
      "1.0": 4.1623
     },
     "windows_8192": [
-     2.9998,
-     2.0558
+     2.9906,
+     2.0629
     ],
-    "state_bytes": 16869360,
-    "state_overhead_bytes": 8258256,
+    "state_bytes": 16870048,
+    "state_overhead_bytes": 8258944,
     "history_bpc": 2.6041,
     "history_state_bytes": 52652016,
-    "gain_over_history": 0.0763,
+    "gain_over_history": 0.0773,
     "state_ratio_vs_history": 0.3204,
     "final_expert_weights": {
      "fast": 0.0,
@@ -613,9 +616,10 @@
      "prior": 0.0,
      "uniform": 0.0,
      "back": 0.0,
-     "deep": 1.0
+     "deep": 0.0,
+     "deep_steep": 1.0
     },
-    "elapsed_s": 14.1
+    "elapsed_s": 15.5
    },
    "on/english_prose@65536": {
     "mode": "on",
@@ -635,17 +639,17 @@
      "1.0": 3.7128
     },
     "windows_8192": [
-     2.7321,
-     2.5433,
-     2.2997,
+     2.7223,
+     2.5457,
+     2.3071,
      2.1222,
      2.1792,
      2.2766,
      2.3715,
      2.353
     ],
-    "state_bytes": 30959760,
-    "state_overhead_bytes": 18875184,
+    "state_bytes": 30960544,
+    "state_overhead_bytes": 18875968,
     "history_bpc": 2.4994,
     "history_state_bytes": 62417040,
     "gain_over_history": 0.1397,
@@ -658,9 +662,10 @@
      "prior": 0.0,
      "uniform": 0.0,
      "back": 0.0,
-     "deep": 1.0
+     "deep": 1.0,
+     "deep_steep": 0.0
     },
-    "elapsed_s": 57.5
+    "elapsed_s": 62.3
    },
    "compact/english_prose@65536": {
     "mode": "compact",
@@ -680,8 +685,8 @@
      "1.0": 3.7128
     },
     "windows_8192": [
-     2.7504,
-     2.6016,
+     2.7479,
+     2.6041,
      2.3643,
      2.1958,
      2.2699,
@@ -689,8 +694,8 @@
      2.4929,
      2.4815
     ],
-    "state_bytes": 21522576,
-    "state_overhead_bytes": 9438000,
+    "state_bytes": 21523360,
+    "state_overhead_bytes": 9438784,
     "history_bpc": 2.4994,
     "history_state_bytes": 62417040,
     "gain_over_history": 0.0561,
@@ -703,9 +708,10 @@
      "prior": 0.0,
      "uniform": 0.0,
      "back": 0.0,
-     "deep": 1.0
+     "deep": 1.0,
+     "deep_steep": 0.0
     },
-    "elapsed_s": 57.6
+    "elapsed_s": 62.3
    },
    "on/python_code@65536": {
     "mode": "on",
@@ -725,17 +731,17 @@
      "1.0": 3.0082
     },
     "windows_8192": [
-     2.9865,
-     2.0174,
-     1.954,
-     1.5528,
-     1.8713,
+     2.9698,
+     2.012,
+     1.9698,
+     1.558,
+     1.8726,
      1.3332,
      1.2464,
      1.6967
     ],
-    "state_bytes": 27463736,
-    "state_overhead_bytes": 17498872,
+    "state_bytes": 27464464,
+    "state_overhead_bytes": 17499600,
     "history_bpc": 1.9363,
     "history_state_bytes": 56627256,
     "gain_over_history": 0.104,
@@ -748,9 +754,10 @@
      "prior": 0.0,
      "uniform": 0.0,
      "back": 0.0,
-     "deep": 1.0
+     "deep": 1.0,
+     "deep_steep": 0.0
     },
-    "elapsed_s": 57.1
+    "elapsed_s": 61.2
    },
    "compact/python_code@65536": {
     "mode": "compact",
@@ -770,8 +777,8 @@
      "1.0": 3.0082
     },
     "windows_8192": [
-     3.0127,
-     2.0687,
+     3.0051,
+     2.0762,
      2.0075,
      1.6115,
      1.9442,
@@ -779,8 +786,8 @@
      1.3045,
      1.7794
     ],
-    "state_bytes": 18714680,
-    "state_overhead_bytes": 8749816,
+    "state_bytes": 18715408,
+    "state_overhead_bytes": 8750544,
     "history_bpc": 1.9363,
     "history_state_bytes": 56627256,
     "gain_over_history": 0.0457,
@@ -793,9 +800,10 @@
      "prior": 0.0,
      "uniform": 0.0,
      "back": 0.0,
-     "deep": 1.0
+     "deep": 1.0,
+     "deep_steep": 0.0
     },
-    "elapsed_s": 57.1
+    "elapsed_s": 61.2
    }
   },
   "checks": {
@@ -852,35 +860,35 @@
     "V": 87,
     "L": 16384,
     "windows_2048": [
-     3.3255,
-     2.5309,
-     2.4771,
-     2.6439,
-     3.6723,
+     3.2995,
+     2.5255,
+     2.4818,
+     2.6621,
+     3.6807,
      2.7756,
      2.9314,
      2.7418
     ],
-    "post_switch_first": 3.6723,
+    "post_switch_first": 3.6807,
     "post_switch_last": 2.7418,
-    "recovery": 0.9305
+    "recovery": 0.9389
    },
    "on": {
     "V": 87,
     "L": 16384,
     "windows_2048": [
-     3.3163,
-     2.512,
-     2.4538,
-     2.6154,
-     3.643,
-     2.7314,
-     2.8768,
-     2.6754
+     3.2859,
+     2.5003,
+     2.4501,
+     2.6241,
+     3.6647,
+     2.7037,
+     2.8836,
+     2.697
     ],
-    "post_switch_first": 3.643,
-    "post_switch_last": 2.6754,
-    "recovery": 0.9676
+    "post_switch_first": 3.6647,
+    "post_switch_last": 2.697,
+    "recovery": 0.9677
    }
   },
   "concentration_scan": {
@@ -1069,8 +1077,744 @@
     "uniform_bpc": 1.8955
    }
   },
+  "documented_scans": {
+   "slot_split": {
+    "note": "总槽数 S3+S4=49152 固定，仅改变按阶分配；现有 (16384,32768) 为最优区",
+    "english_prose@16384": [
+     [
+      8192,
+      40960,
+      2.6285
+     ],
+     [
+      12288,
+      36864,
+      2.6308
+     ],
+     [
+      16384,
+      32768,
+      2.6218
+     ],
+     [
+      24576,
+      24576,
+      2.6286
+     ],
+     [
+      32768,
+      16384,
+      2.6412
+     ],
+     [
+      40960,
+      8192,
+      2.6865
+     ]
+    ],
+    "python_code@16384": [
+     [
+      8192,
+      40960,
+      2.5014
+     ],
+     [
+      12288,
+      36864,
+      2.5007
+     ],
+     [
+      16384,
+      32768,
+      2.4925
+     ],
+     [
+      24576,
+      24576,
+      2.5017
+     ],
+     [
+      32768,
+      16384,
+      2.5102
+     ],
+     [
+      40960,
+      8192,
+      2.5616
+     ]
+    ],
+    "english_prose@65536": [
+     [
+      8192,
+      40960,
+      2.365
+     ],
+     [
+      12288,
+      36864,
+      2.3641
+     ],
+     [
+      16384,
+      32768,
+      2.3593
+     ],
+     [
+      24576,
+      24576,
+      2.3592
+     ],
+     [
+      32768,
+      16384,
+      2.407
+     ],
+     [
+      40960,
+      8192,
+      2.5111
+     ]
+    ]
+   },
+   "skip_context": {
+    "note": "4 阶上下文改用跳过/膨胀延迟；连续窗口最优，跳过式全部更差",
+    "english_prose@16384": [
+     [
+      "contiguous",
+      2.6218
+     ],
+     [
+      "skip1",
+      2.7182
+     ],
+     [
+      "skip2",
+      2.6445
+     ],
+     [
+      "dilated",
+      2.7047
+     ],
+     [
+      "long",
+      2.6734
+     ]
+    ],
+    "python_code@16384": [
+     [
+      "contiguous",
+      2.4925
+     ],
+     [
+      "skip1",
+      2.5645
+     ],
+     [
+      "skip2",
+      2.5089
+     ],
+     [
+      "dilated",
+      2.5672
+     ],
+     [
+      "long",
+      2.5348
+     ]
+    ],
+    "english_prose@65536": [
+     [
+      "contiguous",
+      2.3593
+     ],
+     [
+      "skip1",
+      2.5072
+     ],
+     [
+      "skip2",
+      2.4128
+     ],
+     [
+      "dilated",
+      2.5007
+     ],
+     [
+      "long",
+      2.4691
+     ]
+    ],
+    "python_code@65536": [
+     [
+      "contiguous",
+      1.8322
+     ],
+     [
+      "skip1",
+      1.8954
+     ],
+     [
+      "skip2",
+      1.8484
+     ],
+     [
+      "dilated",
+      1.9113
+     ],
+     [
+      "long",
+      1.8602
+     ]
+    ]
+   },
+   "p_base": {
+    "note": "哈希数值化底数；131=2J+3 为跨设定最优区，1027 仅在一处微好",
+    "english_prose@16384": [
+     [
+      97,
+      2.6301
+     ],
+     [
+      131,
+      2.6218
+     ],
+     [
+      257,
+      2.6934
+     ],
+     [
+      1027,
+      2.6374
+     ],
+     [
+      4093,
+      2.7185
+     ],
+     [
+      1,
+      4.2869
+     ]
+    ],
+    "python_code@65536": [
+     [
+      97,
+      1.8277
+     ],
+     [
+      131,
+      1.8322
+     ],
+     [
+      257,
+      1.8857
+     ],
+     [
+      1027,
+      1.827
+     ],
+     [
+      4093,
+      1.9234
+     ],
+     [
+      1,
+      3.4107
+     ]
+    ]
+   },
+   "concentration_families": {
+    "note": "同一组表、不同解析浓度族作独立专家的 η=1 AA 混合；base+steep 双族即为收益边界",
+    "english_prose@16384": [
+     [
+      "single",
+      2.6218
+     ],
+     [
+      "base+half",
+      2.6219
+     ],
+     [
+      "base+steep",
+      2.6174
+     ],
+     [
+      "base+flat",
+      2.6219
+     ],
+     [
+      "3fam",
+      2.6175
+     ],
+     [
+      "4fam",
+      2.6175
+     ],
+     [
+      "all6",
+      2.6175
+     ]
+    ],
+    "python_code@16384": [
+     [
+      "single",
+      2.4925
+     ],
+     [
+      "base+half",
+      2.4926
+     ],
+     [
+      "base+steep",
+      2.4809
+     ],
+     [
+      "base+flat",
+      2.4904
+     ],
+     [
+      "3fam",
+      2.481
+     ],
+     [
+      "4fam",
+      2.481
+     ],
+     [
+      "all6",
+      2.481
+     ]
+    ],
+    "english_prose@65536": [
+     [
+      "single",
+      2.3593
+     ],
+     [
+      "base+half",
+      2.3593
+     ],
+     [
+      "base+steep",
+      2.3593
+     ],
+     [
+      "base+flat",
+      2.3593
+     ],
+     [
+      "3fam",
+      2.3593
+     ],
+     [
+      "4fam",
+      2.3593
+     ],
+     [
+      "all6",
+      2.3593
+     ]
+    ],
+    "python_code@65536": [
+     [
+      "single",
+      1.8322
+     ],
+     [
+      "base+half",
+      1.8322
+     ],
+     [
+      "base+steep",
+      1.8322
+     ],
+     [
+      "base+flat",
+      1.8322
+     ],
+     [
+      "3fam",
+      1.8322
+     ],
+     [
+      "4fam",
+      1.8322
+     ],
+     [
+      "all6",
+      1.8322
+     ]
+    ]
+   }
+  },
+  "architecture_scan_reproduced": {
+   "slot_split": {
+    "english_prose@16384": [
+     [
+      8192,
+      40960,
+      2.6285
+     ],
+     [
+      12288,
+      36864,
+      2.6308
+     ],
+     [
+      16384,
+      32768,
+      2.6218
+     ],
+     [
+      24576,
+      24576,
+      2.6286
+     ],
+     [
+      32768,
+      16384,
+      2.6412
+     ],
+     [
+      40960,
+      8192,
+      2.6865
+     ]
+    ],
+    "python_code@16384": [
+     [
+      8192,
+      40960,
+      2.5014
+     ],
+     [
+      12288,
+      36864,
+      2.5007
+     ],
+     [
+      16384,
+      32768,
+      2.4925
+     ],
+     [
+      24576,
+      24576,
+      2.5017
+     ],
+     [
+      32768,
+      16384,
+      2.5102
+     ],
+     [
+      40960,
+      8192,
+      2.5616
+     ]
+    ],
+    "english_prose@65536": [
+     [
+      8192,
+      40960,
+      2.365
+     ],
+     [
+      12288,
+      36864,
+      2.3641
+     ],
+     [
+      16384,
+      32768,
+      2.3593
+     ],
+     [
+      24576,
+      24576,
+      2.3592
+     ],
+     [
+      32768,
+      16384,
+      2.407
+     ],
+     [
+      40960,
+      8192,
+      2.5111
+     ]
+    ]
+   },
+   "skip_context": {
+    "english_prose@16384": [
+     [
+      "contiguous",
+      2.6218
+     ],
+     [
+      "skip1",
+      2.7182
+     ],
+     [
+      "skip2",
+      2.6445
+     ],
+     [
+      "dilated",
+      2.7047
+     ],
+     [
+      "long",
+      2.6734
+     ]
+    ],
+    "python_code@16384": [
+     [
+      "contiguous",
+      2.4925
+     ],
+     [
+      "skip1",
+      2.5645
+     ],
+     [
+      "skip2",
+      2.5089
+     ],
+     [
+      "dilated",
+      2.5672
+     ],
+     [
+      "long",
+      2.5348
+     ]
+    ],
+    "english_prose@65536": [
+     [
+      "contiguous",
+      2.3593
+     ],
+     [
+      "skip1",
+      2.5072
+     ],
+     [
+      "skip2",
+      2.4128
+     ],
+     [
+      "dilated",
+      2.5007
+     ],
+     [
+      "long",
+      2.4691
+     ]
+    ],
+    "python_code@65536": [
+     [
+      "contiguous",
+      1.8322
+     ],
+     [
+      "skip1",
+      1.8954
+     ],
+     [
+      "skip2",
+      1.8484
+     ],
+     [
+      "dilated",
+      1.9113
+     ],
+     [
+      "long",
+      1.8602
+     ]
+    ]
+   },
+   "p_base": {
+    "english_prose@16384": [
+     [
+      97,
+      2.6301
+     ],
+     [
+      131,
+      2.6218
+     ],
+     [
+      257,
+      2.6934
+     ],
+     [
+      1027,
+      2.6374
+     ],
+     [
+      4093,
+      2.7185
+     ],
+     [
+      1,
+      4.2869
+     ]
+    ],
+    "python_code@65536": [
+     [
+      97,
+      1.8277
+     ],
+     [
+      131,
+      1.8322
+     ],
+     [
+      257,
+      1.8857
+     ],
+     [
+      1027,
+      1.827
+     ],
+     [
+      4093,
+      1.9234
+     ],
+     [
+      1,
+      3.4107
+     ]
+    ]
+   },
+   "concentration_families": {
+    "english_prose@16384": [
+     [
+      "single",
+      2.6218
+     ],
+     [
+      "base+half",
+      2.6219
+     ],
+     [
+      "base+steep",
+      2.6174
+     ],
+     [
+      "base+flat",
+      2.6219
+     ],
+     [
+      "3fam",
+      2.6175
+     ],
+     [
+      "4fam",
+      2.6175
+     ],
+     [
+      "all6",
+      2.6175
+     ]
+    ],
+    "python_code@16384": [
+     [
+      "single",
+      2.4925
+     ],
+     [
+      "base+half",
+      2.4926
+     ],
+     [
+      "base+steep",
+      2.4809
+     ],
+     [
+      "base+flat",
+      2.4904
+     ],
+     [
+      "3fam",
+      2.481
+     ],
+     [
+      "4fam",
+      2.481
+     ],
+     [
+      "all6",
+      2.481
+     ]
+    ],
+    "english_prose@65536": [
+     [
+      "single",
+      2.3593
+     ],
+     [
+      "base+half",
+      2.3593
+     ],
+     [
+      "base+steep",
+      2.3593
+     ],
+     [
+      "base+flat",
+      2.3593
+     ],
+     [
+      "3fam",
+      2.3593
+     ],
+     [
+      "4fam",
+      2.3593
+     ],
+     [
+      "all6",
+      2.3593
+     ]
+    ],
+    "python_code@65536": [
+     [
+      "single",
+      1.8322
+     ],
+     [
+      "base+half",
+      1.8322
+     ],
+     [
+      "base+steep",
+      1.8322
+     ],
+     [
+      "base+flat",
+      1.8322
+     ],
+     [
+      "3fam",
+      1.8322
+     ],
+     [
+      "4fam",
+      1.8322
+     ],
+     [
+      "all6",
+      1.8322
+     ]
+    ]
+   }
+  },
   "history_abcea1a_drift_recovery": 1.0565,
-  "history_drift_gap": 0.0889,
+  "history_drift_gap": 0.0888,
   "compact_state_analytic_ok": true,
   "ALL_PASS": true
  }

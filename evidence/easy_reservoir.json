@@ -114,11 +114,15 @@
   },
   "deep_backoff_option": {
    "PASS": true,
-   "detail": "gains_vs_default={'english_prose': 0.2777, 'python_code': 0.2174} synth_bigram_delta=[0.0002, -0.0001, -0.0] induction=24/24 final_deep_weight=1.000"
+   "detail": "gains_vs_default={'english_prose': 0.2832, 'python_code': 0.2342} synth_bigram_delta=[0.0004, -0.0003, -0.0] induction=24/24 final_deep_family_weight=1.000"
   },
   "deep_compact_frontier": {
    "PASS": true,
-   "detail": "gains={'english_prose': 0.2562, 'python_code': 0.1965} overhead=8061632 B synth_delta=[0.0002, -0.0001, -0.0] induction=24/24"
+   "detail": "gains={'english_prose': 0.2562, 'python_code': 0.2054} overhead=8062304 B synth_delta=[0.0004, -0.0003, -0.0] induction=24/24"
+  },
+  "deep_concentration_families": {
+   "PASS": true,
+   "detail": "K=9 fam_gain_vs_forced_single={'english_prose': 0.0026, 'python_code': 0.0135} zero_new_store=True deep_state=16711712 B (analytic 16711712)"
   }
  },
  "negative_results": {
@@ -499,12 +503,12 @@
   },
   "deep_option": {
    "gain_vs_default_8192": {
-    "english_prose": 0.2777,
-    "python_code": 0.2174
+    "english_prose": 0.2832,
+    "python_code": 0.2342
    },
    "synthetic_bigram": [
-    2.3454,
-    2.2913,
+    2.3456,
+    2.2912,
     2.3618
    ],
    "synthetic_bigram_default": [
@@ -513,25 +517,44 @@
     2.3618
    ],
    "induction": 24,
-   "state_overhead_bytes": 16122560
+   "state_overhead_bytes": 16123232
   },
   "deep_compact_frontier": {
    "gain_vs_default_8192": {
     "english_prose": {
      "gain": 0.2562,
-     "overhead_bytes": 6488640
+     "overhead_bytes": 6489184
     },
     "python_code": {
-     "gain": 0.1965,
-     "overhead_bytes": 8061632
+     "gain": 0.2054,
+     "overhead_bytes": 8062304
     }
    },
    "synthetic_bigram": [
-    2.3454,
-    2.2913,
+    2.3456,
+    2.2912,
     2.3618
    ],
    "induction": 24
+  },
+  "deep_concentration_families": {
+   "gain_vs_forced_single_8192": {
+    "english_prose": 0.0026,
+    "python_code": 0.0135
+   },
+   "deep_table_state_bytes": 16711712,
+   "analytic_state_bytes": 16711712,
+   "experts": [
+    "fast",
+    "mem",
+    "mem2",
+    "spec",
+    "prior",
+    "uniform",
+    "back",
+    "deep",
+    "deep_steep"
+   ]
   },
   "random_corpus_bpc": 6.0473,
   "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",

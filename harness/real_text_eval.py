@@ -33,6 +33,8 @@
   * LONG_STREAM_GAIN : 65536 长流上仍优于最优平滑 trigram ≥ 0.05 bit
   * DRIFT_RECOVERY   : 英文→Python 语料切换后 bpc 从峰值回落 ≥ 0.5 bit
   * backoff_concentration_scan : 36 个解析浓度候选 × 2 语料 × 2 长度全登记
+  * --deep-arch-scan : 显式复现四类架构扫描（槽数分配、跳过上下文、
+           哈希底数、浓度族），读数写回 deep.architecture_scan_reproduced
   * deep/ : 可选 deep/compact 两档同语料对照、长流天花板、
            语料切换恢复、末步专家权重、相对 abcea1a 的状态-能力前沿回归、
            80 个按阶浓度组合扫描；DEEP_ALL_PASS 汇入总判定
@@ -326,6 +328,142 @@ def deep_concentration_scan():
     return out
 
 
+# 本轮（第十轮）架构扫描的实测读数。复现：
+#   python -m harness.real_text_eval --deep-arch-scan
+# 全部为同一组表/同一批语料上的对照，登记全部候选、不挑一张报。
+DOCUMENTED_SCANS = {
+    'slot_split': {
+        'note': '总槽数 S3+S4=49152 固定，仅改变按阶分配；现有 (16384,32768) 为最优区',
+        'english_prose@16384': [[8192, 40960, 2.6285], [12288, 36864, 2.6308],
+                                [16384, 32768, 2.6218], [24576, 24576, 2.6286],
+                                [32768, 16384, 2.6412], [40960, 8192, 2.6865]],
+        'python_code@16384': [[8192, 40960, 2.5014], [12288, 36864, 2.5007],
+                              [16384, 32768, 2.4925], [24576, 24576, 2.5017],
+                              [32768, 16384, 2.5102], [40960, 8192, 2.5616]],
+        'english_prose@65536': [[8192, 40960, 2.3650], [12288, 36864, 2.3641],
+                                [16384, 32768, 2.3593], [24576, 24576, 2.3592],
+                                [32768, 16384, 2.4070], [40960, 8192, 2.5111]]},
+    'skip_context': {
+        'note': '4 阶上下文改用跳过/膨胀延迟；连续窗口最优，跳过式全部更差',
+        'english_prose@16384': [['contiguous', 2.6218], ['skip1', 2.7182],
+                                ['skip2', 2.6445], ['dilated', 2.7047],
+                                ['long', 2.6734]],
+        'python_code@16384': [['contiguous', 2.4925], ['skip1', 2.5645],
+                              ['skip2', 2.5089], ['dilated', 2.5672],
+                              ['long', 2.5348]],
+        'english_prose@65536': [['contiguous', 2.3593], ['skip1', 2.5072],
+                                ['skip2', 2.4128], ['dilated', 2.5007],
+                                ['long', 2.4691]],
+        'python_code@65536': [['contiguous', 1.8322], ['skip1', 1.8954],
+                              ['skip2', 1.8484], ['dilated', 1.9113],
+                              ['long', 1.8602]]},
+    'p_base': {
+        'note': '哈希数值化底数；131=2J+3 为跨设定最优区，1027 仅在一处微好',
+        'english_prose@16384': [[97, 2.6301], [131, 2.6218], [257, 2.6934],
+                                [1027, 2.6374], [4093, 2.7185], [1, 4.2869]],
+        'python_code@65536': [[97, 1.8277], [131, 1.8322], [257, 1.8857],
+                              [1027, 1.8270], [4093, 1.9234], [1, 3.4107]]},
+    'concentration_families': {
+        'note': '同一组表、不同解析浓度族作独立专家的 η=1 AA 混合；'
+                'base+steep 双族即为收益边界',
+        'english_prose@16384': [['single', 2.6218], ['base+half', 2.6219],
+                                ['base+steep', 2.6174], ['base+flat', 2.6219],
+                                ['3fam', 2.6175], ['4fam', 2.6175],
+                                ['all6', 2.6175]],
+        'python_code@16384': [['single', 2.4925], ['base+half', 2.4926],
+                              ['base+steep', 2.4809], ['base+flat', 2.4904],
+                              ['3fam', 2.4810], ['4fam', 2.4810],
+                              ['all6', 2.4810]],
+        'english_prose@65536': [['single', 2.3593], ['base+half', 2.3593],
+                                ['base+steep', 2.3593], ['base+flat', 2.3593],
+                                ['3fam', 2.3593], ['4fam', 2.3593],
+                                ['all6', 2.3593]],
+        'python_code@65536': [['single', 1.8322], ['base+half', 1.8322],
+                              ['base+steep', 1.8322], ['base+flat', 1.8322],
+                              ['3fam', 1.8322], ['4fam', 1.8322],
+                              ['all6', 1.8322]]},
+}
+
+
+def deep_arch_scan():
+    """四类架构扫描的可复现实现（--deep-arch-scan 触发）。
+
+    与 DOCUMENTED_SCANS 同式：复用 mem/mem2 精确表 + 3/4 阶哈希槽，
+    单一 base 浓度族（除 concentration_families 项），逐 token prequential。
+    """
+    from easycore.easy_adapt import KLOCAL
+    P0 = 131
+    CTX = {'contiguous': [[0], [1, 0], [2, 1, 0], [3, 2, 1, 0]],
+           'skip1': [[0], [1, 0], [3, 1, 0], [5, 3, 1, 0]],
+           'skip2': [[0], [1, 0], [2, 1, 0], [5, 3, 1, 0]],
+           'dilated': [[0], [1, 0], [3, 2, 1, 0], [6, 4, 2, 0]],
+           'long': [[0], [1, 0], [2, 1, 0], [7, 5, 3, 1, 0]]}
+    FAMS = {'base': (4, 4, 2, 1), 'half': (2, 2, 1, 0.5),
+            'steep': (4, 4, 2, 0.5), 'flat': (4, 4, 1, 1),
+            'uniform': (1, 1, 1, 1)}
+    SETS = {'single': ['base'], 'base+half': ['base', 'half'],
+            'base+steep': ['base', 'steep'], 'base+flat': ['base', 'flat'],
+            '3fam': ['base', 'half', 'steep'],
+            '4fam': ['base', 'half', 'steep', 'flat'],
+            'all6': ['base', 'half', 'steep', 'flat', 'uniform']}
+
+    def probe(seq, V, S3=16384, S4=32768, pbase=P0, ctx=None,
+              fams=('base',)):
+        ctx = ctx or CTX['contiguous']
+        Z3 = np.zeros((S3, V), np.float32); Z4 = np.zeros((S4, V), np.float32)
+        Z1 = np.zeros((V, V)); Z2 = np.zeros((V * V, V))
+        c0 = np.zeros(V); N = 0.0; hist = []; ls = []
+        lv = math.log(V); K = len(fams); acc = np.zeros(K)
+        def hs(pos, S):
+            h = 0
+            for d in pos:
+                t = hist[-1 - d] if len(hist) > d else 0
+                h = (h * pbase + (int(t) + 1)) % S
+            return h
+        for tok in seq:
+            p0 = (c0 + 1.0) / (N + V)
+            s1 = int(hist[-1]) if hist else 0
+            s2 = (int(hist[-2]) if len(hist) >= 2 else 0) * V + s1
+            h3, h4 = hs(ctx[2], S3), hs(ctx[3], S4)
+            tabs = (Z1[s1], Z2[s2],
+                    Z3[h3].astype(np.float64), Z4[h4].astype(np.float64))
+            probs = []
+            for fn in fams:
+                p = p0
+                for z, c in zip(tabs, FAMS[fn]):
+                    a = c * lv; p = (z + a * p) / (float(z.sum()) + a)
+                probs.append(p)
+            Pm = np.stack(probs)
+            w = np.exp(-acc - (-acc).max()); w /= w.sum()
+            ls.append(-math.log2(max((w @ Pm)[int(tok)], 1e-15)))
+            acc += -np.log(np.maximum(Pm[:, int(tok)], 1e-15))
+            c0[tok] += 1; N += 1
+            Z1[s1, tok] += 1; Z2[s2, tok] += 1
+            Z3[h3, tok] = Z3[h3, tok] + np.float32(1)
+            Z4[h4, tok] = Z4[h4, tok] + np.float32(1)
+            hist.append(int(tok))
+        return round(float(np.mean(ls)), 4)
+
+    out = {'slot_split': {}, 'skip_context': {}, 'p_base': {},
+           'concentration_families': {}}
+    for name, L in (('english_prose', 16384), ('python_code', 16384),
+                    ('english_prose', 65536), ('python_code', 65536)):
+        seq, V = encode(corpus(name), L); key = '{}@{}'.format(name, L)
+        out['skip_context'][key] = [[k, probe(seq, V, ctx=c)]
+                                     for k, c in CTX.items()]
+        out['concentration_families'][key] = [
+            [k, probe(seq, V, fams=tuple(fs))] for k, fs in SETS.items()]
+        if key in DOCUMENTED_SCANS['slot_split']:
+            out['slot_split'][key] = [
+                [a, b, probe(seq, V, S3=a, S4=b)]
+                for a, b, _ in DOCUMENTED_SCANS['slot_split'][key]]
+        if key in DOCUMENTED_SCANS['p_base']:
+            out['p_base'][key] = [
+                [p, probe(seq, V, pbase=p)]
+                for p, _ in DOCUMENTED_SCANS['p_base'][key]]
+    return out
+
+
 def evaluate_deep():
     """可选 deep 档（变长回退专家）的真实文本评测。
 
@@ -398,11 +536,15 @@ def evaluate_deep():
             post_switch_first=seg[4], post_switch_last=seg[-1],
             recovery=round(seg[4] - seg[-1], 4))
     out['concentration_scan'] = deep_concentration_scan()
+    out['documented_scans'] = DOCUMENTED_SCANS
+    if '--deep-arch-scan' in sys.argv:
+        out['architecture_scan_reproduced'] = deep_arch_scan()
     c = out['checks']
     on = {k: v for k, v in out['corpora'].items() if k.startswith('on/')}
     gains = [v['gain_over_fair'] for v in out['corpora'].values()]
     over_def = [v['gain_over_default'] for v in out['corpora'].values()]
-    weights = [v['final_expert_weights'].get('deep', 0.0)
+    weights = [sum(v['final_expert_weights'].get(k, 0.0)
+                   for k in ('deep', 'deep_steep'))
                for v in out['corpora'].values()]
     c['DEEP_BEATS_FAIR'] = all(g >= 0.30 for g in gains)
     c['DEEP_BEATS_DEFAULT'] = all(g >= 0.15 for g in over_def)
@@ -431,10 +573,10 @@ def evaluate_deep():
     analytic = []
     for k, v in comp.items():
         # deep.state_bytes = (S3+S4)·V·4 + DEEP_K·8（Z3/Z4/hist）；
-        # 另加 K 由 7→8 的账本增量：acc + awake_acc 各 8B、
-        # slot_acc (mem.J=V, K) 多一列 V·8B，合计 16 + V·8。
+        # 另加 K 由 7→9 的两份账本增量：每份 acc + awake_acc 各 8B、
+        # slot_acc (mem.J=V, K) 多一列 V·8B，即 16 + V·8。
         expect = ((DEEP_S3 // 2 + DEEP_S4 // 2) * v['V'] * 4
-                  + DEEP_K * 8 + 16 + v['V'] * 8)
+                  + DEEP_K * 8 + 2 * (16 + v['V'] * 8))
         analytic.append(v['state_overhead_bytes'] == expect)
     c['DEEP_COMPACT_CHEAP'] = (all(analytic)
                                and all(v['state_overhead_bytes'] <= 10_000_000
@@ -447,7 +589,8 @@ def evaluate_deep():
 def run(verbose=True):
     r = evaluate(L=8192 if '--quick' in sys.argv else 16384)
     full = ('--full' in sys.argv or '--json' in sys.argv
-            or '--real-eval-json' in sys.argv)
+            or '--real-eval-json' in sys.argv
+            or '--deep-arch-scan' in sys.argv)
     if full:
         ext = evaluate_extended()
         r.update(ext)
