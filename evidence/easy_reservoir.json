@@ -111,6 +111,10 @@
   "real_text_learning": {
    "PASS": true,
    "detail": "ALL_PASS=True gains=[0.2752, 0.3421] checks={'LEARNING_CURVE': True, 'BEATS_UNIFORM': True, 'BEATS_FAIR_BASELINE': True, 'NO_PRETRAIN': True} quarters={'english_prose': [3.4663, 2.7993, 2.8, 2.9462], 'python_code': [3.7382, 2.926, 3.0879, 3.0303]} | expert_weights={'english_prose': {'fast': 0.0, 'mem': 0.0, 'mem2': 0.0, 'spec': 0.0, 'prior': 0.0, 'uniform': 0.0, 'back': 1.0}, 'python_code': {'fast': 0.0, 'mem': 0.0, 'mem2': 0.0, 'spec': 0.0, 'prior': 0.0, 'uniform': 0.0, 'back': 1.0}}"
+  },
+  "deep_backoff_option": {
+   "PASS": true,
+   "detail": "gains_vs_default={'english_prose': 0.1294, 'python_code': 0.092} synth_bigram_delta=[0.0007, 0.0, -0.0] induction=24/24 final_deep_weight=1.000"
   }
  },
  "negative_results": {
@@ -414,7 +418,7 @@
       2.9462
      ],
      "state_bytes": 4744416,
-     "elapsed_s": 3.0,
+     "elapsed_s": 3.3,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -467,7 +471,7 @@
       3.0303
      ],
      "state_bytes": 8105440,
-     "elapsed_s": 3.1,
+     "elapsed_s": 3.2,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -488,6 +492,24 @@
     "NO_PRETRAIN": true
    },
    "ALL_PASS": true
+  },
+  "deep_option": {
+   "gain_vs_default_8192": {
+    "english_prose": 0.1294,
+    "python_code": 0.092
+   },
+   "synthetic_bigram": [
+    2.3459,
+    2.2915,
+    2.3618
+   ],
+   "synthetic_bigram_default": [
+    2.3452,
+    2.2915,
+    2.3618
+   ],
+   "induction": 24,
+   "state_overhead_bytes": 42992320
   },
   "random_corpus_bpc": 6.0473,
   "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",

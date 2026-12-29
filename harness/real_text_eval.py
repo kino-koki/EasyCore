@@ -33,6 +33,8 @@
   * LONG_STREAM_GAIN : 65536 长流上仍优于最优平滑 trigram ≥ 0.05 bit
   * DRIFT_RECOVERY   : 英文→Python 语料切换后 bpc 从峰值回落 ≥ 0.5 bit
   * backoff_concentration_scan : 36 个解析浓度候选 × 2 语料 × 2 长度全登记
+  * deep/ : 可选 deep 档（变长分层回退专家）同语料对照、长流天花板、
+           语料切换恢复、末步专家权重；DEEP_ALL_PASS 汇入总判定
 """
 import os
 import sys
@@ -260,6 +262,81 @@ def evaluate_extended():
     return {'long_stream': long, 'switch_drift': switch}
 
 
+def evaluate_deep():
+    """可选 deep 档（变长分层回退专家）的真实文本评测。
+
+    与默认档用**同一批语料、同一批公平基线**；只把 Easy(deep='on') 换上，
+    检验增益、长流天花板、语料切换恢复与末步聚合权重。
+    """
+    out = {'corpora': {}, 'checks': {}}
+    for name in ('english_prose', 'python_code'):
+        for L in (16384, 65536):
+            seq, V = encode(corpus(name), L)
+            t0 = time.time()
+            m = Easy(V=V, deep='on')
+            ls = []
+            for tok in seq:
+                lp = m.predict()
+                ls.append(-lp[int(tok)] / math.log(2))
+                m.observe(int(tok))
+            easy = float(np.mean(ls))
+            sweep = {str(a): round(ngram(seq, V, 2, a), 4) for a in ALPHAS}
+            fair = min(sweep.values())
+            key = '{}@{}'.format(name, L)
+            out['corpora'][key] = dict(
+                V=int(V), L=int(len(seq)), easy_bpc=round(easy, 4),
+                fair_baseline_bpc=round(fair, 4),
+                gain_over_fair=round(fair - easy, 4),
+                trigram_alpha_sweep=sweep,
+                windows_8192=[round(float(np.mean(ls[i:i + 8192])), 4)
+                              for i in range(0, len(ls), 8192)],
+                state_bytes=int(m.state_bytes),
+                final_expert_weights={k: round(float(v), 4)
+                                      for k, v in m._gates().items()
+                                      if k in m.EXPERTS},
+                elapsed_s=round(time.time() - t0, 1))
+    # 与默认档逐项对照（同语料同长度）
+    for key, dv in out['corpora'].items():
+        name, L = key.split('@')
+        seq, V = encode(corpus(name), int(L))
+        m = Easy(V=V)
+        ls = []
+        for tok in seq:
+            lp = m.predict()
+            ls.append(-lp[int(tok)] / math.log(2))
+            m.observe(int(tok))
+        dv['default_bpc'] = round(float(np.mean(ls)), 4)
+        dv['gain_over_default'] = round(dv['default_bpc'] - dv['easy_bpc'], 4)
+        dv['state_overhead_bytes'] = int(dv['state_bytes'] - m.state_bytes)
+    # 语料切换
+    s1, s2 = corpus('english_prose')[:8192], corpus('python_code')[:8192]
+    al = sorted(set(s1 + s2)); idx = {c: i for i, c in enumerate(al)}
+    sq = np.asarray([idx[c] for c in s1 + s2], np.int64); V = len(al)
+    m = Easy(V=V, deep='on'); ls = []
+    for tok in sq:
+        lp = m.predict(); ls.append(-lp[int(tok)] / math.log(2)); m.observe(int(tok))
+    seg = [round(float(np.mean(ls[i:i + 2048])), 4)
+           for i in range(0, len(ls), 2048)]
+    out['switch_drift'] = dict(V=int(V), L=int(len(sq)), windows_2048=seg,
+                               post_switch_first=seg[4],
+                               post_switch_last=seg[-1],
+                               recovery=round(seg[4] - seg[-1], 4))
+    c = out['checks']
+    gains = [v['gain_over_fair'] for v in out['corpora'].values()]
+    over_def = [v['gain_over_default'] for v in out['corpora'].values()]
+    weights = [v['final_expert_weights'].get('deep', 0.0)
+               for v in out['corpora'].values()]
+    c['DEEP_BEATS_FAIR'] = all(g >= 0.30 for g in gains)
+    c['DEEP_BEATS_DEFAULT'] = all(g >= 0.15 for g in over_def)
+    c['DEEP_NO_LONG_CEILING'] = all(
+        out['corpora'][name + '@65536']['gain_over_fair'] >= 0.30
+        for name in ('english_prose', 'python_code'))
+    c['DEEP_DRIFT_RECOVERY'] = out['switch_drift']['recovery'] >= 1.0
+    c['DEEP_EXPERT_SELECTED'] = all(w >= 0.9 for w in weights)
+    out['ALL_PASS'] = all(c.values())
+    return out
+
+
 def run(verbose=True):
     r = evaluate(L=8192 if '--quick' in sys.argv else 16384)
     full = ('--full' in sys.argv or '--json' in sys.argv
@@ -272,6 +349,8 @@ def run(verbose=True):
         gains = [v['gain_over_fair'] for v in ext['long_stream'].values()]
         c['LONG_STREAM_GAIN'] = all(g >= 0.05 for g in gains)
         c['DRIFT_RECOVERY'] = ext['switch_drift']['recovery'] >= 0.5
+        r['deep'] = evaluate_deep()
+        c['DEEP_ALL_PASS'] = r['deep']['ALL_PASS']
         r['ALL_PASS'] = all(c.values())
     if verbose:
         for k, v in r['corpora'].items():
@@ -297,6 +376,16 @@ def run(verbose=True):
                                           sw['post_switch_first'],
                                           sw['post_switch_last'],
                                           sw['recovery']))
+            dp = r['deep']
+            for k, v in dp['corpora'].items():
+                print('[deep {}] easy={:.4f} default={:.4f} fair={:.4f} '
+                      'gain_fair={:.4f} gain_default={:.4f} overhead={} B'.format(
+                          k, v['easy_bpc'], v['default_bpc'],
+                          v['fair_baseline_bpc'], v['gain_over_fair'],
+                          v['gain_over_default'], v['state_overhead_bytes']))
+            print('[deep switch] recovery={:.4f} checks={}'.format(
+                dp['switch_drift']['recovery'], dp['checks']))
+            print('[deep ALL_PASS] {}'.format(dp['ALL_PASS']))
         for k, v in r['checks'].items():
             print('[{}] {}'.format('PASS' if v else 'FAIL', k))
         print('ALL_PASS={}'.format(r['ALL_PASS']))

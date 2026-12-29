@@ -105,6 +105,56 @@ V_DEFAULT = I.V_DEFAULT
 # 而不必堆叠/训练非线性层。前两块 D 由冻结词表 E 解析归一化给出。
 P = 3 * D + H + 1
 
+# 变长分层回退的哈希定容槽（全部由架构常数解析给出）
+DEEP_S = J * J * M            # 65536 槽
+DEEP_K = KLOCAL               # 4 阶
+DEEP_P = 2 * J + 3            # 131，与 seg 互质的小质数底数
+DEEP_SEG = DEEP_S // DEEP_K   # 16384 槽/阶
+
+
+class DeepBackoff:
+    """变长分层回退：K 阶上下文 + 每阶固定槽数的确定性数值化定容表。
+
+    与 V² 双射二阶槽同源（|V| 进制数值化），但把槽数固定为架构常数 J²·M，
+    与 L、|V| 都无关；浓度 a_k = log V 解析给出。严格 prequential、无梯度。
+    """
+
+    def __init__(self, V):
+        self.V = int(V)
+        self.Z = np.zeros((DEEP_S, self.V), np.float64)
+        self.hist = np.zeros(DEEP_K, np.int64)   # 左补 0、右最新的 K 阶窗口
+
+    @property
+    def state_bytes(self):
+        return int((self.Z.size + self.hist.size) * 8)
+
+    def slots(self):
+        win = self.hist[DEEP_K - DEEP_K:]        # 长度 K 的窗口
+        out = []
+        for k in range(1, DEEP_K + 1):
+            h = 0
+            for j in range(k):
+                t = win[DEEP_K - k + j]
+                h = (h * DEEP_P + (int(t) + 1)) % DEEP_SEG
+            out.append((k - 1) * DEEP_SEG + h)
+        return out
+
+    def read(self, counts):
+        a = math.log(self.V)
+        p = (counts + 1.0) / (counts.sum() + self.V)
+        ss = self.slots()
+        for s in ss:
+            z = self.Z[s]
+            p = (z + a * p) / (z.sum() + a)
+        return np.log(p + 1e-12), ss
+
+    def observe(self, tok, ss):
+        for s in ss:
+            self.Z[s, int(tok)] += 1.0
+        self.hist[:-1] = self.hist[1:]
+        self.hist[-1] = int(tok)
+
+
 PRESETS = {
     # forget: RLS 遗忘因子；ridge: 岭正则；beta_hop: Hopfield 分离锐度
     # surprise: surprise 门控（实测在本架构各语料无益，默认关；'on' 仅作对照）
@@ -435,8 +485,13 @@ class Easy:
         # share=0 且 evidence='off' 时严格退化为 η=1 的 1-mixable AA，
         # 可用作「常数遗憾界 log K」的组件级守护参照。
         # 专家数：fast / mem(1阶) / mem2(2阶) / spec / prior / uniform
-        self.K = 7
-        self.EXPERTS = ('fast', 'mem', 'mem2', 'spec', 'prior', 'uniform', 'back')
+        self.deep_on = (cfg.get('deep', 'off') == 'on')
+        self.deep = DeepBackoff(self.V) if self.deep_on else None
+        self.K = 8 if self.deep_on else 7
+        self.EXPERTS = (('fast', 'mem', 'mem2', 'spec', 'prior',
+                         'uniform', 'back', 'deep') if self.deep_on
+                        else ('fast', 'mem', 'mem2', 'spec', 'prior',
+                              'uniform', 'back'))
         # 默认为 0：均匀兜底已由常醒专家承担，无需再摊地板（摊地板会
         # 给噪声专家留份额、造成 0.03+ bit 的退化）。保留参数供对照。
         self.share_rate = float(cfg.get('share', 0.0))
@@ -489,7 +544,8 @@ class Easy:
                    + self.mem.state_bytes + self.mem2.state_bytes
                    + P * 8 + self.K * 8 + self.mem.J * self.K * 8 + self.mem.J * 8
                    + self.n_sleep * 8 + self.n_sleep * 8
-                   + self.K * 8 + 2 * 8)
+                   + self.K * 8 + 2 * 8
+                   + (self.deep.state_bytes if self.deep_on else 0))
 
     def _components(self):
         fast = _lognorm(math.log(self.V) * self.ridge.read(self.phi))
@@ -519,6 +575,9 @@ class Easy:
         z2 = self.mem2.Zval[slot2]
         p2b = (z2 + KLOCAL * p1b) / (z2.sum() + KLOCAL)
         back = np.log(p2b + 1e-12)
+        if self.deep_on:
+            deep, self._deep_slots = self.deep.read(counts)
+            return fast, mem, mem2, spec, prior, uniform, back, deep
         return fast, mem, mem2, spec, prior, uniform, back
 
     def _kl_uniform(self, lp):
@@ -533,8 +592,9 @@ class Easy:
         c = alpha * (1.0 - alpha)
         base = alpha - c
         den = kf + km + 1e-12
-        return np.array([base * kf / den, base * km / den, 0.0,
-                         c, 1.0 - alpha, 0.0, 0.0])
+        w = [base * kf / den, base * km / den, 0.0,
+             c, 1.0 - alpha, 0.0, 0.0]
+        return np.array(w + [0.0] * (self.K - 7))
 
     def _weights(self, comps=None):
         """六条读出臂的归一权重，和为 1；零梯度、零拟合超参、严格因果。
@@ -613,6 +673,7 @@ class Easy:
         c = alpha * (1.0 - alpha)
         return dict(fast=w[0], mem=w[1], mem2=w[2], spec=w[3],
                     prior=w[4], uniform=w[5], back=w[6],
+                    deep=(float(w[7]) if self.deep_on else 0.0),
                     alpha=alpha, kl=kl, c=c, kf=kf, km=km,
                     eta=1.0, regret_bound=math.log(self.K),
                     q=float(getattr(self, '_q', 0.0)),
@@ -681,6 +742,9 @@ class Easy:
         key2 = np.concatenate([self.res.En[self.prev2_tok],
                                self.res.En[self.prev_tok]])
         self.mem2.write(slot2, key2, tok, s, self.V)
+        # 2c) 变长分层回退表：与 predict 同一批槽号，严格因果
+        if self.deep_on:
+            self.deep.observe(tok, self._deep_slots)
         # 3) 吸收 tok_t，推进 SGC 谱态（算子原样）
         self.phi, self.spec, self.st, aux = self.res.absorb(self.st, tok)
         self.prev2_tok, self.prev_tok = self.prev_tok, int(tok)
@@ -713,7 +777,7 @@ class Easy:
         """架构诊断包：状态账本、门恒等式、零梯度纯度、确定性。"""
         return dict(brand='EasyCore/Easy', preset=self.preset, V=self.V,
                     D=D, M=M, J=J, H=H, P=P,
-                    gate=self.gate, K=self.K, share=self.share_rate,
+                    gate=self.gate, K=self.K, share=self.share_rate, deep=self.deep_on,
                     evidence_gate=self.evidence, sleep_scale=self.sleep_scale,
                     n_sleep=self.n_sleep,
                     regret_bound_aa=math.log(self.K),
@@ -722,8 +786,8 @@ class Easy:
                     trainable_params=0,
                     online_state_params=int(
                         self.ridge.W.size + self.mem.Zval.size
-                        + self.mem2.Zval.size + self.slot_acc.size
-                        + self.slot_n.size),
+                        + self.mem2.Zval.size + self.slot_acc.size + self.slot_n.size
+                        + (self.deep.Z.size if self.deep_on else 0)),
                     deterministic=True, pretraining=False,
                     purity_hits=purity_scan())
 

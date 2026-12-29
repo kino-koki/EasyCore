@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：26 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：27 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -30,9 +30,10 @@
   [PASS] sleeping_expert       两种折算口径的启动优势/噪声学费权衡
   [PASS] noise_tuition_decay   噪声学费有界且随 T 衰减，长流末段回到均匀基线
   [PASS] real_text_learning    真实系统文本上优于公平最优基线且学习曲线下降
+  [PASS] deep_backoff_option   可选 deep 档真文本增益且合成能力不失
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
-  状态权衡、真实文本上多数读出臂不贡献。
+  状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
 """
 import os
 import sys
@@ -588,6 +589,49 @@ def run(verbose=True):
     except Exception as exc:
         ok26, detail = False, 'harness unavailable: {}'.format(exc)
     check("real_text_learning", ok26, detail)
+
+    # 27. 可选 deep 档（变长分层回退专家）：真实文本增益 + 合成能力不失
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        gains, rows = [], {}
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            md, mb = Easy(V=VV, deep='on'), Easy(V=VV)
+            ld, lb = [], []
+            for tt in sq:
+                pd, pb = md.predict(), mb.predict()
+                ld.append(-pd[int(tt)] / math.log(2))
+                lb.append(-pb[int(tt)] / math.log(2))
+                md.observe(int(tt)); mb.observe(int(tt))
+            g = float(np.mean(lb)) - float(np.mean(ld))
+            gains.append(g); rows[nm] = round(g, 4)
+        # 合成 3 seeds bigram 与联想绑定不退化
+        bd = [Easy(deep='on').score(
+                  EA.bigram_seq(np.random.default_rng(s), 1024)[0])['bpc']
+              for s in (1, 2, 3)]
+        bb = [Easy().score(
+                  EA.bigram_seq(np.random.default_rng(s), 1024)[0])['bpc']
+              for s in (1, 2, 3)]
+        synth_ok = max(np.array(bd) - np.array(bb)) <= 0.002
+        hd, _, _ = recall_hits(**dict(deep='on'))
+        # L=8192 短流口径：deep 优势刚开始显现，阈值取 0.08 bit；
+        # 16k/65k 的更大增益由 harness 的 DEEP_BEATS_DEFAULT 覆盖。
+        ok27 = (min(gains) >= 0.08 and synth_ok and hd == 24
+                and md._gates().get('deep', 0.0) >= 0.9)
+        detail = ("gains_vs_default={} synth_bigram_delta={} "
+                  "induction={}/24 final_deep_weight={:.3f}".format(
+                      rows, [round(x - y, 4) for x, y in zip(bd, bb)],
+                      hd, float(md._gates().get('deep', 0.0))))
+        out['negative_results']['deep_option'] = {
+            'gain_vs_default_8192': rows,
+            'synthetic_bigram': [round(x, 4) for x in bd],
+            'synthetic_bigram_default': [round(x, 4) for x in bb],
+            'induction': hd,
+            'state_overhead_bytes': int(md.state_bytes - mb.state_bytes)}
+    except Exception as exc:
+        ok27, detail = False, 'deep harness unavailable: {}'.format(exc)
+    check("deep_backoff_option", ok27, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']
