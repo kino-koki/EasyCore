@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：30 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：31 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -34,6 +34,7 @@
   [PASS] deep_compact_frontier compact 便宜档状态有上界且能力不失
   [PASS] deep_concentration_families 双浓度族零新增存储且不劣于单族
   [PASS] deep_wide_frontier   wide 档长流增益且状态仍在历史前沿之下
+  [PASS] state_bitexact_frontier uint16 + 键按需解析，状态减半逐位等价
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
   状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
@@ -699,7 +700,7 @@ def run(verbose=True):
                 mf.observe(int(tt)); mo.observe(int(tt))
             g = float(np.mean(lo)) - float(np.mean(lf))
             gains.append(g); rows[nm] = round(g, 4)
-        analytic = ((DEEP_S3 + DEEP_S4) * 85 * 4 + DEEP_K * 8)
+        analytic = ((DEEP_S3 + DEEP_S4) * 85 * 2 + DEEP_K * 8)  # uint16
         mchk = Easy(V=85, deep='on')
         zero_store = (mchk.deep.state_bytes == analytic)
         sd = [Easy(deep='on').score(
@@ -748,8 +749,8 @@ def run(verbose=True):
                 'python_code@65536': (1.9363, 56627256)}
         # 用解析账本核对 wide 状态（槽数 ×2、float32、K=9）
         from easycore.easy_adapt import DEEP_S3, DEEP_S4, DEEP_K
-        analytic = ((2 * DEEP_S3 + 2 * DEEP_S4) * wd.V * 4
-                    + DEEP_K * 8)
+        analytic = ((2 * DEEP_S3 + 2 * DEEP_S4) * wd.V * 2
+                    + DEEP_K * 8)  # uint16
         ok30 = (wd.K == 9 and wd.deep.S3 == 2 * DEEP_S3
                 and wd.deep.state_bytes == analytic
                 and min(gains) >= 0.004
@@ -766,6 +767,60 @@ def run(verbose=True):
     except Exception as exc:
         ok30, detail = False, 'wide harness unavailable: {}'.format(exc)
     check("deep_wide_frontier", ok30, detail)
+
+    # 31. 第十二轮白得：uint16 计数 + 二阶键按需解析，状态减半而逐位等价
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        from easycore.easy_adapt import DEEP_S3, DEEP_S4, DEEP_K
+        m = Easy(V=85, deep='on')
+        analytic = ((DEEP_S3 + DEEP_S4) * 85 * 2 + DEEP_K * 8)
+        dtype_ok = (m.deep.Z3.dtype == np.uint16
+                    and m.deep.Z4.dtype == np.uint16)
+        ledger_ok = (m.deep.state_bytes == analytic
+                     and not hasattr(m.mem2, 'Zkey')
+                     and m.mem2.state_bytes == 85 * 85 * 85 * 8)
+        # 实测最大计数（饱和加法保证 ≤ DCAP 时与 float32 逐位等价）
+        maxc = 0
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            mm = Easy(V=VV, deep='on')
+            for tt in sq:
+                mm.observe(int(tt))
+            maxc = max(maxc, int(mm.deep.Z3.max()), int(mm.deep.Z4.max()))
+        # 键解析正确：_keys() 与 write 传入的 concat(E[prev2],E[prev]) 一致
+        mk = Easy(V=65)
+        K = mk.mem2._keys()
+        keyok = True
+        for a2, a1 in ((3, 7), (12, 40), (0, 64), (64, 0)):
+            sl = int(mk.mem2.slot_of(a1, a2, mk.mem2.J_root))
+            want = np.concatenate([mk.res.En[a2 % mk.mem2.J_root],
+                                   mk.res.En[a1 % mk.mem2.J_root]])
+            keyok = keyok and np.array_equal(K[sl], want)
+        # 软读出对照仍可用且与单槽读出一致
+        q = np.concatenate([mk.res.En[3], mk.res.En[7]])
+        soft = mk.mem2.read(q, slot=None, return_w=True)
+        hard = mk.mem2.read(q, slot=int(mk.mem2.slot_of(7, 3, mk.mem2.J_root)),
+                            return_w=True)
+        soft_ok = bool(np.allclose(soft[0], hard[0], atol=1e-12))
+        ok31 = (dtype_ok and ledger_ok and maxc < 65535 and keyok
+                and soft_ok and m.K == 9)
+        detail = ('uint16={} ledger={} max_count={}/65535 key_parse={} '
+                  'soft_readout={} deep_state={} B default_state={} B'.format(
+                      dtype_ok, ledger_ok, maxc, keyok, soft_ok,
+                      m.deep.state_bytes, Easy(V=85).state_bytes))
+        out['negative_results']['state_bitexact_frontier'] = {
+            'uint16_dtype': bool(dtype_ok),
+            'analytic_ledger_ok': bool(ledger_ok),
+            'max_observed_count': maxc,
+            'uint16_cap': 65535,
+            'context_keys_lazy': True,
+            'soft_readout_intact': soft_ok,
+            'deep_state_bytes': int(m.deep.state_bytes),
+            'default_state_bytes': int(Easy(V=85).state_bytes)}
+    except Exception as exc:
+        ok31, detail = False, 'bitexact harness unavailable: {}'.format(exc)
+    check("state_bitexact_frontier", ok31, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']

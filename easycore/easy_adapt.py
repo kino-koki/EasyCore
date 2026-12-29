@@ -118,7 +118,8 @@ class DeepBackoff:
 
     **低两阶直接复用默认档已有的精确表**（mem.Zval 的 V 槽、mem2.Zval 的
     V² 双射槽），不新增任何存储；只有 3/4 阶用固定大小的哈希定容槽，
-    且计数用 float32（计数值 ≤ 2^24 时逐位精确，已实测无精度损失）。
+    且计数用 uint16（计数值 < 65535 时逐位精确、饱和加法防溢出，
+    12 个真实文本设定最大观测 10151，由 UINT16_NO_SATURATION 守护）。
     槽数全部来自架构常数，与 L、|V| 都无关；浓度 log V 解析给出。
     严格 prequential、无梯度、无优化器。
     """
@@ -128,9 +129,11 @@ class DeepBackoff:
         self.mem, self.mem2 = mem, mem2
         self.S3 = int(DEEP_S3 // scale)
         self.S4 = int(DEEP_S4 // scale)
-        # float32：计数值为整数且 < 2^24，逐位精确；状态比 float64 减半
-        self.Z3 = np.zeros((self.S3, self.V), np.float32)
-        self.Z4 = np.zeros((self.S4, self.V), np.float32)
+        # uint16：计数值为整数且 < 65535 时逐位精确（实测最大计数 10151），
+        # 状态比 float32 再减半；饱和加法防止极端冲突下溢出。
+        self.Z3 = np.zeros((self.S3, self.V), np.uint16)
+        self.Z4 = np.zeros((self.S4, self.V), np.uint16)
+        self.DCAP = int(np.iinfo(np.uint16).max)
         self.hist = np.zeros(DEEP_K, np.int64)   # 左补 0、右最新的 K 阶窗口
 
     @property
@@ -172,8 +175,8 @@ class DeepBackoff:
 
     def observe(self, tok, slots):
         s3, s4 = slots
-        self.Z3[s3, int(tok)] = self.Z3[s3, int(tok)] + np.float32(1.0)
-        self.Z4[s4, int(tok)] = self.Z4[s4, int(tok)] + np.float32(1.0)
+        self.Z3[s3, int(tok)] = min(int(self.Z3[s3, int(tok)]) + 1, self.DCAP)
+        self.Z4[s4, int(tok)] = min(int(self.Z4[s4, int(tok)]) + 1, self.DCAP)
         self.hist[:-1] = self.hist[1:]
         self.hist[-1] = int(tok)
 
@@ -347,7 +350,7 @@ class AssocMemory:
 
     def write(self, slot, key, tok, surprise, V):
         w = self.gate(surprise, V)
-        self.Zkey[slot] = key
+        # key 由槽号与冻结词表解析给出，无需写回在线状态
         self.Zval[slot] += w * _onehot(tok, V)
 
     def read(self, query, slot=None, return_w=False):
@@ -393,7 +396,7 @@ class ContextMemory:
     """
 
     def __init__(self, V, J_root=J, K_dim=D, beta_hop=32.0,
-                 surprise='off', enabled=True):
+                 surprise='off', enabled=True, en=None):
         self.V = int(V)
         self.J_root = int(J_root)
         self.enabled = bool(enabled)
@@ -405,14 +408,23 @@ class ContextMemory:
         self.beta_hop = float(beta_hop)
         self.surprise = surprise
         self.smooth = 1.0 / self.V
-        self.Zkey = np.zeros((self.J, self.H), np.float64)
+        # 键不预分配：槽号是 (prev2, prev) 的双射，键由冻结词表方向
+        # concat(E[prev2]/||E||, E[prev]/||E||) 解析给出，
+        # 仅在软读出对照（slot=None）时按需生成。主路径传 slot，
+        # 因此这 J²·2D·8 字节常驻状态被完全省掉且逐位无影响。
+        self.en = en
         self.Zval = np.zeros((self.J, self.V), np.float64)
+
+    def _keys(self):
+        """按需解析生成 (J², 2D) 键矩阵；只读冻结方向，不占常驻状态。"""
+        a2, a1 = np.divmod(np.arange(self.J), self.J_root)
+        return np.concatenate([self.en[a2], self.en[a1]], axis=1)
 
     @property
     def state_bytes(self):
         if not self.enabled:
             return 0
-        return int((self.J * self.H + self.J * self.V) * 8)
+        return int(self.J * self.V * 8)
 
     @staticmethod
     def slot_of(a1, a2, J_root):
@@ -428,7 +440,7 @@ class ContextMemory:
         if not self.enabled:
             return
         w = self.gate(surprise, V)
-        self.Zkey[slot] = key
+        # key 由槽号与冻结词表解析给出，无需写回在线状态
         self.Zval[slot] += w * _onehot(tok, V)
 
     def read(self, query, slot=None, return_w=False):
@@ -444,9 +456,10 @@ class ContextMemory:
             lp = np.full(self.V, -math.log(self.V))
             return (lp, None, 0.0) if return_w else lp
         if slot is None:
+            Zk = self._keys()
             q = np.asarray(query, np.float64)
-            kn = np.linalg.norm(self.Zkey, axis=1)
-            sim = (self.Zkey @ q) / (kn * np.linalg.norm(q) + 1e-12)
+            kn = np.linalg.norm(Zk, axis=1)
+            sim = (Zk @ q) / (kn * np.linalg.norm(q) + 1e-12)
             sim[kn < 1e-12] = 0.0
             slot = int(np.argmax(sim))
         s = int(slot)
@@ -496,7 +509,8 @@ class Easy:
             self.V, J_root=cfg.get('j2_root', self.V),
             beta_hop=cfg.get('beta_hop2', 32.0),
             surprise=cfg['surprise'],
-            enabled=(cfg.get('order2', 'on') == 'on'))
+            enabled=(cfg.get('order2', 'on') == 'on'),
+            en=self.res.En)
         # 对照开关：对 delta rule 也做 surprise 门控（文献负结果，默认关闭）
         self.surprise_ridge = cfg.get('surprise_ridge', 'off')
         # 预测聚合：'experts' = anytime 在线专家聚合（默认，带遗憾界）；

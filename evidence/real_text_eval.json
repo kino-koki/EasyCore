@@ -49,8 +49,8 @@
     2.7859,
     3.1443
    ],
-   "state_bytes": 8871520,
-   "elapsed_s": 6.3,
+   "state_bytes": 5172320,
+   "elapsed_s": 6.1,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -102,8 +102,8 @@
     2.5028,
     2.4013
    ],
-   "state_bytes": 8611104,
-   "elapsed_s": 6.2,
+   "state_bytes": 4998432,
+   "elapsed_s": 6.0,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -151,7 +151,7 @@
     "0.5": 3.4185,
     "1.0": 3.7128
    },
-   "elapsed_s": 18.7
+   "elapsed_s": 17.3
   },
   "python_code": {
    "V": 89,
@@ -176,7 +176,7 @@
     "0.5": 2.746,
     "1.0": 3.0082
    },
-   "elapsed_s": 18.1
+   "elapsed_s": 18.3
   }
  },
  "switch_drift": {
@@ -482,12 +482,14 @@
      2.7075,
      2.5304
     ],
-    "state_bytes": 25584624,
-    "state_overhead_bytes": 16713104,
+    "state_bytes": 13529584,
+    "state_overhead_bytes": 8357264,
     "history_bpc": 2.7617,
     "history_state_bytes": 53436728,
     "gain_over_history": 0.1427,
-    "state_ratio_vs_history": 0.4788,
+    "state_ratio_vs_history": 0.2532,
+    "max_observed_count": 186,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -499,7 +501,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 20.9
+    "elapsed_s": 21.0
    },
    "compact/english_prose@16384": {
     "mode": "compact",
@@ -522,12 +524,14 @@
      2.7356,
      2.5807
     ],
-    "state_bytes": 17228784,
-    "state_overhead_bytes": 8357264,
+    "state_bytes": 9351664,
+    "state_overhead_bytes": 4179344,
     "history_bpc": 2.7617,
     "history_state_bytes": 53436728,
     "gain_over_history": 0.1035,
-    "state_ratio_vs_history": 0.3224,
+    "state_ratio_vs_history": 0.175,
+    "max_observed_count": 186,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -539,7 +543,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 20.9
+    "elapsed_s": 21.0
    },
    "wide/english_prose@16384": {
     "mode": "wide",
@@ -562,12 +566,14 @@
      2.6966,
      2.492
     ],
-    "state_bytes": 42296304,
-    "state_overhead_bytes": 33424784,
+    "state_bytes": 21885424,
+    "state_overhead_bytes": 16713104,
     "history_bpc": 2.7617,
     "history_state_bytes": 53436728,
     "gain_over_history": 0.1674,
-    "state_ratio_vs_history": 0.7915,
+    "state_ratio_vs_history": 0.4096,
+    "max_observed_count": 186,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -579,7 +585,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 20.9
+    "elapsed_s": 21.0
    },
    "on/python_code@16384": {
     "mode": "on",
@@ -602,12 +608,14 @@
      2.962,
      2.003
     ],
-    "state_bytes": 25127584,
-    "state_overhead_bytes": 16516480,
+    "state_bytes": 13257376,
+    "state_overhead_bytes": 8258944,
     "history_bpc": 2.6041,
     "history_state_bytes": 52652016,
     "gain_over_history": 0.1216,
-    "state_ratio_vs_history": 0.4772,
+    "state_ratio_vs_history": 0.2518,
+    "max_observed_count": 604,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -619,7 +627,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 21.8
+    "elapsed_s": 21.6
    },
    "compact/python_code@16384": {
     "mode": "compact",
@@ -642,12 +650,14 @@
      2.9906,
      2.0629
     ],
-    "state_bytes": 16870048,
-    "state_overhead_bytes": 8258944,
+    "state_bytes": 9128608,
+    "state_overhead_bytes": 4130176,
     "history_bpc": 2.6041,
     "history_state_bytes": 52652016,
     "gain_over_history": 0.0773,
-    "state_ratio_vs_history": 0.3204,
+    "state_ratio_vs_history": 0.1734,
+    "max_observed_count": 604,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -659,7 +669,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 21.8
+    "elapsed_s": 21.6
    },
    "wide/python_code@16384": {
     "mode": "wide",
@@ -682,12 +692,14 @@
      2.9457,
      1.9765
     ],
-    "state_bytes": 41642656,
-    "state_overhead_bytes": 33031552,
+    "state_bytes": 21514912,
+    "state_overhead_bytes": 16516480,
     "history_bpc": 2.6041,
     "history_state_bytes": 52652016,
     "gain_over_history": 0.143,
-    "state_ratio_vs_history": 0.7909,
+    "state_ratio_vs_history": 0.4086,
+    "max_observed_count": 604,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -699,7 +711,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 21.8
+    "elapsed_s": 21.6
    },
    "on/english_prose@65536": {
     "mode": "on",
@@ -728,12 +740,14 @@
      2.3715,
      2.353
     ],
-    "state_bytes": 30960544,
-    "state_overhead_bytes": 18875968,
+    "state_bytes": 16804768,
+    "state_overhead_bytes": 9438784,
     "history_bpc": 2.4994,
     "history_state_bytes": 62417040,
     "gain_over_history": 0.1397,
-    "state_ratio_vs_history": 0.496,
+    "state_ratio_vs_history": 0.2692,
+    "max_observed_count": 663,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -774,12 +788,14 @@
      2.4929,
      2.4815
     ],
-    "state_bytes": 21523360,
-    "state_overhead_bytes": 9438784,
+    "state_bytes": 12086176,
+    "state_overhead_bytes": 4720192,
     "history_bpc": 2.4994,
     "history_state_bytes": 62417040,
     "gain_over_history": 0.0561,
-    "state_ratio_vs_history": 0.3448,
+    "state_ratio_vs_history": 0.1936,
+    "max_observed_count": 663,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -820,12 +836,14 @@
      2.3157,
      2.2837
     ],
-    "state_bytes": 49834912,
-    "state_overhead_bytes": 37750336,
+    "state_bytes": 26241952,
+    "state_overhead_bytes": 18875968,
     "history_bpc": 2.4994,
     "history_state_bytes": 62417040,
     "gain_over_history": 0.1832,
-    "state_ratio_vs_history": 0.7984,
+    "state_ratio_vs_history": 0.4204,
+    "max_observed_count": 663,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -866,12 +884,14 @@
      1.2464,
      1.6967
     ],
-    "state_bytes": 27464464,
-    "state_overhead_bytes": 17499600,
+    "state_bytes": 14659856,
+    "state_overhead_bytes": 8750544,
     "history_bpc": 1.9363,
     "history_state_bytes": 56627256,
     "gain_over_history": 0.104,
-    "state_ratio_vs_history": 0.485,
+    "state_ratio_vs_history": 0.2589,
+    "max_observed_count": 10151,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -883,7 +903,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 86.1
+    "elapsed_s": 85.2
    },
    "compact/python_code@65536": {
     "mode": "compact",
@@ -912,12 +932,14 @@
      1.3045,
      1.7794
     ],
-    "state_bytes": 18715408,
-    "state_overhead_bytes": 8750544,
+    "state_bytes": 10285328,
+    "state_overhead_bytes": 4376016,
     "history_bpc": 1.9363,
     "history_state_bytes": 56627256,
     "gain_over_history": 0.0457,
-    "state_ratio_vs_history": 0.3305,
+    "state_ratio_vs_history": 0.1816,
+    "max_observed_count": 10151,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -929,7 +951,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 86.1
+    "elapsed_s": 85.2
    },
    "wide/python_code@65536": {
     "mode": "wide",
@@ -958,12 +980,14 @@
      1.2095,
      1.6615
     ],
-    "state_bytes": 44962576,
-    "state_overhead_bytes": 34997712,
+    "state_bytes": 23408912,
+    "state_overhead_bytes": 17499600,
     "history_bpc": 1.9363,
     "history_state_bytes": 56627256,
     "gain_over_history": 0.1373,
-    "state_ratio_vs_history": 0.794,
+    "state_ratio_vs_history": 0.4134,
+    "max_observed_count": 10151,
+    "uint16_cap": 65535,
     "final_expert_weights": {
      "fast": 0.0,
      "mem": 0.0,
@@ -975,7 +999,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 86.1
+    "elapsed_s": 85.3
    }
   },
   "checks": {
@@ -987,6 +1011,8 @@
    "DEEP_STATE_FRONTIER": true,
    "WIDE_BEATS_ON": true,
    "WIDE_STATE_FRONTIER": true,
+   "BITEXACT_STATE_FRONTIER": true,
+   "UINT16_NO_SATURATION": true,
    "DEEP_COMPACT_CHEAP": true
   },
   "history_abcea1a": {
@@ -1011,7 +1037,57 @@
     "gain_over_fair": 0.371
    }
   },
-  "note": "v9 deep 复用默认档精确 V/V² 表、仅 3/4 阶用 float32 哈希槽；浓度 a_k = KLOCAL·log V / 2^max(k-2,0)",
+  "history_0435bdb": {
+   "on/english_prose@16384": {
+    "bpc": 2.619,
+    "state_bytes": 25584624
+   },
+   "compact/english_prose@16384": {
+    "bpc": 2.6582,
+    "state_bytes": 17228784
+   },
+   "wide/english_prose@16384": {
+    "bpc": 2.5943,
+    "state_bytes": 42296304
+   },
+   "on/python_code@16384": {
+    "bpc": 2.4825,
+    "state_bytes": 25127584
+   },
+   "compact/python_code@16384": {
+    "bpc": 2.5268,
+    "state_bytes": 16870048
+   },
+   "wide/python_code@16384": {
+    "bpc": 2.4611,
+    "state_bytes": 41642656
+   },
+   "on/english_prose@65536": {
+    "bpc": 2.3597,
+    "state_bytes": 30960544
+   },
+   "compact/english_prose@65536": {
+    "bpc": 2.4433,
+    "state_bytes": 21523360
+   },
+   "wide/english_prose@65536": {
+    "bpc": 2.3162,
+    "state_bytes": 49834912
+   },
+   "on/python_code@65536": {
+    "bpc": 1.8323,
+    "state_bytes": 27464464
+   },
+   "compact/python_code@65536": {
+    "bpc": 1.8906,
+    "state_bytes": 18715408
+   },
+   "wide/python_code@65536": {
+    "bpc": 1.799,
+    "state_bytes": 44962576
+   }
+  },
+  "note": "deep 复用默认档精确 V/V² 表、仅 3/4 阶用 uint16 哈希槽；二阶键按需解析；浓度 a_k = KLOCAL·log V / 2^max(k-2,0)",
   "switch_drift": {
    "default": {
     "V": 87,
@@ -2347,6 +2423,7 @@
   },
   "history_abcea1a_drift_recovery": 1.0565,
   "history_drift_gap": 0.0888,
+  "max_observed_count": 10151,
   "compact_state_analytic_ok": true,
   "ALL_PASS": true
  }

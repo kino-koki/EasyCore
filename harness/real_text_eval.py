@@ -35,9 +35,11 @@
   * backoff_concentration_scan : 36 个解析浓度候选 × 2 语料 × 2 长度全登记
   * --deep-arch-scan : 显式复现五类架构扫描（槽数分配、总槽数缩放、
            跳过上下文、哈希底数、浓度族），读数写回 deep.architecture_scan_reproduced
-  * deep/ : 可选 deep/compact 两档同语料对照、长流天花板、
-           语料切换恢复、末步专家权重、相对 abcea1a 的状态-能力前沿回归、
-           80 个按阶浓度组合扫描；DEEP_ALL_PASS 汇入总判定
+  * deep/ : 可选 deep/compact/on/wide 各档同语料对照、长流天花板、
+           语料切换恢复、末步专家权重、相对 abcea1a 与 0435bdb 的
+           状态-能力前沿回归、80 个按阶浓度组合扫描；
+           BITEXACT_STATE_FRONTIER / UINT16_NO_SATURATION 守护位宽白得；
+           DEEP_ALL_PASS 汇入总判定
 """
 import os
 import sys
@@ -486,17 +488,36 @@ def deep_arch_scan():
     return out
 
 
+# 第十一轮（0435bdb，v12）状态-能力读数，作为第十二轮位宽白得的逐位回归基准。
+# 数据来源：该提交里的 evidence/real_text_eval.json → deep.corpora。
+HISTORY_V12 = {
+    'on/english_prose@16384': dict(bpc=2.6190, state_bytes=25584624),
+    'compact/english_prose@16384': dict(bpc=2.6582, state_bytes=17228784),
+    'wide/english_prose@16384': dict(bpc=2.5943, state_bytes=42296304),
+    'on/python_code@16384': dict(bpc=2.4825, state_bytes=25127584),
+    'compact/python_code@16384': dict(bpc=2.5268, state_bytes=16870048),
+    'wide/python_code@16384': dict(bpc=2.4611, state_bytes=41642656),
+    'on/english_prose@65536': dict(bpc=2.3597, state_bytes=30960544),
+    'compact/english_prose@65536': dict(bpc=2.4433, state_bytes=21523360),
+    'wide/english_prose@65536': dict(bpc=2.3162, state_bytes=49834912),
+    'on/python_code@65536': dict(bpc=1.8323, state_bytes=27464464),
+    'compact/python_code@65536': dict(bpc=1.8906, state_bytes=18715408),
+    'wide/python_code@65536': dict(bpc=1.7990, state_bytes=44962576),
+}
+
+
 def evaluate_deep():
     """可选 deep 档（变长回退专家）的真实文本评测。
 
-    同语料、同公平基线下对照 default / compact / on 三档；并登记
-    相对第八轮 abcea1a 的状态-能力前沿回归、语料切换恢复、
-    末步专家权重与 80 个解析浓度组合的扫描读数。
+    同语料、同公平基线下对照 default / compact / on / wide 四档；并登记
+    相对第八轮 abcea1a 与第十一轮 0435bdb 的状态-能力前沿回归、
+    语料切换恢复、末步专家权重与 80 个解析浓度组合的扫描读数。
     """
     out = {'corpora': {}, 'checks': {},
            'history_abcea1a': HISTORY_DEEP,
-           'note': 'v9 deep 复用默认档精确 V/V² 表、仅 3/4 阶用 float32 哈希槽；'
-                   '浓度 a_k = KLOCAL·log V / 2^max(k-2,0)'}
+           'history_0435bdb': HISTORY_V12,
+           'note': 'deep 复用默认档精确 V/V² 表、仅 3/4 阶用 uint16 哈希槽；'
+                   '二阶键按需解析；浓度 a_k = KLOCAL·log V / 2^max(k-2,0)'}
     settings = (('english_prose', 16384), ('python_code', 16384),
                 ('english_prose', 65536), ('python_code', 65536))
     for name, L in settings:
@@ -537,6 +558,9 @@ def evaluate_deep():
                 gain_over_history=round(hist['bpc'] - easy, 4),
                 state_ratio_vs_history=round(m.state_bytes
                                              / hist['state_bytes'], 4),
+                max_observed_count=max(int(m.deep.Z3.max()),
+                                      int(m.deep.Z4.max())),
+                uint16_cap=65535,
                 final_expert_weights={k: round(float(v), 4)
                                       for k, v in m._gates().items()
                                       if k in m.EXPERTS},
@@ -596,22 +620,32 @@ def evaluate_deep():
         < v['easy_bpc'] for k, v in on.items())
     c['WIDE_STATE_FRONTIER'] = all(
         v['state_bytes'] < v['history_state_bytes'] for v in wide.values())
-    # compact 状态：核对与解析账本逐字节一致（槽数减半、float32、hist 开销），
-    # 且 ≤10 MB。额外状态随 |V| 线性，V=96 时约 9.44 MB，
-    # 因此用解析上界而非固定 9 MB 阈值。
+    # 位宽白得：相对 0435bdb（float32 + 二阶键常驻），12 个设定上
+    # bpc 逐位相同（4 位小数）而状态严格更小。
+    c['BITEXACT_STATE_FRONTIER'] = all(
+        v['easy_bpc'] == HISTORY_V12[k]['bpc']
+        and v['state_bytes'] < HISTORY_V12[k]['state_bytes']
+        for k, v in out['corpora'].items())
+    c['UINT16_NO_SATURATION'] = all(
+        v['max_observed_count'] < v['uint16_cap']
+        for v in out['corpora'].values())
+    out['max_observed_count'] = max(v['max_observed_count']
+                                   for v in out['corpora'].values())
+    # compact 状态：核对与解析账本逐字节一致（槽数减半、uint16、hist 开销），
+    # 且 ≤5 MB。额外状态随 |V| 线性，V=96 时约 4.72 MB。
     from easycore.easy_adapt import DEEP_S3, DEEP_S4, DEEP_K
     comp = {k: v for k, v in out['corpora'].items()
             if k.startswith('compact/')}
     analytic = []
     for k, v in comp.items():
-        # deep.state_bytes = (S3+S4)·V·4 + DEEP_K·8（Z3/Z4/hist）；
+        # deep.state_bytes = (S3+S4)·V·2 + DEEP_K·8（Z3/Z4/hist，uint16）；
         # 另加 K 由 7→9 的两份账本增量：每份 acc + awake_acc 各 8B、
         # slot_acc (mem.J=V, K) 多一列 V·8B，即 16 + V·8。
-        expect = ((DEEP_S3 // 2 + DEEP_S4 // 2) * v['V'] * 4
+        expect = ((DEEP_S3 // 2 + DEEP_S4 // 2) * v['V'] * 2
                   + DEEP_K * 8 + 2 * (16 + v['V'] * 8))
         analytic.append(v['state_overhead_bytes'] == expect)
     c['DEEP_COMPACT_CHEAP'] = (all(analytic)
-                               and all(v['state_overhead_bytes'] <= 10_000_000
+                               and all(v['state_overhead_bytes'] <= 5_000_000
                                       for v in comp.values()))
     out['compact_state_analytic_ok'] = all(analytic)
     out['ALL_PASS'] = all(c.values())
@@ -682,6 +716,9 @@ def run(verbose=True):
                     v['easy_bpc'], v['history_state_bytes'] / 1e6,
                     v['history_bpc'])
                 for k, v in dp['corpora'].items() if k.startswith('on/')))
+            print('[bitexact frontier] max_count={}/65535, 12 settings '
+                  'bpc identical to 0435bdb, state strictly smaller'.format(
+                      dp['max_observed_count']))
             print('[deep checks] {}'.format(dp['checks']))
             print('[deep ALL_PASS] {}'.format(dp['ALL_PASS']))
         for k, v in r['checks'].items():

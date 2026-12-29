@@ -87,9 +87,9 @@ r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
 （既有零参解码 5.62~5.70，理论熵下界 1.356~1.376）、in-context 精确联想
 绑定 **24/24**、重复语料 verbatim 复现 **0.8487 bpc / top-1 0.9045**、
 二阶语料 16384 长流分窗单调收敛 **5.3199 → 2.6068**（理论熵 1.3525）、
-2048-token 最佳 256 窗 **1.5077 bpc**。常驻状态恒 **4,572,160 B** 与 L 无关。
-30 条断言 `ALL_PASS=True`，含 `no_capability_loss`、`real_text_learning`、
-`deep_backoff_option`、`deep_compact_frontier`、`deep_concentration_families`、`deep_wide_frontier`，以及扩展评测的 `LONG_STREAM_GAIN` 与
+2048-token 最佳 256 窗 **1.5077 bpc**。常驻状态恒 **2,408,960 B** 与 L 无关。
+31 条断言 `ALL_PASS=True`，含 `no_capability_loss`、`real_text_learning`、
+`deep_backoff_option`、`deep_compact_frontier`、`deep_concentration_families`、`deep_wide_frontier`、`state_bitexact_frontier`，以及扩展评测的 `LONG_STREAM_GAIN` 与
 `DRIFT_RECOVERY`；纯 AA 组件满足常数遗憾界 `log7=1.945910`
 （实测取等）；既有 9 项 `--verify` 与 10 项 `--verify-icsp` 仍全过。
 
@@ -120,11 +120,12 @@ r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
 定容表形态仍完整保留。仅报 α=0.5 基线会夸大优势约 2~3 倍，所有 α 读数
 已登记。
 
-### 可选 deep 档：变长上下文（第十一轮：状态-能力前沿）
+### 可选 deep 档：变长上下文（第十二轮：逐位等价的状态白得）
 
 `Easy(deep='on')` 追加第 8 个专家 `deep`——1..4 阶上下文的**变长分层回退**。
 第九轮让它**复用默认档已有的精确 V / V² 表**（低两阶零新增存储），
-只给 3/4 阶留固定哈希槽（`J²·KLOCAL` 与 2 倍），计数用 float32；
+只给 3/4 阶留固定哈希槽（`J²·KLOCAL` 与 2 倍），计数用 uint16
+（饱和加法，实测最大计数 10151 ≪ 65535）；
 按阶浓度 `KLOCAL·log V / 2^max(k−2,0)` 由 80 个解析组合扫描确定。
 第十轮再用同一组表派生 `steep` 浓度族（最高阶浓度减半）作第 9 个专家，
 **零新增计数存储**，聚合器按真实表现选族。第十一轮扫描总槽数缩放后
@@ -144,21 +145,23 @@ r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
 （`deep_concentration_families` 断言逐字节核对解析账本）。
 语料切换恢复 `0.9676 bit`（默认 `0.9008`），但比第八轮 `1.0565`
 低 `0.0889 bit`——本轮唯一微幅能力退化，如实登记。
-**状态反而减半**：deep 档 V=85 时总 `25.58 MB`（第八轮 `53.44 MB`）、
-compact 档 `17.23 MB`、默认档 `8.87 MB`；四个设定上都是
-**状态更小且 bpc 更低**（`DEEP_STATE_FRONTIER` 断言）。wide 档总
-`42.30 MB`，仍小于第八轮 `53.44 MB` 且 bpc 更低
-（`WIDE_STATE_FRONTIER`）；相对 on 档 16k 降 `0.025/0.021 bit`、
-65k 降 `0.044/0.033 bit`，合成能力逐位不变。
+**第十二轮又白得两笔状态**：3/4 阶计数 float32→uint16，且二阶
+`ContextMemory.Zkey`（J²·2D·8 字节）不再常驻——槽号是 `(prev2, prev)`
+的双射，键由冻结词表方向解析给出，只在软读出对照时按需生成。
+相对 0435bdb，12 个真实文本设定 + 2 个语料切换设定**逐步逐位等价**
+（`max|Δloss| = 0.0`，`BITEXACT_STATE_FRONTIER` 断言逐项核对），
+状态却减少 41%~48%：deep 档 V=85 时总 `13.53 MB`（第八轮 `53.44 MB`、
+第十一轮 `25.58 MB`）、compact `9.35 MB`、wide `21.89 MB`、
+默认 `5.17 MB`。wide 档现在甚至比第十一轮 on 档还小而能力更强。
 双哈希 count-min、K=5 阶、稀疏表、跳过式上下文、换哈希底数、
 多于两个浓度族、默认档浓度族、回退深度专家、自适应浓度
 等被否决的改法与全部扫描读数登记在
 `docs/EASY_RESERVOIR.md` 第九节与评测证据里（`--deep-arch-scan` 可逐位复现）。
 
-权衡同样如实登记：默认档 V² 双射二阶槽让状态随 |V| 变化（V=65 时 4.572 MB，
-V=85 时 8.87 MB），`fast` 档约 0.476 MB、`order2='off'` 约 0.212 MB 可按需
+权衡同样如实登记：默认档 V² 双射二阶槽让状态随 |V| 变化（V=65 时 2.409 MB，
+V=85 时 5.172 MB），`fast` 档约 0.345 MB、`order2='off'` 约 0.212 MB 可按需
 降本，代价是二阶能力下降；状态与 L 无关但**随 |V| 与槽数变化，不宣称与 |V|
-无关**，字节级 V=256 时 V² 槽约 160 MB 不适用。随机语料 6.0473（与均匀差
+无关**，字节级 V=256 时 V² 槽约 135 MB 不适用。随机语料 6.0473（与均匀差
 0.025，属 sleeping expert 在噪声上下文的有界试错学费，16384 长流首窗之后
 全等于 6.0224）；相对上一版有 3 个合成轴 <0.025 bit 的微幅波动与 −1.04 个
 百分点准确率（解析容差 `4logK/256=0.0304`），换来真实文本的实质增益，
