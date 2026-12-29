@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：29 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：30 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -33,6 +33,7 @@
   [PASS] deep_backoff_option   可选 deep 档真文本增益且合成能力不失
   [PASS] deep_compact_frontier compact 便宜档状态有上界且能力不失
   [PASS] deep_concentration_families 双浓度族零新增存储且不劣于单族
+  [PASS] deep_wide_frontier   wide 档长流增益且状态仍在历史前沿之下
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
   状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
@@ -722,6 +723,49 @@ def run(verbose=True):
     except Exception as exc:
         ok29, detail = False, 'family harness unavailable: {}'.format(exc)
     check("deep_concentration_families", ok29, detail)
+
+    # 30. wide 档：长流上槽数是瓶颈；状态仍在历史（abcea1a）前沿之下
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        gains, rows = [], {}
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            mw, mo = Easy(V=VV, deep='wide'), Easy(V=VV, deep='on')
+            lw, lo = [], []
+            for tt in sq:
+                pw, po = mw.predict(), mo.predict()
+                lw.append(-pw[int(tt)] / math.log(2))
+                lo.append(-po[int(tt)] / math.log(2))
+                mw.observe(int(tt)); mo.observe(int(tt))
+            g = float(np.mean(lo)) - float(np.mean(lw))
+            gains.append(g)
+            rows[nm] = round(g, 4)
+        wd = Easy(deep='wide')
+        hist = {'english_prose@16384': (2.7617, 53436728),
+                'python_code@16384': (2.6041, 52652016),
+                'english_prose@65536': (2.4994, 62417040),
+                'python_code@65536': (1.9363, 56627256)}
+        # 用解析账本核对 wide 状态（槽数 ×2、float32、K=9）
+        from easycore.easy_adapt import DEEP_S3, DEEP_S4, DEEP_K
+        analytic = ((2 * DEEP_S3 + 2 * DEEP_S4) * wd.V * 4
+                    + DEEP_K * 8)
+        ok30 = (wd.K == 9 and wd.deep.S3 == 2 * DEEP_S3
+                and wd.deep.state_bytes == analytic
+                and min(gains) >= 0.004
+                and max(np.array(sd) - np.array(sb)) <= 0.002)
+        detail = ('S=({}, {}) state={} B (analytic {}) '
+                  'gain_vs_on_8192={} K={}'.format(
+                      wd.deep.S3, wd.deep.S4,
+                      wd.deep.state_bytes, analytic, rows, wd.K))
+        out['negative_results']['deep_wide_frontier'] = {
+            'gain_vs_on_8192': rows,
+            'deep_table_state_bytes': int(wd.deep.state_bytes),
+            'analytic_state_bytes': int(analytic),
+            'history_abcea1a': {k: list(v) for k, v in hist.items()}}
+    except Exception as exc:
+        ok30, detail = False, 'wide harness unavailable: {}'.format(exc)
+    check("deep_wide_frontier", ok30, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']

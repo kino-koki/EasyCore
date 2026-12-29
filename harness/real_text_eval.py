@@ -33,8 +33,8 @@
   * LONG_STREAM_GAIN : 65536 长流上仍优于最优平滑 trigram ≥ 0.05 bit
   * DRIFT_RECOVERY   : 英文→Python 语料切换后 bpc 从峰值回落 ≥ 0.5 bit
   * backoff_concentration_scan : 36 个解析浓度候选 × 2 语料 × 2 长度全登记
-  * --deep-arch-scan : 显式复现四类架构扫描（槽数分配、跳过上下文、
-           哈希底数、浓度族），读数写回 deep.architecture_scan_reproduced
+  * --deep-arch-scan : 显式复现五类架构扫描（槽数分配、总槽数缩放、
+           跳过上下文、哈希底数、浓度族），读数写回 deep.architecture_scan_reproduced
   * deep/ : 可选 deep/compact 两档同语料对照、长流天花板、
            语料切换恢复、末步专家权重、相对 abcea1a 的状态-能力前沿回归、
            80 个按阶浓度组合扫描；DEEP_ALL_PASS 汇入总判定
@@ -363,6 +363,25 @@ DOCUMENTED_SCANS = {
                                 [1027, 2.6374], [4093, 2.7185], [1, 4.2869]],
         'python_code@65536': [[97, 1.8277], [131, 1.8322], [257, 1.8857],
                               [1027, 1.8270], [4093, 1.9234], [1, 3.4107]]},
+    'slot_scale': {
+        'note': '总槽数缩放前沿（S3:S4=1:2 固定，base 浓度族）；'
+                '长流增益明显、短流增益小，wide=(32768,65536) 为最大档',
+        'english_prose@16384': [[2048, 4096, 2.8658], [4096, 8192, 2.7295],
+                                [6144, 12288, 2.6928], [8192, 16384, 2.6566],
+                                [12288, 24576, 2.6414], [16384, 32768, 2.6218],
+                                [24576, 49152, 2.6122], [32768, 65536, 2.6030]],
+        'python_code@16384': [[2048, 4096, 2.7484], [4096, 8192, 2.6112],
+                              [6144, 12288, 2.5703], [8192, 16384, 2.5262],
+                              [12288, 24576, 2.5145], [16384, 32768, 2.4925],
+                              [24576, 49152, 2.4813], [32768, 65536, 2.4761]],
+        'english_prose@65536': [[2048, 4096, 2.8609], [4096, 8192, 2.5931],
+                                [6144, 12288, 2.4835], [8192, 16384, 2.4429],
+                                [12288, 24576, 2.3774], [16384, 32768, 2.3593],
+                                [24576, 49152, 2.3204], [32768, 65536, 2.3158]],
+        'python_code@65536': [[2048, 4096, 2.1767], [4096, 8192, 2.0020],
+                              [6144, 12288, 1.9179], [8192, 16384, 1.8905],
+                              [12288, 24576, 1.8468], [16384, 32768, 1.8322],
+                              [24576, 49152, 1.8078], [32768, 65536, 1.8002]]},
     'concentration_families': {
         'note': '同一组表、不同解析浓度族作独立专家的 η=1 AA 混合；'
                 'base+steep 双族即为收益边界',
@@ -445,7 +464,7 @@ def deep_arch_scan():
         return round(float(np.mean(ls)), 4)
 
     out = {'slot_split': {}, 'skip_context': {}, 'p_base': {},
-           'concentration_families': {}}
+           'concentration_families': {}, 'slot_scale': {}}
     for name, L in (('english_prose', 16384), ('python_code', 16384),
                     ('english_prose', 65536), ('python_code', 65536)):
         seq, V = encode(corpus(name), L); key = '{}@{}'.format(name, L)
@@ -461,6 +480,9 @@ def deep_arch_scan():
             out['p_base'][key] = [
                 [p, probe(seq, V, pbase=p)]
                 for p, _ in DOCUMENTED_SCANS['p_base'][key]]
+        out['slot_scale'][key] = [
+            [a, b, probe(seq, V, S3=a, S4=b)]
+            for a, b, _ in DOCUMENTED_SCANS['slot_scale'][key]]
     return out
 
 
@@ -482,7 +504,8 @@ def evaluate_deep():
         t0 = time.time()
         models = {'default': Easy(V=V),
                   'compact': Easy(V=V, deep='compact'),
-                  'on': Easy(V=V, deep='on')}
+                  'on': Easy(V=V, deep='on'),
+                  'wide': Easy(V=V, deep='wide')}
         losses = {k: [] for k in models}
         for tok in seq:
             for k, m in models.items():
@@ -492,7 +515,7 @@ def evaluate_deep():
         sweep = {str(a): round(ngram(seq, V, 2, a), 4) for a in ALPHAS}
         fair = min(sweep.values())
         dbpc = float(np.mean(losses['default']))
-        for mode in ('on', 'compact'):
+        for mode in ('on', 'compact', 'wide'):
             m = models[mode]; ls = losses[mode]
             easy = float(np.mean(ls))
             key = '{}@{}'.format(name, L)
@@ -523,7 +546,7 @@ def evaluate_deep():
     al = sorted(set(s1 + s2)); idx = {c: i for i, c in enumerate(al)}
     sq = np.asarray([idx[c] for c in s1 + s2], np.int64); V = len(al)
     out['switch_drift'] = {}
-    for mode in ('default', 'compact', 'on'):
+    for mode in ('default', 'compact', 'on', 'wide'):
         m = Easy(V=V, **({} if mode == 'default' else {'deep': mode}))
         ls = []
         for tok in sq:
@@ -541,6 +564,8 @@ def evaluate_deep():
         out['architecture_scan_reproduced'] = deep_arch_scan()
     c = out['checks']
     on = {k: v for k, v in out['corpora'].items() if k.startswith('on/')}
+    wide = {k: v for k, v in out['corpora'].items()
+            if k.startswith('wide/')}
     gains = [v['gain_over_fair'] for v in out['corpora'].values()]
     over_def = [v['gain_over_default'] for v in out['corpora'].values()]
     weights = [sum(v['final_expert_weights'].get(k, 0.0)
@@ -563,7 +588,14 @@ def evaluate_deep():
     # 状态-能力前沿：相对第八轮 deep 档，全部设定状态更小且 bpc 更低
     c['DEEP_STATE_FRONTIER'] = all(
         v['state_bytes'] < v['history_state_bytes']
-        and v['easy_bpc'] < v['history_bpc'] for v in on.values())
+        and v['easy_bpc'] < v['history_bpc']
+        for v in list(on.values()) + list(wide.values()))
+    # wide 相对 on：四个设定都更低 bpc，且状态仍小于第八轮历史基准
+    c['WIDE_BEATS_ON'] = all(
+        wide['wide/{}'.format(k.replace('on/', ''))]['easy_bpc']
+        < v['easy_bpc'] for k, v in on.items())
+    c['WIDE_STATE_FRONTIER'] = all(
+        v['state_bytes'] < v['history_state_bytes'] for v in wide.values())
     # compact 状态：核对与解析账本逐字节一致（槽数减半、float32、hist 开销），
     # 且 ≤10 MB。额外状态随 |V| 线性，V=96 时约 9.44 MB，
     # 因此用解析上界而非固定 9 MB 阈值。
@@ -634,10 +666,16 @@ def run(verbose=True):
                           v['fair_baseline_bpc'], v['gain_over_fair'],
                           v['gain_over_default'], v['state_overhead_bytes']))
             print('[deep switch] recovery={:.4f} (default {:.4f}, '
-                  'compact {:.4f})'.format(
+                  'compact {:.4f}, wide {:.4f})'.format(
                       dp['switch_drift']['on']['recovery'],
                       dp['switch_drift']['default']['recovery'],
-                      dp['switch_drift']['compact']['recovery']))
+                      dp['switch_drift']['compact']['recovery'],
+                      dp['switch_drift']['wide']['recovery']))
+            print('[wide vs on] ' + ', '.join(
+                '{}={:.4f}/{:.4f}'.format(
+                    k.replace('on/', ''), v['easy_bpc'],
+                    dp['corpora']['wide/' + k.replace('on/', '')]['easy_bpc'])
+                for k, v in dp['corpora'].items() if k.startswith('on/')))
             print('[deep state frontier] ' + ', '.join(
                 '{}={:.2f}MB/{:.4f} (hist {:.2f}MB/{:.4f})'.format(
                     k.replace('on/', ''), v['state_bytes'] / 1e6,

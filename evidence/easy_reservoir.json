@@ -123,6 +123,10 @@
   "deep_concentration_families": {
    "PASS": true,
    "detail": "K=9 fam_gain_vs_forced_single={'english_prose': 0.0026, 'python_code': 0.0135} zero_new_store=True deep_state=16711712 B (analytic 16711712)"
+  },
+  "deep_wide_frontier": {
+   "PASS": true,
+   "detail": "S=(32768, 65536) state=25559072 B (analytic 25559072) gain_vs_on_8192={'english_prose': 0.0201, 'python_code': 0.0163} K=9"
   }
  },
  "negative_results": {
@@ -426,7 +430,7 @@
       2.9462
      ],
      "state_bytes": 4744416,
-     "elapsed_s": 2.9,
+     "elapsed_s": 3.0,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -479,7 +483,7 @@
       3.0303
      ],
      "state_bytes": 8105440,
-     "elapsed_s": 3.0,
+     "elapsed_s": 3.2,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -555,6 +559,32 @@
     "deep",
     "deep_steep"
    ]
+  },
+  "deep_wide_frontier": {
+   "gain_vs_on_8192": {
+    "english_prose": 0.0201,
+    "python_code": 0.0163
+   },
+   "deep_table_state_bytes": 25559072,
+   "analytic_state_bytes": 25559072,
+   "history_abcea1a": {
+    "english_prose@16384": [
+     2.7617,
+     53436728
+    ],
+    "python_code@16384": [
+     2.6041,
+     52652016
+    ],
+    "english_prose@65536": [
+     2.4994,
+     62417040
+    ],
+    "python_code@65536": [
+     1.9363,
+     56627256
+    ]
+   }
   },
   "random_corpus_bpc": 6.0473,
   "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",

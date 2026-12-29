@@ -50,7 +50,7 @@
     3.1443
    ],
    "state_bytes": 8871520,
-   "elapsed_s": 6.6,
+   "elapsed_s": 6.3,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -103,7 +103,7 @@
     2.4013
    ],
    "state_bytes": 8611104,
-   "elapsed_s": 7.3,
+   "elapsed_s": 6.2,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -151,7 +151,7 @@
     "0.5": 3.4185,
     "1.0": 3.7128
    },
-   "elapsed_s": 18.4
+   "elapsed_s": 18.7
   },
   "python_code": {
    "V": 89,
@@ -499,7 +499,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 15.5
+    "elapsed_s": 20.9
    },
    "compact/english_prose@16384": {
     "mode": "compact",
@@ -539,7 +539,47 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 15.5
+    "elapsed_s": 20.9
+   },
+   "wide/english_prose@16384": {
+    "mode": "wide",
+    "corpus": "english_prose",
+    "L": 16384,
+    "V": 85,
+    "easy_bpc": 2.5943,
+    "default_bpc": 2.9875,
+    "fair_baseline_bpc": 3.2391,
+    "gain_over_fair": 0.6448,
+    "gain_over_default": 0.3932,
+    "trigram_alpha_sweep": {
+     "0.01": 3.2492,
+     "0.05": 3.2391,
+     "0.1": 3.3398,
+     "0.5": 3.8965,
+     "1.0": 4.2627
+    },
+    "windows_8192": [
+     2.6966,
+     2.492
+    ],
+    "state_bytes": 42296304,
+    "state_overhead_bytes": 33424784,
+    "history_bpc": 2.7617,
+    "history_state_bytes": 53436728,
+    "gain_over_history": 0.1674,
+    "state_ratio_vs_history": 0.7915,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0,
+     "deep_steep": 1.0
+    },
+    "elapsed_s": 20.9
    },
    "on/python_code@16384": {
     "mode": "on",
@@ -579,7 +619,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 15.5
+    "elapsed_s": 21.8
    },
    "compact/python_code@16384": {
     "mode": "compact",
@@ -619,7 +659,47 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 15.5
+    "elapsed_s": 21.8
+   },
+   "wide/python_code@16384": {
+    "mode": "wide",
+    "corpus": "python_code",
+    "L": 16384,
+    "V": 84,
+    "easy_bpc": 2.4611,
+    "default_bpc": 2.8244,
+    "fair_baseline_bpc": 3.0519,
+    "gain_over_fair": 0.5908,
+    "gain_over_default": 0.3633,
+    "trigram_alpha_sweep": {
+     "0.01": 3.0519,
+     "0.05": 3.0695,
+     "0.1": 3.1888,
+     "0.5": 3.7876,
+     "1.0": 4.1623
+    },
+    "windows_8192": [
+     2.9457,
+     1.9765
+    ],
+    "state_bytes": 41642656,
+    "state_overhead_bytes": 33031552,
+    "history_bpc": 2.6041,
+    "history_state_bytes": 52652016,
+    "gain_over_history": 0.143,
+    "state_ratio_vs_history": 0.7909,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0,
+     "deep_steep": 1.0
+    },
+    "elapsed_s": 21.8
    },
    "on/english_prose@65536": {
     "mode": "on",
@@ -665,7 +745,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 62.3
+    "elapsed_s": 84.0
    },
    "compact/english_prose@65536": {
     "mode": "compact",
@@ -711,7 +791,53 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 62.3
+    "elapsed_s": 84.0
+   },
+   "wide/english_prose@65536": {
+    "mode": "wide",
+    "corpus": "english_prose",
+    "L": 65536,
+    "V": 96,
+    "easy_bpc": 2.3162,
+    "default_bpc": 2.8315,
+    "fair_baseline_bpc": 2.9496,
+    "gain_over_fair": 0.6334,
+    "gain_over_default": 0.5153,
+    "trigram_alpha_sweep": {
+     "0.01": 2.9496,
+     "0.05": 2.9556,
+     "0.1": 3.0225,
+     "0.5": 3.4185,
+     "1.0": 3.7128
+    },
+    "windows_8192": [
+     2.7055,
+     2.5047,
+     2.2801,
+     2.0802,
+     2.1331,
+     2.2264,
+     2.3157,
+     2.2837
+    ],
+    "state_bytes": 49834912,
+    "state_overhead_bytes": 37750336,
+    "history_bpc": 2.4994,
+    "history_state_bytes": 62417040,
+    "gain_over_history": 0.1832,
+    "state_ratio_vs_history": 0.7984,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 1.0,
+     "deep_steep": 0.0
+    },
+    "elapsed_s": 84.0
    },
    "on/python_code@65536": {
     "mode": "on",
@@ -757,7 +883,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 61.2
+    "elapsed_s": 86.1
    },
    "compact/python_code@65536": {
     "mode": "compact",
@@ -803,7 +929,53 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 61.2
+    "elapsed_s": 86.1
+   },
+   "wide/python_code@65536": {
+    "mode": "wide",
+    "corpus": "python_code",
+    "L": 65536,
+    "V": 89,
+    "easy_bpc": 1.799,
+    "default_bpc": 2.2081,
+    "fair_baseline_bpc": 2.3073,
+    "gain_over_fair": 0.5083,
+    "gain_over_default": 0.4091,
+    "trigram_alpha_sweep": {
+     "0.01": 2.3073,
+     "0.05": 2.316,
+     "0.1": 2.3805,
+     "0.5": 2.746,
+     "1.0": 3.0082
+    },
+    "windows_8192": [
+     2.9458,
+     1.9767,
+     1.9328,
+     1.5203,
+     1.8473,
+     1.298,
+     1.2095,
+     1.6615
+    ],
+    "state_bytes": 44962576,
+    "state_overhead_bytes": 34997712,
+    "history_bpc": 1.9363,
+    "history_state_bytes": 56627256,
+    "gain_over_history": 0.1373,
+    "state_ratio_vs_history": 0.794,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0,
+     "deep_steep": 1.0
+    },
+    "elapsed_s": 86.1
    }
   },
   "checks": {
@@ -813,6 +985,8 @@
    "DEEP_DRIFT_RECOVERY": true,
    "DEEP_EXPERT_SELECTED": true,
    "DEEP_STATE_FRONTIER": true,
+   "WIDE_BEATS_ON": true,
+   "WIDE_STATE_FRONTIER": true,
    "DEEP_COMPACT_CHEAP": true
   },
   "history_abcea1a": {
@@ -889,6 +1063,23 @@
     "post_switch_first": 3.6647,
     "post_switch_last": 2.697,
     "recovery": 0.9677
+   },
+   "wide": {
+    "V": 87,
+    "L": 16384,
+    "windows_2048": [
+     3.2834,
+     2.4912,
+     2.4322,
+     2.5977,
+     3.6333,
+     2.668,
+     2.8406,
+     2.656
+    ],
+    "post_switch_first": 3.6333,
+    "post_switch_last": 2.656,
+    "recovery": 0.9773
    }
   },
   "concentration_scan": {
@@ -1320,6 +1511,177 @@
      [
       1,
       3.4107
+     ]
+    ]
+   },
+   "slot_scale": {
+    "note": "总槽数缩放前沿（S3:S4=1:2 固定，base 浓度族）；长流增益明显、短流增益小，wide=(32768,65536) 为最大档",
+    "english_prose@16384": [
+     [
+      2048,
+      4096,
+      2.8658
+     ],
+     [
+      4096,
+      8192,
+      2.7295
+     ],
+     [
+      6144,
+      12288,
+      2.6928
+     ],
+     [
+      8192,
+      16384,
+      2.6566
+     ],
+     [
+      12288,
+      24576,
+      2.6414
+     ],
+     [
+      16384,
+      32768,
+      2.6218
+     ],
+     [
+      24576,
+      49152,
+      2.6122
+     ],
+     [
+      32768,
+      65536,
+      2.603
+     ]
+    ],
+    "python_code@16384": [
+     [
+      2048,
+      4096,
+      2.7484
+     ],
+     [
+      4096,
+      8192,
+      2.6112
+     ],
+     [
+      6144,
+      12288,
+      2.5703
+     ],
+     [
+      8192,
+      16384,
+      2.5262
+     ],
+     [
+      12288,
+      24576,
+      2.5145
+     ],
+     [
+      16384,
+      32768,
+      2.4925
+     ],
+     [
+      24576,
+      49152,
+      2.4813
+     ],
+     [
+      32768,
+      65536,
+      2.4761
+     ]
+    ],
+    "english_prose@65536": [
+     [
+      2048,
+      4096,
+      2.8609
+     ],
+     [
+      4096,
+      8192,
+      2.5931
+     ],
+     [
+      6144,
+      12288,
+      2.4835
+     ],
+     [
+      8192,
+      16384,
+      2.4429
+     ],
+     [
+      12288,
+      24576,
+      2.3774
+     ],
+     [
+      16384,
+      32768,
+      2.3593
+     ],
+     [
+      24576,
+      49152,
+      2.3204
+     ],
+     [
+      32768,
+      65536,
+      2.3158
+     ]
+    ],
+    "python_code@65536": [
+     [
+      2048,
+      4096,
+      2.1767
+     ],
+     [
+      4096,
+      8192,
+      2.002
+     ],
+     [
+      6144,
+      12288,
+      1.9179
+     ],
+     [
+      8192,
+      16384,
+      1.8905
+     ],
+     [
+      12288,
+      24576,
+      1.8468
+     ],
+     [
+      16384,
+      32768,
+      1.8322
+     ],
+     [
+      24576,
+      49152,
+      1.8078
+     ],
+     [
+      32768,
+      65536,
+      1.8002
      ]
     ]
    },
@@ -1809,6 +2171,176 @@
      [
       "all6",
       1.8322
+     ]
+    ]
+   },
+   "slot_scale": {
+    "english_prose@16384": [
+     [
+      2048,
+      4096,
+      2.8658
+     ],
+     [
+      4096,
+      8192,
+      2.7295
+     ],
+     [
+      6144,
+      12288,
+      2.6928
+     ],
+     [
+      8192,
+      16384,
+      2.6566
+     ],
+     [
+      12288,
+      24576,
+      2.6414
+     ],
+     [
+      16384,
+      32768,
+      2.6218
+     ],
+     [
+      24576,
+      49152,
+      2.6122
+     ],
+     [
+      32768,
+      65536,
+      2.603
+     ]
+    ],
+    "python_code@16384": [
+     [
+      2048,
+      4096,
+      2.7484
+     ],
+     [
+      4096,
+      8192,
+      2.6112
+     ],
+     [
+      6144,
+      12288,
+      2.5703
+     ],
+     [
+      8192,
+      16384,
+      2.5262
+     ],
+     [
+      12288,
+      24576,
+      2.5145
+     ],
+     [
+      16384,
+      32768,
+      2.4925
+     ],
+     [
+      24576,
+      49152,
+      2.4813
+     ],
+     [
+      32768,
+      65536,
+      2.4761
+     ]
+    ],
+    "english_prose@65536": [
+     [
+      2048,
+      4096,
+      2.8609
+     ],
+     [
+      4096,
+      8192,
+      2.5931
+     ],
+     [
+      6144,
+      12288,
+      2.4835
+     ],
+     [
+      8192,
+      16384,
+      2.4429
+     ],
+     [
+      12288,
+      24576,
+      2.3774
+     ],
+     [
+      16384,
+      32768,
+      2.3593
+     ],
+     [
+      24576,
+      49152,
+      2.3204
+     ],
+     [
+      32768,
+      65536,
+      2.3158
+     ]
+    ],
+    "python_code@65536": [
+     [
+      2048,
+      4096,
+      2.1767
+     ],
+     [
+      4096,
+      8192,
+      2.002
+     ],
+     [
+      6144,
+      12288,
+      1.9179
+     ],
+     [
+      8192,
+      16384,
+      1.8905
+     ],
+     [
+      12288,
+      24576,
+      1.8468
+     ],
+     [
+      16384,
+      32768,
+      1.8322
+     ],
+     [
+      24576,
+      49152,
+      1.8078
+     ],
+     [
+      32768,
+      65536,
+      1.8002
      ]
     ]
    }

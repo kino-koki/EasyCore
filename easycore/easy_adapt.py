@@ -126,7 +126,8 @@ class DeepBackoff:
     def __init__(self, V, mem, mem2, scale=1):
         self.V = int(V)
         self.mem, self.mem2 = mem, mem2
-        self.S3, self.S4 = DEEP_S3 // scale, DEEP_S4 // scale
+        self.S3 = int(DEEP_S3 // scale)
+        self.S4 = int(DEEP_S4 // scale)
         # float32：计数值为整数且 < 2^24，逐位精确；状态比 float64 减半
         self.Z3 = np.zeros((self.S3, self.V), np.float32)
         self.Z4 = np.zeros((self.S4, self.V), np.float32)
@@ -509,8 +510,12 @@ class Easy:
         # 专家数：fast / mem(1阶) / mem2(2阶) / spec / prior /
         # uniform / back；deep 档再加深回退的两个浓度族（共 9）。
         self.deep_mode = cfg.get('deep', 'off')
-        self.deep_on = self.deep_mode in ('on', 'compact')
-        self.deep_scale = 2 if self.deep_mode == 'compact' else 1
+        self.deep_on = self.deep_mode in ('on', 'compact', 'wide')
+        # 槽数缩放：compact 减半、on 原档、wide 翻倍。
+        # 长流上槽数是瓶颈（短流不是），wide 给长上下文场景用；
+        # 即使翻倍，状态仍小于第八轮旧 deep 档。
+        self.deep_scale = {'compact': 2, 'on': 1, 'wide': 0.5}.get(
+            self.deep_mode, 1)
         self.K = 9 if self.deep_on else 7
         self.DEEP_FAMS = ('base', 'steep') if self.deep_on else ()
         self.EXPERTS = (('fast', 'mem', 'mem2', 'spec', 'prior',
