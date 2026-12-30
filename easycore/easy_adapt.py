@@ -210,13 +210,22 @@ class DeepBackoff:
     ``a_k = KLOCAL·log V / 2^min(k-2, 2)``——即 4 阶以上**不再减半**
     （``(4,2,1,1)·log V``），这是 4 设定 × 4 解析候选扫描的跨设定最优，
     不是拟合超参。
+
+    第十七轮新增 ``ctx``：每阶可取非连续（长跨度）相对延迟，
+    由解析候选扫描给出；None 时与原 contiguous 口径逐位一致。
     """
 
-    def __init__(self, V, mem, mem2, scale=1, order=4, low_mult=1.0):
+    def __init__(self, V, mem, mem2, scale=1, order=4, low_mult=1.0,
+                 ctx=None):
         self.V = int(V)
         self.mem, self.mem2 = mem, mem2
         self.order = int(order)
         self.low_mult = float(low_mult)
+        # 每阶的上下文相对延迟（0=最近），从旧到新；
+        # None = contiguous，与原实现逐位一致（pos=[k-1..0]）。
+        self.ctx = (ctx if ctx is not None else
+                   [list(range(k - 1, -1, -1))
+                    for k in range(3, self.order + 1)])
         self.S3 = int(DEEP_S3 // scale)
         self.S4 = int(DEEP_S4 // scale)
         # 槽数按阶翻倍：S_k = S4·2^(k-4)（k≥4）；order=4 时退化为 [S3,S4]
@@ -227,7 +236,8 @@ class DeepBackoff:
         self.Z = [SparseCnt(ss, self.V, np.uint16) for ss in self.S]
         self.Z3, self.Z4 = self.Z[0], self.Z[1]   # 兼容既有诊断入口
         self.DCAP = int(np.iinfo(np.uint16).max)
-        self.hist = np.zeros(self.order, np.int64)
+        self.hist_len = max(max(pos) + 1 for pos in self.ctx)
+        self.hist = np.zeros(self.hist_len, np.int64)
         self._b = [np.zeros(self.V) for _ in range(self.order - 1)]
         self._b2, self._b3, self._b4 = self._b[0], self._b[1], self._b[2]
 
@@ -237,10 +247,10 @@ class DeepBackoff:
 
     def slots(self):
         out = []
-        for k, S in zip(range(3, self.order + 1), self.S):
+        for pos, S in zip(self.ctx, self.S):
             h = 0
-            for j in range(k):
-                t = self.hist[self.order - k + j]
+            for d in pos:
+                t = self.hist[-1 - d] if self.hist_len > d else 0
                 h = (h * DEEP_P + (int(t) + 1)) % S
             out.append(h)
         return out
@@ -653,13 +663,22 @@ class Easy:
         # 专家数：fast / mem(1阶) / mem2(2阶) / spec / prior /
         # uniform / back；deep 档再加深回退的两个浓度族（共 9）。
         self.deep_mode = cfg.get('deep', 'off')
-        self.deep_on = self.deep_mode in ('on', 'compact', 'wide', 'max')
+        self.deep_on = self.deep_mode in ('on', 'compact', 'wide',
+                                         'max', 'ultra')
         # 槽数缩放：compact 减半、on 原档、wide 翻倍、max 再翻倍。
         # 长流上槽数是瓶颈（短流不是）；max 档额外把回退阶数
         # 从 4 提到 5，是能力最优档（状态代价如实登记）。
         self.deep_scale = {'compact': 2, 'on': 1, 'wide': 0.5,
-                            'max': 0.25}.get(self.deep_mode, 1)
-        self.deep_order = 5 if self.deep_mode == 'max' else 4
+                            'max': 0.25, 'ultra': 0.0625}.get(
+            self.deep_mode, 1)
+        self.deep_order = (6 if self.deep_mode == 'ultra'
+                           else (5 if self.deep_mode == 'max'
+                                 else 4))
+        # 第十七轮：ultra 档用长跨度上下文（解析候选扫描给出），
+        # 既有档保持 contiguous（None）逐位不变。
+        self.deep_ctx = ([[2, 1, 0], [3, 2, 1, 0],
+                          [8, 5, 3, 1, 0], [10, 7, 5, 3, 1, 0]]
+                         if self.deep_mode == 'ultra' else None)
         self.K = 9 if self.deep_on else 7
         self.DEEP_FAMS = ('base', 'steep') if self.deep_on else ()
         self.EXPERTS = (('fast', 'mem', 'mem2', 'spec', 'prior',
@@ -669,11 +688,13 @@ class Easy:
                               'uniform', 'back'))
         # 低阶浓度倍数：max 档用 2·KLOCAL·log V（4 设定 × 3 解析
         # 候选扫描的跨设定最优），既有档保持 1.0 逐位不变。
-        self.deep_low_mult = 2.0 if self.deep_mode == 'max' else 1.0
+        self.deep_low_mult = (2.0 if self.deep_mode in
+                            ('max', 'ultra') else 1.0)
         self.deep = (DeepBackoff(self.V, self.mem, self.mem2,
                             scale=self.deep_scale,
                             order=self.deep_order,
-                            low_mult=self.deep_low_mult)
+                            low_mult=self.deep_low_mult,
+                            ctx=self.deep_ctx)
                      if self.deep_on else None)
         # 默认为 0：均匀兜底已由常醒专家承担，无需再摊地板（摊地板会
         # 给噪声专家留份额、造成 0.03+ bit 的退化）。保留参数供对照。

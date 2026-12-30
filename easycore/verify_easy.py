@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：36 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：37 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -40,6 +40,7 @@
   [PASS] mem2_count_dtype 默认口径 uint16 计数逐位等价、加权口径保留 float64
   [PASS] assoc_count_dtype 一阶表同构白得、ridge 对称压缩否决登记
   [PASS] max_capability_frontier order=5 能力档、跨设定优于 wide 且合成不失
+  [PASS] ultra_capability_frontier order=6 长跨度上下文、跨设定优于 max
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
   状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
@@ -1129,6 +1130,73 @@ def run(verbose=True):
     except Exception as exc:
         ok36, detail = False, 'max frontier harness unavailable: {}'.format(exc)
     check("max_capability_frontier", ok36, detail)
+
+    # 37. 第十七轮 ultra 能力档：order=6 + 长跨度上下文 + 槽数再 ×4
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        from harness.real_text_eval import ULTRA_CTX_SCAN as _SCAN
+        from easycore.easy_adapt import DEEP_S3
+        m = Easy(V=85, deep='ultra')
+        struct = (m.K == 9 and m.deep.order == 6
+                  and m.deep.S == [16 * DEEP_S3, 32 * DEEP_S3,
+                                   64 * DEEP_S3, 128 * DEEP_S3]
+                  and m.deep.low_mult == 2.0
+                  and m.deep.ctx == [[2, 1, 0], [3, 2, 1, 0],
+                                     [8, 5, 3, 1, 0], [10, 7, 5, 3, 1, 0]])
+        analytic = sum(4 * ss * (1 + 2 + 4) + 4 * ss + 8
+                       for ss in m.deep.S) + m.deep.hist_len * 8
+        ledger = (m.deep.state_bytes == analytic)
+        gains, rows = [], {}
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            ms = {k: Easy(V=VV, deep=k) for k in ('max', 'ultra')}
+            ls = {k: [] for k in ms}
+            for tt in sq:
+                for k, mm in ms.items():
+                    lp = mm.predict(); ls[k].append(-lp[int(tt)] / math.log(2))
+                    mm.observe(int(tt))
+            g = float(np.mean(ls['max'])) - float(np.mean(ls['ultra']))
+            gains.append(g); rows[nm] = round(g, 4)
+        sd = []
+        for sd_ in (1, 2, 3):
+            bg = EA.bigram_seq(np.random.default_rng(sd_), 1024)[0]
+            sd.append(Easy(V=65, deep='ultra').score(bg)['bpc']
+                      - Easy(V=65, deep='max').score(bg)['bpc'])
+        hc = recall_hits(**dict(deep='ultra'))
+        means = {k: float(np.mean([_SCAN[st][k] for st in _SCAN]))
+                 for k in _SCAN['english_prose@16384']}
+        best = min(means, key=means.get)
+        ok37 = (struct and ledger and min(gains) >= 0.012
+                and max(np.abs(sd)) <= 0.002 and hc[0] == 24
+                and best == 'c6_1075310'
+                and 120_000_000 < m.state_bytes < 130_000_000)
+        detail = ('order={} S={} ctx_ok={} ledger={} '
+                  'gain_vs_max_8192={} synth_delta={} binding={} '
+                  'ctx_best={} state={} B'.format(
+                      m.deep.order, m.deep.S, struct, ledger, rows,
+                      [round(x, 5) for x in sd], hc[0], best,
+                      m.state_bytes))
+        out['negative_results']['ultra_capability_frontier'] = {
+            'deep_order': int(m.deep.order),
+            'deep_slots': [int(x) for x in m.deep.S],
+            'deep_ctx': [list(map(int, p)) for p in m.deep.ctx],
+            'analytic_deep_state_bytes': int(analytic),
+            'ledger_ok': bool(ledger),
+            'gain_vs_max_8192': rows,
+            'synthetic_bigram_delta': [round(x, 6) for x in sd],
+            'induction_hits': int(hc[0]),
+            'ctx_scan_means': {k: round(v, 4) for k, v in means.items()},
+            'state_bytes_V85': int(m.state_bytes),
+            'rejected_2x_state': {
+                'state_bytes': 252085850,
+                'mean_bpc_old_ctx': 2.201,
+                'note': 'slot scaling saturated; no gain for 2x state'},
+            'note': 'capability-optimal preset within the registered '
+                    'prequential character-level evaluation'}
+    except Exception as exc:
+        ok37, detail = False, 'ultra frontier harness unavailable: {}'.format(exc)
+    check("ultra_capability_frontier", ok37, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']

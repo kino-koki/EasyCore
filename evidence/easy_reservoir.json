@@ -151,6 +151,10 @@
   "max_capability_frontier": {
    "PASS": true,
    "detail": "order=5 S=[65536, 131072, 262144] low_mult=2.0 ledger=True gain_vs_wide_8192={'english_prose': 0.0272, 'python_code': 0.0129} synth_delta=[-9e-05, 1e-05, 5e-05] binding=24 state=15107618 B"
+  },
+  "ultra_capability_frontier": {
+   "PASS": true,
+   "detail": "order=6 S=[262144, 524288, 1048576, 2097152] ctx_ok=True ledger=True gain_vs_max_8192={'english_prose': 0.0262, 'python_code': 0.016} synth_delta=[0.0, 0.0, 0.0] binding=24 ctx_best=c6_1075310 state=126256730 B"
   }
  },
  "negative_results": {
@@ -454,7 +458,7 @@
       2.9462
      ],
      "state_bytes": 311072,
-     "elapsed_s": 3.5,
+     "elapsed_s": 3.4,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -507,7 +511,7 @@
       3.0303
      ],
      "state_bytes": 406304,
-     "elapsed_s": 3.6,
+     "elapsed_s": 3.3,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -719,6 +723,70 @@
    "induction_hits": 24,
    "state_bytes_V85": 15107618,
    "note": "capability-optimal preset under the registered prequential character-level evaluation; not a global SOTA claim"
+  },
+  "ultra_capability_frontier": {
+   "deep_order": 6,
+   "deep_slots": [
+    262144,
+    524288,
+    1048576,
+    2097152
+   ],
+   "deep_ctx": [
+    [
+     2,
+     1,
+     0
+    ],
+    [
+     3,
+     2,
+     1,
+     0
+    ],
+    [
+     8,
+     5,
+     3,
+     1,
+     0
+    ],
+    [
+     10,
+     7,
+     5,
+     3,
+     1,
+     0
+    ]
+   ],
+   "analytic_deep_state_bytes": 125829240,
+   "ledger_ok": true,
+   "gain_vs_max_8192": {
+    "english_prose": 0.0262,
+    "python_code": 0.016
+   },
+   "synthetic_bigram_delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "induction_hits": 24,
+   "ctx_scan_means": {
+    "c6_1086420": 2.2113,
+    "c6_1296420": 2.2073,
+    "c6_1075310": 2.2066,
+    "c6_14107520": 2.2078,
+    "c6_864310": 2.2155,
+    "c6_16106420": 2.2072
+   },
+   "state_bytes_V85": 126256730,
+   "rejected_2x_state": {
+    "state_bytes": 252085850,
+    "mean_bpc_old_ctx": 2.201,
+    "note": "slot scaling saturated; no gain for 2x state"
+   },
+   "note": "capability-optimal preset within the registered prequential character-level evaluation"
   },
   "random_corpus_bpc": 6.0473,
   "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",

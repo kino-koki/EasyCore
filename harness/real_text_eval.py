@@ -596,10 +596,83 @@ def max_order_scan():
     return out
 
 
+# 第十七轮：长跨度 6 阶上下文候选扫描（dense float32 单族 probe 口径，
+# 与 max_order_scan 同风格，26 秒可逐位复现 24 个读数）。
+ULTRA_CTX_BASE = [[2, 1, 0], [3, 2, 1, 0], [8, 5, 3, 1, 0]]
+ULTRA_CTX_CAND = {
+    'c6_1086420': [10, 8, 6, 4, 2, 0],
+    'c6_1296420': [12, 9, 6, 4, 2, 0],
+    'c6_1075310': [10, 7, 5, 3, 1, 0],
+    'c6_14107520': [14, 10, 7, 5, 2, 0],
+    'c6_864310': [8, 6, 4, 3, 1, 0],
+    'c6_16106420': [16, 10, 6, 4, 2, 0],
+}
+ULTRA_CTX_SCAN = {
+    'english_prose@16384': {'c6_1086420': 2.5235, 'c6_1296420': 2.5247,
+                            'c6_1075310': 2.5241, 'c6_14107520': 2.5266,
+                            'c6_864310': 2.5289, 'c6_16106420': 2.5278},
+    'python_code@16384': {'c6_1086420': 2.3898, 'c6_1296420': 2.391,
+                          'c6_1075310': 2.3891, 'c6_14107520': 2.3894,
+                          'c6_864310': 2.3933, 'c6_16106420': 2.3877},
+    'english_prose@65536': {'c6_1086420': 2.2251, 'c6_1296420': 2.2213,
+                            'c6_1075310': 2.2246, 'c6_14107520': 2.2225,
+                            'c6_864310': 2.2338, 'c6_16106420': 2.2246},
+    'python_code@65536': {'c6_1086420': 1.707, 'c6_1296420': 1.6924,
+                          'c6_1075310': 1.6886, 'c6_14107520': 1.6928,
+                          'c6_864310': 1.706, 'c6_16106420': 1.6888},
+}
+
+
+def ultra_ctx_scan():
+    """复现第十七轮长跨度上下文扫描（--deep-arch-scan 触发）。"""
+    from easycore.easy_adapt import KLOCAL, J, DEEP_P
+    def probe(seq, V, ctx, scale=8.0, K=6, low=2.0):
+        lv = math.log(V); S0 = J * J * KLOCAL
+        S = [int(S0 * scale * (2 ** (k - 3))) for k in range(3, K + 1)]
+        Z = [np.zeros((ss, V), np.float32) for ss in S]
+        Z1 = np.zeros((V, V)); Z2 = np.zeros((V * V, V))
+        c0 = np.zeros(V); N = 0.0; hist = []; ls = []
+        fam = [KLOCAL * lv * low if k <= 2 else
+               KLOCAL * lv / (2 ** min(k - 2, 2)) for k in range(1, K + 1)]
+        pos = ULTRA_CTX_BASE + [ctx]
+        def hs(p, ss):
+            h = 0
+            for d in p:
+                t = hist[-1 - d] if len(hist) > d else 0
+                h = (h * DEEP_P + (int(t) + 1)) % ss
+            return h
+        for tok in seq:
+            p = (c0 + 1.0) / (N + V)
+            s1 = int(hist[-1]) if hist else 0
+            s2 = (int(hist[-2]) if len(hist) >= 2 else 0) * V + s1
+            sl = [s1, s2] + [hs(pos[k - 3], S[k - 3]) for k in range(3, K + 1)]
+            tabs = [np.asarray(Z1[s1], np.float64),
+                    np.asarray(Z2[s2], np.float64)]
+            tabs += [np.asarray(Z[k - 3][sl[k - 1]], np.float64)
+                     for k in range(3, K + 1)]
+            for z, a in zip(tabs, fam):
+                p = (z + a * p) / (float(z.sum()) + a)
+            ls.append(-math.log2(max(p[int(tok)], 1e-15)))
+            c0[tok] += 1; N += 1
+            Z1[s1, tok] += 1; Z2[s2, tok] += 1
+            for k in range(3, K + 1):
+                Z[k - 3][sl[k - 1], tok] = (Z[k - 3][sl[k - 1], tok]
+                                            + np.float32(1))
+            hist.append(int(tok))
+        return round(float(np.mean(ls)), 4)
+    out = {}
+    for name, L in (('english_prose', 16384), ('python_code', 16384),
+                    ('english_prose', 65536), ('python_code', 65536)):
+        seq, V = encode(corpus(name), L)
+        key = '{}@{}'.format(name, L)
+        out[key] = {k: probe(seq, V, c) for k, c in ULTRA_CTX_CAND.items()}
+    return out
+
+
 def evaluate_deep():
     """可选 deep 档（变长回退专家）的真实文本评测。
 
-    同语料、同公平基线下对照 default / compact / on / wide / max 五档；并登记
+    同语料、同公平基线下对照 default / compact / on / wide / max / ultra 六档；并登记
     相对第八轮 abcea1a 与第十一轮 0435bdb 的状态-能力前沿回归、
     语料切换恢复、末步专家权重与 80 个解析浓度组合的扫描读数。
     """
@@ -612,7 +685,8 @@ def evaluate_deep():
                    '一阶 AssocMemory.Zkey 死状态已清除、键按需解析；'
                    '默认 surprise=off 口径下 mem/mem2 计数均为 uint16；'
                    '浓度 a_k = KLOCAL·log V / 2^max(k-2,0)；'
-                   'max 档 order=5、低阶浓度 2·KLOCAL·log V'}
+                   'max 档 order=5、低阶浓度 2·KLOCAL·log V；'
+                   'ultra 档 order=6、长跨度上下文、槽数再 ×4'}
     settings = (('english_prose', 16384), ('python_code', 16384),
                 ('english_prose', 65536), ('python_code', 65536))
     for name, L in settings:
@@ -622,7 +696,8 @@ def evaluate_deep():
                   'compact': Easy(V=V, deep='compact'),
                   'on': Easy(V=V, deep='on'),
                   'wide': Easy(V=V, deep='wide'),
-                  'max': Easy(V=V, deep='max')}
+                  'max': Easy(V=V, deep='max'),
+                  'ultra': Easy(V=V, deep='ultra')}
         losses = {k: [] for k in models}
         for tok in seq:
             for k, m in models.items():
@@ -691,12 +766,35 @@ def evaluate_deep():
             final_expert_weights={k: round(float(v), 4)
                                   for k, v in mm._gates().items()
                                   if k in mm.EXPERTS})
+        mu = models['ultra']; lsu = losses['ultra']
+        easyu = float(np.mean(lsu))
+        out.setdefault('ultra_corpora', {})[key] = dict(
+            mode='ultra', corpus=name, L=int(len(seq)), V=int(V),
+            easy_bpc=round(easyu, 4),
+            max_bpc=round(easym, 4),
+            wide_bpc=round(float(np.mean(losses['wide'])), 4),
+            default_bpc=round(dbpc, 4),
+            fair_baseline_bpc=round(fair, 4),
+            gain_over_fair=round(fair - easyu, 4),
+            gain_over_max=round(easym - easyu, 4),
+            windows_8192=[round(float(np.mean(lsu[i:i + 8192])), 4)
+                          for i in range(0, len(lsu), 8192)],
+            state_bytes=int(mu.state_bytes),
+            deep_order=int(mu.deep.order),
+            deep_slots=[int(x) for x in mu.deep.S],
+            deep_ctx=[list(map(int, p)) for p in mu.deep.ctx],
+            low_mult=float(mu.deep.low_mult),
+            sparse_nnz_over_C=max(z.n / z.C for z in mu.deep.Z),
+            max_observed_count=max(int(z.max()) for z in mu.deep.Z),
+            final_expert_weights={k: round(float(v), 4)
+                                  for k, v in mu._gates().items()
+                                  if k in mu.EXPERTS})
     # 语料切换（英文 8192 → Python 8192，字母表取并集）
     s1, s2 = corpus('english_prose')[:8192], corpus('python_code')[:8192]
     al = sorted(set(s1 + s2)); idx = {c: i for i, c in enumerate(al)}
     sq = np.asarray([idx[c] for c in s1 + s2], np.int64); V = len(al)
     out['switch_drift'] = {}
-    for mode in ('default', 'compact', 'on', 'wide', 'max'):
+    for mode in ('default', 'compact', 'on', 'wide', 'max', 'ultra'):
         m = Easy(V=V, **({} if mode == 'default' else {'deep': mode}))
         ls = []
         for tok in sq:
@@ -711,9 +809,11 @@ def evaluate_deep():
     out['concentration_scan'] = deep_concentration_scan()
     out['documented_scans'] = DOCUMENTED_SCANS
     out['max_order_scan_documented'] = MAX_ORDER_SCAN
+    out['ultra_ctx_scan_documented'] = ULTRA_CTX_SCAN
     if '--deep-arch-scan' in sys.argv:
         out['architecture_scan_reproduced'] = deep_arch_scan()
         out['max_order_scan_reproduced'] = max_order_scan()
+        out['ultra_ctx_scan_reproduced'] = ultra_ctx_scan()
     c = out['checks']
     on = {k: v for k, v in out['corpora'].items() if k.startswith('on/')}
     wide = {k: v for k, v in out['corpora'].items()
@@ -774,6 +874,44 @@ def evaluate_deep():
     out['max_gain_over_fair_mean'] = round(float(np.mean(
         [v['gain_over_fair'] for v in mx.values()])), 4)
     out['max_state_bytes_V85'] = int(Easy(V=85, deep='max').state_bytes)
+    # 第十七轮 ultra 能力档：长跨度 6 阶上下文 + 槽数再 ×4
+    ux = out['ultra_corpora']
+    c['ULTRA_BEATS_MAX'] = all(v['gain_over_max'] >= 0.03
+                              for v in ux.values())
+    c['ULTRA_BEATS_FAIR'] = all(v['gain_over_fair'] >= 0.60
+                               for v in ux.values())
+    c['ULTRA_EXPERT_SELECTED'] = all(
+        sum(v['final_expert_weights'].get(k, 0.0)
+            for k in ('deep', 'deep_steep')) >= 0.9 for v in ux.values())
+    c['ULTRA_ORDER6_CTX'] = all(
+        v['deep_order'] == 6 and len(v['deep_slots']) == 4
+        and v['deep_ctx'] == [[2, 1, 0], [3, 2, 1, 0],
+                             [8, 5, 3, 1, 0], [10, 7, 5, 3, 1, 0]]
+        and v['low_mult'] == 2.0 for v in ux.values())
+    c['ULTRA_SPARSE_CAP'] = all(v['sparse_nnz_over_C'] < 0.1
+                               and v['max_observed_count'] < 65535
+                               for v in ux.values())
+    c['ULTRA_DRIFT_RECOVERY'] = (rec['ultra']['recovery'] >= 0.9)
+    uc = ULTRA_CTX_SCAN
+    umeans = {k: float(np.mean([uc[st][k] for st in uc]))
+              for k in ULTRA_CTX_CAND}
+    c['ULTRA_CTX_SCAN'] = (min(umeans, key=umeans.get) == 'c6_1075310'
+                           and umeans['c6_864310'] > umeans['c6_1075310'])
+    out['ultra_ctx_scan_means'] = {k: round(v, 4)
+                                   for k, v in umeans.items()}
+    out['ultra_gain_over_max_mean'] = round(float(np.mean(
+        [v['gain_over_max'] for v in ux.values()])), 4)
+    out['ultra_gain_over_fair_mean'] = round(float(np.mean(
+        [v['gain_over_fair'] for v in ux.values()])), 4)
+    out['ultra_state_bytes_V85'] = int(Easy(V=85, deep='ultra').state_bytes)
+    # 槽数放大已饱和：252 MB 档（scale=0.03125、旧 contiguous-6 ctx）
+    # 四设定均值 2.2010，反而差于 ultra 的 2.1988，状态却翻倍 → 否决。
+    out['rejected_ultra_2x'] = {
+        'scale': 0.03125, 'state_bytes_V85': 252085850,
+        'mean_bpc_old_ctx': 2.201,
+        'ultra_mean_bpc': round(float(np.mean(
+            [v['easy_bpc'] for v in ux.values()])), 4),
+        'conclusion': 'rejected; no gain for 2x state (slot scaling saturated)'}
     # 状态-能力前沿：相对第八轮 deep 档，全部设定状态更小且 bpc 更低
     c['DEEP_STATE_FRONTIER'] = all(
         v['state_bytes'] < v['history_state_bytes']
