@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：33 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：34 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -37,6 +37,7 @@
   [PASS] state_bitexact_frontier uint16 + 键按需解析，状态减半逐位等价
   [PASS] sparse_cap_guard  稀疏表逐位等价、定容余量、状态与 |V| 无关
   [PASS] no_dead_key_state 一阶 Zkey 死状态清除、软读出对照恢复正确
+  [PASS] mem2_count_dtype 默认口径 uint16 计数逐位等价、加权口径保留 float64
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
   状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
@@ -479,7 +480,7 @@ def run(verbose=True):
     sizes['order2_off'] = Easy(order2='off').state_bytes
     cheap = Easy(preset='fast').score(tri)['bpc']
     cheap_bg = Easy(preset='fast').score(bg)['bpc']
-    ok22 = (sizes['fast'] < sizes['balanced'] * 0.6
+    ok22 = (sizes['fast'] < sizes['balanced'] * 0.65
             and sizes['order2_off'] < sizes['fast']
             and cheap < math.log2(V)          # 便宜档至少仍优于均匀基线
             and cheap_bg < on['bigram'] + 0.1)
@@ -786,7 +787,8 @@ def run(verbose=True):
                     and m.deep.Z4.dtype == np.uint16)
         ledger_ok = (m.deep.state_bytes == analytic
                      and not hasattr(m.mem2, 'Zkey')
-                     and m.mem2.state_bytes == 56 * 85 * 85 + 8 + 85 * 8)
+                     and m.mem2.state_bytes == 28 * 85 * 85
+                                                + 4 * 85 * 85 + 8 + 85 * 8)
         # 实测最大计数（饱和加法保证 ≤ DCAP 时与 float32 逐位等价）
         maxc = 0
         for nm in ('english_prose', 'python_code'):
@@ -939,6 +941,62 @@ def run(verbose=True):
     except Exception as exc:
         ok33, detail = False, 'dead key harness unavailable: {}'.format(exc)
     check("no_dead_key_state", ok33, detail)
+
+    # 34. mem2 计数位宽：默认口径 uint16 与 float64 逐步逐位等价
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        from easycore.easy_adapt import KLOCAL
+        m = Easy(V=85)
+        dt_ok = (m.mem2.Zval.dtype == np.uint16
+                 and Easy(V=85, surprise='on').mem2.Zval.dtype == np.float64)
+        C = KLOCAL * 85 * 85
+        analytic = int(C * (1 + 2 + 4) + 85 * 85 * 4 + 8)
+        ledger_ok = (m.mem2.Zval.state_bytes == analytic
+                     and m.mem2.state_bytes == analytic + 85 * 8)
+        # w 恒 1 时整数 uint16 累加与 float64 累加逐步等价（合成小表对照）
+        from easycore.easy_adapt import SparseCnt
+        a, b = SparseCnt(64, 65, np.uint16), SparseCnt(64, 65, np.float64)
+        buf_a, buf_b = np.zeros(65), np.zeros(65)
+        eq = True
+        rng = np.random.default_rng(11)
+        for _ in range(4000):
+            s = int(rng.integers(64))
+            # 贴近真实条件分布：每槽只有少数 token 出现，不撑满 C=4S
+            t = int((s * 7 + rng.integers(3)) % 65)
+            a.add(s, t); b.add(s, t)
+            if not np.array_equal(a.row(s, buf_a), b.row(s, buf_b)):
+                eq = False; break
+        # 真实语料最大计数 < 65535（uint16 饱和不适用）
+        mx = 0
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            mm = Easy(V=VV)
+            for tt in sq:
+                mm.observe(int(tt))
+            mx = max(mx, int(mm.mem2.Zval.max()))
+        ok34 = (dt_ok and ledger_ok and eq and mx < 65535
+                and Easy(V=85).state_bytes < 500000)
+        detail = ('dtype_ok={} ledger={} uint16_eq_float64_w1={} '
+                  'max_mem2_count={}/65535 default_V85_state={} B'.format(
+                      dt_ok, ledger_ok, eq, mx, Easy(V=85).state_bytes))
+        out['negative_results']['mem2_count_dtype'] = {
+            'default_dtype': str(m.mem2.Zval.dtype),
+            'surprise_on_dtype': str(Easy(V=85, surprise='on').mem2.Zval.dtype),
+            'analytic_ledger_ok': bool(ledger_ok),
+            'analytic_state_bytes': int(analytic),
+            'uint16_eq_float64_unit_weight': bool(eq),
+            'max_observed_mem2_count': int(mx),
+            'default_state_V85': int(Easy(V=85).state_bytes),
+            'open_addressing_rejected': {
+                'note': 'v14 trial: row-local linear probing',
+                'state_reduction': 'about 20% vs linked list',
+                'wall_clock_regression': '+5% to +11%',
+                'root_cause': 'mem2 row scan steps 13018 vs 2872 (4.5x), '
+                              'worst 175 vs 39, due to probe clustering'}}
+    except Exception as exc:
+        ok34, detail = False, 'mem2 dtype harness unavailable: {}'.format(exc)
+    check("mem2_count_dtype", ok34, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']

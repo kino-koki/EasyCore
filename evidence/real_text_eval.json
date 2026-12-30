@@ -49,8 +49,8 @@
     2.7859,
     3.1443
    ],
-   "state_bytes": 642848,
-   "elapsed_s": 6.4,
+   "state_bytes": 469448,
+   "elapsed_s": 6.7,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -102,8 +102,8 @@
     2.5028,
     2.4013
    ],
-   "state_bytes": 631112,
-   "elapsed_s": 6.2,
+   "state_bytes": 461768,
+   "elapsed_s": 6.5,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -151,7 +151,7 @@
     "0.5": 3.4185,
     "1.0": 3.7128
    },
-   "elapsed_s": 18.8
+   "elapsed_s": 19.7
   },
   "python_code": {
    "V": 89,
@@ -176,7 +176,7 @@
     "0.5": 2.746,
     "1.0": 3.0082
    },
-   "elapsed_s": 20.3
+   "elapsed_s": 19.2
   }
  },
  "switch_drift": {
@@ -482,13 +482,15 @@
      2.7075,
      2.5304
     ],
-    "state_bytes": 2217152,
+    "state_bytes": 2043752,
     "state_overhead_bytes": 1574304,
     "history_bpc": 2.7617,
     "history_state_bytes": 53436728,
     "gain_over_history": 0.1427,
-    "state_ratio_vs_history": 0.0415,
+    "state_ratio_vs_history": 0.0382,
     "max_observed_count": 186,
+    "max_mem2_count": 218,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.09937716262975778,
     "deep_state_bytes": 1572912,
@@ -503,7 +505,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 23.6
+    "elapsed_s": 23.5
    },
    "compact/english_prose@16384": {
     "mode": "compact",
@@ -526,13 +528,15 @@
      2.7356,
      2.5807
     ],
-    "state_bytes": 1430720,
+    "state_bytes": 1257320,
     "state_overhead_bytes": 787872,
     "history_bpc": 2.7617,
     "history_state_bytes": 53436728,
     "gain_over_history": 0.1035,
-    "state_ratio_vs_history": 0.0268,
+    "state_ratio_vs_history": 0.0235,
     "max_observed_count": 186,
+    "max_mem2_count": 218,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.159912109375,
     "deep_state_bytes": 786480,
@@ -547,7 +551,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 23.6
+    "elapsed_s": 23.5
    },
    "wide/english_prose@16384": {
     "mode": "wide",
@@ -570,13 +574,15 @@
      2.6966,
      2.492
     ],
-    "state_bytes": 3790016,
+    "state_bytes": 3616616,
     "state_overhead_bytes": 3147168,
     "history_bpc": 2.7617,
     "history_state_bytes": 53436728,
     "gain_over_history": 0.1674,
-    "state_ratio_vs_history": 0.0709,
+    "state_ratio_vs_history": 0.0677,
     "max_observed_count": 186,
+    "max_mem2_count": 218,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.09937716262975778,
     "deep_state_bytes": 3145776,
@@ -614,13 +620,15 @@
      2.962,
      2.003
     ],
-    "state_bytes": 2205400,
+    "state_bytes": 2036056,
     "state_overhead_bytes": 1574288,
     "history_bpc": 2.6041,
     "history_state_bytes": 52652016,
     "gain_over_history": 0.1216,
-    "state_ratio_vs_history": 0.0419,
+    "state_ratio_vs_history": 0.0387,
     "max_observed_count": 604,
+    "max_mem2_count": 839,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.10813492063492064,
     "deep_state_bytes": 1572912,
@@ -635,7 +643,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 22.2
+    "elapsed_s": 23.3
    },
    "compact/python_code@16384": {
     "mode": "compact",
@@ -658,13 +666,15 @@
      2.9906,
      2.0629
     ],
-    "state_bytes": 1418968,
+    "state_bytes": 1249624,
     "state_overhead_bytes": 787856,
     "history_bpc": 2.6041,
     "history_state_bytes": 52652016,
     "gain_over_history": 0.0773,
-    "state_ratio_vs_history": 0.0269,
+    "state_ratio_vs_history": 0.0237,
     "max_observed_count": 604,
+    "max_mem2_count": 839,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.155853271484375,
     "deep_state_bytes": 786480,
@@ -679,7 +689,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 22.2
+    "elapsed_s": 23.3
    },
    "wide/python_code@16384": {
     "mode": "wide",
@@ -702,13 +712,15 @@
      2.9457,
      1.9765
     ],
-    "state_bytes": 3778264,
+    "state_bytes": 3608920,
     "state_overhead_bytes": 3147152,
     "history_bpc": 2.6041,
     "history_state_bytes": 52652016,
     "gain_over_history": 0.143,
-    "state_ratio_vs_history": 0.0718,
+    "state_ratio_vs_history": 0.0685,
     "max_observed_count": 604,
+    "max_mem2_count": 839,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.10813492063492064,
     "deep_state_bytes": 3145776,
@@ -723,7 +735,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 22.2
+    "elapsed_s": 23.3
    },
    "on/english_prose@65536": {
     "mode": "on",
@@ -752,13 +764,15 @@
      2.3715,
      2.353
     ],
-    "state_bytes": 2354872,
+    "state_bytes": 2133688,
     "state_overhead_bytes": 1574480,
     "history_bpc": 2.4994,
     "history_state_bytes": 62417040,
     "gain_over_history": 0.1397,
-    "state_ratio_vs_history": 0.0377,
+    "state_ratio_vs_history": 0.0342,
     "max_observed_count": 663,
+    "max_mem2_count": 815,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.1892547607421875,
     "deep_state_bytes": 1572912,
@@ -773,7 +787,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 98.5
+    "elapsed_s": 99.0
    },
    "compact/english_prose@65536": {
     "mode": "compact",
@@ -802,13 +816,15 @@
      2.4929,
      2.4815
     ],
-    "state_bytes": 1568440,
+    "state_bytes": 1347256,
     "state_overhead_bytes": 788048,
     "history_bpc": 2.4994,
     "history_state_bytes": 62417040,
     "gain_over_history": 0.0561,
-    "state_ratio_vs_history": 0.0251,
+    "state_ratio_vs_history": 0.0216,
     "max_observed_count": 663,
+    "max_mem2_count": 815,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.372955322265625,
     "deep_state_bytes": 786480,
@@ -823,7 +839,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 98.6
+    "elapsed_s": 99.0
    },
    "wide/english_prose@65536": {
     "mode": "wide",
@@ -852,13 +868,15 @@
      2.3157,
      2.2837
     ],
-    "state_bytes": 3927736,
+    "state_bytes": 3706552,
     "state_overhead_bytes": 3147344,
     "history_bpc": 2.4994,
     "history_state_bytes": 62417040,
     "gain_over_history": 0.1832,
-    "state_ratio_vs_history": 0.0629,
+    "state_ratio_vs_history": 0.0594,
     "max_observed_count": 663,
+    "max_mem2_count": 815,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.147705078125,
     "deep_state_bytes": 3145776,
@@ -873,7 +891,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 98.6
+    "elapsed_s": 99.0
    },
    "on/python_code@65536": {
     "mode": "on",
@@ -902,13 +920,15 @@
      1.2464,
      1.6967
     ],
-    "state_bytes": 2265440,
+    "state_bytes": 2075336,
     "state_overhead_bytes": 1574368,
     "history_bpc": 1.9363,
     "history_state_bytes": 56627256,
     "gain_over_history": 0.104,
-    "state_ratio_vs_history": 0.04,
+    "state_ratio_vs_history": 0.0366,
     "max_observed_count": 10151,
+    "max_mem2_count": 11612,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.1675609140260068,
     "deep_state_bytes": 1572912,
@@ -923,7 +943,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 102.9
+    "elapsed_s": 104.7
    },
    "compact/python_code@65536": {
     "mode": "compact",
@@ -952,13 +972,15 @@
      1.3045,
      1.7794
     ],
-    "state_bytes": 1479008,
+    "state_bytes": 1288904,
     "state_overhead_bytes": 787936,
     "history_bpc": 1.9363,
     "history_state_bytes": 56627256,
     "gain_over_history": 0.0457,
-    "state_ratio_vs_history": 0.0261,
+    "state_ratio_vs_history": 0.0228,
     "max_observed_count": 10151,
+    "max_mem2_count": 11612,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.30828857421875,
     "deep_state_bytes": 786480,
@@ -973,7 +995,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 102.9
+    "elapsed_s": 104.7
    },
    "wide/python_code@65536": {
     "mode": "wide",
@@ -1002,13 +1024,15 @@
      1.2095,
      1.6615
     ],
-    "state_bytes": 3838304,
+    "state_bytes": 3648200,
     "state_overhead_bytes": 3147232,
     "history_bpc": 1.9363,
     "history_state_bytes": 56627256,
     "gain_over_history": 0.1373,
-    "state_ratio_vs_history": 0.0678,
+    "state_ratio_vs_history": 0.0644,
     "max_observed_count": 10151,
+    "max_mem2_count": 11612,
+    "mem2_count_dtype": "uint16",
     "uint16_cap": 65535,
     "sparse_nnz_over_C": 0.1675609140260068,
     "deep_state_bytes": 3145776,
@@ -1023,7 +1047,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 102.9
+    "elapsed_s": 104.7
    }
   },
   "checks": {
@@ -1037,6 +1061,7 @@
    "WIDE_STATE_FRONTIER": true,
    "BITEXACT_STATE_FRONTIER": true,
    "UINT16_NO_SATURATION": true,
+   "MEM2_COUNT_DTYPE": true,
    "SPARSE_CAP_GUARD": true,
    "SPARSE_V_FREE": true,
    "NO_DEAD_KEY_STATE": true,
@@ -1164,7 +1189,7 @@
     "state_bytes": 23408912
    }
   },
-  "note": "deep 复用默认档精确 V/V² 表；所有二阶/高阶计数表为精确链表稀疏 SparseCnt（C=KLOCAL·S，uint16）；一阶 AssocMemory.Zkey 死状态已清除、键按需解析；浓度 a_k = KLOCAL·log V / 2^max(k-2,0)",
+  "note": "deep 复用默认档精确 V/V² 表；所有二阶/高阶计数表为精确链表稀疏 SparseCnt（C=KLOCAL·S，uint16）；一阶 AssocMemory.Zkey 死状态已清除、键按需解析；mem2 计数在默认 surprise=off 口径下为 uint16；浓度 a_k = KLOCAL·log V / 2^max(k-2,0)",
   "switch_drift": {
    "default": {
     "V": 87,
@@ -2500,6 +2525,16 @@
   },
   "history_abcea1a_drift_recovery": 1.0565,
   "history_drift_gap": 0.0888,
+  "max_mem2_count": 11612,
+  "rejected_open_addressing": {
+   "state_reduction_vs_linked": "about 20%",
+   "wall_clock_regression": "+5% to +11%",
+   "linked_mem2_row_scan_total": 2872,
+   "open_mem2_row_scan_total": 13018,
+   "linked_worst_row_scan": 39,
+   "open_worst_row_scan": 175,
+   "conclusion": "rejected; linked list retained"
+  },
   "max_observed_count": 10151,
   "max_nnz_over_C": 0.373,
   "compact_state_analytic_ok": true,

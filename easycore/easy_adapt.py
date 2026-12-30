@@ -200,6 +200,7 @@ class DeepBackoff:
     **低两阶直接复用默认档已有的精确表**（mem.Zval 的 V 槽、mem2 的
     V² 双射槽），不新增任何存储；只有 3/4 阶用固定大小的哈希定容槽。
     第十三轮起所有稀疏表统一为 `SparseCnt`：精确链表、uint16 计数
+    （第十四轮把 mem2 的 float64 计数也按默认口径降为 uint16）。
     （< 65535 逐位精确、饱和加法防溢出，最大观测 10151，由
     UINT16_NO_SATURATION 守护），状态与 L、|V| 都无关。浓度 log V 解析给出。
     严格 prequential、无梯度、无优化器。
@@ -508,7 +509,12 @@ class ContextMemory:
         # 仅在软读出对照（slot=None）时按需生成。主路径传 slot，
         # 因此这 J²·2D·8 字节常驻状态被完全省掉且逐位无影响。
         self.en = en
-        self.Zval = SparseCnt(self.J, self.V, np.float64)
+        # surprise='off'（默认）时写入权重恒为 1.0，计数是整数：
+        # uint16 与 float64 累加 1.0 在 < 2^53 范围内逐位等价（且 < 65535
+        # 时 uint16 饱和不适用），状态从 8C 降到 2C。surprise='on' 的
+        # 加权对照口径则保留 float64，不改动任何数值。
+        cnt_dt = np.float64 if self.surprise == 'on' else np.uint16
+        self.Zval = SparseCnt(self.J, self.V, cnt_dt)
         self._buf = np.zeros(self.V)
 
     def _keys(self):

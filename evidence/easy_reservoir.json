@@ -34,7 +34,7 @@
   },
   "o1_state": {
    "PASS": true,
-   "detail": "state_bytes=432448 B (L=64..1024)"
+   "detail": "state_bytes=331048 B (L=64..1024)"
   },
   "in_context_gain": {
    "PASS": true,
@@ -50,7 +50,7 @@
   },
   "length_extrap": {
    "PASS": true,
-   "detail": "windows=[4.087, 3.282, 1.9515, 1.5614] state=432448 B"
+   "detail": "windows=[4.087, 3.282, 1.9515, 1.5614] state=331048 B"
   },
   "prompt_icl": {
    "PASS": true,
@@ -94,7 +94,7 @@
   },
   "state_tradeoff": {
    "PASS": true,
-   "detail": "sizes={'fast': 210184, 'balanced': 432448, 'strong': 432448, 'order2_off': 195320} | fast trigram=5.9997 bigram=2.3452 (vs balanced 5.6565/2.3452)"
+   "detail": "sizes={'fast': 204040, 'balanced': 331048, 'strong': 331048, 'order2_off': 195320} | fast trigram=5.9997 bigram=2.3452 (vs balanced 5.6565/2.3452)"
   },
   "no_capability_loss": {
    "PASS": true,
@@ -130,7 +130,7 @@
   },
   "state_bitexact_frontier": {
    "PASS": true,
-   "detail": "uint16=True ledger=True max_count=208/65535 key_parse=True soft_readout=True deep_state=1572912 B default_state=642848 B"
+   "detail": "uint16=True ledger=True max_count=208/65535 key_parse=True soft_readout=True deep_state=1572912 B default_state=469448 B"
   },
   "sparse_cap_guard": {
    "PASS": true,
@@ -138,7 +138,11 @@
   },
   "no_dead_key_state": {
    "PASS": true,
-   "detail": "no_Zkey=True ledger=True soft_readout_ok=True default_V65_state=432448 B default_V85_state=642848 B"
+   "detail": "no_Zkey=True ledger=True soft_readout_ok=True default_V65_state=331048 B default_V85_state=469448 B"
+  },
+  "mem2_count_dtype": {
+   "PASS": true,
+   "detail": "dtype_ok=True ledger=True uint16_eq_float64_w1=True max_mem2_count=309/65535 default_V85_state=469448 B"
   }
  },
  "negative_results": {
@@ -269,12 +273,12 @@
   ],
   "trigram_long_theory_bpc": 1.3525,
   "state_tradeoff_bytes": {
-   "fast": 210184,
-   "balanced": 432448,
-   "strong": 432448,
+   "fast": 204040,
+   "balanced": 331048,
+   "strong": 331048,
    "order2_off": 195320
   },
-  "state_tradeoff_note": "默认 balanced 的 J²=4096 双射二阶槽把常驻状态抬到 0.432 MB；fast 档 (j2_root=16) 降到 0.210 MB、order2='off' 降到 0.195 MB，代价是二阶能力下降（fast trigram 5.9997 vs 5.6565）。状态仍与 L 无关，但**随 |V| 与槽数变化**，不宣称与 |V| 无关",
+  "state_tradeoff_note": "默认 balanced 的 J²=4096 双射二阶槽把常驻状态抬到 0.331 MB；fast 档 (j2_root=16) 降到 0.204 MB、order2='off' 降到 0.195 MB，代价是二阶能力下降（fast trigram 5.9997 vs 5.6565）。状态仍与 L 无关，但**随 |V| 与槽数变化**，不宣称与 |V| 无关",
   "no_capability_loss_history": {
    "bigram": [
     2.3546,
@@ -441,8 +445,8 @@
       2.8,
       2.9462
      ],
-     "state_bytes": 441752,
-     "elapsed_s": 3.2,
+     "state_bytes": 337208,
+     "elapsed_s": 3.1,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -494,8 +498,8 @@
       3.0879,
       3.0303
      ],
-     "state_bytes": 608024,
-     "elapsed_s": 3.4,
+     "state_bytes": 446648,
+     "elapsed_s": 3.3,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -606,7 +610,7 @@
    "context_keys_lazy": true,
    "soft_readout_intact": true,
    "deep_state_bytes": 1572912,
-   "default_state_bytes": 642848
+   "default_state_bytes": 469448
   },
   "sparse_cap_guard": {
    "dense_bitexact_uint16": true,
@@ -645,8 +649,23 @@
    "assoc_Zkey_removed": true,
    "analytic_ledger_ok": true,
    "soft_readout_matches_single_slot": true,
-   "default_state_V65": 432448,
-   "default_state_V85": 642848
+   "default_state_V65": 331048,
+   "default_state_V85": 469448
+  },
+  "mem2_count_dtype": {
+   "default_dtype": "uint16",
+   "surprise_on_dtype": "float64",
+   "analytic_ledger_ok": true,
+   "analytic_state_bytes": 231208,
+   "uint16_eq_float64_unit_weight": true,
+   "max_observed_mem2_count": 309,
+   "default_state_V85": 469448,
+   "open_addressing_rejected": {
+    "note": "v14 trial: row-local linear probing",
+    "state_reduction": "about 20% vs linked list",
+    "wall_clock_regression": "+5% to +11%",
+    "root_cause": "mem2 row scan steps 13018 vs 2872 (4.5x), worst 175 vs 39, due to probe clustering"
+   }
   },
   "random_corpus_bpc": 6.0473,
   "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",
@@ -657,6 +676,6 @@
   "self_contained": true,
   "architecture": "reservoir_computing + NG-RC_polynomial_features + online_closed_form_fast_weights + fixed_size_1st_and_2nd_order_associative_memory + 1-mixable_specialist_aggregation + two_evidence_contextual_gate"
  },
- "state_bytes": 432448,
+ "state_bytes": 331048,
  "ALL_PASS": true
 }

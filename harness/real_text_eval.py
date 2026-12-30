@@ -40,6 +40,7 @@
            状态-能力前沿回归、80 个按阶浓度组合扫描；
            BITEXACT_STATE_FRONTIER / UINT16_NO_SATURATION 守护位宽白得；
            SPARSE_CAP_GUARD / SPARSE_V_FREE / NO_DEAD_KEY_STATE 守护稀疏表；
+           MEM2_COUNT_DTYPE / UINT16_NO_SATURATION 守护 mem2 位宽白得；
            DEEP_ALL_PASS 汇入总判定
 """
 import os
@@ -539,6 +540,7 @@ def evaluate_deep():
            'note': 'deep 复用默认档精确 V/V² 表；所有二阶/高阶计数表为'
                    '精确链表稀疏 SparseCnt（C=KLOCAL·S，uint16）；'
                    '一阶 AssocMemory.Zkey 死状态已清除、键按需解析；'
+                   'mem2 计数在默认 surprise=off 口径下为 uint16；'
                    '浓度 a_k = KLOCAL·log V / 2^max(k-2,0)'}
     settings = (('english_prose', 16384), ('python_code', 16384),
                 ('english_prose', 65536), ('python_code', 65536))
@@ -582,6 +584,8 @@ def evaluate_deep():
                                              / hist['state_bytes'], 4),
                 max_observed_count=max(int(m.deep.Z3.max()),
                                       int(m.deep.Z4.max())),
+                max_mem2_count=int(m.mem2.Zval.max()),
+                mem2_count_dtype=str(m.mem2.Zval.dtype),
                 uint16_cap=65535,
                 sparse_nnz_over_C=max(m.deep.Z3.n / m.deep.Z3.C,
                                      m.deep.Z4.n / m.deep.Z4.C,
@@ -656,7 +660,23 @@ def evaluate_deep():
         for k, v in out['corpora'].items())
     c['UINT16_NO_SATURATION'] = all(
         v['max_observed_count'] < v['uint16_cap']
+        and v['max_mem2_count'] < v['uint16_cap']
         for v in out['corpora'].values())
+    c['MEM2_COUNT_DTYPE'] = all(v['mem2_count_dtype'] == 'uint16'
+                               for v in out['corpora'].values())
+    out['max_mem2_count'] = max(v['max_mem2_count']
+                               for v in out['corpora'].values())
+    # 第十四轮否决项：行局部开放寻址定容表。空间比链表再小约 20%，
+    # 但墙钟退化 5%~11%；根因是 mem2 上线性探测聚集（row 扫描总步数
+    # 13018 vs 2872、最坏 175 vs 39），故保留精确链表不落地。
+    out['rejected_open_addressing'] = {
+        'state_reduction_vs_linked': 'about 20%',
+        'wall_clock_regression': '+5% to +11%',
+        'linked_mem2_row_scan_total': 2872,
+        'open_mem2_row_scan_total': 13018,
+        'linked_worst_row_scan': 39,
+        'open_worst_row_scan': 175,
+        'conclusion': 'rejected; linked list retained'}
     c['SPARSE_CAP_GUARD'] = all(v['sparse_nnz_over_C'] < 0.5
                                 for v in out['corpora'].values())
     # 稀疏 deep 表状态与 |V| 无关：同 mode 下不同 V 的档位逐字节相同
