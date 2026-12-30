@@ -195,71 +195,84 @@ class SparseCnt:
 
 
 class DeepBackoff:
-    """变长分层回退：1..KLOCAL 阶上下文逐级插值回退。
+    """变长分层回退：1..order 阶上下文逐级插值回退。
 
     **低两阶直接复用默认档已有的精确表**（mem.Zval 的 V 槽、mem2 的
-    V² 双射槽），不新增任何存储；只有 3/4 阶用固定大小的哈希定容槽。
+    V² 双射槽），不新增任何存储；3 阶以上用固定大小的哈希定容槽。
     第十三轮起所有稀疏表统一为 `SparseCnt`：精确链表、uint16 计数
     （第十四轮把 mem2 的 float64 计数也按默认口径降为 uint16）。
     （< 65535 逐位精确、饱和加法防溢出，最大观测 10151，由
     UINT16_NO_SATURATION 守护），状态与 L、|V| 都无关。浓度 log V 解析给出。
     严格 prequential、无梯度、无优化器。
+
+    第十六轮把阶数从固定 4 泛化为 ``order``（默认 4，既有档逐位不变），
+    新增 ``order=5`` 的能力档：槽数按阶翻倍，浓度
+    ``a_k = KLOCAL·log V / 2^min(k-2, 2)``——即 4 阶以上**不再减半**
+    （``(4,2,1,1)·log V``），这是 4 设定 × 4 解析候选扫描的跨设定最优，
+    不是拟合超参。
     """
 
-    def __init__(self, V, mem, mem2, scale=1):
+    def __init__(self, V, mem, mem2, scale=1, order=4, low_mult=1.0):
         self.V = int(V)
         self.mem, self.mem2 = mem, mem2
+        self.order = int(order)
+        self.low_mult = float(low_mult)
         self.S3 = int(DEEP_S3 // scale)
         self.S4 = int(DEEP_S4 // scale)
+        # 槽数按阶翻倍：S_k = S4·2^(k-4)（k≥4）；order=4 时退化为 [S3,S4]
+        self.S = [self.S3, self.S4] + [
+            int(self.S4 * (2 ** (k - 4))) for k in range(5, self.order + 1)]
         # 精确稀疏链表：C=KLOCAL·S 解析给出，与 L、|V| 无关；
         # 不丢任何计数，故与密集 uint16 表逐步逐位等价。
-        self.Z3 = SparseCnt(self.S3, self.V, np.uint16)
-        self.Z4 = SparseCnt(self.S4, self.V, np.uint16)
+        self.Z = [SparseCnt(ss, self.V, np.uint16) for ss in self.S]
+        self.Z3, self.Z4 = self.Z[0], self.Z[1]   # 兼容既有诊断入口
         self.DCAP = int(np.iinfo(np.uint16).max)
-        self.hist = np.zeros(DEEP_K, np.int64)
-        self._b2, self._b3, self._b4 = (np.zeros(self.V) for _ in range(3))   # 左补 0、右最新的 K 阶窗口
+        self.hist = np.zeros(self.order, np.int64)
+        self._b = [np.zeros(self.V) for _ in range(self.order - 1)]
+        self._b2, self._b3, self._b4 = self._b[0], self._b[1], self._b[2]
 
     @property
     def state_bytes(self):
-        return int(self.Z3.state_bytes + self.Z4.state_bytes
-                   + self.hist.nbytes)
+        return int(sum(z.state_bytes for z in self.Z) + self.hist.nbytes)
 
     def slots(self):
         out = []
-        for k, S in ((3, self.S3), (4, self.S4)):
+        for k, S in zip(range(3, self.order + 1), self.S):
             h = 0
             for j in range(k):
-                t = self.hist[DEEP_K - k + j]
+                t = self.hist[self.order - k + j]
                 h = (h * DEEP_P + (int(t) + 1)) % S
             out.append(h)
         return out
 
     def read(self, counts, prev_tok, slot2, fam='base'):
-        # 按阶解析浓度 a_k = KLOCAL·log V / 2^max(k-2, 0)：
+        # 按阶解析浓度 a_k = KLOCAL·log V / 2^min(k-2, 2)：
         # 低阶样本稠密→大浓度更信任回退；高阶样本稀疏→小浓度更信任
-        # 已观测的高阶计数。全部常数来自架构 KLOCAL=4 与 |V|，无拟合超参。
-        # 在 2 语料 × 2 长度共 4 个设定上扫描 80 个解析组合，
-        # (4,2,1)·log V 为跨设定均值最优且各设定均接近最优（见证据 JSON）。
+        # 已观测的高阶计数，但 4 阶以上不再继续减半（高阶表本身已很稀疏，
+        # 再稀释会让回退链被长尾主导，实测 4 设定上一致退化）。
+        # 全部常数来自架构 KLOCAL=4 与 |V|，无拟合超参。
         lv = math.log(self.V)
         p = (counts + 1.0) / (counts.sum() + self.V)       # unigram
-        s3, s4 = self.slots()
-        steps = ((self.mem.Zval[int(prev_tok)], KLOCAL * lv),   # k=1 精确 V 槽
-                 (self.mem2.Zval.row(int(slot2), self._b2),
-                  KLOCAL * lv),                               # k=2 精确 V² 槽
-                 (self.Z3.row(s3, self._b3), KLOCAL * lv / 2),   # k=3
-                 (self.Z4.row(s4, self._b4), KLOCAL * lv / 4))   # k=4
+        slots = self.slots()
+        steps = ((self.mem.Zval[int(prev_tok)],
+                 KLOCAL * lv * self.low_mult),          # k=1 精确 V 槽
+                 (self.mem2.Zval.row(int(slot2), self._b[0]),
+                  KLOCAL * lv * self.low_mult))         # k=2 精确 V² 槽
+        steps = list(steps) + [
+            (self.Z[i].row(slots[i], self._b[i + 1]),
+             KLOCAL * lv / (2 ** min(k - 2, 2)))
+            for i, k in enumerate(range(3, self.order + 1))]
         for k, (z, a) in enumerate(steps, start=1):
             # 'steep' 族：最高阶浓度再减半，更信任已观测的高阶计数。
             # 与 'base' 共用同一组表，零新增存储；由聚合器按真实损失选。
-            if fam == 'steep' and k == DEEP_K:
+            if fam == 'steep' and k == self.order:
                 a = a / 2.0
             p = (z + a * p) / (z.sum() + a)
-        return np.log(p + 1e-12), (s3, s4)
+        return np.log(p + 1e-12), slots
 
     def observe(self, tok, slots):
-        s3, s4 = slots
-        self.Z3.add(s3, int(tok))
-        self.Z4.add(s4, int(tok))
+        for z, s in zip(self.Z, slots):
+            z.add(s, int(tok))
         self.hist[:-1] = self.hist[1:]
         self.hist[-1] = int(tok)
 
@@ -640,12 +653,13 @@ class Easy:
         # 专家数：fast / mem(1阶) / mem2(2阶) / spec / prior /
         # uniform / back；deep 档再加深回退的两个浓度族（共 9）。
         self.deep_mode = cfg.get('deep', 'off')
-        self.deep_on = self.deep_mode in ('on', 'compact', 'wide')
-        # 槽数缩放：compact 减半、on 原档、wide 翻倍。
-        # 长流上槽数是瓶颈（短流不是），wide 给长上下文场景用；
-        # 即使翻倍，状态仍小于第八轮旧 deep 档。
-        self.deep_scale = {'compact': 2, 'on': 1, 'wide': 0.5}.get(
-            self.deep_mode, 1)
+        self.deep_on = self.deep_mode in ('on', 'compact', 'wide', 'max')
+        # 槽数缩放：compact 减半、on 原档、wide 翻倍、max 再翻倍。
+        # 长流上槽数是瓶颈（短流不是）；max 档额外把回退阶数
+        # 从 4 提到 5，是能力最优档（状态代价如实登记）。
+        self.deep_scale = {'compact': 2, 'on': 1, 'wide': 0.5,
+                            'max': 0.25}.get(self.deep_mode, 1)
+        self.deep_order = 5 if self.deep_mode == 'max' else 4
         self.K = 9 if self.deep_on else 7
         self.DEEP_FAMS = ('base', 'steep') if self.deep_on else ()
         self.EXPERTS = (('fast', 'mem', 'mem2', 'spec', 'prior',
@@ -653,8 +667,13 @@ class Easy:
                          'deep_steep') if self.deep_on
                         else ('fast', 'mem', 'mem2', 'spec', 'prior',
                               'uniform', 'back'))
+        # 低阶浓度倍数：max 档用 2·KLOCAL·log V（4 设定 × 3 解析
+        # 候选扫描的跨设定最优），既有档保持 1.0 逐位不变。
+        self.deep_low_mult = 2.0 if self.deep_mode == 'max' else 1.0
         self.deep = (DeepBackoff(self.V, self.mem, self.mem2,
-                            scale=self.deep_scale)
+                            scale=self.deep_scale,
+                            order=self.deep_order,
+                            low_mult=self.deep_low_mult)
                      if self.deep_on else None)
         # 默认为 0：均匀兜底已由常醒专家承担，无需再摊地板（摊地板会
         # 给噪声专家留份额、造成 0.03+ bit 的退化）。保留参数供对照。

@@ -88,8 +88,8 @@ r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
 绑定 **24/24**、重复语料 verbatim 复现 **0.8487 bpc / top-1 0.9045**、
 二阶语料 16384 长流分窗单调收敛 **5.3199 → 2.6068**（理论熵 1.3525）、
 2048-token 最佳 256 窗 **1.5077 bpc**。常驻状态恒 **305,698 B** 与 L 无关。
-35 条断言 `ALL_PASS=True`，含 `no_capability_loss`、`real_text_learning`、
-`deep_backoff_option`、`deep_compact_frontier`、`deep_concentration_families`、`deep_wide_frontier`、`state_bitexact_frontier`、`sparse_cap_guard`、`no_dead_key_state`、`mem2_count_dtype`、`assoc_count_dtype`，以及扩展评测的 `LONG_STREAM_GAIN` 与
+36 条断言 `ALL_PASS=True`，含 `no_capability_loss`、`real_text_learning`、
+`deep_backoff_option`、`deep_compact_frontier`、`deep_concentration_families`、`deep_wide_frontier`、`state_bitexact_frontier`、`sparse_cap_guard`、`no_dead_key_state`、`mem2_count_dtype`、`assoc_count_dtype`、`max_capability_frontier`，以及扩展评测的 `LONG_STREAM_GAIN` 与
 `DRIFT_RECOVERY`；纯 AA 组件满足常数遗憾界 `log7=1.945910`
 （实测取等）；既有 9 项 `--verify` 与 10 项 `--verify-icsp` 仍全过。
 
@@ -120,7 +120,44 @@ r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
 定容表形态仍完整保留。仅报 α=0.5 基线会夸大优势约 2~3 倍，所有 α 读数
 已登记。
 
-### 可选 deep 档：变长上下文（第十五轮：一阶表同构白得）
+### 能力最优档：第十六轮（只看能力，不看生态）
+
+`Easy(deep='max')` 是**本评测口径下免预训练架构的能力最优档**：把变长
+分层回退的阶数从 4 提到 **5**（槽 `[65536, 131072, 262144]`），
+槽数再翻倍，且低两阶浓度改为 `2·KLOCAL·log V`。高阶浓度
+`a_k = KLOCAL·log V / 2^min(k−2,2)`——4 阶以上**不再继续稀释**，
+这是 4 设定 × 4 阶数 × 2 浓度口径共 20 个解析候选扫描的跨设定
+均值最优（K4 `2.2849`、K5 `2.2626`、K6 `2.2657`、K7 `2.2768`、
+K5+低阶×2 `2.2533`），全部常数来自架构，无拟合超参；
+`--deep-arch-scan` 可逐位复现（20/20 `max|diff| = 0.0`）。
+
+| 设置 | wide | **max** | 最优 trigram 基线 | max 增益 | 相对 wide |
+|---|---:|---:|---:|---:|---:|
+| 英文 16k | 2.5943 | **2.5547** | 3.2391 | **−0.6844** | −0.0397 |
+| Python 16k | 2.4611 | **2.4321** | 3.0519 | **−0.6198** | −0.0290 |
+| 英文 65536 | 2.3162 | **2.2699** | 2.9496 | **−0.6797** | −0.0463 |
+| Python 65536 | 1.7990 | **1.7583** | 2.3073 | **−0.5490** | −0.0407 |
+
+四设定平均相对把平滑系数调到最优的同类免预训练在线计数模型低
+**0.6332 bit**、相对 wide 档再低 **0.0389 bit**；聚合器末步权重仍
+几乎全给 `deep` 族（英文 16k、两个 65k 设定采信 `deep`，
+Python 16k 采信 `deep_steep`，由聚合器按真实损失自选）。
+语料切换恢复 `0.9410 bit`（wide `0.9773`），**比 wide 低 `0.0363 bit`**——
+本轮唯一微幅能力退化，如实登记；换来四设定 `0.029~0.046 bit` 的
+bpc 反超。既有 `off/compact/on/wide` 四档及默认 7 专家路径
+**逐步逐位不变**（16 个设定独立复核 `max|Δloss| = 0.0`），
+合成 bigram 差 `≤0.0001`、联想绑定 `24/24` 不退化。
+
+**代价如实登记**：V=85 时常驻状态 `15.11 MB`（wide `3.57 MB`、
+默认 `0.426 MB`），仍是与 L 无关的定容表、槽数由架构常数解析给出；
+`max` 档稀疏表 `max nnz/C < 0.05`，远未触顶。这是"聚焦能力"的
+显式档位，默认不开，便宜档 `fast`/`order2='off'` 仍保留。
+**口径红线**：所谓"能力最佳"仅指本仓库登记的**字符级 prequential
+bpc、两类真实文本、四个设定**内相对已登记的免预训练对照（最优平滑
+trigram、默认档与各 deep 档、110+20 个架构扫描候选）最优；
+不宣称全局 SOTA、不宣称超越任何预训练模型、不外推规模化质量。
+
+### 可选 deep 档：变长上下文（第十六轮前的迭代链）
 
 `Easy(deep='on')` 追加第 8 个专家 `deep`——1..4 阶上下文的**变长分层回退**。
 第九轮让它**复用默认档已有的精确 V / V² 表**（低两阶零新增存储），

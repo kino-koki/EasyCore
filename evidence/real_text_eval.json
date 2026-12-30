@@ -50,7 +50,7 @@
     3.1443
    ],
    "state_bytes": 426098,
-   "elapsed_s": 6.6,
+   "elapsed_s": 6.5,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -103,7 +103,7 @@
     2.4013
    ],
    "state_bytes": 419432,
-   "elapsed_s": 6.7,
+   "elapsed_s": 6.4,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -151,7 +151,7 @@
     "0.5": 3.4185,
     "1.0": 3.7128
    },
-   "elapsed_s": 20.1
+   "elapsed_s": 19.0
   },
   "python_code": {
    "V": 89,
@@ -176,7 +176,7 @@
     "0.5": 2.746,
     "1.0": 3.0082
    },
-   "elapsed_s": 20.1
+   "elapsed_s": 20.8
   }
  },
  "switch_drift": {
@@ -507,7 +507,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 24.7
+    "elapsed_s": 32.1
    },
    "compact/english_prose@16384": {
     "mode": "compact",
@@ -555,7 +555,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 24.7
+    "elapsed_s": 32.1
    },
    "wide/english_prose@16384": {
     "mode": "wide",
@@ -603,7 +603,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 24.7
+    "elapsed_s": 32.1
    },
    "on/python_code@16384": {
     "mode": "on",
@@ -651,7 +651,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 24.3
+    "elapsed_s": 32.0
    },
    "compact/python_code@16384": {
     "mode": "compact",
@@ -699,7 +699,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 24.3
+    "elapsed_s": 32.0
    },
    "wide/python_code@16384": {
     "mode": "wide",
@@ -747,7 +747,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 24.3
+    "elapsed_s": 32.0
    },
    "on/english_prose@65536": {
     "mode": "on",
@@ -801,7 +801,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 102.3
+    "elapsed_s": 135.0
    },
    "compact/english_prose@65536": {
     "mode": "compact",
@@ -855,7 +855,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 102.3
+    "elapsed_s": 135.0
    },
    "wide/english_prose@65536": {
     "mode": "wide",
@@ -909,7 +909,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 102.3
+    "elapsed_s": 135.0
    },
    "on/python_code@65536": {
     "mode": "on",
@@ -963,7 +963,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 112.9
+    "elapsed_s": 140.7
    },
    "compact/python_code@65536": {
     "mode": "compact",
@@ -1017,7 +1017,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 112.9
+    "elapsed_s": 140.7
    },
    "wide/python_code@65536": {
     "mode": "wide",
@@ -1071,7 +1071,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 112.9
+    "elapsed_s": 140.7
    }
   },
   "checks": {
@@ -1080,6 +1080,13 @@
    "DEEP_NO_LONG_CEILING": true,
    "DEEP_DRIFT_RECOVERY": true,
    "DEEP_EXPERT_SELECTED": true,
+   "MAX_BEATS_WIDE": true,
+   "MAX_BEATS_FAIR": true,
+   "MAX_EXPERT_SELECTED": true,
+   "MAX_ORDER5": true,
+   "MAX_SPARSE_CAP": true,
+   "MAX_ORDER_SCAN": true,
+   "MAX_DRIFT_RECOVERY": true,
    "DEEP_STATE_FRONTIER": true,
    "WIDE_BEATS_ON": true,
    "WIDE_STATE_FRONTIER": true,
@@ -1215,7 +1222,169 @@
     "state_bytes": 23408912
    }
   },
-  "note": "deep 复用默认档精确 V/V² 表；所有二阶/高阶计数表为精确链表稀疏 SparseCnt（C=KLOCAL·S，uint16）；一阶 AssocMemory.Zkey 死状态已清除、键按需解析；默认 surprise=off 口径下 mem/mem2 计数均为 uint16；浓度 a_k = KLOCAL·log V / 2^max(k-2,0)",
+  "note": "deep 复用默认档精确 V/V² 表；所有二阶/高阶计数表为精确链表稀疏 SparseCnt（C=KLOCAL·S，uint16）；一阶 AssocMemory.Zkey 死状态已清除、键按需解析；默认 surprise=off 口径下 mem/mem2 计数均为 uint16；浓度 a_k = KLOCAL·log V / 2^max(k-2,0)；max 档 order=5、低阶浓度 2·KLOCAL·log V",
+  "max_corpora": {
+   "english_prose@16384": {
+    "mode": "max",
+    "corpus": "english_prose",
+    "L": 16384,
+    "V": 85,
+    "easy_bpc": 2.5547,
+    "wide_bpc": 2.5943,
+    "default_bpc": 2.9875,
+    "fair_baseline_bpc": 3.2391,
+    "gain_over_fair": 0.6844,
+    "gain_over_wide": 0.0397,
+    "windows_8192": [
+     2.6765,
+     2.4328
+    ],
+    "state_bytes": 15107618,
+    "deep_order": 5,
+    "deep_slots": [
+     65536,
+     131072,
+     262144
+    ],
+    "low_mult": 2.0,
+    "sparse_nnz_over_C": 0.0201416015625,
+    "max_observed_count": 186,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 1.0,
+     "deep_steep": 0.0
+    }
+   },
+   "python_code@16384": {
+    "mode": "max",
+    "corpus": "python_code",
+    "L": 16384,
+    "V": 84,
+    "easy_bpc": 2.4321,
+    "wide_bpc": 2.4611,
+    "default_bpc": 2.8244,
+    "fair_baseline_bpc": 3.0519,
+    "gain_over_fair": 0.6198,
+    "gain_over_wide": 0.029,
+    "windows_8192": [
+     2.9331,
+     1.9312
+    ],
+    "state_bytes": 15100936,
+    "deep_order": 5,
+    "deep_slots": [
+     65536,
+     131072,
+     262144
+    ],
+    "low_mult": 2.0,
+    "sparse_nnz_over_C": 0.0196380615234375,
+    "max_observed_count": 604,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0,
+     "deep_steep": 1.0
+    }
+   },
+   "english_prose@65536": {
+    "mode": "max",
+    "corpus": "english_prose",
+    "L": 65536,
+    "V": 96,
+    "easy_bpc": 2.2699,
+    "wide_bpc": 2.3162,
+    "default_bpc": 2.8315,
+    "fair_baseline_bpc": 2.9496,
+    "gain_over_fair": 0.6797,
+    "gain_over_wide": 0.0463,
+    "windows_8192": [
+     2.6853,
+     2.4392,
+     2.2346,
+     2.0481,
+     2.0349,
+     2.189,
+     2.2906,
+     2.2377
+    ],
+    "state_bytes": 15185608,
+    "deep_order": 5,
+    "deep_slots": [
+     65536,
+     131072,
+     262144
+    ],
+    "low_mult": 2.0,
+    "sparse_nnz_over_C": 0.04779815673828125,
+    "max_observed_count": 663,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 1.0,
+     "deep_steep": 0.0
+    }
+   },
+   "python_code@65536": {
+    "mode": "max",
+    "corpus": "python_code",
+    "L": 65536,
+    "V": 89,
+    "easy_bpc": 1.7583,
+    "wide_bpc": 1.799,
+    "default_bpc": 2.2081,
+    "fair_baseline_bpc": 2.3073,
+    "gain_over_fair": 0.549,
+    "gain_over_wide": 0.0407,
+    "windows_8192": [
+     2.9377,
+     1.9305,
+     1.8949,
+     1.484,
+     1.8077,
+     1.2369,
+     1.1522,
+     1.6228
+    ],
+    "state_bytes": 15135026,
+    "deep_order": 5,
+    "deep_slots": [
+     65536,
+     131072,
+     262144
+    ],
+    "low_mult": 2.0,
+    "sparse_nnz_over_C": 0.03942108154296875,
+    "max_observed_count": 10151,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 1.0,
+     "deep_steep": 0.0
+    }
+   }
+  },
   "switch_drift": {
    "default": {
     "V": 87,
@@ -1284,6 +1453,23 @@
     "post_switch_first": 3.6333,
     "post_switch_last": 2.656,
     "recovery": 0.9773
+   },
+   "max": {
+    "V": 87,
+    "L": 16384,
+    "windows_2048": [
+     3.2748,
+     2.4753,
+     2.4094,
+     2.5549,
+     3.5658,
+     2.623,
+     2.7686,
+     2.6248
+    ],
+    "post_switch_first": 3.5658,
+    "post_switch_last": 2.6248,
+    "recovery": 0.941
    }
   },
   "concentration_scan": {
@@ -2013,6 +2199,96 @@
     ]
    }
   },
+  "max_order_scan_documented": {
+   "english_prose@16384": {
+    "K4": [
+     1.0,
+     2.5955
+    ],
+    "K5": [
+     1.0,
+     2.5679
+    ],
+    "K6": [
+     1.0,
+     2.5651
+    ],
+    "K7": [
+     1.0,
+     2.5704
+    ],
+    "K5_low2": [
+     2.0,
+     2.5531
+    ]
+   },
+   "python_code@16384": {
+    "K4": [
+     1.0,
+     2.4675
+    ],
+    "K5": [
+     1.0,
+     2.4333
+    ],
+    "K6": [
+     1.0,
+     2.4312
+    ],
+    "K7": [
+     1.0,
+     2.4398
+    ],
+    "K5_low2": [
+     2.0,
+     2.4318
+    ]
+   },
+   "english_prose@65536": {
+    "K4": [
+     1.0,
+     2.2922
+    ],
+    "K5": [
+     1.0,
+     2.2819
+    ],
+    "K6": [
+     1.0,
+     2.3008
+    ],
+    "K7": [
+     1.0,
+     2.3232
+    ],
+    "K5_low2": [
+     2.0,
+     2.2695
+    ]
+   },
+   "python_code@65536": {
+    "K4": [
+     1.0,
+     1.7846
+    ],
+    "K5": [
+     1.0,
+     1.7673
+    ],
+    "K6": [
+     1.0,
+     1.7657
+    ],
+    "K7": [
+     1.0,
+     1.7738
+    ],
+    "K5_low2": [
+     2.0,
+     1.7588
+    ]
+   }
+  },
   "architecture_scan_reproduced": {
    "slot_split": {
     "english_prose@16384": [
@@ -2549,8 +2825,108 @@
     ]
    }
   },
+  "max_order_scan_reproduced": {
+   "english_prose@16384": {
+    "K4": [
+     1.0,
+     2.5955
+    ],
+    "K5": [
+     1.0,
+     2.5679
+    ],
+    "K6": [
+     1.0,
+     2.5651
+    ],
+    "K7": [
+     1.0,
+     2.5704
+    ],
+    "K5_low2": [
+     2.0,
+     2.5531
+    ]
+   },
+   "python_code@16384": {
+    "K4": [
+     1.0,
+     2.4675
+    ],
+    "K5": [
+     1.0,
+     2.4333
+    ],
+    "K6": [
+     1.0,
+     2.4312
+    ],
+    "K7": [
+     1.0,
+     2.4398
+    ],
+    "K5_low2": [
+     2.0,
+     2.4318
+    ]
+   },
+   "english_prose@65536": {
+    "K4": [
+     1.0,
+     2.2922
+    ],
+    "K5": [
+     1.0,
+     2.2819
+    ],
+    "K6": [
+     1.0,
+     2.3008
+    ],
+    "K7": [
+     1.0,
+     2.3232
+    ],
+    "K5_low2": [
+     2.0,
+     2.2695
+    ]
+   },
+   "python_code@65536": {
+    "K4": [
+     1.0,
+     1.7846
+    ],
+    "K5": [
+     1.0,
+     1.7673
+    ],
+    "K6": [
+     1.0,
+     1.7657
+    ],
+    "K7": [
+     1.0,
+     1.7738
+    ],
+    "K5_low2": [
+     2.0,
+     1.7588
+    ]
+   }
+  },
   "history_abcea1a_drift_recovery": 1.0565,
   "history_drift_gap": 0.0888,
+  "max_order_scan_means": {
+   "K4": 2.2849,
+   "K5": 2.2626,
+   "K6": 2.2657,
+   "K7": 2.2768,
+   "K5_low2": 2.2533
+  },
+  "max_gain_over_wide_mean": 0.0389,
+  "max_gain_over_fair_mean": 0.6332,
+  "max_state_bytes_V85": 15107618,
   "max_assoc_count": 13142,
   "rejected_ridge_triu": {
    "ridge_state_bytes_V65": 142800,

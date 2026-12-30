@@ -147,6 +147,10 @@
   "assoc_count_dtype": {
    "PASS": true,
    "detail": "dtype_ok=True ledger=True uint16_eq_float64_w1=True max_assoc_count=427/65535 ridge_asym=2.22e-16 triu_recon_diff=2.22e-16 default_V85_state=426098 B"
+  },
+  "max_capability_frontier": {
+   "PASS": true,
+   "detail": "order=5 S=[65536, 131072, 262144] low_mult=2.0 ledger=True gain_vs_wide_8192={'english_prose': 0.0272, 'python_code': 0.0129} synth_delta=[-9e-05, 1e-05, 5e-05] binding=24 state=15107618 B"
   }
  },
  "negative_results": {
@@ -450,7 +454,7 @@
       2.9462
      ],
      "state_bytes": 311072,
-     "elapsed_s": 3.3,
+     "elapsed_s": 3.5,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -503,7 +507,7 @@
       3.0303
      ],
      "state_bytes": 406304,
-     "elapsed_s": 3.3,
+     "elapsed_s": 3.6,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -688,6 +692,33 @@
     "full_elements": 11025,
     "conclusion": "rejected; compression breaks bit-exactness, ridge weights are irreducible online state"
    }
+  },
+  "max_capability_frontier": {
+   "deep_order": 5,
+   "deep_slots": [
+    65536,
+    131072,
+    262144
+   ],
+   "low_mult": 2.0,
+   "analytic_deep_state_bytes": 14680128,
+   "ledger_ok": true,
+   "gain_vs_wide_8192": {
+    "english_prose": 0.0272,
+    "python_code": 0.0129
+   },
+   "gain_vs_fair_8192": {
+    "english_prose": 0.6057,
+    "python_code": 0.6055
+   },
+   "synthetic_bigram_delta": [
+    -9.3e-05,
+    9e-06,
+    4.5e-05
+   ],
+   "induction_hits": 24,
+   "state_bytes_V85": 15107618,
+   "note": "capability-optimal preset under the registered prequential character-level evaluation; not a global SOTA claim"
   },
   "random_corpus_bpc": 6.0473,
   "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",

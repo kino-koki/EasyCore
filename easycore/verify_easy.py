@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：35 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：36 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -39,6 +39,7 @@
   [PASS] no_dead_key_state 一阶 Zkey 死状态清除、软读出对照恢复正确
   [PASS] mem2_count_dtype 默认口径 uint16 计数逐位等价、加权口径保留 float64
   [PASS] assoc_count_dtype 一阶表同构白得、ridge 对称压缩否决登记
+  [PASS] max_capability_frontier order=5 能力档、跨设定优于 wide 且合成不失
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
   状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
@@ -1064,6 +1065,70 @@ def run(verbose=True):
     except Exception as exc:
         ok35, detail = False, 'assoc dtype harness unavailable: {}'.format(exc)
     check("assoc_count_dtype", ok35, detail)
+
+    # 36. 第十六轮 max 能力档：阶数 5、低阶浓度 2·KLOCAL·log V
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        from harness.real_text_eval import ngram as _ngram, ALPHAS as _ALPHAS
+        from easycore.easy_adapt import DEEP_S3, DEEP_S4
+        m = Easy(V=85, deep='max')
+        struct = (m.K == 9 and m.deep.order == 5
+                  and m.deep.S == [4 * DEEP_S3, 4 * DEEP_S4,
+                                   8 * DEEP_S4]
+                  and m.deep.low_mult == 2.0)
+        # 3 个稀疏表的解析账本（C=KLOCAL·S，uint16 + uint8 + int32）
+        analytic = sum(4 * ss * (1 + 2 + 4) + 4 * ss + 8
+                       for ss in m.deep.S) + 5 * 8
+        ledger = (m.deep.state_bytes == analytic)
+        gains, fairs, rows = [], [], {}
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            ms = {k: Easy(V=VV, deep=k) for k in ('wide', 'max')}
+            ls = {k: [] for k in ms}
+            for tt in sq:
+                for k, mm in ms.items():
+                    lp = mm.predict(); ls[k].append(-lp[int(tt)] / math.log(2))
+                    mm.observe(int(tt))
+            g = float(np.mean(ls['wide'])) - float(np.mean(ls['max']))
+            gains.append(g); rows[nm] = round(g, 4)
+            fairs.append(float(np.mean(ls['max']))
+                         - min(_ngram(sq, VV, 2, a) for a in _ALPHAS))
+        # 合成能力不失：bigram 3 seeds 与 24/24 联想绑定
+        sd = []
+        for sd_ in (1, 2, 3):
+            bg = EA.bigram_seq(np.random.default_rng(sd_), 1024)[0]
+            sd.append(Easy(V=65, deep='max').score(bg)['bpc']
+                      - Easy(V=65, deep='wide').score(bg)['bpc'])
+        hc = recall_hits(**dict(deep='max'))
+        ok36 = (struct and ledger and min(gains) >= 0.008
+                and max(fairs) <= -0.55
+                and max(np.abs(sd)) <= 0.002 and hc[0] == 24
+                and 14_000_000 < m.state_bytes < 16_000_000)
+        detail = ('order={} S={} low_mult={} ledger={} '
+                  'gain_vs_wide_8192={} synth_delta={} binding={} '
+                  'state={} B'.format(m.deep.order, m.deep.S,
+                                      m.deep.low_mult, ledger, rows,
+                                      [round(x, 5) for x in sd], hc[0],
+                                      m.state_bytes))
+        out['negative_results']['max_capability_frontier'] = {
+            'deep_order': int(m.deep.order),
+            'deep_slots': [int(x) for x in m.deep.S],
+            'low_mult': float(m.deep.low_mult),
+            'analytic_deep_state_bytes': int(analytic),
+            'ledger_ok': bool(ledger),
+            'gain_vs_wide_8192': rows,
+            'gain_vs_fair_8192': {k: round(-v, 4) for k, v in
+                                 zip(('english_prose', 'python_code'), fairs)},
+            'synthetic_bigram_delta': [round(x, 6) for x in sd],
+            'induction_hits': int(hc[0]),
+            'state_bytes_V85': int(m.state_bytes),
+            'note': 'capability-optimal preset under the registered '
+                    'prequential character-level evaluation; not a '
+                    'global SOTA claim'}
+    except Exception as exc:
+        ok36, detail = False, 'max frontier harness unavailable: {}'.format(exc)
+    check("max_capability_frontier", ok36, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']

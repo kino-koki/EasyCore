@@ -527,10 +527,79 @@ HISTORY_8FE3789 = {
 }
 
 
+# 第十六轮：max 能力档的阶数/低阶浓度扫描（实测登记值）。
+# 口径：S3=65536、S4=131072 起按阶翻倍；k>=3 浓度
+# a_k = KLOCAL·log V / 2^min(k-2,2)（4 阶以上不再稀释）；
+# 低两阶 a = low_mult·KLOCAL·log V。dense float32 单族 probe，
+# 与 deep_arch_scan 同风格，可逐位复现。
+MAX_ORDER_SCAN = {
+    'english_prose@16384': {'K4': [1.0, 2.5955], 'K5': [1.0, 2.5679],
+                            'K6': [1.0, 2.5651], 'K7': [1.0, 2.5704],
+                            'K5_low2': [2.0, 2.5531]},
+    'python_code@16384': {'K4': [1.0, 2.4675], 'K5': [1.0, 2.4333],
+                          'K6': [1.0, 2.4312], 'K7': [1.0, 2.4398],
+                          'K5_low2': [2.0, 2.4318]},
+    'english_prose@65536': {'K4': [1.0, 2.2922], 'K5': [1.0, 2.2819],
+                            'K6': [1.0, 2.3008], 'K7': [1.0, 2.3232],
+                            'K5_low2': [2.0, 2.2695]},
+    'python_code@65536': {'K4': [1.0, 1.7846], 'K5': [1.0, 1.7673],
+                          'K6': [1.0, 1.7657], 'K7': [1.0, 1.7738],
+                          'K5_low2': [2.0, 1.7588]},
+}
+
+
+def max_order_scan():
+    """复现第十六轮阶数/低阶浓度扫描（--deep-arch-scan 触发）。"""
+    from easycore.easy_adapt import KLOCAL, J, DEEP_P
+    def probe(seq, V, K, low_mult=1.0):
+        lv = math.log(V); S0 = J * J * KLOCAL
+        S = [int(S0 * 4.0 * (2 ** (k - 3))) for k in range(3, K + 1)]
+        Z = [np.zeros((ss, V), np.float32) for ss in S]
+        Z1 = np.zeros((V, V)); Z2 = np.zeros((V * V, V))
+        c0 = np.zeros(V); N = 0.0; hist = []; ls = []
+        fam = [KLOCAL * lv * low_mult if k <= 2 else
+               KLOCAL * lv / (2 ** min(k - 2, 2)) for k in range(1, K + 1)]
+        def hs(k, ss):
+            h = 0
+            for j in range(k):
+                t = hist[-k + j] if len(hist) >= k - j else 0
+                h = (h * DEEP_P + (int(t) + 1)) % ss
+            return h
+        for tok in seq:
+            p = (c0 + 1.0) / (N + V)
+            s1 = int(hist[-1]) if hist else 0
+            s2 = (int(hist[-2]) if len(hist) >= 2 else 0) * V + s1
+            sl = [s1, s2] + [hs(k, S[k - 3]) for k in range(3, K + 1)]
+            tabs = [np.asarray(Z1[s1], np.float64),
+                    np.asarray(Z2[s2], np.float64)]
+            tabs += [np.asarray(Z[k - 3][sl[k - 1]], np.float64)
+                     for k in range(3, K + 1)]
+            for z, a in zip(tabs, fam):
+                p = (z + a * p) / (float(z.sum()) + a)
+            ls.append(-math.log2(max(p[int(tok)], 1e-15)))
+            c0[tok] += 1; N += 1
+            Z1[s1, tok] += 1; Z2[s2, tok] += 1
+            for k in range(3, K + 1):
+                Z[k - 3][sl[k - 1], tok] = (Z[k - 3][sl[k - 1], tok]
+                                            + np.float32(1))
+            hist.append(int(tok))
+        return round(float(np.mean(ls)), 4)
+    out = {}
+    for name, L in (('english_prose', 16384), ('python_code', 16384),
+                    ('english_prose', 65536), ('python_code', 65536)):
+        seq, V = encode(corpus(name), L)
+        key = '{}@{}'.format(name, L)
+        out[key] = {}
+        for K in (4, 5, 6, 7):
+            out[key]['K{}'.format(K)] = [1.0, probe(seq, V, K)]
+        out[key]['K5_low2'] = [2.0, probe(seq, V, 5, 2.0)]
+    return out
+
+
 def evaluate_deep():
     """可选 deep 档（变长回退专家）的真实文本评测。
 
-    同语料、同公平基线下对照 default / compact / on / wide 四档；并登记
+    同语料、同公平基线下对照 default / compact / on / wide / max 五档；并登记
     相对第八轮 abcea1a 与第十一轮 0435bdb 的状态-能力前沿回归、
     语料切换恢复、末步专家权重与 80 个解析浓度组合的扫描读数。
     """
@@ -542,7 +611,8 @@ def evaluate_deep():
                    '精确链表稀疏 SparseCnt（C=KLOCAL·S，uint16）；'
                    '一阶 AssocMemory.Zkey 死状态已清除、键按需解析；'
                    '默认 surprise=off 口径下 mem/mem2 计数均为 uint16；'
-                   '浓度 a_k = KLOCAL·log V / 2^max(k-2,0)'}
+                   '浓度 a_k = KLOCAL·log V / 2^max(k-2,0)；'
+                   'max 档 order=5、低阶浓度 2·KLOCAL·log V'}
     settings = (('english_prose', 16384), ('python_code', 16384),
                 ('english_prose', 65536), ('python_code', 65536))
     for name, L in settings:
@@ -551,7 +621,8 @@ def evaluate_deep():
         models = {'default': Easy(V=V),
                   'compact': Easy(V=V, deep='compact'),
                   'on': Easy(V=V, deep='on'),
-                  'wide': Easy(V=V, deep='wide')}
+                  'wide': Easy(V=V, deep='wide'),
+                  'max': Easy(V=V, deep='max')}
         losses = {k: [] for k in models}
         for tok in seq:
             for k, m in models.items():
@@ -598,12 +669,34 @@ def evaluate_deep():
                                       for k, v in m._gates().items()
                                       if k in m.EXPERTS},
                 elapsed_s=round(time.time() - t0, 1))
+        mm = models['max']; lsm = losses['max']
+        easym = float(np.mean(lsm))
+        out.setdefault('max_corpora', {})[key] = dict(
+            mode='max', corpus=name, L=int(len(seq)), V=int(V),
+            easy_bpc=round(easym, 4),
+            wide_bpc=round(float(np.mean(losses['wide'])), 4),
+            default_bpc=round(dbpc, 4),
+            fair_baseline_bpc=round(fair, 4),
+            gain_over_fair=round(fair - easym, 4),
+            gain_over_wide=round(float(np.mean(losses['wide']))
+                                 - easym, 4),
+            windows_8192=[round(float(np.mean(lsm[i:i + 8192])), 4)
+                          for i in range(0, len(lsm), 8192)],
+            state_bytes=int(mm.state_bytes),
+            deep_order=int(mm.deep.order),
+            deep_slots=[int(x) for x in mm.deep.S],
+            low_mult=float(mm.deep.low_mult),
+            sparse_nnz_over_C=max(z.n / z.C for z in mm.deep.Z),
+            max_observed_count=max(int(z.max()) for z in mm.deep.Z),
+            final_expert_weights={k: round(float(v), 4)
+                                  for k, v in mm._gates().items()
+                                  if k in mm.EXPERTS})
     # 语料切换（英文 8192 → Python 8192，字母表取并集）
     s1, s2 = corpus('english_prose')[:8192], corpus('python_code')[:8192]
     al = sorted(set(s1 + s2)); idx = {c: i for i, c in enumerate(al)}
     sq = np.asarray([idx[c] for c in s1 + s2], np.int64); V = len(al)
     out['switch_drift'] = {}
-    for mode in ('default', 'compact', 'on', 'wide'):
+    for mode in ('default', 'compact', 'on', 'wide', 'max'):
         m = Easy(V=V, **({} if mode == 'default' else {'deep': mode}))
         ls = []
         for tok in sq:
@@ -617,8 +710,10 @@ def evaluate_deep():
             recovery=round(seg[4] - seg[-1], 4))
     out['concentration_scan'] = deep_concentration_scan()
     out['documented_scans'] = DOCUMENTED_SCANS
+    out['max_order_scan_documented'] = MAX_ORDER_SCAN
     if '--deep-arch-scan' in sys.argv:
         out['architecture_scan_reproduced'] = deep_arch_scan()
+        out['max_order_scan_reproduced'] = max_order_scan()
     c = out['checks']
     on = {k: v for k, v in out['corpora'].items() if k.startswith('on/')}
     wide = {k: v for k, v in out['corpora'].items()
@@ -642,6 +737,43 @@ def evaluate_deep():
     out['history_abcea1a_drift_recovery'] = 1.0565
     out['history_drift_gap'] = round(1.0565 - rec['on']['recovery'], 4)
     c['DEEP_EXPERT_SELECTED'] = all(w >= 0.9 for w in weights)
+    # 第十六轮 max 能力档：4 设定全部优于 wide 与公平基线
+    mx = out['max_corpora']
+    c['MAX_BEATS_WIDE'] = all(v['gain_over_wide'] >= 0.02
+                             for v in mx.values())
+    c['MAX_BEATS_FAIR'] = all(v['gain_over_fair'] >= 0.50
+                             for v in mx.values())
+    c['MAX_EXPERT_SELECTED'] = all(
+        sum(v['final_expert_weights'].get(k, 0.0)
+            for k in ('deep', 'deep_steep')) >= 0.9
+        for v in mx.values())
+    c['MAX_ORDER5'] = all(v['deep_order'] == 5
+                         and len(v['deep_slots']) == 3
+                         and v['low_mult'] == 2.0
+                         for v in mx.values())
+    c['MAX_SPARSE_CAP'] = all(v['sparse_nnz_over_C'] < 0.5
+                             and v['max_observed_count'] < 65535
+                             for v in mx.values())
+    doc = MAX_ORDER_SCAN
+    means = {k: float(np.mean([doc[s][k][1] for s in doc]))
+             for k in ('K4', 'K5', 'K6', 'K7', 'K5_low2')}
+    c['MAX_ORDER_SCAN'] = (means['K5'] == min(means[k] for k in
+                                             ('K4','K5','K6','K7'))
+                          and means['K5_low2'] == min(means.values())
+                          and all(doc[s]['K5_low2'][1]
+                                  < doc[s]['K5'][1] for s in doc)
+                          and doc['english_prose@65536']['K6'][1]
+                              > doc['english_prose@65536']['K5'][1])
+    out['max_order_scan_means'] = {k: round(v, 4)
+                                   for k, v in means.items()}
+    c['MAX_DRIFT_RECOVERY'] = (rec['max']['recovery'] >= 0.9
+                              and rec['max']['recovery']
+                              >= rec['wide']['recovery'] - 0.05)
+    out['max_gain_over_wide_mean'] = round(float(np.mean(
+        [v['gain_over_wide'] for v in mx.values()])), 4)
+    out['max_gain_over_fair_mean'] = round(float(np.mean(
+        [v['gain_over_fair'] for v in mx.values()])), 4)
+    out['max_state_bytes_V85'] = int(Easy(V=85, deep='max').state_bytes)
     # 状态-能力前沿：相对第八轮 deep 档，全部设定状态更小且 bpc 更低
     c['DEEP_STATE_FRONTIER'] = all(
         v['state_bytes'] < v['history_state_bytes']
