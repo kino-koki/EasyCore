@@ -219,6 +219,8 @@ class DeepBackoff:
                  ctx=None):
         self.V = int(V)
         self.mem, self.mem2 = mem, mem2
+        self.kn = 'off'            # opt-in 接续计数读出口径（由 Easy 注入）
+        self.kn_discount = 'off'   # opt-in KN 绝对折扣（由 Easy 注入）
         self.order = int(order)
         self.low_mult = float(low_mult)
         # 每阶的上下文相对延迟（0=最近），从旧到新；
@@ -262,10 +264,35 @@ class DeepBackoff:
         # 再稀释会让回退链被长尾主导，实测 4 设定上一致退化）。
         # 全部常数来自架构 KLOCAL=4 与 |V|，无拟合超参。
         lv = math.log(self.V)
-        p = (counts + 1.0) / (counts.sum() + self.V)       # unigram
+        # 攻坚 A（opt-in，默认 off）：Kneser-Ney 式「接续计数」最低阶分布。
+        # 经典 unigram 频次 p(t)=c(t)/N 会用高频词压住长尾；KN 改用
+        # N1+(•,t)=|{prev : Zval[prev,t]>0}|（t 作为不同上文的后继出现过
+        # 多少种），直接从既有精确一阶表即时扫描列非零数得到：
+        # 零新增常驻状态、零梯度、零拟合超参，只换读出口径。
+        if self.kn == 'on':
+            ncont = (self.mem.ncont.astype(np.float64)
+                     if self.mem.ncont is not None else
+                     np.count_nonzero(self.mem.Zval,
+                                      axis=0).astype(np.float64))
+            p = (ncont + 0.5) / (ncont.sum() + 0.5 * self.V)   # Jeffreys
+        else:
+            p = (counts + 1.0) / (counts.sum() + self.V)       # unigram
         slots = self.slots()
-        steps = ((self.mem.Zval[int(prev_tok)],
-                 KLOCAL * lv * self.low_mult),          # k=1 精确 V 槽
+        # 攻坚 B（opt-in）：k=1 层 Kneser-Ney 绝对折扣。
+        # D = n1/(n1+2n2) 由当前槽内计数为 1/2 的后继种类数即时解析
+        # （closed-form absolute discounting，零拟合超参）；省下的概率质量
+        # D·N1+(slot) 并入低阶插值权重 a，使分母 z.sum()+a 逐位不变，
+        # 即只在「已观测频次」与「回退分布」之间重新分配质量，不改归一性。
+        z1 = self.mem.Zval[int(prev_tok)].astype(np.float64)
+        a1 = KLOCAL * lv * self.low_mult
+        if self.kn_discount == 'on':
+            n1 = float(np.count_nonzero(z1 == 1))
+            n2 = float(np.count_nonzero(z1 == 2))
+            D = n1 / (n1 + 2.0 * n2) if (n1 + 2.0 * n2) > 0 else 0.0
+            n1plus = float(np.count_nonzero(z1 > 0))
+            z1 = np.maximum(z1 - D, 0.0)
+            a1 = a1 + D * n1plus
+        steps = ((z1, a1),                                      # k=1 精确 V 槽
                  (self.mem2.Zval.row(int(slot2), self._b[0]),
                   KLOCAL * lv * self.low_mult))         # k=2 精确 V² 槽
         steps = list(steps) + [
@@ -454,6 +481,14 @@ class AssocMemory:
         self.cap16 = (int(np.iinfo(np.uint16).max)
                       if cnt_dt == np.uint16 else None)
         self.Zval = np.zeros((self.J, self.V), cnt_dt)
+        # 攻坚 D（opt-in）：接续计数的增量缓存，避免每步扫 (V,V) 列非零。
+        # 仅在 kn_cache='on' 时分配 2V 字节；不分配时零新增状态、逐位等价。
+        self.ncont = None
+
+    def enable_ncont(self):
+        if self.ncont is None:
+            self.ncont = np.zeros(self.V, np.uint16)
+        return self.ncont
 
     def _keys(self):
         """按需返回 (J,D) 键矩阵；只读冻结方向，不占常驻状态。"""
@@ -461,7 +496,8 @@ class AssocMemory:
 
     @property
     def state_bytes(self):
-        return int(self.J * self.V * self.Zval.dtype.itemsize)
+        return int(self.J * self.V * self.Zval.dtype.itemsize
+                   + (self.ncont.nbytes if self.ncont is not None else 0))
 
     def gate(self, surprise, V):
         """surprise 门控：只对记忆启用（delta rule 自带误差项，门控会重复计数）。"""
@@ -475,8 +511,11 @@ class AssocMemory:
         sl = int(slot); tk = int(tok)
         if self.cap16 is not None:
             # w 恒 1.0（surprise='off'）；饱和加法防极端冲突下溢出
+            fresh = int(self.Zval[sl, tk]) == 0
             self.Zval[sl, tk] = min(int(self.Zval[sl, tk]) + int(w),
                                   self.cap16)
+            if self.ncont is not None and fresh and self.cap16 is not None:
+                self.ncont[tk] = min(int(self.ncont[tk]) + 1, self.cap16)
         else:
             self.Zval[sl] += w * _onehot(tk, V)
 
@@ -696,6 +735,19 @@ class Easy:
                             low_mult=self.deep_low_mult,
                             ctx=self.deep_ctx)
                      if self.deep_on else None)
+        # 攻坚开关：'on' 时把分层回退的最低阶分布换成接续计数，
+        # 不改专家数 K、不改状态账本、不改浓度/阶数/槽数，默认 off。
+        self.kn_backoff = cfg.get('kn_backoff', 'off')
+        self.kn_back = cfg.get('kn_back', 'off')
+        self.kn_discount = cfg.get('kn_discount', 'off')
+        # 'on' 时分配 2V 字节增量缓存，把接续计数从每步 O(V²) 扫描降到 O(1)。
+        self.kn_cache = cfg.get('kn_cache', 'off')
+        if self.kn_cache == 'on' and (self.kn_backoff == 'on'
+                                      or self.kn_back == 'on'):
+            self.mem.enable_ncont()
+        if self.deep_on:
+            self.deep.kn = self.kn_backoff
+            self.deep.kn_discount = self.kn_discount
         # 默认为 0：均匀兜底已由常醒专家承担，无需再摊地板（摊地板会
         # 给噪声专家留份额、造成 0.03+ bit 的退化）。保留参数供对照。
         self.share_rate = float(cfg.get('share', 0.0))
@@ -774,7 +826,16 @@ class Easy:
         # 解析候选，KLOCAL=4 稳定落在最优区域；完整读数登记在
         # evidence/real_text_eval.json 的 backoff_concentration_scan。
         a0 = float(self.V)
-        p0 = (counts + 1.0) / (counts.sum() + a0)
+        # 攻坚 C（opt-in）：便宜档 back 专家也用接续计数回退分布。
+        # 同样从既有精确一阶表即时扫列非零数，零新增常驻状态、K 不变。
+        if self.kn_back == 'on':
+            _nc = (self.mem.ncont.astype(np.float64)
+                   if self.mem.ncont is not None else
+                   np.count_nonzero(self.mem.Zval,
+                                    axis=0).astype(np.float64))
+            p0 = (_nc + 0.5) / (_nc.sum() + 0.5 * self.V)
+        else:
+            p0 = (counts + 1.0) / (counts.sum() + a0)
         z1 = self.mem.Zval[self.prev_tok]
         p1b = (z1 + a0 * p0) / (z1.sum() + a0)
         z2 = self.mem2.Zval.row(slot2, self._buf2)

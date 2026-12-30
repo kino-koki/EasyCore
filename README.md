@@ -353,3 +353,32 @@ kino-koki/SimplCore（历史标签 Apache-2.0；当前许可见其仓库内 LICE
 以保证引用不失真（仅出现于引用块、NOT_VERIFIED 说明与本节来源标注）；
 本仓库自身的品牌、包名、模块注释自称、类名、文档标题一律为
 EasyCore / easycore。替换规则与保护列表记录于 `tools/build_easycore.py`（依赖会话工作区，clone 环境无需运行）。
+
+## 接续计数攻坚（opt-in，KN-CONT）
+
+> 增量模式，不改既有架构、判定与任何档的缺省行为。详见
+> `docs/KN_CONTINUATION.md` 与 `docs/KN_CONTINUATION_FRONTIER.md`，
+> 判定数据 `evidence/kn_continuation.json`。
+
+把分层回退的最低阶 unigram 分布从 token 频次换成 **Kneser-Ney 式接续计数**
+`N1+(•,t) = |{prev : Zval[prev,t] > 0}|`（Jeffreys 0.5 平滑），直接从架构既有
+精确一阶表即时扫列非零数得到：**零新增常驻状态、零梯度、零 checkpoint、
+零拟合超参、K 与 log K 遗憾界不变、槽数/阶数/浓度不动**，严格 prequential 不变。
+唯一代价是每步多一次 `(V,V)` 列非零统计，墙钟约 +8%。
+
+```python
+Easy(kn_back='on')                                  # 最便宜档
+Easy(deep='wide', kn_back='on', kn_backoff='on')    # 状态-能力前沿甜点
+```
+
+真实文本（2 档 × 4 设定）**8/8 全赢**，bpc 降 `0.0100~0.0304`；
+全档前沿（5 档 × 2 语料）**20/20 全赢**，状态逐点相同。
+开启态强制注入后 `--verify-easy` **36/36 PASS**（含 `aa_regret_bound`、
+`no_gradient`、`prequential_causal`、`max_capability_frontier`），理论能力轴不退化。
+**前沿收获**：`wide`+接续以约 3.6MB 逼近原 `max` 档 15.1MB 的质量
+（16k 差 `0.0059/0.0104` bit、65k 差 `0.0267/0.0292` bit），状态省 76%。
+
+对照开关 `kn_discount` / `kn_cache` 为已否决方案，仅保留作负结果登记，默认关闭。
+口径红线与本仓库「实验阶段定位」一致：toy 机制层对照，不宣称规模化质量、
+不宣称超越任何预训练模型；与 18-seed 全轴判定、ICSP-FREE 10 断言、
+36 条 `--verify-easy` 断言是各自成立的口径，不互相冲抵、不挑一张报。
