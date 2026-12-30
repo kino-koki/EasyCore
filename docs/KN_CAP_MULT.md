@@ -102,3 +102,17 @@ toy 机制层对照，不是可用模型、不是 SOTA 声明；无离线预训�
 两类真实文本、四个设定内成立，对照组是仓库已登记的免预训练在线计数模型与本架构各档；
 不宣称超越任何预训练模型、不外推规模化质量；与 18-seed 全轴判定、
 ICSP-FREE 10 断言、`--verify-easy` 36 断言是各自成立的口径，不互相冲抵、不挑一张报。
+
+## 七、与同期 `ultra` 档合并后的复验
+
+本分支同期并入第十七轮 `ultra` 档（order=6、长跨度 `ctx`、槽饱和缩放）。
+在合并后的代码上复验，`cap_mult` 与新阶数/上下文完全正交：
+
+- `--verify-cap` **6/6 PASS**；`--verify-easy` **37/37 PASS**
+  （含新增的 `ultra_capability_frontier`）
+- `ultra` 档 `cap=4 → cap=1`：16k 两语料 `max|Δloss| = 0.00e+00`，
+  状态 **126.26MB → 43.68MB（省 82.6MB / 65%）**
+- `ultra` + KN + cap1：英文 16k `2.4873`、Python 16k `2.3668`
+
+`ctx` 只改槽号的上下文延迟、`cap_mult` 只改节点池容量，两者不互相干扰；
+`DeepBackoff.__init__` 同时接受 `ctx` 与 `cap_mult`，默认均为原口径。

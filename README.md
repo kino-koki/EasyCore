@@ -427,3 +427,8 @@ Easy(deep='wide', cap_mult=1, kn_back='on', kn_backoff='on')  # 前沿甜点
 开启态 36 断言中 5 条写死基线解析状态值的历史账本守护不适用，
 核心能力/理论 31 条全过，故另设 `--verify-cap` 专验 opt-in 口径。
 口径红线同前：toy 机制层对照，不宣称规模化质量、不宣称超越任何预训练模型。
+
+**与同期 `ultra` 档（order=6）合并后复验**：`cap_mult` 与新阶数/`ctx` 正交，
+`--verify-cap` 6/6、`--verify-easy` 37/37（含 `ultra_capability_frontier`）全过；
+`ultra` 档 126.26MB → **43.68MB（省 65%）** 且 `max|Δloss| = 0.00e+00`，
+`ultra`+KN+cap1 在 16k 两语料达 `2.4873/2.3668`。

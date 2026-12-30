@@ -978,7 +978,67 @@
   "--verify-cap": "6/6 PASS",
   "--verify-easy 默认off": "36/36 PASS",
   "--verify-easy 开启态": "31/36，5 条历史解析账本守护不适用（写死基线值），核心能力/理论 31 条全过",
-  "cap_mult_mem2=1": "饱和合成语料触顶 OverflowError: n=4225 C=4225，fail-loud，否决"
+  "cap_mult_mem2=1": "饱和合成语料触顶 OverflowError: n=4225 C=4225，fail-loud，否决",
+  "合并 ultra 后 --verify-easy": "37/37 PASS（含新增 ultra_capability_frontier）",
+  "ultra cap4→cap1": "16k 两语料 max|Δloss|=0.00e+00；126.26MB → 43.68MB（-65%）"
  },
- "口径": "字符级 prequential bpc；英文 pydoc / Python 源码；公平基线为 α 扫到最优的 trigram"
+ "口径": "字符级 prequential bpc；英文 pydoc / Python 源码；公平基线为 α 扫到最优的 trigram",
+ "第三轮_ultra档联合": {
+  "english_prose/cap4/kn_off": {
+   "bpc": 2.5175,
+   "state": 126256730,
+   "nnz_over_C": 0.0994,
+   "K": 9,
+   "order": 6
+  },
+  "english_prose/cap4/kn_on": {
+   "bpc": 2.4873,
+   "state": 126256730,
+   "nnz_over_C": 0.0994,
+   "K": 9,
+   "order": 6
+  },
+  "english_prose/cap1/kn_off": {
+   "bpc": 2.5175,
+   "state": 43681370,
+   "nnz_over_C": 0.0994,
+   "K": 9,
+   "order": 6
+  },
+  "english_prose/cap1/kn_on": {
+   "bpc": 2.4873,
+   "state": 43681370,
+   "nnz_over_C": 0.0994,
+   "K": 9,
+   "order": 6
+  },
+  "python_code/cap4/kn_off": {
+   "bpc": 2.3823,
+   "state": 126250048,
+   "nnz_over_C": 0.1081,
+   "K": 9,
+   "order": 6
+  },
+  "python_code/cap4/kn_on": {
+   "bpc": 2.3668,
+   "state": 126250048,
+   "nnz_over_C": 0.1081,
+   "K": 9,
+   "order": 6
+  },
+  "python_code/cap1/kn_off": {
+   "bpc": 2.3823,
+   "state": 43674688,
+   "nnz_over_C": 0.1081,
+   "K": 9,
+   "order": 6
+  },
+  "python_code/cap1/kn_on": {
+   "bpc": 2.3668,
+   "state": 43674688,
+   "nnz_over_C": 0.1081,
+   "K": 9,
+   "order": 6
+  }
+ }
 }
