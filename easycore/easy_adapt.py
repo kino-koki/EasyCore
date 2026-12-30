@@ -113,14 +113,95 @@ DEEP_S3 = J * J * KLOCAL      # 16384
 DEEP_S4 = 2 * DEEP_S3         # 32768
 
 
+class SparseCnt:
+    """精确链表式稀疏计数表（第十三轮）。
+
+    每行（槽）一条链表，节点存 ``(col=token, val=count)``，全局节点池容量
+    ``C = KLOCAL·S`` 由架构常数解析给出、**与 L 和 |V| 都无关**（col 为
+    uint8，要求 V ≤ 256）。只存实际出现过的 (槽, token) 对，**不丢任何
+    计数**，因此与密集表逐步逐位等价；定容上限 C 由
+    ``sparse_cap_guard`` 断言逐设定守护。读出按链表 O(行内非零数) 填充
+    O(V) 临时向量，不新增常驻状态。
+    """
+
+    def __init__(self, S, V, dtype=np.uint16, cap_mult=KLOCAL):
+        self.S, self.V = int(S), int(V)
+        if self.V > 256:
+            raise ValueError('SparseCnt requires V <= 256 (uint8 columns)')
+        self.C = int(cap_mult * self.S)
+        self.dt = np.dtype(dtype)
+        self.col = np.zeros(self.C, np.uint8)
+        self.val = np.zeros(self.C, self.dt)
+        self.nxt = np.full(self.C, -1, np.int32)
+        self.head = np.full(self.S, -1, np.int32)
+        self.n = 0
+        self.cap16 = int(np.iinfo(np.uint16).max) if self.dt == np.uint16 else None
+
+    @property
+    def state_bytes(self):
+        return int(self.col.nbytes + self.val.nbytes + self.nxt.nbytes
+                   + self.head.nbytes + 8)
+
+    @property
+    def size(self):
+        """兼容 diagnostics 的元素计数口径（分配的元素数）。"""
+        return int(self.C + self.S)
+
+    @property
+    def dtype(self):
+        return self.dt
+
+    def max(self):
+        return self.val[:self.n].max() if self.n else 0
+
+    def add(self, s, t, w=1.0):
+        i = self.head[int(s)]; last = -1
+        while i != -1:
+            if int(self.col[i]) == t:
+                if self.cap16 is not None:
+                    self.val[i] = min(int(self.val[i]) + int(w), self.cap16)
+                else:
+                    self.val[i] = self.val[i] + w
+                return
+            last = i; i = int(self.nxt[i])
+        if self.n >= self.C:
+            raise OverflowError('SparseCnt cap reached: n={} C={}'.format(
+                self.n, self.C))
+        j = self.n; self.n += 1
+        self.col[j] = t
+        self.val[j] = w
+        self.nxt[j] = -1
+        if last == -1:
+            self.head[int(s)] = j
+        else:
+            self.nxt[last] = j
+
+    def row(self, s, out):
+        out[:] = 0.0
+        i = self.head[int(s)]
+        while i != -1:
+            out[int(self.col[i])] = self.val[i]
+            i = int(self.nxt[i])
+        return out
+
+    def dense(self):
+        """仅用于诊断/对照（如 confidence 的全矩阵 KL），不计入常驻状态。"""
+        z = np.zeros((self.S, self.V), np.float64)
+        buf = np.zeros(self.V)
+        for sl in range(self.S):
+            self.row(sl, buf)
+            z[sl] = buf
+        return z
+
+
 class DeepBackoff:
     """变长分层回退：1..KLOCAL 阶上下文逐级插值回退。
 
-    **低两阶直接复用默认档已有的精确表**（mem.Zval 的 V 槽、mem2.Zval 的
-    V² 双射槽），不新增任何存储；只有 3/4 阶用固定大小的哈希定容槽，
-    且计数用 uint16（计数值 < 65535 时逐位精确、饱和加法防溢出，
-    12 个真实文本设定最大观测 10151，由 UINT16_NO_SATURATION 守护）。
-    槽数全部来自架构常数，与 L、|V| 都无关；浓度 log V 解析给出。
+    **低两阶直接复用默认档已有的精确表**（mem.Zval 的 V 槽、mem2 的
+    V² 双射槽），不新增任何存储；只有 3/4 阶用固定大小的哈希定容槽。
+    第十三轮起所有稀疏表统一为 `SparseCnt`：精确链表、uint16 计数
+    （< 65535 逐位精确、饱和加法防溢出，最大观测 10151，由
+    UINT16_NO_SATURATION 守护），状态与 L、|V| 都无关。浓度 log V 解析给出。
     严格 prequential、无梯度、无优化器。
     """
 
@@ -129,16 +210,18 @@ class DeepBackoff:
         self.mem, self.mem2 = mem, mem2
         self.S3 = int(DEEP_S3 // scale)
         self.S4 = int(DEEP_S4 // scale)
-        # uint16：计数值为整数且 < 65535 时逐位精确（实测最大计数 10151），
-        # 状态比 float32 再减半；饱和加法防止极端冲突下溢出。
-        self.Z3 = np.zeros((self.S3, self.V), np.uint16)
-        self.Z4 = np.zeros((self.S4, self.V), np.uint16)
+        # 精确稀疏链表：C=KLOCAL·S 解析给出，与 L、|V| 无关；
+        # 不丢任何计数，故与密集 uint16 表逐步逐位等价。
+        self.Z3 = SparseCnt(self.S3, self.V, np.uint16)
+        self.Z4 = SparseCnt(self.S4, self.V, np.uint16)
         self.DCAP = int(np.iinfo(np.uint16).max)
-        self.hist = np.zeros(DEEP_K, np.int64)   # 左补 0、右最新的 K 阶窗口
+        self.hist = np.zeros(DEEP_K, np.int64)
+        self._b2, self._b3, self._b4 = (np.zeros(self.V) for _ in range(3))   # 左补 0、右最新的 K 阶窗口
 
     @property
     def state_bytes(self):
-        return int(self.Z3.nbytes + self.Z4.nbytes + self.hist.nbytes)
+        return int(self.Z3.state_bytes + self.Z4.state_bytes
+                   + self.hist.nbytes)
 
     def slots(self):
         out = []
@@ -160,11 +243,10 @@ class DeepBackoff:
         p = (counts + 1.0) / (counts.sum() + self.V)       # unigram
         s3, s4 = self.slots()
         steps = ((self.mem.Zval[int(prev_tok)], KLOCAL * lv),   # k=1 精确 V 槽
-                 (self.mem2.Zval[int(slot2)], KLOCAL * lv),     # k=2 精确 V² 槽
-                 (np.asarray(self.Z3[s3], np.float64),
-                  KLOCAL * lv / 2),                           # k=3
-                 (np.asarray(self.Z4[s4], np.float64),
-                  KLOCAL * lv / 4))                           # k=4
+                 (self.mem2.Zval.row(int(slot2), self._b2),
+                  KLOCAL * lv),                               # k=2 精确 V² 槽
+                 (self.Z3.row(s3, self._b3), KLOCAL * lv / 2),   # k=3
+                 (self.Z4.row(s4, self._b4), KLOCAL * lv / 4))   # k=4
         for k, (z, a) in enumerate(steps, start=1):
             # 'steep' 族：最高阶浓度再减半，更信任已观测的高阶计数。
             # 与 'base' 共用同一组表，零新增存储；由聚合器按真实损失选。
@@ -175,8 +257,8 @@ class DeepBackoff:
 
     def observe(self, tok, slots):
         s3, s4 = slots
-        self.Z3[s3, int(tok)] = min(int(self.Z3[s3, int(tok)]) + 1, self.DCAP)
-        self.Z4[s4, int(tok)] = min(int(self.Z4[s4, int(tok)]) + 1, self.DCAP)
+        self.Z3.add(s3, int(tok))
+        self.Z4.add(s4, int(tok))
         self.hist[:-1] = self.hist[1:]
         self.hist[-1] = int(tok)
 
@@ -325,7 +407,8 @@ class AssocMemory:
     **不是** (L,L) 成对打分矩阵，也不随 L 增长。
     """
 
-    def __init__(self, V, J_slots=J, K_dim=D, beta_hop=12.0, surprise='on'):
+    def __init__(self, V, J_slots=J, K_dim=D, beta_hop=12.0, surprise='on',
+                 en=None):
         # 键维度用 D（冻结词表的 token 方向）而非 H=8：随机高斯的 D 维单位
         # 向量两两近正交，65 个 token 的键不再串槽。定容表形态、_addr 地址
         # 与 Hopfield 归一化读出不变，只换键表示。
@@ -334,12 +417,20 @@ class AssocMemory:
         self.surprise = surprise
         # 解析平滑：恰好一个均匀虚拟样本（由 |V| 推出，不是拟合超参）
         self.smooth = 1.0 / self.V
-        self.Zkey = np.zeros((self.J, self.H), np.float64)
+        # 一阶槽号即前驱 token id，键 = En[token]，由冻结词表解析给出。
+        # 旧版常驻 Zkey(J,D) 从未被写入（write 不用 key 参数）、主路径又
+        # 总是传 slot，属于**死状态且软读出对照实际失真**；改为按需解析，
+        # 主路径零开销、对照口径恢复正确。
+        self.en = en
         self.Zval = np.zeros((self.J, self.V), np.float64)
+
+    def _keys(self):
+        """按需返回 (J,D) 键矩阵；只读冻结方向，不占常驻状态。"""
+        return self.en
 
     @property
     def state_bytes(self):
-        return int((self.J * self.H + self.J * self.V) * 8)
+        return int(self.J * self.V * 8)
 
     def gate(self, surprise, V):
         """surprise 门控：只对记忆启用（delta rule 自带误差项，门控会重复计数）。"""
@@ -350,14 +441,18 @@ class AssocMemory:
 
     def write(self, slot, key, tok, surprise, V):
         w = self.gate(surprise, V)
-        # key 由槽号与冻结词表解析给出，无需写回在线状态
         self.Zval[slot] += w * _onehot(tok, V)
 
     def read(self, query, slot=None, return_w=False):
         """精确 V 槽的确定性极限读出（同二阶表）：槽号即前驱 token id。"""
-        s = int(slot if slot is not None else np.argmax(
-            (self.Zkey @ np.asarray(query, np.float64)) /
-            (np.linalg.norm(self.Zkey, axis=1) * np.linalg.norm(query) + 1e-12)))
+        if slot is None:
+            Zk = self._keys()
+            q = np.asarray(query, np.float64)
+            kn = np.linalg.norm(Zk, axis=1)
+            sim = (Zk @ q) / (kn * np.linalg.norm(q) + 1e-12)
+            sim[kn < 1e-12] = 0.0
+            slot = int(np.argmax(sim))
+        s = int(slot)
         z = self.Zval[s] + self.smooth
         p = z / z.sum()
         lp = np.log(p)
@@ -413,7 +508,8 @@ class ContextMemory:
         # 仅在软读出对照（slot=None）时按需生成。主路径传 slot，
         # 因此这 J²·2D·8 字节常驻状态被完全省掉且逐位无影响。
         self.en = en
-        self.Zval = np.zeros((self.J, self.V), np.float64)
+        self.Zval = SparseCnt(self.J, self.V, np.float64)
+        self._buf = np.zeros(self.V)
 
     def _keys(self):
         """按需解析生成 (J², 2D) 键矩阵；只读冻结方向，不占常驻状态。"""
@@ -424,7 +520,7 @@ class ContextMemory:
     def state_bytes(self):
         if not self.enabled:
             return 0
-        return int(self.J * self.V * 8)
+        return int(self.Zval.state_bytes + self._buf.nbytes)
 
     @staticmethod
     def slot_of(a1, a2, J_root):
@@ -441,7 +537,7 @@ class ContextMemory:
             return
         w = self.gate(surprise, V)
         # key 由槽号与冻结词表解析给出，无需写回在线状态
-        self.Zval[slot] += w * _onehot(tok, V)
+        self.Zval.add(slot, int(tok), w)
 
     def read(self, query, slot=None, return_w=False):
         """固定 J² 槽的归一化读出。
@@ -463,13 +559,13 @@ class ContextMemory:
             sim[kn < 1e-12] = 0.0
             slot = int(np.argmax(sim))
         s = int(slot)
-        z = self.Zval[s] + self.smooth
+        z = self.Zval.row(s, self._buf) + self.smooth
         p = z / z.sum()
         lp = np.log(p)
         if not return_w:
             return lp
         kl = math.log(self.V) + (p * np.log(p + 1e-12)).sum()
-        n = self.Zval[s].sum()
+        n = self._buf.sum()
         prec = float(np.clip(kl - (self.V - 1.0) / (2.0 * (n + self.V)),
                              0.0, math.log(self.V)) / math.log(self.V))
         return lp, None, prec
@@ -477,7 +573,7 @@ class ContextMemory:
     def confidence(self):
         if not self.enabled:
             return 0.0
-        z = self.Zval + self.smooth
+        z = self.Zval.dense() + self.smooth   # 诊断/对照用，不计常驻状态
         p = z / z.sum(1, keepdims=True)
         return float(max(math.log(self.V)
                          + (p * np.log(p + 1e-12)).sum() / self.J, 0.0))
@@ -503,7 +599,8 @@ class Easy:
         self.res = SpectralReservoir(V=self.V, seed=seed)
         self.ridge = OnlineRidge(self.V, ridge=cfg['ridge'], forget=cfg['forget'])
         self.mem = AssocMemory(self.V, beta_hop=cfg['beta_hop'],
-                               surprise=cfg['surprise'])
+                               surprise=cfg['surprise'],
+                               en=self.res.En)
         # 二阶上下文表：让免预训练架构能学 (t-2,t-1)→t 的二阶统计。
         self.mem2 = ContextMemory(
             self.V, J_root=cfg.get('j2_root', self.V),
@@ -569,6 +666,7 @@ class Easy:
     def reset(self):
         self.st = self.res.init()
         self.phi = np.zeros(P, np.float64)
+        self._buf2 = np.zeros(self.V)
         self.prev_slot = 0
         self.prev_tok, self.prev2_tok = 0, 0   # 二阶上下文的两个前驱 token
         self.n = 0
@@ -620,7 +718,7 @@ class Easy:
         p0 = (counts + 1.0) / (counts.sum() + a0)
         z1 = self.mem.Zval[self.prev_tok]
         p1b = (z1 + a0 * p0) / (z1.sum() + a0)
-        z2 = self.mem2.Zval[slot2]
+        z2 = self.mem2.Zval.row(slot2, self._buf2)
         p2b = (z2 + KLOCAL * p1b) / (z2.sum() + KLOCAL)
         back = np.log(p2b + 1e-12)
         if self.deep_on:

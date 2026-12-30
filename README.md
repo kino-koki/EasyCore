@@ -87,9 +87,9 @@ r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
 （既有零参解码 5.62~5.70，理论熵下界 1.356~1.376）、in-context 精确联想
 绑定 **24/24**、重复语料 verbatim 复现 **0.8487 bpc / top-1 0.9045**、
 二阶语料 16384 长流分窗单调收敛 **5.3199 → 2.6068**（理论熵 1.3525）、
-2048-token 最佳 256 窗 **1.5077 bpc**。常驻状态恒 **2,408,960 B** 与 L 无关。
-31 条断言 `ALL_PASS=True`，含 `no_capability_loss`、`real_text_learning`、
-`deep_backoff_option`、`deep_compact_frontier`、`deep_concentration_families`、`deep_wide_frontier`、`state_bitexact_frontier`，以及扩展评测的 `LONG_STREAM_GAIN` 与
+2048-token 最佳 256 窗 **1.5077 bpc**。常驻状态恒 **432,448 B** 与 L 无关。
+33 条断言 `ALL_PASS=True`，含 `no_capability_loss`、`real_text_learning`、
+`deep_backoff_option`、`deep_compact_frontier`、`deep_concentration_families`、`deep_wide_frontier`、`state_bitexact_frontier`、`sparse_cap_guard`、`no_dead_key_state`，以及扩展评测的 `LONG_STREAM_GAIN` 与
 `DRIFT_RECOVERY`；纯 AA 组件满足常数遗憾界 `log7=1.945910`
 （实测取等）；既有 9 项 `--verify` 与 10 项 `--verify-icsp` 仍全过。
 
@@ -120,12 +120,13 @@ r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
 定容表形态仍完整保留。仅报 α=0.5 基线会夸大优势约 2~3 倍，所有 α 读数
 已登记。
 
-### 可选 deep 档：变长上下文（第十二轮：逐位等价的状态白得）
+### 可选 deep 档：变长上下文（第十三轮：精确稀疏链表）
 
 `Easy(deep='on')` 追加第 8 个专家 `deep`——1..4 阶上下文的**变长分层回退**。
 第九轮让它**复用默认档已有的精确 V / V² 表**（低两阶零新增存储），
-只给 3/4 阶留固定哈希槽（`J²·KLOCAL` 与 2 倍），计数用 uint16
-（饱和加法，实测最大计数 10151 ≪ 65535）；
+只给 3/4 阶留固定哈希槽（`J²·KLOCAL` 与 2 倍）。第十三轮起
+所有稀疏表统一为**精确链表** `SparseCnt`（节点池 `C=KLOCAL·S`，
+uint16 计数 + 饱和加法，实测最大计数 10151 ≪ 65535）；
 按阶浓度 `KLOCAL·log V / 2^max(k−2,0)` 由 80 个解析组合扫描确定。
 第十轮再用同一组表派生 `steep` 浓度族（最高阶浓度减半）作第 9 个专家，
 **零新增计数存储**，聚合器按真实表现选族。第十一轮扫描总槽数缩放后
@@ -151,17 +152,27 @@ r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
 相对 0435bdb，12 个真实文本设定 + 2 个语料切换设定**逐步逐位等价**
 （`max|Δloss| = 0.0`，`BITEXACT_STATE_FRONTIER` 断言逐项核对），
 状态却减少 41%~48%：deep 档 V=85 时总 `13.53 MB`（第八轮 `53.44 MB`、
-第十一轮 `25.58 MB`）、compact `9.35 MB`、wide `21.89 MB`、
-默认 `5.17 MB`。wide 档现在甚至比第十一轮 on 档还小而能力更强。
+第十一轮 `25.58 MB`）、compact `9.35 MB`、wide `21.89 MB`、默认 `5.17 MB`。
+**第十三轮把密集表换成精确链表稀疏表，再降约 6 倍且仍逐步逐位等价**：
+链表只存实际出现过的 (槽, token) 对、不丢任何计数，节点池 `C=KLOCAL·S`
+解析给出、**与 |V| 无关**（col 为 uint8，V ≤ 256）。相对 8fe3789，
+12 个真实文本设定 + 3 个语料切换设定独立复核 `max|Δloss| = 0.0`，
+V=85 时 deep 档总 `2.22 MB`、compact `1.43 MB`、wide `3.79 MB`、
+默认 `0.643 MB`；V=96 时 wide 也仅 `3.93 MB`。同时清除了一阶
+`AssocMemory.Zkey` 的死状态（旧版从未写入、主路径也不读），软读出
+对照键改由冻结词表解析给出；这 2.2~2.5 万字节属纯浪费，去掉后仍
+逐步逐位等价（`no_dead_key_state` 断言）。定容余量实测
+短流断言 `max nnz/C = 0.1103`、完整 65k 评测最高 `0.3730`，
+由 `SPARSE_CAP_GUARD` / `SPARSE_V_FREE` 守护（< 0.5）。
 双哈希 count-min、K=5 阶、稀疏表、跳过式上下文、换哈希底数、
 多于两个浓度族、默认档浓度族、回退深度专家、自适应浓度
 等被否决的改法与全部扫描读数登记在
 `docs/EASY_RESERVOIR.md` 第九节与评测证据里（`--deep-arch-scan` 可逐位复现）。
 
-权衡同样如实登记：默认档 V² 双射二阶槽让状态随 |V| 变化（V=65 时 2.409 MB，
-V=85 时 5.172 MB），`fast` 档约 0.345 MB、`order2='off'` 约 0.212 MB 可按需
+权衡同样如实登记：默认档 V² 双射二阶槽让状态随 |V| 变化（V=65 时 0.432 MB，
+V=85 时 0.643 MB），`fast` 档约 0.210 MB、`order2='off'` 约 0.195 MB 可按需
 降本，代价是二阶能力下降；状态与 L 无关但**随 |V| 与槽数变化，不宣称与 |V|
-无关**，字节级 V=256 时 V² 槽约 135 MB 不适用。随机语料 6.0473（与均匀差
+无关**，字节级 V=256 时稀疏链表约 4.53 MB（`col` 为 uint8，V>256 直接报错）。随机语料 6.0473（与均匀差
 0.025，属 sleeping expert 在噪声上下文的有界试错学费，16384 长流首窗之后
 全等于 6.0224）；相对上一版有 3 个合成轴 <0.025 bit 的微幅波动与 −1.04 个
 百分点准确率（解析容差 `4logK/256=0.0304`），换来真实文本的实质增益，

@@ -39,6 +39,7 @@
            语料切换恢复、末步专家权重、相对 abcea1a 与 0435bdb 的
            状态-能力前沿回归、80 个按阶浓度组合扫描；
            BITEXACT_STATE_FRONTIER / UINT16_NO_SATURATION 守护位宽白得；
+           SPARSE_CAP_GUARD / SPARSE_V_FREE / NO_DEAD_KEY_STATE 守护稀疏表；
            DEEP_ALL_PASS 汇入总判定
 """
 import os
@@ -506,6 +507,24 @@ HISTORY_V12 = {
 }
 
 
+# 第十二轮（8fe3789，v13）状态-能力读数，作为第十三轮稀疏白得的逐位回归基准。
+# 数据来源：该提交里的 evidence/real_text_eval.json → deep.corpora。
+HISTORY_8FE3789 = {
+    'on/english_prose@16384': dict(bpc=2.6190, state_bytes=13529584),
+    'compact/english_prose@16384': dict(bpc=2.6582, state_bytes=9351664),
+    'wide/english_prose@16384': dict(bpc=2.5943, state_bytes=21885424),
+    'on/python_code@16384': dict(bpc=2.4825, state_bytes=13257376),
+    'compact/python_code@16384': dict(bpc=2.5268, state_bytes=9128608),
+    'wide/python_code@16384': dict(bpc=2.4611, state_bytes=21514912),
+    'on/english_prose@65536': dict(bpc=2.3597, state_bytes=16804768),
+    'compact/english_prose@65536': dict(bpc=2.4433, state_bytes=12086176),
+    'wide/english_prose@65536': dict(bpc=2.3162, state_bytes=26241952),
+    'on/python_code@65536': dict(bpc=1.8323, state_bytes=14659856),
+    'compact/python_code@65536': dict(bpc=1.8906, state_bytes=10285328),
+    'wide/python_code@65536': dict(bpc=1.7990, state_bytes=23408912),
+}
+
+
 def evaluate_deep():
     """可选 deep 档（变长回退专家）的真实文本评测。
 
@@ -516,8 +535,11 @@ def evaluate_deep():
     out = {'corpora': {}, 'checks': {},
            'history_abcea1a': HISTORY_DEEP,
            'history_0435bdb': HISTORY_V12,
-           'note': 'deep 复用默认档精确 V/V² 表、仅 3/4 阶用 uint16 哈希槽；'
-                   '二阶键按需解析；浓度 a_k = KLOCAL·log V / 2^max(k-2,0)'}
+           'history_8fe3789': HISTORY_8FE3789,
+           'note': 'deep 复用默认档精确 V/V² 表；所有二阶/高阶计数表为'
+                   '精确链表稀疏 SparseCnt（C=KLOCAL·S，uint16）；'
+                   '一阶 AssocMemory.Zkey 死状态已清除、键按需解析；'
+                   '浓度 a_k = KLOCAL·log V / 2^max(k-2,0)'}
     settings = (('english_prose', 16384), ('python_code', 16384),
                 ('english_prose', 65536), ('python_code', 65536))
     for name, L in settings:
@@ -561,6 +583,10 @@ def evaluate_deep():
                 max_observed_count=max(int(m.deep.Z3.max()),
                                       int(m.deep.Z4.max())),
                 uint16_cap=65535,
+                sparse_nnz_over_C=max(m.deep.Z3.n / m.deep.Z3.C,
+                                     m.deep.Z4.n / m.deep.Z4.C,
+                                     m.mem2.Zval.n / m.mem2.Zval.C),
+                deep_state_bytes=int(m.deep.state_bytes),
                 final_expert_weights={k: round(float(v), 4)
                                       for k, v in m._gates().items()
                                       if k in m.EXPERTS},
@@ -620,32 +646,49 @@ def evaluate_deep():
         < v['easy_bpc'] for k, v in on.items())
     c['WIDE_STATE_FRONTIER'] = all(
         v['state_bytes'] < v['history_state_bytes'] for v in wide.values())
-    # 位宽白得：相对 0435bdb（float32 + 二阶键常驻），12 个设定上
-    # bpc 逐位相同（4 位小数）而状态严格更小。
+    # 逐位等价状态前沿：相对 0435bdb（v12）与 8fe3789（v13）两代，
+    # 12 个设定上 bpc 逐位相同（4 位小数）而状态严格更小。
     c['BITEXACT_STATE_FRONTIER'] = all(
         v['easy_bpc'] == HISTORY_V12[k]['bpc']
-        and v['state_bytes'] < HISTORY_V12[k]['state_bytes']
+        == HISTORY_8FE3789[k]['bpc']
+        and v['state_bytes'] < HISTORY_8FE3789[k]['state_bytes']
+        < HISTORY_V12[k]['state_bytes']
         for k, v in out['corpora'].items())
     c['UINT16_NO_SATURATION'] = all(
         v['max_observed_count'] < v['uint16_cap']
         for v in out['corpora'].values())
+    c['SPARSE_CAP_GUARD'] = all(v['sparse_nnz_over_C'] < 0.5
+                                for v in out['corpora'].values())
+    # 稀疏 deep 表状态与 |V| 无关：同 mode 下不同 V 的档位逐字节相同
+    c['SPARSE_V_FREE'] = all(
+        len({v['deep_state_bytes'] for k, v in out['corpora'].items()
+             if k.startswith(md + '/')}) == 1
+        for md in ('compact', 'on', 'wide'))
+    # 一阶 Zkey 死状态清除：全部模型都无该属性，且 state_bytes 与
+    # 解析账本一致（mem 只留 V² 个 float64 计数）。
+    c['NO_DEAD_KEY_STATE'] = all(
+        not hasattr(m, 'Zkey') for m in
+        (Easy(V=85), Easy(V=85, deep='on'), Easy(V=85, deep='wide')))
     out['max_observed_count'] = max(v['max_observed_count']
                                    for v in out['corpora'].values())
+    out['max_nnz_over_C'] = round(max(v['sparse_nnz_over_C']
+                                      for v in out['corpora'].values()), 4)
     # compact 状态：核对与解析账本逐字节一致（槽数减半、uint16、hist 开销），
-    # 且 ≤5 MB。额外状态随 |V| 线性，V=96 时约 4.72 MB。
+    # 且 ≤1 MB。额外状态几乎与 |V| 无关（仅 K 账本的小项）。
     from easycore.easy_adapt import DEEP_S3, DEEP_S4, DEEP_K
     comp = {k: v for k, v in out['corpora'].items()
             if k.startswith('compact/')}
     analytic = []
     for k, v in comp.items():
-        # deep.state_bytes = (S3+S4)·V·2 + DEEP_K·8（Z3/Z4/hist，uint16）；
-        # 另加 K 由 7→9 的两份账本增量：每份 acc + awake_acc 各 8B、
-        # slot_acc (mem.J=V, K) 多一列 V·8B，即 16 + V·8。
-        expect = ((DEEP_S3 // 2 + DEEP_S4 // 2) * v['V'] * 2
-                  + DEEP_K * 8 + 2 * (16 + v['V'] * 8))
+        # 稀疏链表账本：C=KLOCAL·S，每项 (col uint8 + val uint16 + nxt int32)，
+        # + head int32/槽 + n；deep 部分与 |V| 无关。
+        # 另加 K 由 7→9 的两份账本增量：每份 16 + V·8。
+        S3, S4 = DEEP_S3 // 2, DEEP_S4 // 2
+        expect = (4 * (S3 + S4) * (1 + 2 + 4) + 4 * (S3 + S4)
+                  + 2 * 8 + DEEP_K * 8 + 2 * (16 + v['V'] * 8))
         analytic.append(v['state_overhead_bytes'] == expect)
     c['DEEP_COMPACT_CHEAP'] = (all(analytic)
-                               and all(v['state_overhead_bytes'] <= 5_000_000
+                               and all(v['state_overhead_bytes'] <= 1_000_000
                                       for v in comp.values()))
     out['compact_state_analytic_ok'] = all(analytic)
     out['ALL_PASS'] = all(c.values())

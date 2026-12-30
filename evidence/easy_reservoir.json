@@ -18,7 +18,7 @@
   },
   "no_gradient": {
    "PASS": true,
-   "detail": "purity_hits=[] trainable=0 pretraining=False frozen=12000 online_state=286195 K=7"
+   "detail": "purity_hits=[] trainable=0 pretraining=False frozen=12000 online_state=32695 K=7"
   },
   "deterministic": {
    "PASS": true,
@@ -34,7 +34,7 @@
   },
   "o1_state": {
    "PASS": true,
-   "detail": "state_bytes=2408960 B (L=64..1024)"
+   "detail": "state_bytes=432448 B (L=64..1024)"
   },
   "in_context_gain": {
    "PASS": true,
@@ -50,7 +50,7 @@
   },
   "length_extrap": {
    "PASS": true,
-   "detail": "windows=[4.087, 3.282, 1.9515, 1.5614] state=2408960 B"
+   "detail": "windows=[4.087, 3.282, 1.9515, 1.5614] state=432448 B"
   },
   "prompt_icl": {
    "PASS": true,
@@ -94,7 +94,7 @@
   },
   "state_tradeoff": {
    "PASS": true,
-   "detail": "sizes={'fast': 345080, 'balanced': 2408960, 'strong': 2408960, 'order2_off': 211960} | fast trigram=5.9997 bigram=2.3452 (vs balanced 5.6565/2.3452)"
+   "detail": "sizes={'fast': 210184, 'balanced': 432448, 'strong': 432448, 'order2_off': 195320} | fast trigram=5.9997 bigram=2.3452 (vs balanced 5.6565/2.3452)"
   },
   "no_capability_loss": {
    "PASS": true,
@@ -118,19 +118,27 @@
   },
   "deep_compact_frontier": {
    "PASS": true,
-   "detail": "gains={'english_prose': 0.2562, 'python_code': 0.2054} overhead=4031840 B synth_delta=[0.0004, -0.0003, -0.0] induction=24/24"
+   "detail": "gains={'english_prose': 0.2562, 'python_code': 0.2054} overhead=787824 B synth_delta=[0.0004, -0.0003, -0.0] induction=24/24"
   },
   "deep_concentration_families": {
    "PASS": true,
-   "detail": "K=9 fam_gain_vs_forced_single={'english_prose': 0.0026, 'python_code': 0.0135} zero_new_store=True deep_state=8355872 B (analytic 8355872)"
+   "detail": "K=9 fam_gain_vs_forced_single={'english_prose': 0.0026, 'python_code': 0.0135} zero_new_store=True deep_state=1572912 B (analytic 1572912)"
   },
   "deep_wide_frontier": {
    "PASS": true,
-   "detail": "S=(32768, 65536) state=12779552 B (analytic 12779552) gain_vs_on_8192={'english_prose': 0.0201, 'python_code': 0.0163} K=9"
+   "detail": "S=(32768, 65536) state=3145776 B (analytic 3145776) gain_vs_on_8192={'english_prose': 0.0201, 'python_code': 0.0163} K=9"
   },
   "state_bitexact_frontier": {
    "PASS": true,
-   "detail": "uint16=True ledger=True max_count=208/65535 key_parse=True soft_readout=True deep_state=8355872 B default_state=5172320 B"
+   "detail": "uint16=True ledger=True max_count=208/65535 key_parse=True soft_readout=True deep_state=1572912 B default_state=642848 B"
+  },
+  "sparse_cap_guard": {
+   "PASS": true,
+   "detail": "uint16_bitexact=True float64_weighted_bitexact=True max_nnz_over_C=0.1103 V_free=True deep_state=1572912 B"
+  },
+  "no_dead_key_state": {
+   "PASS": true,
+   "detail": "no_Zkey=True ledger=True soft_readout_ok=True default_V65_state=432448 B default_V85_state=642848 B"
   }
  },
  "negative_results": {
@@ -261,12 +269,12 @@
   ],
   "trigram_long_theory_bpc": 1.3525,
   "state_tradeoff_bytes": {
-   "fast": 345080,
-   "balanced": 2408960,
-   "strong": 2408960,
-   "order2_off": 211960
+   "fast": 210184,
+   "balanced": 432448,
+   "strong": 432448,
+   "order2_off": 195320
   },
-  "state_tradeoff_note": "默认 balanced 的 J²=4096 双射二阶槽把常驻状态抬到 2.409 MB；fast 档 (j2_root=16) 降到 0.345 MB、order2='off' 降到 0.212 MB，代价是二阶能力下降（fast trigram 5.9997 vs 5.6565）。状态仍与 L 无关，但**随 |V| 与槽数变化**，不宣称与 |V| 无关",
+  "state_tradeoff_note": "默认 balanced 的 J²=4096 双射二阶槽把常驻状态抬到 0.432 MB；fast 档 (j2_root=16) 降到 0.210 MB、order2='off' 降到 0.195 MB，代价是二阶能力下降（fast trigram 5.9997 vs 5.6565）。状态仍与 L 无关，但**随 |V| 与槽数变化**，不宣称与 |V| 无关",
   "no_capability_loss_history": {
    "bigram": [
     2.3546,
@@ -433,8 +441,8 @@
       2.8,
       2.9462
      ],
-     "state_bytes": 2514144,
-     "elapsed_s": 2.9,
+     "state_bytes": 441752,
+     "elapsed_s": 3.2,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -486,8 +494,8 @@
       3.0879,
       3.0303
      ],
-     "state_bytes": 4662752,
-     "elapsed_s": 3.1,
+     "state_bytes": 608024,
+     "elapsed_s": 3.4,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -525,17 +533,17 @@
     2.3618
    ],
    "induction": 24,
-   "state_overhead_bytes": 8062304
+   "state_overhead_bytes": 1574256
   },
   "deep_compact_frontier": {
    "gain_vs_default_8192": {
     "english_prose": {
      "gain": 0.2562,
-     "overhead_bytes": 3245152
+     "overhead_bytes": 787568
     },
     "python_code": {
      "gain": 0.2054,
-     "overhead_bytes": 4031840
+     "overhead_bytes": 787824
     }
    },
    "synthetic_bigram": [
@@ -550,8 +558,8 @@
     "english_prose": 0.0026,
     "python_code": 0.0135
    },
-   "deep_table_state_bytes": 8355872,
-   "analytic_state_bytes": 8355872,
+   "deep_table_state_bytes": 1572912,
+   "analytic_state_bytes": 1572912,
    "experts": [
     "fast",
     "mem",
@@ -569,8 +577,8 @@
     "english_prose": 0.0201,
     "python_code": 0.0163
    },
-   "deep_table_state_bytes": 12779552,
-   "analytic_state_bytes": 12779552,
+   "deep_table_state_bytes": 3145776,
+   "analytic_state_bytes": 3145776,
    "history_abcea1a": {
     "english_prose@16384": [
      2.7617,
@@ -597,8 +605,48 @@
    "uint16_cap": 65535,
    "context_keys_lazy": true,
    "soft_readout_intact": true,
-   "deep_state_bytes": 8355872,
-   "default_state_bytes": 5172320
+   "deep_state_bytes": 1572912,
+   "default_state_bytes": 642848
+  },
+  "sparse_cap_guard": {
+   "dense_bitexact_uint16": true,
+   "dense_bitexact_float64_weighted": true,
+   "max_nnz_over_C": 0.1103,
+   "nnz_over_C_by_setting": {
+    "english_prose/compact/Z3": 0.0959,
+    "english_prose/compact/Z4": 0.0629,
+    "english_prose/compact/mem2": 0.1076,
+    "english_prose/on/Z3": 0.0481,
+    "english_prose/on/Z4": 0.0316,
+    "english_prose/on/mem2": 0.1076,
+    "english_prose/wide/Z3": 0.0242,
+    "english_prose/wide/Z4": 0.0158,
+    "english_prose/wide/mem2": 0.1076,
+    "python_code/compact/Z3": 0.1103,
+    "python_code/compact/Z4": 0.0676,
+    "python_code/compact/mem2": 0.0894,
+    "python_code/on/Z3": 0.0553,
+    "python_code/on/Z4": 0.0339,
+    "python_code/on/mem2": 0.0894,
+    "python_code/wide/Z3": 0.0277,
+    "python_code/wide/Z4": 0.017,
+    "python_code/wide/mem2": 0.0894
+   },
+   "deep_state_independent_of_V": true,
+   "deep_state_by_V": {
+    "65": 1572912,
+    "84": 1572912,
+    "85": 1572912,
+    "96": 1572912
+   },
+   "analytic_state_bytes": 1572912
+  },
+  "no_dead_key_state": {
+   "assoc_Zkey_removed": true,
+   "analytic_ledger_ok": true,
+   "soft_readout_matches_single_slot": true,
+   "default_state_V65": 432448,
+   "default_state_V85": 642848
   },
   "random_corpus_bpc": 6.0473,
   "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",
@@ -609,6 +657,6 @@
   "self_contained": true,
   "architecture": "reservoir_computing + NG-RC_polynomial_features + online_closed_form_fast_weights + fixed_size_1st_and_2nd_order_associative_memory + 1-mixable_specialist_aggregation + two_evidence_contextual_gate"
  },
- "state_bytes": 2408960,
+ "state_bytes": 432448,
  "ALL_PASS": true
 }
