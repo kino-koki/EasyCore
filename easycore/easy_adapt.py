@@ -216,7 +216,7 @@ class DeepBackoff:
     """
 
     def __init__(self, V, mem, mem2, scale=1, order=4, low_mult=1.0,
-                 ctx=None):
+                 ctx=None, cap_mult=KLOCAL):
         self.V = int(V)
         self.mem, self.mem2 = mem, mem2
         self.kn = 'off'            # opt-in 接续计数读出口径（由 Easy 注入）
@@ -235,7 +235,12 @@ class DeepBackoff:
             int(self.S4 * (2 ** (k - 4))) for k in range(5, self.order + 1)]
         # 精确稀疏链表：C=KLOCAL·S 解析给出，与 L、|V| 无关；
         # 不丢任何计数，故与密集 uint16 表逐步逐位等价。
-        self.Z = [SparseCnt(ss, self.V, np.uint16) for ss in self.S]
+        # 攻坚 E（opt-in）：节点池 C = cap_mult·S。基线 cap_mult=KLOCAL=4
+        # 实测 65k 长流最大 nnz/C 仅 0.189，严重过分配；改 1 或 2 时
+        # 只要 C >= nnz 链表就是逐位等价（触顶即抛 OverflowError，fail-loud）。
+        self.cap_mult = float(cap_mult)
+        self.Z = [SparseCnt(ss, self.V, np.uint16,
+                            cap_mult=self.cap_mult) for ss in self.S]
         self.Z3, self.Z4 = self.Z[0], self.Z[1]   # 兼容既有诊断入口
         self.DCAP = int(np.iinfo(np.uint16).max)
         self.hist_len = max(max(pos) + 1 for pos in self.ctx)
@@ -567,7 +572,7 @@ class ContextMemory:
     """
 
     def __init__(self, V, J_root=J, K_dim=D, beta_hop=32.0,
-                 surprise='off', enabled=True, en=None):
+                 surprise='off', enabled=True, en=None, cap_mult=KLOCAL):
         self.V = int(V)
         self.J_root = int(J_root)
         self.enabled = bool(enabled)
@@ -589,7 +594,7 @@ class ContextMemory:
         # 时 uint16 饱和不适用），状态从 8C 降到 2C。surprise='on' 的
         # 加权对照口径则保留 float64，不改动任何数值。
         cnt_dt = np.float64 if self.surprise == 'on' else np.uint16
-        self.Zval = SparseCnt(self.J, self.V, cnt_dt)
+        self.Zval = SparseCnt(self.J, self.V, cnt_dt, cap_mult=cap_mult)
         self._buf = np.zeros(self.V)
 
     def _keys(self):
@@ -683,12 +688,18 @@ class Easy:
                                surprise=cfg['surprise'],
                                en=self.res.En)
         # 二阶上下文表：让免预训练架构能学 (t-2,t-1)→t 的二阶统计。
+        # 攻坚 E（opt-in）：稀疏节点池解析倍数，默认 KLOCAL=4 与既有档逐位不变。
+        # 只作用于 deep 哈希表：其 S 巨大、实测 nnz/C ≤ 0.16，压到 C=S 仍安全；
+        # mem2 的 V² 双射槽在饱和合成语料上 nnz 可达槽数，压缩会触顶
+        # （fail-loud 实测登记为否决项），故单独保留 cap_mult_mem2=KLOCAL。
+        self.cap_mult = float(cfg.get('cap_mult', KLOCAL))
+        self.cap_mult_mem2 = float(cfg.get('cap_mult_mem2', KLOCAL))
         self.mem2 = ContextMemory(
             self.V, J_root=cfg.get('j2_root', self.V),
             beta_hop=cfg.get('beta_hop2', 32.0),
             surprise=cfg['surprise'],
             enabled=(cfg.get('order2', 'on') == 'on'),
-            en=self.res.En)
+            en=self.res.En, cap_mult=self.cap_mult_mem2)
         # 对照开关：对 delta rule 也做 surprise 门控（文献负结果，默认关闭）
         self.surprise_ridge = cfg.get('surprise_ridge', 'off')
         # 预测聚合：'experts' = anytime 在线专家聚合（默认，带遗憾界）；
@@ -733,7 +744,8 @@ class Easy:
                             scale=self.deep_scale,
                             order=self.deep_order,
                             low_mult=self.deep_low_mult,
-                            ctx=self.deep_ctx)
+                            ctx=self.deep_ctx,
+                            cap_mult=self.cap_mult)
                      if self.deep_on else None)
         # 攻坚开关：'on' 时把分层回退的最低阶分布换成接续计数，
         # 不改专家数 K、不改状态账本、不改浓度/阶数/槽数，默认 off。

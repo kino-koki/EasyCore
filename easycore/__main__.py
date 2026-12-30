@@ -31,6 +31,13 @@ def main():
         if as_json:
             print(json.dumps(r, indent=1, ensure_ascii=False))
         return 0 if r['ALL_PASS'] else 1
+    if '--verify-cap' in a:
+        from easycore import verify_cap
+        as_json = '--json' in a
+        r = verify_cap.run(verbose=not as_json)
+        if as_json:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
     if '--verify-easy' in a:
         from easycore import verify_easy
         as_json = '--json' in a
