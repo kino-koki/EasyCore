@@ -3,10 +3,10 @@
 > 2026-12-28，纯 NumPy / 无 torch / 无 GPU，零离线预训练、零 checkpoint。
 > 合成判定数据：`evidence/easy_reservoir.json`；复现：`python -m easycore --verify-easy`。
 > **真实文本判定**：`evidence/real_text_eval.json`；复现：`python -m easycore --real-eval`。
-> 实现：`easycore/easy_adapt.py`；验证：`easycore/verify_easy.py`（34 条断言，
+> 实现：`easycore/easy_adapt.py`；验证：`easycore/verify_easy.py`（35 条断言，
 > 含 `real_text_learning`、`state_bitexact_frontier`、`sparse_cap_guard`、
-> `no_dead_key_state` 与 `mem2_count_dtype`）；评测 harness：`harness/real_text_eval.py`。
-> 本文件为第十四轮迭代后的最终形态；前几轮的对照读数在「负结果与权衡」节如实登记。
+> `no_dead_key_state`、`mem2_count_dtype` 与 `assoc_count_dtype`）；评测 harness：`harness/real_text_eval.py`。
+> 本文件为第十五轮迭代后的最终形态；前几轮的对照读数在「负结果与权衡」节如实登记。
 
 ## 一、为什么选这套架构
 
@@ -126,7 +126,9 @@ EasyCore 恰好已经具备这套栈的骨架：SGC 的阻尼振荡基字典 + �
    读出按链表 O(行内非零数) 填充 O(V) 临时向量，不新增常驻状态。
    `mem2` 与 3/4 阶哈希槽统一改用此结构；第十四轮进一步把 `mem2`
    的默认口径计数降为 uint16（门控权重恒 1.0、整数计数），
-   只在 `surprise='on'` 的加权对照口径保留 float64。相对 8fe3789 独立复核 12 个真实文本设定
+   只在 `surprise='on'` 的加权对照口径保留 float64。**第十五轮**把
+   同一招用到一阶 `AssocMemory.Zval`：默认口径也是整数计数，
+   float64 → uint16 使状态从 8V² 降到 2V²，仍逐步逐位等价。相对 8fe3789 独立复核 12 个真实文本设定
    + 3 个语料切换设定 `max|Δloss| = 0.0`，状态再降约 6 倍。
    同轮还揪出一处**死状态**：一阶 `AssocMemory.Zkey(J,D)` 旧版从未被
    `write` 写入、主路径又总是传 `slot`，等于常驻一块全零矩阵且让
@@ -199,15 +201,15 @@ logits = m.predict()              # 下一 token 预测（log-概率）
 r = m.score(seq)                  # prequential bpc / 准确率 / 状态账本
 ```
 
-`preset` 三档只改解析常数与槽根数：`fast`（`j2_root=16`，0.204 MB）、
-`balanced`（默认，`j2_root=64`，0.331 MB）、`strong`（更强岭正则）。
+`preset` 三档只改解析常数与槽根数：`fast`（`j2_root=16`，0.179 MB）、
+`balanced`（默认，`j2_root=64`，0.306 MB）、`strong`（更强岭正则）。
 `Easy(V=..., forget=..., ridge=..., beta_hop=..., surprise=..., gate=...,
 share=..., evidence=..., sleep_scale=..., n_sleep=..., j2_root=..., order2=...)`
 可逐项覆盖；`order2='off'` 回到纯一阶（0.211 MB）。`reset()` / `diagnostics()`
 提供状态重置与架构诊断。
 
 ```bash
-python -m easycore --verify-easy          # 34 条断言（含真实文本评测）
+python -m easycore --verify-easy          # 35 条断言（含真实文本评测）
 python -m easycore --verify-easy --json   # 纯 JSON
 python -m easycore --real-eval            # 真实文本 L=16384 评测
 python -m easycore --easy-demo            # 一行看 bpc / acc / 状态
@@ -308,14 +310,14 @@ L=8192 的判定口径（`verify_easy` 的 `real_text_learning` 断言）为
 `0.9677→0.9773`，合成 bigram 与绑定逐位不变。总槽数缩放扫描（8 档 ×
 4 设定）显示**长流增益明显、短流增益小**：65k 上从 on 到 wide 是
 `−0.0435/−0.0333`，而 16k 只有 `−0.0247/−0.0214`，说明长流上槽数
-才是瓶颈。**第十四轮后** wide 在 V=85 时总 `3.62 MB`、
-V=96 时 `3.71 MB`，甚至小于第十一轮默认档的 `8.87 MB`，
+才是瓶颈。**第十五轮后** wide 在 V=85 时总 `3.57 MB`、
+V=96 时 `3.65 MB`，甚至小于第十一轮默认档的 `8.87 MB`，
 而能力仍是 wide 档的（`WIDE_STATE_FRONTIER` / `DEEP_STATE_FRONTIER`
 断言守护）。
 
-**状态累计减到约 1/26**：deep 档 V=85 时总 `2.04 MB`
+**状态累计减到约 1/27**：deep 档 V=85 时总 `2.00 MB`
 （第八轮 `53.44 MB`、第十一轮 `25.58 MB`、第十二轮 `13.53 MB`），
-compact 档 `1.26 MB`，wide 档 `3.62 MB`，默认档 `0.469 MB`；
+compact 档 `1.21 MB`，wide 档 `3.57 MB`，默认档 `0.426 MB`；
 全部设定上都是**状态更小且 bpc 更低**（`DEEP_STATE_FRONTIER` /
 `BITEXACT_STATE_FRONTIER` 断言，历史基准取自 abcea1a、0435bdb 与
 8fe3789 三代证据）。原因是低两阶复用默认档精确表、所有稀疏表改
@@ -394,7 +396,7 @@ SGC 零参解码、专家聚合的其余臂都是安全兜底，不贡献正增�
 | in-context 精确联想绑定 | **24/24** | 24/24 | 全词表 chance 0.015；目标 `mean log p = −0.678` vs `−4.174` |
 | verbatim 复现（重复语料） | **0.8593 bpc / top-1 0.9045** | 0.8347 / 0.9149 | 一阶表 1.3094；chance 0.0154 |
 | 二阶语料 16384 长流 | **5.3199 → 2.6068**（单调） | 5.3334 → 2.6538 | 二阶理论熵 1.3525 |
-| 长窗统计累积 | `4.0870 → 3.2820 → 1.9515 → 1.5614` | 4.1410→1.6322 | 状态恒 331,048 B 不变 |
+| 长窗统计累积 | `4.0870 → 3.2820 → 1.9515 → 1.5614` | 4.1410→1.6322 | 状态恒 305,698 B 不变 |
 | 2048-token 最佳 256 窗 | **1.5077 bpc** | 1.5347 | 理论下界 1.3567，差 0.1510 |
 | 上下文示例注入 | `3.2322 → 1.9452` | 3.2612→1.9706 | 权重不变，纯上下文增益 |
 | 随机语料 | **6.0473** | 6.0353 | 均匀 6.0224；长流首窗之后全等于 6.0224 |
@@ -410,7 +412,7 @@ SGC 零参解码、专家聚合的其余臂都是安全兜底，不贡献正增�
 实质增益（L=16384）与 65k 长流、语料切换上的稳健性。
 **微幅波动不藏，净收益口径如实登记。**
 
-## 八、34 条可运行断言
+## 八、35 条可运行断言
 
 | 断言 | 读数 |
 |---|---|
@@ -420,7 +422,7 @@ SGC 零参解码、专家聚合的其余臂都是安全兜底，不贡献正增�
 | `deterministic` | 同序列两次 bpc 逐位相同 |
 | `gate_identities` | `c` 单峰上界 `0.249988@KL=0.700`，7 专家权重和 `1.000000000000` |
 | `prequential_causal` | 扰动未来，前 64 位 logits `0.00e+00` |
-| `o1_state` | 331,048 B，L=64..1024 不变 |
+| `o1_state` | 305,698 B，L=64..1024 不变 |
 | `in_context_gain` | 3 seeds 全部优于均匀与零参解码超 0.5 bit |
 | `induction_recall` | 24/24，`mean log p[target]=−0.678` |
 | `mixture_additivity` | 三类场景 `full ≤ best+4logK/n`（解析有限时长代价，实测 0.0023~0.0185） |
@@ -435,7 +437,7 @@ SGC 零参解码、专家聚合的其余臂都是安全兜底，不贡献正增�
 | `order2_gain` | 二阶开启/关闭：trigram `5.6565/5.9904`、repeat `0.8487/1.3094`、bigram 与 random 不退化 |
 | `verbatim_recall` | repeat top-1 `0.9045 ≥ 0.9` |
 | `higher_order_convergence` | 16384 长流分窗单调 `7/7`，`5.3199 → 2.6068` |
-| `state_tradeoff` | fast `204,040` < balanced `331,048`，order2_off `195,320`，便宜档能力下降有界 |
+| `state_tradeoff` | fast `178,690` < balanced `305,698`，order2_off `169,970`，便宜档能力下降有界 |
 | `no_capability_loss` | 与 b216b21 逐轴回归，无实质退化（bit ≤ 4logK/256=0.030、acc ≤ 0.015） |
 | `sleeping_expert` | theory 默认 `24/24`、学费 `0.0249`；startup 对照 `24/24`、学费 `0.3767` |
 | `noise_tuition_decay` | 16384 随机语料分窗，最大超均匀 `0.0124`，首窗之后全为 `6.0224` = 均匀 |
@@ -444,19 +446,21 @@ SGC 零参解码、专家聚合的其余臂都是安全兜底，不贡献正增�
 | `deep_compact_frontier` | compact 档 L=8192（短流口径）增益 `0.2562/0.2054`，额外状态 `≤2 MB`，合成 bigram 差 `≤0.0004`，绑定 `24/24` |
 | `deep_concentration_families` | K=9、双浓度族零新增存储（`1,572,912 B` 与解析账本逐字节一致），同代码内强制单族对照增益 `0.0026/0.0135` |
 | `deep_wide_frontier` | wide 档 `S=(32768,65536)`、`3,145,776 B` 与解析账本逐字节一致，L=8192 相对 on 档增益 `0.0201/0.0163`，历史基准已登记 |
-| `state_bitexact_frontier` | uint16 计数 + 二阶键按需解析；解析账本逐字节一致、最大计数 `208/65535`、软读出与单槽读出一致；默认档 `469,448 B` |
+| `state_bitexact_frontier` | uint16 计数 + 二阶键按需解析；解析账本逐字节一致、最大计数 `208/65535`、软读出与单槽读出一致；默认档 `426,098 B` |
 | `sparse_cap_guard` | 稀疏链表 uint16 整数路径与 float64 加权路径均与密集表逐步逐位等价；短流 `max nnz/C = 0.1103`、完整 65k 评测 `0.3730`；deep 表状态与 \|V\| 无关、解析账本逐字节一致 |
-| `no_dead_key_state` | 一阶 `AssocMemory.Zkey` 死状态清除；解析账本一致、软读出与单槽读出逐位一致，默认档 V=65 `331,048 B`、V=85 `469,448 B` |
+| `no_dead_key_state` | 一阶 `AssocMemory.Zkey` 死状态清除；解析账本一致、软读出与单槽读出逐位一致，默认档 V=65 `305,698 B`、V=85 `426,098 B` |
 | `mem2_count_dtype` | 默认口径 mem2 计数 uint16、`surprise='on'` 保留 float64；w=1 时两 dtype 逐步逐位等价、解析账本一致、最大计数 `309/65535` |
+| `assoc_count_dtype` | 一阶表同构 uint16 白得；dtype/账本/w=1 等价核对，最大计数 `427/65535`；ridge 上三角压缩因浮点不对称被否决登记 |
 
-`ALL_PASS = True (34/34)`，全程约 108 秒（含真实文本 harness 的 L=8192 评测
+`ALL_PASS = True (35/35)`，全程约 110 秒（含真实文本 harness 的 L=8192 评测
 与 deep/compact/wide 三档短流对照、浓度族因果对照）。
 扩展评测 `--real-eval --full` 另加 65536 长流、语料切换、
 deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分钟；
 `--deep-arch-scan` 另可显式重跑五类架构扫描（读数写回证据 JSON）；
 `BITEXACT_STATE_FRONTIER` 守护 12 个设定相对 0435bdb 与 8fe3789 两代
 逐位等价且状态更小；`SPARSE_CAP_GUARD` / `SPARSE_V_FREE` / `NO_DEAD_KEY_STATE` /
-`MEM2_COUNT_DTYPE` 守护定容余量、|V| 无关性、死状态清除与 mem2 位宽。
+`MEM2_COUNT_DTYPE` / `ASSOC_COUNT_DTYPE` / `ASSOC_UINT16_NO_SATURATION`
+守护定容余量、|V| 无关性、死状态清除与两张表的位宽。
 结果见 `evidence/real_text_eval.json`（`LONG_STREAM_GAIN` / `DRIFT_RECOVERY` /
 `DEEP_ALL_PASS` / `deep.concentration_scan`）。
 
@@ -471,12 +475,12 @@ deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分�
    `0.3767`。`sleep_bonus` 六个 |V| 解析候选的扫描读数登记在证据 JSON，
    不挑一张报。
 3. **状态权衡与可扩展性限制**：默认 `balanced` 的 `V²` 双射二阶槽让常驻
-   状态随词表变化：`V=65` 时 0.331 MB，`V=85` 时 0.469 MB，
-   `V=84` 时 0.462 MB。`fast` 档 `j2_root=16` 降到约 0.204 MB、
+   状态随词表变化：`V=65` 时 0.306 MB，`V=85` 时 0.426 MB，
+   `V=84` 时 0.419 MB。`fast` 档 `j2_root=16` 降到约 0.179 MB、
    `order2='off'` 约 0.212 MB，代价是二阶能力下降（fast trigram
    `5.9997` vs `5.6565`，fast bigram `2.3452` 持平）。状态**与 L 无关**，
    但含 `(槽数 × |V|)` 的计数表，**随 |V| 与槽数变化，不宣称与 |V| 无关**；
-   第十四轮后字节级 V=256 时约 2.96 MB；但 `col` 为 uint8，
+   第十五轮后字节级 V=256 时约 2.57 MB；但 `col` 为 uint8，
    **V > 256 直接报错**（未实现 uint16 列），如实登记为硬边界。
 4. **理论保证的边界**：常数遗憾界 `log K` 只在 `share=0, evidence='off'`
    的纯 AA 组件上成立（已实测 `= log 7`）；默认配置含 sleeping expert
@@ -578,11 +582,12 @@ deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分�
     `5.6565`，理论 `1.3525`）。
 12. **文献 surprise 负结果未复现**：记忆门控无益（`2.3600` vs `2.3194`），
     delta 门控亦未复现伤害（`2.3194` vs `2.3194`）；默认关闭，只登记对照读数。
-13. **deep 档的状态开销（第十四轮 mem2 位宽白得后）**：`Easy(deep="on")`
-    在 V=85 时额外 `1.57 MB`、总 `2.04 MB`（第八轮 `53.44 MB`、
-    第十一轮 `25.58 MB`、第十二轮 `13.53 MB`、第十三轮 `2.22 MB`）；
-    `compact` 档额外 `0.79 MB`、总 `1.26 MB`；`wide` 档额外 `3.15 MB`、
-    总 `3.62 MB`（V=96 时 `3.71 MB`）；默认档 `0.469 MB`。槽数固定、
+13. **deep 档的状态开销（第十五轮一阶位宽白得后）**：`Easy(deep="on")`
+    在 V=85 时额外 `1.57 MB`、总 `2.00 MB`（第八轮 `53.44 MB`、
+    第十一轮 `25.58 MB`、第十二轮 `13.53 MB`、第十三轮 `2.22 MB`、
+    第十四轮 `2.04 MB`）；`compact` 档额外 `0.79 MB`、总 `1.21 MB`；
+    `wide` 档额外 `3.15 MB`、总 `3.57 MB`（V=96 时 `3.65 MB`）；
+    默认档 `0.426 MB`。槽数固定、
     与 L 无关，但仍是定容表，**默认关闭**，需要长上下文能力时显式开启。
     哈希冲突随 |V| 增大而加剧，未做冲突率自适应；uint16 计数在计数值
     达到 65535 后饱和（本评测 12 个设定最大观测 `10151`，远未触及，
@@ -661,6 +666,30 @@ deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分�
     结论如实：链表在本语料结构下比开放寻址更快，
     "时间债"仍未解决，不包装成已解决。
 
+21. **第十五轮的白得与"最后一大块"探测**：把第十四轮的位宽招式
+    同构用于一阶 `AssocMemory.Zval`：默认 `surprise='off'` 时写入
+    权重恒 1.0、计数为整数，float64 → uint16 后状态从 8V² 降到 2V²。
+    相对 c8d4e26，12 个真实文本设定 + 3 个语料切换设定独立复核
+    `max|Δloss| = 0.0`（墙钟均值比 `0.954`，略慢约 5%，不宣称提速）；
+    默认档 V=65 `331,048→305,698 B`、
+    V=85 `469,448→426,098 B`（−7.6%~9.2%），所有 deep 档同降
+    （V=85 同降 43,350 B），deep 开销逐字节不变。
+    `assoc_count_dtype` / `ASSOC_COUNT_DTYPE` /
+    `ASSOC_UINT16_NO_SATURATION` 守护 dtype、账本、w=1 时
+    uint16↔float64 等价与最大计数（短流 427、65k 评测 13142，均 ≪ 65535）。
+
+22. **被否决的 ridge 上三角压缩（第十五轮）**：状态拆解后 `ridge`
+    是默认档最大单块（V=65 时 142,800 B，占 46.7%），其 `Pinv`
+    在精确算术下对称，看似能压到上三角 5565 个元素（省 43,680 B）。
+    实测**数学对称在 float64 下不成立**：4096 步真实流后
+    `max|Pinv − Pinvᵀ| = 2.22e-16`，用上三角重建与原始矩阵也有
+    `2.22e-16` 差异，后续 `Pinv@phi` 必然改变 → 破坏逐步逐位等价。
+    且每次更新都需物化完整矩阵做矩阵乘，峰值内存与墙钟都不降。
+    **否决登记**：`Pinv` 与 `W` 是真实在线快权重（RLS 闭式解），
+    不是可省的冗余状态；`deep.rejected_ridge_triu` 与断言证据
+    `assoc_count_dtype.rejected_ridge_triu` 保存完整读数。
+    结论如实：常驻状态里最大的一块**没有白得空间**。
+
 ## 十、口径红线（与 README「实验阶段定位」一致）
 
 - 本模式是 **toy 机制层对照**，不是可用模型、不是 SOTA 声明；
@@ -687,7 +716,8 @@ deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分�
 的逐位等价前沿基准；第十三轮引入精确链表 `SparseCnt` 统一所有稀疏表，
 登记相对 8fe3789 的逐位等价前沿与定容/V 边界守护，并清除一阶 `Zkey`
 死状态、恢复软读出对照；第十四轮把 mem2 默认口径计数降为 uint16，
-并量化/否决开放寻址方案的时间债）；`easycore/__main__.py` 只加
+并量化/否决开放寻址方案的时间债；第十五轮把一阶表同构降为 uint16，
+并探测/否决 ridge 上三角压缩）；`easycore/__main__.py` 只加
 `--verify-easy` / `--easy-demo` / `--real-eval` 分支，`easycore/__init__.py` 只追加惰性
 `Easy` 入口，README 只追加一节。既有的 9 项 `--verify`、10 项
 `--verify-icsp`、`--doctor` 输出、README 既有段落、`evidence/` 既有判定

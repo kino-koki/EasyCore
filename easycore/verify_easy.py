@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：34 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：35 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -38,6 +38,7 @@
   [PASS] sparse_cap_guard  稀疏表逐位等价、定容余量、状态与 |V| 无关
   [PASS] no_dead_key_state 一阶 Zkey 死状态清除、软读出对照恢复正确
   [PASS] mem2_count_dtype 默认口径 uint16 计数逐位等价、加权口径保留 float64
+  [PASS] assoc_count_dtype 一阶表同构白得、ridge 对称压缩否决登记
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
   状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
@@ -908,7 +909,8 @@ def run(verbose=True):
         from harness.real_text_eval import encode as _encode
         m = Easy(V=65)
         dead = not hasattr(m.mem, 'Zkey')
-        ledger = m.mem.state_bytes == m.mem.J * m.mem.V * 8
+        ledger = (m.mem.state_bytes
+                 == m.mem.J * m.mem.V * m.mem.Zval.dtype.itemsize)
         # 软读出（slot=None）与单槽读出一致；键由冻结词表解析给出
         ok_soft = True
         for tok in (0, 7, 31, 64):
@@ -997,6 +999,71 @@ def run(verbose=True):
     except Exception as exc:
         ok34, detail = False, 'mem2 dtype harness unavailable: {}'.format(exc)
     check("mem2_count_dtype", ok34, detail)
+
+    # 35. 一阶表 uint16 白得 + ridge 对称压缩的可行性探测（否决登记）
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        m = Easy(V=85)
+        dt_ok = (m.mem.Zval.dtype == np.uint16
+                 and Easy(V=85, surprise='on').mem.Zval.dtype == np.float64)
+        ledger = (m.mem.state_bytes == 85 * 85 * 2)
+        # w 恒 1 时 uint16 密集表与 float64 密集表逐步逐位等价
+        A = np.zeros((64, 65), np.uint16); B = np.zeros((64, 65), np.float64)
+        eq = True; rng = np.random.default_rng(19)
+        for _ in range(4000):
+            sl = int(rng.integers(64))
+            tk = int((sl * 7 + rng.integers(3)) % 65)
+            A[sl, tk] = min(int(A[sl, tk]) + 1, 65535); B[sl, tk] += 1.0
+            if not np.array_equal(np.asarray(A[sl], np.float64), B[sl]):
+                eq = False; break
+        # 真实语料最大计数 < 65535（uint16 饱和不适用）
+        mx = 0
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            mm = Easy(V=VV)
+            for tt in sq:
+                mm.observe(int(tt))
+            mx = max(mx, int(mm.mem.Zval.max()))
+        # ridge 对称压缩探测：数学对称但浮点不对称，压缩必然破坏逐位等价
+        sq, VV = _encode(_corpus('english_prose'), 4096)
+        mr = Easy(V=VV)
+        for tt in sq:
+            mr.observe(int(tt))
+        P = mr.ridge.Pinv
+        asym = float(np.abs(P - P.T).max())
+        iu = np.triu_indices(P.shape[0])
+        R = np.zeros_like(P); R[iu] = P[iu]; R.T[iu] = P[iu]
+        recon_diff = float(np.abs(R - P).max())
+        ok35 = (dt_ok and ledger and eq and mx < 65535
+                and asym > 0.0 and recon_diff > 0.0
+                and Easy(V=85).state_bytes < 450000)
+        detail = ('dtype_ok={} ledger={} uint16_eq_float64_w1={} '
+                  'max_assoc_count={}/65535 ridge_asym={:.3g} '
+                  'triu_recon_diff={:.3g} default_V85_state={} B'.format(
+                      dt_ok, ledger, eq, mx, asym, recon_diff,
+                      Easy(V=85).state_bytes))
+        out['negative_results']['assoc_count_dtype'] = {
+            'default_dtype': str(m.mem.Zval.dtype),
+            'surprise_on_dtype': str(Easy(V=85, surprise='on').mem.Zval.dtype),
+            'analytic_ledger_ok': bool(ledger),
+            'uint16_eq_float64_unit_weight': bool(eq),
+            'max_observed_assoc_count': int(mx),
+            'default_state_V85': int(Easy(V=85).state_bytes),
+            'rejected_ridge_triu': {
+                'note': 'Pinv is symmetric in exact arithmetic but not in float64',
+                'ridge_state_bytes': int(mr.ridge.state_bytes),
+                'default_state_share': round(mr.ridge.state_bytes
+                                            / Easy(V=65).state_bytes, 4),
+                'max_asymmetry': asym,
+                'triu_reconstruction_max_diff': recon_diff,
+                'triu_elements': int(len(iu[0])),
+                'full_elements': int(P.size),
+                'conclusion': 'rejected; compression breaks bit-exactness, '
+                              'ridge weights are irreducible online state'}}
+    except Exception as exc:
+        ok35, detail = False, 'assoc dtype harness unavailable: {}'.format(exc)
+    check("assoc_count_dtype", ok35, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']

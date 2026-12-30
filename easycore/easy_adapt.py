@@ -423,7 +423,14 @@ class AssocMemory:
         # 总是传 slot，属于**死状态且软读出对照实际失真**；改为按需解析，
         # 主路径零开销、对照口径恢复正确。
         self.en = en
-        self.Zval = np.zeros((self.J, self.V), np.float64)
+        # 第十五轮：与 ContextMemory 同构的位宽白得。surprise='off'（默认）
+        # 时写入权重恒 1.0，一阶表计数是整数；uint16 与 float64 累加 1.0
+        # 在 < 2^53 范围内逐位等价，状态从 8V² 降到 2V²。
+        # surprise='on' 的加权对照口径保留 float64，不改动任何数值。
+        cnt_dt = np.float64 if self.surprise == 'on' else np.uint16
+        self.cap16 = (int(np.iinfo(np.uint16).max)
+                      if cnt_dt == np.uint16 else None)
+        self.Zval = np.zeros((self.J, self.V), cnt_dt)
 
     def _keys(self):
         """按需返回 (J,D) 键矩阵；只读冻结方向，不占常驻状态。"""
@@ -431,7 +438,7 @@ class AssocMemory:
 
     @property
     def state_bytes(self):
-        return int(self.J * self.V * 8)
+        return int(self.J * self.V * self.Zval.dtype.itemsize)
 
     def gate(self, surprise, V):
         """surprise 门控：只对记忆启用（delta rule 自带误差项，门控会重复计数）。"""
@@ -442,7 +449,13 @@ class AssocMemory:
 
     def write(self, slot, key, tok, surprise, V):
         w = self.gate(surprise, V)
-        self.Zval[slot] += w * _onehot(tok, V)
+        sl = int(slot); tk = int(tok)
+        if self.cap16 is not None:
+            # w 恒 1.0（surprise='off'）；饱和加法防极端冲突下溢出
+            self.Zval[sl, tk] = min(int(self.Zval[sl, tk]) + int(w),
+                                  self.cap16)
+        else:
+            self.Zval[sl] += w * _onehot(tk, V)
 
     def read(self, query, slot=None, return_w=False):
         """精确 V 槽的确定性极限读出（同二阶表）：槽号即前驱 token id。"""

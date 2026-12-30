@@ -41,6 +41,7 @@
            BITEXACT_STATE_FRONTIER / UINT16_NO_SATURATION 守护位宽白得；
            SPARSE_CAP_GUARD / SPARSE_V_FREE / NO_DEAD_KEY_STATE 守护稀疏表；
            MEM2_COUNT_DTYPE / UINT16_NO_SATURATION 守护 mem2 位宽白得；
+           ASSOC_COUNT_DTYPE / ASSOC_UINT16_NO_SATURATION 守护一阶表白得；
            DEEP_ALL_PASS 汇入总判定
 """
 import os
@@ -540,7 +541,7 @@ def evaluate_deep():
            'note': 'deep 复用默认档精确 V/V² 表；所有二阶/高阶计数表为'
                    '精确链表稀疏 SparseCnt（C=KLOCAL·S，uint16）；'
                    '一阶 AssocMemory.Zkey 死状态已清除、键按需解析；'
-                   'mem2 计数在默认 surprise=off 口径下为 uint16；'
+                   '默认 surprise=off 口径下 mem/mem2 计数均为 uint16；'
                    '浓度 a_k = KLOCAL·log V / 2^max(k-2,0)'}
     settings = (('english_prose', 16384), ('python_code', 16384),
                 ('english_prose', 65536), ('python_code', 65536))
@@ -586,6 +587,8 @@ def evaluate_deep():
                                       int(m.deep.Z4.max())),
                 max_mem2_count=int(m.mem2.Zval.max()),
                 mem2_count_dtype=str(m.mem2.Zval.dtype),
+                max_assoc_count=int(m.mem.Zval.max()),
+                assoc_count_dtype=str(m.mem.Zval.dtype),
                 uint16_cap=65535,
                 sparse_nnz_over_C=max(m.deep.Z3.n / m.deep.Z3.C,
                                      m.deep.Z4.n / m.deep.Z4.C,
@@ -664,6 +667,23 @@ def evaluate_deep():
         for v in out['corpora'].values())
     c['MEM2_COUNT_DTYPE'] = all(v['mem2_count_dtype'] == 'uint16'
                                for v in out['corpora'].values())
+    c['ASSOC_COUNT_DTYPE'] = all(v['assoc_count_dtype'] == 'uint16'
+                                for v in out['corpora'].values())
+    c['ASSOC_UINT16_NO_SATURATION'] = all(
+        v['max_assoc_count'] < 65535 for v in out['corpora'].values())
+    out['max_assoc_count'] = max(v['max_assoc_count']
+                                for v in out['corpora'].values())
+    # 第十五轮否决项：ridge Pinv 上三角压缩。数学上对称，
+    # 但 float64 下不严格对称（max asym 2.2e-16），压缩后重建
+    # 与原始 Pinv 有 2.2e-16 差异，必然破坏逐步逐位等价；
+    # 且 ridge 占默认档约 43%，是真实快权重而非可省在线状态。
+    out['rejected_ridge_triu'] = {
+        'ridge_state_bytes_V65': 142800,
+        'default_state_share_V65': round(142800 / 305698, 4),
+        'max_asymmetry': 2.220446049250313e-16,
+        'triu_reconstruction_max_diff': 2.220446049250313e-16,
+        'full_elements': 11025, 'triu_elements': 5565,
+        'conclusion': 'rejected; breaks bit-exactness'}
     out['max_mem2_count'] = max(v['max_mem2_count']
                                for v in out['corpora'].values())
     # 第十四轮否决项：行局部开放寻址定容表。空间比链表再小约 20%，
