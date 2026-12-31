@@ -1,0 +1,122 @@
+{
+ "mode": "final_check",
+ "entries": {
+  "verify_easy": {
+   "total": 38,
+   "passed": 38,
+   "all_pass": true
+  },
+  "verify_cap": {
+   "total": 11,
+   "passed": 11,
+   "all_pass": true
+  },
+  "verify_stat_quick": {
+   "pairs": 24,
+   "all_pass": true
+  },
+  "capability_probe_full": {
+   "tasks": 8,
+   "models": 4,
+   "n_samples": 160
+  },
+  "capability_probe_shielded": {
+   "tasks": 8,
+   "local_upper_max": {
+    "copy_last": 0.0344,
+    "parity": 0.5031,
+    "count": 0.3875,
+    "palindrome": 0.525,
+    "anagram": 0.525,
+    "bracket": 0.5406,
+    "add": 0.1187,
+    "reverse_last": 0.0375
+   }
+  },
+  "boundary_audit": {
+   "all_pass": true,
+   "checks": {
+    "V257_FAIL_LOUD": true,
+    "SATURATION_SEMANTICS_IDENTIFIED": true,
+    "SENTINEL_NEVER_COLLIDES": true,
+    "STATE_LEDGER_CONSISTENT": true,
+    "NO_SILENT_OVERFLOW": true
+   },
+   "vocabularies": [
+    "65",
+    "85",
+    "256"
+   ]
+  },
+  "ledger_matrix_quick": {
+   "all_pass": true,
+   "checks": {
+    "MATRIX_COMPLETE": null,
+    "DEFAULT_AXIS_38_38": null,
+    "NO_INVARIANT_REGRESSION": null,
+    "ALL_FAILS_CLASSIFIED": null,
+    "SUBSTITUTES_BOTH_AXES": true,
+    "APEX_AXIS_INVARIANT": true
+   }
+  }
+ },
+ "evidence_consistency": {
+  "p0_18seed": {
+   "pairs": 144,
+   "groups": 8,
+   "all_pass": true,
+   "min_ci_lower": 0.026265,
+   "max_holm_p": 6.103515625e-05,
+   "any_reversal": false
+  },
+  "p5_18seed": {
+   "pairs": 144,
+   "groups": 8,
+   "all_pass": true,
+   "min_ci_lower": 0.001954,
+   "max_holm_p": 6.103515625e-05,
+   "any_reversal": false
+  },
+  "p4_matrix": {
+   "axis_totals": {
+    "default": "38/38",
+    "optin": "29/38"
+   },
+   "n_invariant": 29,
+   "n_fails_optin": 9,
+   "checks": {
+    "MATRIX_COMPLETE": true,
+    "DEFAULT_AXIS_38_38": true,
+    "NO_INVARIANT_REGRESSION": true,
+    "ALL_FAILS_CLASSIFIED": true,
+    "SUBSTITUTES_BOTH_AXES": true,
+    "APEX_AXIS_INVARIANT": true
+   }
+  },
+  "p1_perf": {
+   "kn_overhead_B": 13.13,
+   "kn_overhead_D": 3.45,
+   "bitexact_pairs": 16,
+   "worst_dloss": 0.0
+  }
+ },
+ "checks": {
+  "VERIFY_EASY_38_38": true,
+  "VERIFY_CAP_11_11": true,
+  "STAT_QUICK": true,
+  "PROBE_FULL_AND_SHIELDED": true,
+  "BOUNDARY_AUDIT": true,
+  "LEDGER_SUBSTITUTES": true,
+  "P0_EVIDENCE_INTACT": true,
+  "P5_EVIDENCE_INTACT": true,
+  "P4_MATRIX_INTACT": true,
+  "P1_BITEXACT_AND_SPEEDUP": true
+ },
+ "limitations": [
+  "18-seed 全量 stat / p5 与 38x2 全量 matrix 沿用本会话已提交证据，未重跑",
+  "P4 之后未改动 easycore/easy_adapt.py 数值路径",
+  "toy 机制层对照，不宣称规模化质量、不宣称超越任何预训练模型"
+ ],
+ "ALL_PASS": true,
+ "elapsed_s": 571.6
+}

@@ -716,3 +716,49 @@ uint16 计数饱和、AssocMemory.Zval 的隐式 V 约束、hash 冲突均不 fa
 本轮**不改主实现**（避免破坏逐位等价），建议部署侧加饱和余量监测；
 若要改成触达即抛错，属新研究项目。5 条自动判据全过，
 `--verify-cap` 11/11、`--verify-easy` 38/38 不变。口径红线同前。
+
+## P4：开启态账本缺口 —— 38×2 参数化断言矩阵
+
+> 报告 `docs/P4_LEDGER_MATRIX.md`，判定数据 `evidence/ledger_matrix.json`；
+> 复现 `python -m harness.ledger_matrix`（全量约 5 分钟），
+> 自检 `python -m easycore --verify-matrix`（只跑替代表达）。
+
+**先纠偏**：历史登记的「开启态 31/37、5 条 FAIL」已过期。实测
+`default` **38/38**、`optin` **29/38**，共 **9 条 FAIL**
+（后续并入 `ultra`/`apex` 断言使总数增至 38）。
+
+| 分类 | 条数 | 说明 |
+|---|---:|---|
+| `INVARIANT` | **29** | 配置无关不变量，开启态逐条全过，**无真回归** |
+| `HARDCODED_LEDGER` | 8 | 写死 cap=4/int32 解析账本常数或状态区间 → 不适用 |
+| `THRESHOLD_BASELINE` | 1 | `apex` 的 `min(gains)>=0.015` 因 ultra 对照被注入而缩到 0.0066/0.0069 |
+
+**参数化替代表达**：不改 `verify_easy.py` 主实现（默认轴 38/38 逐位不变），
+给出从架构常数 + 轴参数正向解析的 `SparseCnt` / `DeepBackoff` / `Easy`
+状态账本公式，并复制 apex 档 `setdefault` 联合默认规则。
+对 9 条断言各建替代表达，两轴 deep/总状态/mem2 账本 **9/9 × 2 全过**；
+apex 档两轴 `state_bytes` 同为 179137624 B、四项配置完全相同，
+证明阈值失效来自对照组口径而非能力退化。
+
+**如实登记**：不恢复 `min(gains)>=0.015` 原声明（开启态不适用）；
+若要让开启态直接报 38/38，属改主实现的独立工作。
+六条自动判据全过，`--verify-easy` 38/38、`--verify-cap` 11/11 不变。
+**路线图 P0–P5 至此全部执行完毕。** 口径红线同前。
+
+## 收口：总账与全入口复核
+
+> 总账 `docs/攻坚总账.md`，收口证据 `evidence/final_check.json`，
+> 一键复现 `python -m harness.final_check`（约 10 分钟）。
+
+`python -m harness.final_check` 把全部验证入口与已落盘全量证据汇总为一份
+可复核账本，**10/10 判据全过**：`--verify-easy` 38/38、`--verify-cap` 11/11、
+`--verify-stat` quick、能力探针全量 + shielded、边界审计、参数化替代表达，
+以及 P0/P5 的 144 配对 18-seed 证据、P4 矩阵、P1 逐位等价与提速的一致性核对。
+
+18-seed 全量 stat / p5 与 38×2 全量 matrix 沿用本会话已提交证据、未重复消耗；
+P4 之后未改动 `easycore/easy_adapt.py` 数值路径。
+
+总账结论：真正的质量增益只有 KN 接续、`kn_w`、`kn_w_low` 三处，其余均为
+解析压缩的逐位等价白得；能力轴在解析白得路径上触顶，`uint16` 静默饱和是
+可达风险。口径红线不变：toy 机制层对照，不宣称规模化质量、
+不宣称超越任何预训练模型。

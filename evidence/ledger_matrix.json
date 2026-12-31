@@ -1,0 +1,662 @@
+{
+ "mode": "p4_ledger_matrix",
+ "axes": [
+  "default",
+  "optin"
+ ],
+ "optin_config": {
+  "cap_mult": 1,
+  "narrow_idx": "on",
+  "kn_back": "on",
+  "kn_backoff": "on",
+  "kn_w": "on",
+  "kn_w_low": "on"
+ },
+ "classification": {
+  "state_tradeoff": [
+   "HARDCODED_LEDGER",
+   "sizes[fast]/sizes[balanced] 的 0.65 比例阈值写死；开启态窄指针 逐位等价压缩改变了该比例（176130/263448=0.669），非能力退化"
+  ],
+  "deep_concentration_families": [
+   "HARDCODED_LEDGER",
+   "analytic=1572912 写死 cap_mult=4 的 deep 稀疏账本；开启态 cap=1 本就应更小（344112），zero_new_store=False 是口径不适用"
+  ],
+  "deep_wide_frontier": [
+   "HARDCODED_LEDGER",
+   "analytic=3145776 写死 cap_mult=4 的 wide 档账本；开启态 950320"
+  ],
+  "state_bitexact_frontier": [
+   "HARDCODED_LEDGER",
+   "ledger_ok 里的 analytic=540720 写死 cap=4 + int32 指针的 on 档账本"
+  ],
+  "sparse_cap_guard": [
+   "HARDCODED_LEDGER",
+   "an=540720 写死 cap=4 的 on 档账本；sizes[85]==an 在开启态不成立"
+  ],
+  "mem2_count_dtype": [
+   "HARDCODED_LEDGER",
+   "ledger_ok 里的 analytic 写死默认 idx=int32 的 mem2.Zval 账本"
+  ],
+  "max_capability_frontier": [
+   "HARDCODED_LEDGER",
+   "ledger 写死 cap=4 解析值；14e6<state<16e6 区间写死未压缩档总状态"
+  ],
+  "ultra_capability_frontier": [
+   "HARDCODED_LEDGER",
+   "ledger 写死 cap=4 解析值；120e6<state<130e6 区间写死未压缩档"
+  ],
+  "apex_capability_frontier": [
+   "THRESHOLD_BASELINE",
+   "min(gains)>=0.015 是 apex 相对 ultra 的增益阈值；开启态 ultra 对照 也被注入 opt-in，相对增益缩到 0.0066/0.0069。apex 档自身已带 cap1+KN+kn_w+narrow_idx 联合默认，注入不改变它"
+  ]
+ },
+ "substitute_mode": {
+  "state_tradeoff": "off",
+  "deep_concentration_families": "on",
+  "deep_wide_frontier": "wide",
+  "state_bitexact_frontier": "on",
+  "sparse_cap_guard": "on",
+  "mem2_count_dtype": "off",
+  "max_capability_frontier": "max",
+  "ultra_capability_frontier": "ultra",
+  "apex_capability_frontier": "apex"
+ },
+ "matrix": {
+  "sgc_operator": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "rls_identity": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "no_gradient": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "deterministic": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "gate_identities": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "prequential_causal": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "o1_state": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "in_context_gain": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "induction_recall": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "mixture_additivity": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "length_extrap": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "prompt_icl": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "surprise_control": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "sgc_native_intact": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "aa_regret_bound": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "evidence_gate": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "analytic_vs_experts": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "window_convergence": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "order2_gain": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "verbatim_recall": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "higher_order_convergence": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "state_tradeoff": {
+   "default": "PASS",
+   "optin": "FAIL",
+   "classification": "HARDCODED_LEDGER",
+   "reason": "sizes[fast]/sizes[balanced] 的 0.65 比例阈值写死；开启态窄指针 逐位等价压缩改变了该比例（176130/263448=0.669），非能力退化",
+   "detail_optin": "sizes={'fast': 176130, 'balanced': 263448, 'strong': 263448, 'order2_off': 169970} | fast trigram=5.9998 bigram=2.3453 (vs balanced 5.6565/2.3452)"
+  },
+  "no_capability_loss": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "sleeping_expert": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "noise_tuition_decay": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "real_text_learning": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "deep_backoff_option": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "deep_compact_frontier": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "deep_concentration_families": {
+   "default": "PASS",
+   "optin": "FAIL",
+   "classification": "HARDCODED_LEDGER",
+   "reason": "analytic=1572912 写死 cap_mult=4 的 deep 稀疏账本；开启态 cap=1 本就应更小（344112），zero_new_store=False 是口径不适用",
+   "detail_optin": "K=9 fam_gain_vs_forced_single={'english_prose': 0.0049, 'python_code': 0.0151} zero_new_store=False deep_state=344112 B (analytic 1572912)"
+  },
+  "deep_wide_frontier": {
+   "default": "PASS",
+   "optin": "FAIL",
+   "classification": "HARDCODED_LEDGER",
+   "reason": "analytic=3145776 写死 cap_mult=4 的 wide 档账本；开启态 950320",
+   "detail_optin": "S=(32768, 65536) state=950320 B (analytic 3145776) gain_vs_on_8192={'english_prose': 0.0197, 'python_code': 0.0159} K=9"
+  },
+  "state_bitexact_frontier": {
+   "default": "PASS",
+   "optin": "FAIL",
+   "classification": "HARDCODED_LEDGER",
+   "reason": "ledger_ok 里的 analytic=540720 写死 cap=4 + int32 指针的 on 档账本",
+   "detail_optin": "uint16=True ledger=False max_count=208/65535 key_parse=True soft_readout=True deep_state=344112 B default_state=353848 B"
+  },
+  "sparse_cap_guard": {
+   "default": "PASS",
+   "optin": "FAIL",
+   "classification": "HARDCODED_LEDGER",
+   "reason": "an=540720 写死 cap=4 的 on 档账本；sizes[85]==an 在开启态不成立",
+   "detail_optin": "uint16_bitexact=True float64_weighted_bitexact=True max_nnz_over_C=0.4412 V_free=True deep_state=344112 B"
+  },
+  "no_dead_key_state": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "mem2_count_dtype": {
+   "default": "PASS",
+   "optin": "FAIL",
+   "classification": "HARDCODED_LEDGER",
+   "reason": "ledger_ok 里的 analytic 写死默认 idx=int32 的 mem2.Zval 账本",
+   "detail_optin": "dtype_ok=True ledger=False uint16_eq_float64_w1=True max_mem2_count=309/65535 default_V85_state=353848 B"
+  },
+  "assoc_count_dtype": {
+   "default": "PASS",
+   "optin": "PASS",
+   "classification": "INVARIANT",
+   "reason": "",
+   "detail_optin": ""
+  },
+  "max_capability_frontier": {
+   "default": "PASS",
+   "optin": "FAIL",
+   "classification": "HARDCODED_LEDGER",
+   "reason": "ledger 写死 cap=4 解析值；14e6<state<16e6 区间写死未压缩档总状态",
+   "detail_optin": "order=5 S=[65536, 131072, 262144] low_mult=2.0 ledger=False gain_vs_wide_8192={'english_prose': 0.0171, 'python_code': 0.004} synth_delta=[-2e-05, -5e-05, 0.0] binding=24 state=5401576 B"
+  },
+  "ultra_capability_frontier": {
+   "default": "PASS",
+   "optin": "FAIL",
+   "classification": "HARDCODED_LEDGER",
+   "reason": "ledger 写死 cap=4 解析值；120e6<state<130e6 区间写死未压缩档",
+   "detail_optin": "order=6 S=[262144, 524288, 1048576, 2097152] ctx_ok=True ledger=False gain_vs_max_8192={'english_prose': 0.0249, 'python_code': 0.0133} synth_delta=[0.0, 0.0, 0.0] binding=24 ctx_best=c6_1075310 state=43609120 B"
+  },
+  "apex_capability_frontier": {
+   "default": "PASS",
+   "optin": "FAIL",
+   "classification": "THRESHOLD_BASELINE",
+   "reason": "min(gains)>=0.015 是 apex 相对 ultra 的增益阈值；开启态 ultra 对照 也被注入 opt-in，相对增益缩到 0.0066/0.0069。apex 档自身已带 cap1+KN+kn_w+narrow_idx 联合默认，注入不改变它",
+   "detail_optin": "order=7 ctx_tail=[16, 12, 9, 6, 4, 2, 0] cap=1.0 kn=on kn_w=on idx=auto ledger=True gain_vs_ultra_8192={'english_prose': 0.0066, 'python_code': 0.0069} synth_delta=[0.0, 0.0, 0.0] binding=24 ctx_best=c7_161296420 state=179137624 B"
+  }
+ },
+ "checks": {
+  "MATRIX_COMPLETE": true,
+  "DEFAULT_AXIS_38_38": true,
+  "NO_INVARIANT_REGRESSION": true,
+  "ALL_FAILS_CLASSIFIED": true,
+  "SUBSTITUTES_BOTH_AXES": true,
+  "APEX_AXIS_INVARIANT": true
+ },
+ "limitations": [
+  "参数化解析账本由架构常数 + 轴参数正向给出，不读对象写死数值；但维度常数（P/J/K）取自对象固有属性",
+  "矩阵是两轴行为对照，不新增能力断言、不改 verify_easy.py 主实现",
+  "THRESHOLD_BASELINE 类只证明阈值口径失效与 apex 档两轴自身等价，不恢复原来的 min(gains)>=0.015 声明",
+  "toy 机制层对照，不宣称规模化质量、不宣称超越任何预训练模型"
+ ],
+ "substitutes": {
+  "default": {
+   "state_tradeoff": {
+    "mode": "off",
+    "axis": "default",
+    "cap_mult": 4.0,
+    "idx_mode": "int32",
+    "apex_joint_default": false,
+    "analytic_deep": 0,
+    "actual_deep": 0,
+    "deep_match": true,
+    "analytic_total": 426098,
+    "actual_total": 426098,
+    "total_match": true,
+    "analytic_mem2_Zval": 231208,
+    "actual_mem2_Zval": 231208,
+    "mem2_match": true
+   },
+   "deep_concentration_families": {
+    "mode": "on",
+    "axis": "default",
+    "cap_mult": 4.0,
+    "idx_mode": "int32",
+    "apex_joint_default": false,
+    "analytic_deep": 1572912,
+    "actual_deep": 1572912,
+    "deep_match": true,
+    "analytic_total": 2000402,
+    "actual_total": 2000402,
+    "total_match": true,
+    "analytic_mem2_Zval": 231208,
+    "actual_mem2_Zval": 231208,
+    "mem2_match": true
+   },
+   "deep_wide_frontier": {
+    "mode": "wide",
+    "axis": "default",
+    "cap_mult": 4.0,
+    "idx_mode": "int32",
+    "apex_joint_default": false,
+    "analytic_deep": 3145776,
+    "actual_deep": 3145776,
+    "deep_match": true,
+    "analytic_total": 3573266,
+    "actual_total": 3573266,
+    "total_match": true,
+    "analytic_mem2_Zval": 231208,
+    "actual_mem2_Zval": 231208,
+    "mem2_match": true
+   },
+   "state_bitexact_frontier": {
+    "mode": "on",
+    "axis": "default",
+    "cap_mult": 4.0,
+    "idx_mode": "int32",
+    "apex_joint_default": false,
+    "analytic_deep": 1572912,
+    "actual_deep": 1572912,
+    "deep_match": true,
+    "analytic_total": 2000402,
+    "actual_total": 2000402,
+    "total_match": true,
+    "analytic_mem2_Zval": 231208,
+    "actual_mem2_Zval": 231208,
+    "mem2_match": true
+   },
+   "sparse_cap_guard": {
+    "mode": "on",
+    "axis": "default",
+    "cap_mult": 4.0,
+    "idx_mode": "int32",
+    "apex_joint_default": false,
+    "analytic_deep": 1572912,
+    "actual_deep": 1572912,
+    "deep_match": true,
+    "analytic_total": 2000402,
+    "actual_total": 2000402,
+    "total_match": true,
+    "analytic_mem2_Zval": 231208,
+    "actual_mem2_Zval": 231208,
+    "mem2_match": true
+   },
+   "mem2_count_dtype": {
+    "mode": "off",
+    "axis": "default",
+    "cap_mult": 4.0,
+    "idx_mode": "int32",
+    "apex_joint_default": false,
+    "analytic_deep": 0,
+    "actual_deep": 0,
+    "deep_match": true,
+    "analytic_total": 426098,
+    "actual_total": 426098,
+    "total_match": true,
+    "analytic_mem2_Zval": 231208,
+    "actual_mem2_Zval": 231208,
+    "mem2_match": true
+   },
+   "max_capability_frontier": {
+    "mode": "max",
+    "axis": "default",
+    "cap_mult": 4.0,
+    "idx_mode": "int32",
+    "apex_joint_default": false,
+    "analytic_deep": 14680128,
+    "actual_deep": 14680128,
+    "deep_match": true,
+    "analytic_total": 15107618,
+    "actual_total": 15107618,
+    "total_match": true,
+    "analytic_mem2_Zval": 231208,
+    "actual_mem2_Zval": 231208,
+    "mem2_match": true
+   },
+   "ultra_capability_frontier": {
+    "mode": "ultra",
+    "axis": "default",
+    "cap_mult": 4.0,
+    "idx_mode": "int32",
+    "apex_joint_default": false,
+    "analytic_deep": 125829240,
+    "actual_deep": 125829240,
+    "deep_match": true,
+    "analytic_total": 126256730,
+    "actual_total": 126256730,
+    "total_match": true,
+    "analytic_mem2_Zval": 231208,
+    "actual_mem2_Zval": 231208,
+    "mem2_match": true
+   },
+   "apex_capability_frontier": {
+    "mode": "apex",
+    "axis": "default",
+    "cap_mult": 1.0,
+    "idx_mode": "auto",
+    "apex_joint_default": true,
+    "analytic_deep": 178782384,
+    "actual_deep": 178782384,
+    "deep_match": true,
+    "analytic_total": 179137624,
+    "actual_total": 179137624,
+    "total_match": true,
+    "analytic_mem2_Zval": 158958,
+    "actual_mem2_Zval": 158958,
+    "mem2_match": true
+   }
+  },
+  "optin": {
+   "state_tradeoff": {
+    "mode": "off",
+    "axis": "optin",
+    "cap_mult": 1.0,
+    "idx_mode": "auto",
+    "apex_joint_default": false,
+    "analytic_deep": 0,
+    "actual_deep": 0,
+    "deep_match": true,
+    "analytic_total": 353848,
+    "actual_total": 353848,
+    "total_match": true,
+    "analytic_mem2_Zval": 158958,
+    "actual_mem2_Zval": 158958,
+    "mem2_match": true
+   },
+   "deep_concentration_families": {
+    "mode": "on",
+    "axis": "optin",
+    "cap_mult": 1.0,
+    "idx_mode": "auto",
+    "apex_joint_default": false,
+    "analytic_deep": 344112,
+    "actual_deep": 344112,
+    "deep_match": true,
+    "analytic_total": 699352,
+    "actual_total": 699352,
+    "total_match": true,
+    "analytic_mem2_Zval": 158958,
+    "actual_mem2_Zval": 158958,
+    "mem2_match": true
+   },
+   "deep_wide_frontier": {
+    "mode": "wide",
+    "axis": "optin",
+    "cap_mult": 1.0,
+    "idx_mode": "auto",
+    "apex_joint_default": false,
+    "analytic_deep": 950320,
+    "actual_deep": 950320,
+    "deep_match": true,
+    "analytic_total": 1305560,
+    "actual_total": 1305560,
+    "total_match": true,
+    "analytic_mem2_Zval": 158958,
+    "actual_mem2_Zval": 158958,
+    "mem2_match": true
+   },
+   "state_bitexact_frontier": {
+    "mode": "on",
+    "axis": "optin",
+    "cap_mult": 1.0,
+    "idx_mode": "auto",
+    "apex_joint_default": false,
+    "analytic_deep": 344112,
+    "actual_deep": 344112,
+    "deep_match": true,
+    "analytic_total": 699352,
+    "actual_total": 699352,
+    "total_match": true,
+    "analytic_mem2_Zval": 158958,
+    "actual_mem2_Zval": 158958,
+    "mem2_match": true
+   },
+   "sparse_cap_guard": {
+    "mode": "on",
+    "axis": "optin",
+    "cap_mult": 1.0,
+    "idx_mode": "auto",
+    "apex_joint_default": false,
+    "analytic_deep": 344112,
+    "actual_deep": 344112,
+    "deep_match": true,
+    "analytic_total": 699352,
+    "actual_total": 699352,
+    "total_match": true,
+    "analytic_mem2_Zval": 158958,
+    "actual_mem2_Zval": 158958,
+    "mem2_match": true
+   },
+   "mem2_count_dtype": {
+    "mode": "off",
+    "axis": "optin",
+    "cap_mult": 1.0,
+    "idx_mode": "auto",
+    "apex_joint_default": false,
+    "analytic_deep": 0,
+    "actual_deep": 0,
+    "deep_match": true,
+    "analytic_total": 353848,
+    "actual_total": 353848,
+    "total_match": true,
+    "analytic_mem2_Zval": 158958,
+    "actual_mem2_Zval": 158958,
+    "mem2_match": true
+   },
+   "max_capability_frontier": {
+    "mode": "max",
+    "axis": "optin",
+    "cap_mult": 1.0,
+    "idx_mode": "auto",
+    "apex_joint_default": false,
+    "analytic_deep": 5046336,
+    "actual_deep": 5046336,
+    "deep_match": true,
+    "analytic_total": 5401576,
+    "actual_total": 5401576,
+    "total_match": true,
+    "analytic_mem2_Zval": 158958,
+    "actual_mem2_Zval": 158958,
+    "mem2_match": true
+   },
+   "ultra_capability_frontier": {
+    "mode": "ultra",
+    "axis": "optin",
+    "cap_mult": 1.0,
+    "idx_mode": "auto",
+    "apex_joint_default": false,
+    "analytic_deep": 43253880,
+    "actual_deep": 43253880,
+    "deep_match": true,
+    "analytic_total": 43609120,
+    "actual_total": 43609120,
+    "total_match": true,
+    "analytic_mem2_Zval": 158958,
+    "actual_mem2_Zval": 158958,
+    "mem2_match": true
+   },
+   "apex_capability_frontier": {
+    "mode": "apex",
+    "axis": "optin",
+    "cap_mult": 1.0,
+    "idx_mode": "auto",
+    "apex_joint_default": true,
+    "analytic_deep": 178782384,
+    "actual_deep": 178782384,
+    "deep_match": true,
+    "analytic_total": 179137624,
+    "actual_total": 179137624,
+    "total_match": true,
+    "analytic_mem2_Zval": 158958,
+    "actual_mem2_Zval": 158958,
+    "mem2_match": true
+   }
+  },
+  "apex_axis_invariance": {
+   "state_default": 179137624,
+   "state_optin": 179137624,
+   "state_same": true,
+   "cap_default": 1.0,
+   "cap_optin": 1.0,
+   "kn_default": "on",
+   "kn_optin": "on",
+   "kn_w_default": "on",
+   "kn_w_optin": "on",
+   "idx_default": "auto",
+   "idx_optin": "auto",
+   "config_identical": true
+  }
+ },
+ "n_invariant": 29,
+ "n_fails_optin": 9,
+ "axis_totals": {
+  "default": "38/38",
+  "optin": "29/38"
+ },
+ "ALL_PASS": true,
+ "elapsed_s": 321.0
+}
