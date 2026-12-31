@@ -1,0 +1,143 @@
+{
+ "mode": "power_axes",
+ "note": "附加强度轴，不替代原 32 组判据",
+ "A_cross_corpus": {
+  "english_held_bpc": 1.8601,
+  "python_fresh_bpc": 2.3046,
+  "n_english": 8000,
+  "n_python": 8000,
+  "uniform_bpc": 6.7004,
+  "e4_reference": {
+   "online_bpc": 3.4251,
+   "offline_oracle_bpc": 4.5284
+  }
+ },
+ "B_long_generation": {
+  "n_trials": 6,
+  "rows": [
+   {
+    "seed": 0,
+    "n_words": 388,
+    "hit3": 0.3107,
+    "unk": 158,
+    "punct_run": 2,
+    "cycle": false,
+    "ok": false,
+    "text": "functions (for each the surror(InvalidOperations are spec : expression 3.2. See the statements. Pycleslot lattern in the functio gs): # Pattern (whi om a calls \"object is a poating point (for expresent, they are defined by a unite of the expresult.int == or not patterns also be used as a list) [in the list the can less that the saved. [5] \"class* , tare an assigned_number as keys are target \" suit"
+   },
+   {
+    "seed": 1,
+    "n_words": 387,
+    "hit3": 0.3203,
+    "unk": 176,
+    "punct_run": 2,
+    "cycle": false,
+    "ok": false,
+    "text": "\"finally\" statements), some of the directly implication is to current field a may be den restrings (f can__dirst around-ceptional in the first pos a default value. The result is proproperty( [2] ar\" state ir__\" metnction scope target__ly\" clause is found the finallyields a following compare evaluates the sequence as \"For the excessary manageError\" is tran, which must has been created assigned_numb"
+   },
+   {
+    "seed": 2,
+    "n_words": 382,
+    "hit3": 0.3054,
+    "unk": 160,
+    "punct_run": 2,
+    "cycle": false,
+    "ok": false,
+    "text": "local variable, see base class definitionary statementation do not expression*. Oval argument, is all always controls with a unless is called.operator is NotIgn = [decores, the nearestricted module. If a class comparison be surround at the integer result is a forms \"NAME \" uses. Aparated by \"%1, in the debug__:R'__eq__( the except Special = False\" clause exe object\". | augmented and a target. As w"
+   },
+   {
+    "seed": 3,
+    "n_words": 393,
+    "hit3": 0.3177,
+    "unk": 181,
+    "punct_run": 2,
+    "cycle": false,
+    "ok": false,
+    "text": "an exception, that ch as a string an auditing made due tside *Error\" (e.g., \"x < y an \"Attrib level, it will by call, integer, and \"_other c corits functionary used to a pos\" conversion 3.8: primass, turns are evaluated to it should override the loop may be used in the for-list : \"with\" statement that can be interactivezero raises are all comparison.> Decimal(' ainicollection of a diction defined;"
+   },
+   {
+    "seed": 4,
+    "n_words": 397,
+    "hit3": 0.3187,
+    "unk": 165,
+    "punct_run": 2,
+    "cycle": false,
+    "ok": false,
+    "text": "standard ts,uilsuch a single stack trs and context = getcont_list] \"object value = Decimals are sequence is a given the class that result is tt overridinheritance attributes are module same as \"next\" and an option. For expressions. The local variables), special control target \"a or one of their hash_ = _cormat(sys.exc_info( earliers and \"nal item : \" [for resolute was illegativezero it is tt(self."
+   },
+   {
+    "seed": 5,
+    "n_words": 382,
+    "hit3": 0.2979,
+    "unk": 160,
+    "punct_run": 2,
+    "cycle": false,
+    "ok": false,
+    "text": "same as the clause would retries e is executed, in the same asterisk \" (can also be user-definitional assignment command is assigned user-does. Namination is patterns are specified. This is tt( to accessed, an \"UIf the two exceptional *gnment. The standard types the lookup. This ).utcont_stmt : and_expressions should be current formation instanotheAterator”ne): ance, \"__getattr(<s a local uses gra"
+   }
+  ],
+  "pass_rate": 0.0,
+  "max_words": 397,
+  "mean_hit3": 0.3118
+ },
+ "D_state_speed": {
+  "state_bytes": 5505544,
+  "V": 104,
+  "tokens_per_sec": 1443.9,
+  "p99_ms_note": "单步 predict+observe 均值 0.693 ms",
+  "before_state_bytes": 7616456,
+  "before_V": 256,
+  "state_change": -27.7,
+  "boot_seconds_note": "211203 字节 prequential 学习约 61s"
+ },
+ "showcase": [
+  {
+   "prompt": "the namespace for a ",
+   "text": "new raise\" clause, if the name is not parame.",
+   "hit3": 0.5,
+   "n_words": 12
+  },
+  {
+   "prompt": "special in the context ",
+   "text": "manager, context = getcommon type. Note that special o \"__anext\" is recision.",
+   "hit3": 0.4706,
+   "n_words": 19
+  },
+  {
+   "prompt": "namespace of the class ",
+   "text": "boundLocal usage; it doesn’s \"__anext \"collections.",
+   "hit3": 0.5833,
+   "n_words": 14
+  },
+  {
+   "prompt": "the class . the ",
+   "text": "resolue and otribute diction scope, the loop.",
+   "hit3": 1.0,
+   "n_words": 9
+  },
+  {
+   "prompt": "the class block ; ",
+   "text": "itional pattern fails, h the function sys.",
+   "hit3": 0.8571,
+   "n_words": 9
+  },
+  {
+   "prompt": "b = list ( ",
+   "text": "tt expressions are suppli()statemented in version 3.",
+   "hit3": 0.4444,
+   "n_words": 11
+  },
+  {
+   "prompt": "- - - - ",
+   "text": "The following the \"final single statements.",
+   "hit3": 0.6667,
+   "n_words": 8
+  },
+  {
+   "prompt": "namespace ; this should ",
+   "text": "in a called together bracketsre signal.",
+   "hit3": 0.6,
+   "n_words": 7
+  }
+ ]
+}
