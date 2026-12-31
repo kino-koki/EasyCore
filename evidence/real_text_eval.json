@@ -50,7 +50,7 @@
     3.1443
    ],
    "state_bytes": 426098,
-   "elapsed_s": 6.6,
+   "elapsed_s": 6.2,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -151,7 +151,7 @@
     "0.5": 3.4185,
     "1.0": 3.7128
    },
-   "elapsed_s": 18.8
+   "elapsed_s": 18.2
   },
   "python_code": {
    "V": 89,
@@ -176,7 +176,7 @@
     "0.5": 2.746,
     "1.0": 3.0082
    },
-   "elapsed_s": 19.8
+   "elapsed_s": 18.4
   }
  },
  "switch_drift": {
@@ -507,7 +507,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 38.4
+    "elapsed_s": 35.3
    },
    "compact/english_prose@16384": {
     "mode": "compact",
@@ -555,7 +555,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 38.4
+    "elapsed_s": 35.3
    },
    "wide/english_prose@16384": {
     "mode": "wide",
@@ -603,7 +603,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 38.4
+    "elapsed_s": 35.3
    },
    "on/python_code@16384": {
     "mode": "on",
@@ -651,7 +651,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 38.3
+    "elapsed_s": 36.3
    },
    "compact/python_code@16384": {
     "mode": "compact",
@@ -699,7 +699,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 38.3
+    "elapsed_s": 36.3
    },
    "wide/python_code@16384": {
     "mode": "wide",
@@ -747,7 +747,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 38.3
+    "elapsed_s": 36.3
    },
    "on/english_prose@65536": {
     "mode": "on",
@@ -801,7 +801,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 162.4
+    "elapsed_s": 159.7
    },
    "compact/english_prose@65536": {
     "mode": "compact",
@@ -855,7 +855,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 162.4
+    "elapsed_s": 159.7
    },
    "wide/english_prose@65536": {
     "mode": "wide",
@@ -909,7 +909,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 162.4
+    "elapsed_s": 159.7
    },
    "on/python_code@65536": {
     "mode": "on",
@@ -963,7 +963,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 170.4
+    "elapsed_s": 163.6
    },
    "compact/python_code@65536": {
     "mode": "compact",
@@ -1017,7 +1017,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 170.4
+    "elapsed_s": 163.7
    },
    "wide/python_code@65536": {
     "mode": "wide",
@@ -1071,7 +1071,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 170.4
+    "elapsed_s": 163.7
    }
   },
   "checks": {
@@ -1122,6 +1122,13 @@
    "APEX8_DRIFT_RECOVERY": true,
    "ROUND21_SHORT_SCREEN_AGAIN": true,
    "ROUND21_SCAN": true,
+   "APEX9_CAPABILITY": true,
+   "APEX9_EFF_PARETO": true,
+   "APEX9_EXPERT_SELECTED": true,
+   "APEX9_DRIFT_RECOVERY": true,
+   "ROUND22_SHORT_SCREEN_AGAIN": true,
+   "ROUND22_DOMINATED_REJECTED": true,
+   "ROUND22_SCAN": true,
    "DEEP_STATE_FRONTIER": true,
    "WIDE_BEATS_ON": true,
    "WIDE_STATE_FRONTIER": true,
@@ -3166,6 +3173,786 @@
     }
    }
   },
+  "apex9_corpora": {
+   "english_prose@16384": {
+    "mode": "apex9",
+    "corpus": "english_prose",
+    "L": 16384,
+    "V": 85,
+    "easy_bpc": 2.4694,
+    "fair_baseline_bpc": 3.2391,
+    "gain_over_fair": 0.7697,
+    "apex8_bpc": 2.4702,
+    "delta_vs_apex8": -0.0008,
+    "state_bytes": 432476360,
+    "deep_order": 9,
+    "deep_scale": 0.03125,
+    "slot_growth": 1.75,
+    "low_mult": 1.5,
+    "deep_slots": [
+     524288,
+     1048576,
+     1835008,
+     3211264,
+     5619712,
+     9834496,
+     17210368
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ],
+     [
+      20,
+      15,
+      11,
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      28,
+      21,
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "K": 9,
+    "kn_w_low": "on",
+    "sparse_nnz_over_C": 0.010074615478515625,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0077,
+     "deep_steep": 0.9923
+    }
+   },
+   "python_code@16384": {
+    "mode": "apex9",
+    "corpus": "python_code",
+    "L": 16384,
+    "V": 84,
+    "easy_bpc": 2.3387,
+    "fair_baseline_bpc": 3.0519,
+    "gain_over_fair": 0.7132,
+    "apex8_bpc": 2.3456,
+    "delta_vs_apex8": -0.0069,
+    "state_bytes": 432471368,
+    "deep_order": 9,
+    "deep_scale": 0.03125,
+    "slot_growth": 1.75,
+    "low_mult": 1.5,
+    "deep_slots": [
+     524288,
+     1048576,
+     1835008,
+     3211264,
+     5619712,
+     9834496,
+     17210368
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ],
+     [
+      20,
+      15,
+      11,
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      28,
+      21,
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "K": 9,
+    "kn_w_low": "on",
+    "sparse_nnz_over_C": 0.009828567504882812,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0,
+     "deep_steep": 1.0
+    }
+   },
+   "english_prose@65536": {
+    "mode": "apex9",
+    "corpus": "english_prose",
+    "L": 65536,
+    "V": 96,
+    "easy_bpc": 2.1634,
+    "fair_baseline_bpc": 2.9496,
+    "gain_over_fair": 0.7862,
+    "apex8_bpc": 2.1639,
+    "delta_vs_apex8": -0.0005,
+    "state_bytes": 432534440,
+    "deep_order": 9,
+    "deep_scale": 0.03125,
+    "slot_growth": 1.75,
+    "low_mult": 1.5,
+    "deep_slots": [
+     524288,
+     1048576,
+     1835008,
+     3211264,
+     5619712,
+     9834496,
+     17210368
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ],
+     [
+      20,
+      15,
+      11,
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      28,
+      21,
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "K": 9,
+    "kn_w_low": "on",
+    "sparse_nnz_over_C": 0.023946762084960938,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0,
+     "deep_steep": 1.0
+    }
+   },
+   "python_code@65536": {
+    "mode": "apex9",
+    "corpus": "python_code",
+    "L": 65536,
+    "V": 89,
+    "easy_bpc": 1.6367,
+    "fair_baseline_bpc": 2.3073,
+    "gain_over_fair": 0.6706,
+    "apex8_bpc": 1.6396,
+    "delta_vs_apex8": -0.0029,
+    "state_bytes": 432496808,
+    "deep_order": 9,
+    "deep_scale": 0.03125,
+    "slot_growth": 1.75,
+    "low_mult": 1.5,
+    "deep_slots": [
+     524288,
+     1048576,
+     1835008,
+     3211264,
+     5619712,
+     9834496,
+     17210368
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ],
+     [
+      20,
+      15,
+      11,
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      28,
+      21,
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "K": 9,
+    "kn_w_low": "on",
+    "sparse_nnz_over_C": 0.019735336303710938,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.8411,
+     "deep_steep": 0.1589
+    }
+   }
+  },
+  "apex9_eff_corpora": {
+   "english_prose@16384": {
+    "mode": "apex9_eff",
+    "corpus": "english_prose",
+    "L": 16384,
+    "V": 85,
+    "easy_bpc": 2.4705,
+    "fair_baseline_bpc": 3.2391,
+    "gain_over_fair": 0.7686,
+    "apex8_bpc": 2.4702,
+    "delta_vs_apex8": 0.0003,
+    "state_bytes": 245820616,
+    "deep_order": 9,
+    "deep_scale": 0.03125,
+    "slot_growth": 1.5,
+    "low_mult": 1.5,
+    "deep_slots": [
+     524288,
+     1048576,
+     1572864,
+     2359296,
+     3538944,
+     5308416,
+     7962624
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ],
+     [
+      20,
+      15,
+      11,
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      28,
+      21,
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "K": 9,
+    "kn_w_low": "on",
+    "sparse_nnz_over_C": 0.010074615478515625,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0278,
+     "deep_steep": 0.9722
+    }
+   },
+   "python_code@16384": {
+    "mode": "apex9_eff",
+    "corpus": "python_code",
+    "L": 16384,
+    "V": 84,
+    "easy_bpc": 2.3395,
+    "fair_baseline_bpc": 3.0519,
+    "gain_over_fair": 0.7124,
+    "apex8_bpc": 2.3456,
+    "delta_vs_apex8": -0.0061,
+    "state_bytes": 245815624,
+    "deep_order": 9,
+    "deep_scale": 0.03125,
+    "slot_growth": 1.5,
+    "low_mult": 1.5,
+    "deep_slots": [
+     524288,
+     1048576,
+     1572864,
+     2359296,
+     3538944,
+     5308416,
+     7962624
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ],
+     [
+      20,
+      15,
+      11,
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      28,
+      21,
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "K": 9,
+    "kn_w_low": "on",
+    "sparse_nnz_over_C": 0.009828567504882812,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0,
+     "deep_steep": 1.0
+    }
+   },
+   "english_prose@65536": {
+    "mode": "apex9_eff",
+    "corpus": "english_prose",
+    "L": 65536,
+    "V": 96,
+    "easy_bpc": 2.1681,
+    "fair_baseline_bpc": 2.9496,
+    "gain_over_fair": 0.7815,
+    "apex8_bpc": 2.1639,
+    "delta_vs_apex8": 0.0042,
+    "state_bytes": 245878696,
+    "deep_order": 9,
+    "deep_scale": 0.03125,
+    "slot_growth": 1.5,
+    "low_mult": 1.5,
+    "deep_slots": [
+     524288,
+     1048576,
+     1572864,
+     2359296,
+     3538944,
+     5308416,
+     7962624
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ],
+     [
+      20,
+      15,
+      11,
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      28,
+      21,
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "K": 9,
+    "kn_w_low": "on",
+    "sparse_nnz_over_C": 0.027710596720377605,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0,
+     "deep_steep": 1.0
+    }
+   },
+   "python_code@65536": {
+    "mode": "apex9_eff",
+    "corpus": "python_code",
+    "L": 65536,
+    "V": 89,
+    "easy_bpc": 1.6388,
+    "fair_baseline_bpc": 2.3073,
+    "gain_over_fair": 0.6685,
+    "apex8_bpc": 1.6396,
+    "delta_vs_apex8": -0.0008,
+    "state_bytes": 245841064,
+    "deep_order": 9,
+    "deep_scale": 0.03125,
+    "slot_growth": 1.5,
+    "low_mult": 1.5,
+    "deep_slots": [
+     524288,
+     1048576,
+     1572864,
+     2359296,
+     3538944,
+     5308416,
+     7962624
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ],
+     [
+      20,
+      15,
+      11,
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      28,
+      21,
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "K": 9,
+    "kn_w_low": "on",
+    "sparse_nnz_over_C": 0.019735336303710938,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 1.0,
+     "deep_steep": 0.0
+    }
+   }
+  },
   "switch_drift": {
    "default": {
     "V": 87,
@@ -3370,6 +4157,40 @@
     "post_switch_first": 3.3927,
     "post_switch_last": 2.5276,
     "recovery": 0.8651
+   },
+   "apex9": {
+    "V": 87,
+    "L": 16384,
+    "windows_2048": [
+     3.2513,
+     2.4228,
+     2.3501,
+     2.4577,
+     3.4034,
+     2.4091,
+     2.6858,
+     2.5264
+    ],
+    "post_switch_first": 3.4034,
+    "post_switch_last": 2.5264,
+    "recovery": 0.877
+   },
+   "apex9_eff": {
+    "V": 87,
+    "L": 16384,
+    "windows_2048": [
+     3.2508,
+     2.4247,
+     2.35,
+     2.4575,
+     3.4034,
+     2.4117,
+     2.6845,
+     2.5297
+    ],
+    "post_switch_first": 3.4034,
+    "post_switch_last": 2.5297,
+    "recovery": 0.8737
    }
   },
   "concentration_scan": {
@@ -4748,6 +5569,163 @@
     "short_screen_again": "8192-best ctx c (2.7423) is WORSE than ctx e (2.7426) on 4 settings (2.1564 vs 2.1548): third independent confirmation of the round-19 short-screen overfit meta-result"
    }
   },
+  "round22_scan_documented": {
+   "order9_ctx": {
+    "a": [
+     2.6093,
+     2.8746
+    ],
+    "b": [
+     2.6096,
+     2.8738
+    ],
+    "c": [
+     2.6097,
+     2.8742
+    ],
+    "d": [
+     2.6097,
+     2.8748
+    ],
+    "e": [
+     2.6088,
+     2.8746
+    ]
+   },
+   "concentration": {
+    "dc1": [
+     2.6404,
+     2.9122
+    ],
+    "dc3": [
+     2.6128,
+     2.8775
+    ],
+    "dc4": [
+     2.624,
+     2.8875
+    ],
+    "hm0.5": [
+     2.6245,
+     2.8685
+    ],
+    "hm0.75": [
+     2.6055,
+     2.8634
+    ],
+    "hm1.5": [
+     2.6378,
+     2.912
+    ],
+    "lm1.5": [
+     2.6062,
+     2.8638
+    ],
+    "lm2.5": [
+     2.6158,
+     2.8884
+    ],
+    "lm3": [
+     2.6227,
+     2.9012
+    ]
+   }
+  },
+  "round22_longstream": {
+   "apex8": {
+    "vals": [
+     2.4702,
+     2.3456,
+     2.1639,
+     1.6396
+    ],
+    "mean": 2.1548,
+    "state": 243182688
+   },
+   "apex9": {
+    "vals": [
+     2.4694,
+     2.3387,
+     2.1634,
+     1.6367
+    ],
+    "mean": 2.1521,
+    "state": 432496808,
+    "preset": "apex9"
+   },
+   "apex9_eff": {
+    "vals": [
+     2.4705,
+     2.3395,
+     2.1681,
+     1.6388
+    ],
+    "mean": 2.1542,
+    "state": 245841064,
+    "preset": "apex9_eff"
+   },
+   "cases": [
+    [
+     "hm075",
+     2.1605,
+     243182688
+    ],
+    [
+     "lm15",
+     2.1539,
+     243182688
+    ],
+    [
+     "hm075_lm15",
+     2.1612,
+     243182688
+    ],
+    [
+     "o9b",
+     2.1529,
+     432496808
+    ],
+    [
+     "o9e",
+     2.1536,
+     432496776
+    ],
+    [
+     "o9b_hm075",
+     2.1593,
+     432496808
+    ],
+    [
+     "g1.5",
+     2.1551,
+     245841064
+    ],
+    [
+     "g1.75_lm15",
+     2.1521,
+     432496808
+    ],
+    [
+     "sc0625_g1.75",
+     2.1577,
+     216436392
+    ],
+    [
+     "sc0625_g2",
+     2.1563,
+     366591144
+    ]
+   ],
+   "rejected": {
+    "hi_mult_0.75": "8192 gain 0.0082 bit -> 4-setting 2.1605 (+0.0057 vs apex8), fourth confirmation of short-screen overfit; all hi_mult != 1.0 and low_mult > 2.0 rejected",
+    "hm075_lm15": "2.1612 (+0.0064) on 4 settings, rejected",
+    "o9b_hm075": "2.1593 on 4 settings, rejected",
+    "sc0625_g1.75": "216.44 MB / 2.1577 dominated by apex8_eff (158.23 MB / 2.1567), rejected",
+    "sc0625_g2": "366.59 MB / 2.1563 dominated by apex9_eff (245.84 MB / 2.1542), rejected",
+    "order9_ctx_e": "8192 mean 2.7417 ties ctx b but 4-setting 2.1536 > 2.1529, rejected"
+   },
+   "low_mult_1.5": "zero-state low-order concentration gain: apex8 2.1548 -> 2.1539 on 4 settings"
+  },
   "architecture_scan_reproduced": {
    "slot_split": {
     "english_prose@16384": [
@@ -5602,6 +6580,68 @@
     ]
    }
   },
+  "round22_scan_reproduced": {
+   "order9_ctx": {
+    "a": [
+     2.6093,
+     2.8746
+    ],
+    "b": [
+     2.6096,
+     2.8738
+    ],
+    "c": [
+     2.6097,
+     2.8742
+    ],
+    "d": [
+     2.6097,
+     2.8748
+    ],
+    "e": [
+     2.6088,
+     2.8746
+    ]
+   },
+   "concentration": {
+    "dc1": [
+     2.6404,
+     2.9122
+    ],
+    "dc3": [
+     2.6128,
+     2.8775
+    ],
+    "dc4": [
+     2.624,
+     2.8875
+    ],
+    "hm0.5": [
+     2.6245,
+     2.8685
+    ],
+    "hm0.75": [
+     2.6055,
+     2.8634
+    ],
+    "hm1.5": [
+     2.6378,
+     2.912
+    ],
+    "lm1.5": [
+     2.6062,
+     2.8638
+    ],
+    "lm2.5": [
+     2.6158,
+     2.8884
+    ],
+    "lm3": [
+     2.6227,
+     2.9012
+    ]
+   }
+  },
   "history_abcea1a_drift_recovery": 1.0565,
   "history_drift_gap": 0.0888,
   "max_order_scan_means": {
@@ -5696,6 +6736,11 @@
   "apex8_gain_over_apex": 0.0033,
   "apex8_state_bytes_V85": 243162240,
   "round21_repro_max_diff": 0.0,
+  "apex9_mean_bpc": 2.1521,
+  "apex9_eff_mean_bpc": 2.1542,
+  "apex9_gain_over_apex8": 0.0027,
+  "apex9_state_bytes_V85": 432476360,
+  "round22_repro_max_diff": 0.0,
   "rejected_order8": {
    "ctx_tail": [
     20,

@@ -171,6 +171,10 @@
   "apex8_capability": {
    "PASS": true,
    "detail": "apex8=243.16 MB apex8_eff=158.23 MB (apex 179.14) ledger=True delta_8192={'english_prose': {'apex8': -0.0002, 'apex8_eff': -0.0001}, 'python_code': {'apex8': -0.0014, 'apex8_eff': -0.001}} synth=[[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]] binding=24/24 4setting=2.1581/2.1548/2.1567"
+  },
+  "apex9_capability": {
+   "PASS": true,
+   "detail": "apex9=432.48 MB apex9_eff=245.82 MB (apex8 243.16) ledger=True delta_8192={'english_prose': {'apex9': -0.0036, 'apex9_eff': -0.0031}, 'python_code': {'apex9': -0.0132, 'apex9_eff': -0.013}} synth=[[1e-05, 1e-05], [2e-05, 2e-05], [-0.0, -0.0]] binding=24/24 4setting=2.1548/2.1521/2.1542"
   }
  },
  "negative_results": {
@@ -1036,6 +1040,76 @@
     "short_screen_again"
    ],
    "short_screen_again": "8192-best ctx c (2.7423) is WORSE than ctx e (2.7426) on 4 settings (2.1564 vs 2.1548): third independent confirmation of the round-19 short-screen overfit meta-result",
+   "note": "capability advance within the registered prequential character-level evaluation"
+  },
+  "apex9_capability": {
+   "apex9": {
+    "state_bytes_V85": 432476360,
+    "deep_slots": [
+     524288,
+     1048576,
+     1835008,
+     3211264,
+     5619712,
+     9834496,
+     17210368
+    ],
+    "slot_growth": 1.75,
+    "low_mult": 1.5
+   },
+   "apex9_eff": {
+    "state_bytes_V85": 245820616,
+    "deep_slots": [
+     524288,
+     1048576,
+     1572864,
+     2359296,
+     3538944,
+     5308416,
+     7962624
+    ],
+    "slot_growth": 1.5,
+    "low_mult": 1.5
+   },
+   "analytic_ledger_ok": true,
+   "delta_vs_apex8_8192": {
+    "english_prose": {
+     "apex9": -0.0036,
+     "apex9_eff": -0.0031
+    },
+    "python_code": {
+     "apex9": -0.0132,
+     "apex9_eff": -0.013
+    }
+   },
+   "synthetic_bigram_delta": [
+    [
+     8e-06,
+     8e-06
+    ],
+    [
+     2.2e-05,
+     2.2e-05
+    ],
+    [
+     -2e-06,
+     -2e-06
+    ]
+   ],
+   "induction_hits": [
+    24,
+    24
+   ],
+   "rejected_mechanisms": [
+    "hi_mult_0.75",
+    "hm075_lm15",
+    "o9b_hm075",
+    "sc0625_g1.75",
+    "sc0625_g2",
+    "order9_ctx_e"
+   ],
+   "short_screen_again": "8192 gain 0.0082 bit -> 4-setting 2.1605 (+0.0057 vs apex8), fourth confirmation of short-screen overfit; all hi_mult != 1.0 and low_mult > 2.0 rejected",
+   "low_mult_1.5": "zero-state low-order concentration gain: apex8 2.1548 -> 2.1539 on 4 settings",
    "note": "capability advance within the registered prequential character-level evaluation"
   },
   "random_corpus_bpc": 6.0473,

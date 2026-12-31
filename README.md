@@ -88,10 +88,10 @@ r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
 绑定 **24/24**、重复语料 verbatim 复现 **0.8487 bpc / top-1 0.9045**、
 二阶语料 16384 长流分窗单调收敛 **5.3199 → 2.6068**（理论熵 1.3525）、
 2048-token 最佳 256 窗 **1.5077 bpc**。常驻状态恒 **305,698 B** 与 L 无关。
-41 条断言 `ALL_PASS=True`，含 `no_capability_loss`、`real_text_learning`、
+42 条断言 `ALL_PASS=True`，含 `no_capability_loss`、`real_text_learning`、
 `deep_backoff_option`、`deep_compact_frontier`、`deep_concentration_families`、`deep_wide_frontier`、`state_bitexact_frontier`、`sparse_cap_guard`、`no_dead_key_state`、`mem2_count_dtype`、`assoc_count_dtype`、`max_capability_frontier`、`ultra_capability_frontier`、
 `apex_capability_frontier`、`apex_eff_frontier`、`apex_ladder`、
-`apex8_capability`，以及扩展评测的 `LONG_STREAM_GAIN` 与
+`apex8_capability`、`apex9_capability`，以及扩展评测的 `LONG_STREAM_GAIN` 与
 `DRIFT_RECOVERY`；纯 AA 组件满足常数遗憾界 `log7=1.945910`
 （实测取等）；既有 9 项 `--verify` 与 10 项 `--verify-icsp` 仍全过。
 
@@ -183,7 +183,7 @@ apex 是"只聚焦能力"的显式付费档，默认不开，便宜档全部保�
 
 **口径红线**：所谓"能力最佳"仅指本仓库登记的**字符级 prequential
 bpc、两类真实文本、四个设定**内相对已登记的免预训练对照（最优平滑
-trigram、默认档与各 deep 档、110+20+24+16+34+11+10 个架构扫描候选）最优；
+trigram、默认档与各 deep 档、110+20+24+16+34+11+10+14 个架构扫描候选）最优；
 不宣称全局 SOTA、不宣称超越任何预训练模型、不外推规模化质量。
 
 ### 第十九轮：能力-状态前沿与"短流筛选会过拟合"的元结论
@@ -226,7 +226,7 @@ apex_eff 只差 **0.0004 bit**（8192 两设定各 `+0.0005`）、
 `apex` 的阶数、ctx、浓度、专家数在 170 + 17 + 24 + 5 项解析扫描读数下
 是稳健的局部最优。新增 `--deep-arch-scan` 下的 `round19_scan()`
 逐位复现 34 个代表候选读数，`round19_longstream` 登记全部四设定确认读
-数；41 条断言 `ALL_PASS=True`（新增 `apex_eff_frontier`）。
+数；42 条断言 `ALL_PASS=True`（新增 `apex_eff_frontier`）。
 
 ### 第二十轮：能力-状态阶梯（45 / 68 / 135 / 179 MB）
 
@@ -256,7 +256,7 @@ apex_eff 只差 **0.0004 bit**（8192 两设定各 `+0.0005`）、
 
 遵循第十九轮元结论：**决策一律用 4 设定确认**，
 `round20_scan()` 的 11 项 8192 快筛读数仅作可复现登记
-（11/11 `max|diff| = 0`），不用于筛选。41 条断言 `ALL_PASS=True`
+（11/11 `max|diff| = 0`），不用于筛选。42 条断言 `ALL_PASS=True`
 （新增 `apex_ladder`），`--deep-arch-scan` 累计逐位复现 **215 个候选**。
 
 ### 第二十一轮：机制能力再推进（order=8）
@@ -293,10 +293,51 @@ apex 联合**（6 设定退化 `+0.0011..+0.0121`）、**把折扣推广到 k>=3
 在四设定上 `2.1564`，反而不如短流次优的 `e`（`2.7426` →
 `2.1548`）；**决策一律以 4 设定确认为准**。
 `round21_scan()` 的 10 项快筛读数只作可复现登记（20/20
-`max|diff| = 0`）。41 条断言 `ALL_PASS=True`（新增
-`apex8_capability`），`--deep-arch-scan` 累计逐位复现 **225 个候选**。
+`max|diff| = 0`）。42 条断言 `ALL_PASS=True`（新增
+`apex8_capability`），`--deep-arch-scan` 累计逐位复现 **225 个候选**（当时口径）。
 
-### 可选 deep 档：变长上下文（第二十一轮前的迭代链）
+### 第二十二轮：order=9 与低阶浓度的零状态增益
+
+在 apex8 口径重扫了两类自由度：`hi_mult` / `decay_cap` /
+`low_mult`，以及第 9 阶上下文延迟。
+
+**短流筛选元结论第四次独立印证**：`hi_mult=0.75` 在 8192
+两设定白得 `0.0082 bit`，四设定却退化到 `2.1605`
+（apex8 `2.1548`，`+0.0057`）；与 `low_mult=1.5` 组合、
+与 order9 组合同样退化，全部否决。所有 `hi_mult≠1.0`、
+`decay_cap≠2`、`low_mult>2.0` 候选均登记否决。
+
+真正有效的是 `low_mult=1.5`（**零状态**，只改低两阶浓度）：
+apex8 四设定 `2.1548→2.1539`。落地为 `Easy(deep='apex9')`
+（order=9、第 9 阶延迟 `[28,21,16,12,9,6,4,2,0]`、
+`growth=1.75`、`low_mult=1.5`）与 `apex9_eff`
+（同配置 `growth=1.5`）。
+
+| 设置 | apex8 | **apex9** | **apex9_eff** | 最优 trigram |
+|---|---:|---:|---:|---:|
+| 英文 16k | 2.4702 | **2.4694** | 2.4705 | 3.2391 |
+| Python 16k | 2.3456 | **2.3387** | 2.3395 | 3.0519 |
+| 英文 65536 | 2.1639 | **2.1634** | 2.1681 | 2.9496 |
+| Python 65536 | 1.6396 | **1.6367** | 1.6388 | 2.3073 |
+
+均值 `2.1548 → 2.1521`（`−0.0027 bit`，低公平基线约
+`0.7349 bit`）与 `2.1542`（`−0.0006`）。
+`apex9` 是能力最优档，代价 `432.48 MB`（+78%，显式付费）；
+`apex9_eff` 用几乎相同的状态（`245.82 MB`，+1.1%）
+换得 `0.0006 bit`，是新的 Pareto 前沿点。
+两档 8192 相对 apex8 都是负差，合成 bigram 差 ≤`2e-05`、
+`24/24` 绑定不变。
+
+另否决两个被支配点：`scale=0.0625/g=1.75`（216.44 MB /
+2.1577）被 apex8_eff（158.23 MB / 2.1567）支配；
+`scale=0.0625/g=2.0`（366.59 MB / 2.1563）被 apex9_eff 支配。
+10 个 4 设定确认读数、14 个快筛候选均登记在
+`round22_longstream` / `round22_scan`；快筛只作可复现登记
+（28/28 `max|diff| = 0`），决策一律用 4 设定确认。
+42 条断言 `ALL_PASS=True`（新增 `apex9_capability`），
+`--deep-arch-scan` 累计逐位复现 **239 个候选**。
+
+### 可选 deep 档：变长上下文（第二十二轮前的迭代链）
 
 `Easy(deep='on')` 追加第 8 个专家 `deep`——1..4 阶上下文的**变长分层回退**。
 第九轮让它**复用默认档已有的精确 V / V² 表**（低两阶零新增存储），

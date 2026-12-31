@@ -788,7 +788,8 @@ class Easy:
         # mem2 构造之前落定
         if cfg.get('deep') in ('apex', 'apex_eff',
                               'apex_lite', 'apex_nano',
-                              'apex8', 'apex8_eff'):
+                              'apex8', 'apex8_eff',
+                              'apex9', 'apex9_eff'):
             cfg.setdefault('cap_mult', 1)
             cfg.setdefault('kn_backoff', 'on')
             cfg.setdefault('kn_w', 'on')
@@ -820,13 +821,15 @@ class Easy:
                                          'max', 'ultra', 'apex',
                                          'apex_eff', 'apex_lite',
                                          'apex_nano', 'apex8',
-                                         'apex8_eff')
+                                         'apex8_eff', 'apex9',
+                                         'apex9_eff')
         # 第十八轮 apex 档：能力优先、显式付费。默认把稀疏节点池
         # 压到 C=S（远端 cap_mult 白得，实测逐位等价）并开启 KN
         # 接续计数回退；用户仍可用 cfg 覆盖这两个开关。
         if self.deep_mode in ('apex', 'apex_eff',
                                    'apex_lite', 'apex_nano',
-                                   'apex8', 'apex8_eff'):
+                                   'apex8', 'apex8_eff',
+                              'apex9', 'apex9_eff'):
             cfg.setdefault('cap_mult', 1)
             cfg.setdefault('kn_backoff', 'on')
             # 第十八轮续：把并行上游提交的两项 opt-in 增益也纳入能力档
@@ -847,15 +850,19 @@ class Easy:
                             'apex_lite': 0.0625,
                             'apex_nano': 0.125,
                             'apex8': 0.03125,
-                            'apex8_eff': 0.03125}.get(
+                            'apex8_eff': 0.03125,
+                            'apex9': 0.03125,
+                            'apex9_eff': 0.03125}.get(
             self.deep_mode, 1)
-        self.deep_order = (8 if self.deep_mode in ('apex8',
-                                    'apex8_eff')
+        self.deep_order = (9 if self.deep_mode in ('apex9',
+                                    'apex9_eff')
+                           else (8 if self.deep_mode in
+                                 ('apex8', 'apex8_eff')
                            else (7 if self.deep_mode in (
             'apex', 'apex_eff', 'apex_lite', 'apex_nano')
                            else (6 if self.deep_mode == 'ultra'
                                  else (5 if self.deep_mode == 'max'
-                                       else 4))))
+                                       else 4)))))
         # 第十七轮：ultra 档用长跨度上下文（解析候选扫描给出），
         # 既有档保持 contiguous（None）逐位不变。
         # 第十八轮 apex 档追加第 7 阶长跨度延迟，来自 8 个解析
@@ -865,16 +872,22 @@ class Easy:
                          + ([[16, 12, 9, 6, 4, 2, 0]]
                             if self.deep_mode in (
                                 'apex', 'apex_eff', 'apex_lite',
-                                'apex_nano', 'apex8', 'apex8_eff')
+                                'apex_nano', 'apex8', 'apex8_eff',
+                                'apex9', 'apex9_eff')
                             else [])
                          + ([[20, 15, 11, 8, 5, 3, 1, 0]]
-                            if self.deep_mode in ('apex8', 'apex8_eff')
+                            if self.deep_mode in ('apex8', 'apex8_eff',
+                                                  'apex9', 'apex9_eff')
+                            else [])
+                         + ([[28, 21, 16, 12, 9, 6, 4, 2, 0]]
+                            if self.deep_mode in ('apex9', 'apex9_eff')
                             else [])
                          if self.deep_mode in ('ultra', 'apex',
                                                'apex_eff',
                                                'apex_lite',
                                                'apex_nano',
-                                               'apex8', 'apex8_eff')
+                                               'apex8', 'apex8_eff',
+                                               'apex9', 'apex9_eff')
                          else None)
         self.K = 9 if self.deep_on else 7
         self.DEEP_FAMS = ('base', 'steep') if self.deep_on else ()
@@ -885,18 +898,22 @@ class Easy:
                               'uniform', 'back'))
         # 低阶浓度倍数：max 档用 2·KLOCAL·log V（4 设定 × 3 解析
         # 候选扫描的跨设定最优），既有档保持 1.0 逐位不变。
-        self.deep_low_mult = (2.0 if self.deep_mode in
+        self.deep_low_mult = (1.5 if self.deep_mode in
+                            ('apex9', 'apex9_eff')
+                            else (2.0 if self.deep_mode in
                             ('max', 'ultra', 'apex', 'apex_eff',
                              'apex_lite', 'apex_nano',
                              'apex8', 'apex8_eff')
-                            else 1.0)
+                            else 1.0))
         # 能力-状态前沿：apex_eff 取 1.75；第二十轮 scale×growth
         # 二维网格（7 点、4 设定确认）给出两个更便宜的 Pareto 甜点。
         self.deep_slot_growth = {'apex_eff': 1.75,
                                  'apex_lite': 1.75,
                                  'apex_nano': 2.0,
                                  'apex8': 1.75,
-                                 'apex8_eff': 1.5}.get(
+                                 'apex8_eff': 1.5,
+                                 'apex9': 1.75,
+                                 'apex9_eff': 1.5}.get(
             self.deep_mode, 2.0)
         self.deep = (DeepBackoff(self.V, self.mem, self.mem2,
                             scale=self.deep_scale,
