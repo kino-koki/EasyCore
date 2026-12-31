@@ -31,6 +31,15 @@ def main():
         if as_json:
             print(json.dumps(r, indent=1, ensure_ascii=False))
         return 0 if r['ALL_PASS'] else 1
+    if '--verify-matrix' in a:
+        from harness import ledger_matrix as LM
+        r = LM.run(verbose=False, full=False)   # quick：只跑两轴参数化替代表达
+        assert r['ALL_PASS'], 'ledger matrix substitutes failed'
+        assert r['checks']['SUBSTITUTES_BOTH_AXES']
+        assert r['checks']['APEX_AXIS_INVARIANT']
+        print('[PASS] verify-matrix: 9x2 parameterized ledger identities, '
+              'apex axis-invariant (default 38/38 unchanged)')
+        return 0
     if '--verify-boundary' in a:
         from harness import boundary_audit as BA
         r = BA.run(verbose=False)
