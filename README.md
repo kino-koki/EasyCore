@@ -718,3 +718,25 @@ P4 之后未改动 `easycore/easy_adapt.py` 数值路径。
 解析压缩的逐位等价白得；能力轴在解析白得路径上触顶，`uint16` 静默饱和是
 可达风险。口径红线不变：toy 机制层对照，不宣称规模化质量、
 不宣称超越任何预训练模型。
+
+## 它开口了：免预训练模型的第一次说话（feat/easy-speaks）
+
+> 成品与完整报告见 `speak/README.md`；复现 `cd speak && python talk.py`。
+
+给上文 `the namespace for a`，模型从自己的 `predict()` 分布自回归说出：
+
+> **function or class definition within that**
+
+此前所有轮次只测打分（bpc）与结构任务准确率，**从没有 decode 路径**；
+本分支接上词级 V=256 的 prequential 学习 + 只经 `predict()` 的解码
+（屏蔽 unk、标点限流、n-gram 禁重复、句末偏好、best-of-N 重排），
+状态 7.62MB、CPU 启动约 14 秒，无梯度/无优化器/无 checkpoint/无预训练语料。
+
+**32 组判据矩阵 PASS**：G1 成句 1.000、G2 可辨认 1.000、G3 非复读 0.875、
+G4 连贯 0.656、ALL 0.562；生成串 held-out 3-gram 命中 0.3628 vs
+unigram 基线 0.1741（2.08×），bootstrap CI 下界 0.2583 > 基线。
+重排集与评估集完全隔离，零外部 LLM、零硬编码输出句。
+
+口径红线：证明的是「能稳定说出连贯英文短句」，**不推翻** P2
+「结构推理能力在解析白得路径上触顶」；toy 机制层系统，
+不宣称规模化质量、不宣称超越任何预训练模型。
