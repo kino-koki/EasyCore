@@ -186,10 +186,29 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
 
 `main` 既有文件依旧 **0 修改/删除**，核心 9 项 `--verify` 未受影响。
 
-## 七、当前状态
+## 六·补二、可验证化（第二十五轮，同分支）
+
+详见 [REVIVAL_DEV_ROUND3.md](REVIVAL_DEV_ROUND3.md)。把手写登记变成
+**AST 可验证**，并把"契约可查"与"契约可判"明确分开：
+
+- `easycore/dep_audit.py`：53→56 py 的 import 自动审计，抓出
+  **20 个仓库内缺失模块名**（`simplcore50m` 6 次、`train80` 5 次、
+  `core_forever14..22` 等）、3 条绝对路径注入、0 登记漂移；
+  新增 `call_deps` 字段区分"导入期"与"调用期"依赖；
+- `easycore/contract_audit.py`：16 份契约的可核验性地图，
+  结构型 15 / 统计型 15 / 统一口径型 14，**可在此核对 0 份**，
+  8 项重跑门槛中 `corpus.txt` / `vocab.json` / `live_test.py` 缺失；
+- `easycore/overview.py`：18 个 CLI 入口的统一导航卡；
+- `easycore/verify_revival.py` 扩到 **46 项断言 ALL_PASS**，
+  登记层 **72 项（56 py + 16 契约）**。
+
+`main` 既有文件依旧 **0 修改/删除**，口径红线不变：只读审计、
+不判定契约、不产能力数字。
+
+## 八、当前状态
 
 `python -m easycore.verify_registry` → `ALL_PASS = True (14/14)`；
-`python -m easycore.verify_revival` → `ALL_PASS = True (18/18)`。
+`python -m easycore.verify_revival` → `ALL_PASS = True (46/46)`。
 
 整合轮口径：
 `50/50` 分支 py 文件（含 `46/46` 最新 main py）与 `16/16` 契约登记齐全、
@@ -197,5 +216,6 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
 原始导入 `14/20` → compat `20/20`、`__init__.doctor()` 覆盖缺口 `6/20`
 被量化、核心 9 项断言仍全过、`origin/main` 既有文件 **0 改动**。
 
-当前轮（第二十四轮）口径：`53/53` 分支 py + `16/16` 契约 =
-**69 项**登记；8 个沉睡模块机制真复活、18 项统一验收全过。
+当前轮（第二十五轮）口径：`56/56` 分支 py + `16/16` 契约 =
+**72 项**登记；8 个沉睡模块机制真复活、依赖与契约两份只读审计、
+46 项统一验收全过。

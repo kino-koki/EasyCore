@@ -1,0 +1,2841 @@
+{
+ "title": "EasyCore 登记依赖自动审计",
+ "branch": "feat/sgc-revival",
+ "method": "AST-only, read-only; no module execution",
+ "n_files": 56,
+ "in_repo_module_names": 56,
+ "files": [
+  {
+   "path": "easycore/sgc_numpy_test.py",
+   "n_lines": 282,
+   "top_imports": [
+    "json",
+    "math",
+    "numpy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "spectral_core",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/core_sgc_lm.py",
+   "n_lines": 194,
+   "top_imports": [
+    "core_forever12",
+    "numpy",
+    "os"
+   ],
+   "lazy_imports": [
+    "math",
+    "os"
+   ],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "spectral_core",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "core_forever12": "in_repo",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/core_sgc_lm2.py",
+   "n_lines": 149,
+   "top_imports": [
+    "core_forever12",
+    "core_sgc_lm",
+    "numpy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "spectral_core",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "core_forever12": "in_repo",
+    "core_sgc_lm": "in_repo",
+    "numpy": "third_party"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/core_sgc_lm3.py",
+   "n_lines": 196,
+   "top_imports": [
+    "core_forever12",
+    "core_sgc_lm2",
+    "numpy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "spectral_core",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "core_forever12": "in_repo",
+    "core_sgc_lm2": "in_repo",
+    "numpy": "third_party"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/core_sgc_lm6.py",
+   "n_lines": 165,
+   "top_imports": [
+    "core_forever12",
+    "core_sgc_lm",
+    "core_sgc_lm3",
+    "numpy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "spectral_core",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "core_forever12": "in_repo",
+    "core_sgc_lm": "in_repo",
+    "core_sgc_lm3": "in_repo",
+    "numpy": "third_party"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/core_sgc_lm7.py",
+   "n_lines": 61,
+   "top_imports": [
+    "core_forever12",
+    "core_sgc_lm",
+    "core_sgc_lm6",
+    "numpy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "spectral_core",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "core_forever12": "in_repo",
+    "core_sgc_lm": "in_repo",
+    "core_sgc_lm6": "in_repo",
+    "numpy": "third_party"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/core_sgc_lm8.py",
+   "n_lines": 49,
+   "top_imports": [
+    "core_forever12",
+    "core_sgc_lm2",
+    "core_sgc_lm3",
+    "numpy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "spectral_core",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "core_forever12": "in_repo",
+    "core_sgc_lm2": "in_repo",
+    "core_sgc_lm3": "in_repo",
+    "numpy": "third_party"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/core_forever7.py",
+   "n_lines": 187,
+   "top_imports": [
+    "numpy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "spectral_core",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "numpy": "third_party"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/core_forever12.py",
+   "n_lines": 199,
+   "top_imports": [
+    "numpy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "spectral_core",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "numpy": "third_party"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/core_forever13.py",
+   "n_lines": 135,
+   "top_imports": [
+    "core_forever12",
+    "numpy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "selective_addressing",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "core_forever12": "in_repo",
+    "numpy": "third_party"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/sgc_fft_dual.py",
+   "n_lines": 158,
+   "top_imports": [
+    "core_sgc_lm",
+    "core_sgc_lm3",
+    "json",
+    "numpy",
+    "os",
+    "run_psi2",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<computed: os.path.dirname(os.path.abspath(__file__))>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "dual_form",
+    "runnable": true,
+    "compat_required": true,
+    "external_deps": [
+     "run_psi2 (session data harness)"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "core_sgc_lm": "in_repo",
+    "core_sgc_lm3": "in_repo",
+    "json": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "run_psi2": "in_repo",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/sgc_stream_dual.py",
+   "n_lines": 97,
+   "top_imports": [
+    "core_sgc_lm3",
+    "json",
+    "numpy",
+    "run_psi2",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<computed: os.path.dirname(os.path.abspath(__file__))>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "dual_form",
+    "runnable": true,
+    "compat_required": true,
+    "external_deps": [
+     "run_psi2 (session data harness)",
+     "missing import os"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "core_sgc_lm3": "in_repo",
+    "json": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "run_psi2": "in_repo",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/sgcv6_verify.py",
+   "n_lines": 148,
+   "top_imports": [
+    "core_sgc_lm6",
+    "json",
+    "numpy",
+    "os",
+    "run_psi2",
+    "sgc_fft_dual",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<computed: os.path.dirname(os.path.abspath(__file__))>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "dual_form",
+    "runnable": true,
+    "compat_required": true,
+    "external_deps": [
+     "run_psi2 (session data harness)",
+     "sgc_fft_dual"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "core_sgc_lm6": "in_repo",
+    "json": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "run_psi2": "in_repo",
+    "sgc_fft_dual": "in_repo",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/sgc_property_audit.py",
+   "n_lines": 153,
+   "top_imports": [
+    "core_sgc_lm",
+    "core_sgc_lm3",
+    "inspect",
+    "json",
+    "numpy",
+    "os",
+    "run_psi2",
+    "sgc_fft_dual",
+    "sgc_stream_dual",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<computed: os.path.dirname(os.path.abspath(__file__))>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "audit_cost",
+    "runnable": true,
+    "compat_required": true,
+    "external_deps": [
+     "run_psi2 (session data harness)",
+     "sgc_fft_dual",
+     "sgc_stream_dual"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "core_sgc_lm": "in_repo",
+    "core_sgc_lm3": "in_repo",
+    "inspect": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "run_psi2": "in_repo",
+    "sgc_fft_dual": "in_repo",
+    "sgc_stream_dual": "in_repo",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/sgcv6_property_audit.py",
+   "n_lines": 104,
+   "top_imports": [
+    "core_sgc_lm",
+    "core_sgc_lm6",
+    "inspect",
+    "json",
+    "numpy",
+    "os",
+    "run_psi2",
+    "sgcv6_verify",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<computed: os.path.dirname(os.path.abspath(__file__))>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "audit_cost",
+    "runnable": true,
+    "compat_required": true,
+    "external_deps": [
+     "run_psi2 (session data harness)",
+     "sgcv6_verify"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "core_sgc_lm": "in_repo",
+    "core_sgc_lm6": "in_repo",
+    "inspect": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "run_psi2": "in_repo",
+    "sgcv6_verify": "in_repo",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/sgc_real_cost.py",
+   "n_lines": 121,
+   "top_imports": [
+    "argparse",
+    "json",
+    "numpy",
+    "os",
+    "resource",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [
+    "core_sgc_lm3",
+    "live_test",
+    "run_psi2",
+    "sgc_fft_dual",
+    "sgc_stream_dual"
+   ],
+   "path_injections": [
+    "<computed: os.path.dirname(os.path.abspath(__file__))>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "audit_cost",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "argparse": "stdlib_or_pkg",
+    "core_sgc_lm3": "in_repo",
+    "json": "stdlib_or_pkg",
+    "live_test": "missing_in_repo",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "resource": "stdlib_or_pkg",
+    "run_psi2": "in_repo",
+    "sgc_fft_dual": "in_repo",
+    "sgc_stream_dual": "in_repo",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [
+    "live_test"
+   ],
+   "external_signals": {
+    "missing_imports": [
+     "live_test"
+    ],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": true
+  },
+  {
+   "path": "easycore/sgcv6_real_cost.py",
+   "n_lines": 93,
+   "top_imports": [
+    "argparse",
+    "json",
+    "numpy",
+    "resource",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [
+    "core_sgc_lm6",
+    "live_test",
+    "run_psi2",
+    "sgcv6_verify"
+   ],
+   "path_injections": [
+    "<computed: os.path.dirname(os.path.abspath(__file__))>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "audit_cost",
+    "runnable": true,
+    "compat_required": true,
+    "external_deps": [
+     "run_psi2 (session data harness)",
+     "missing import os"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "argparse": "stdlib_or_pkg",
+    "core_sgc_lm6": "in_repo",
+    "json": "stdlib_or_pkg",
+    "live_test": "missing_in_repo",
+    "numpy": "third_party",
+    "resource": "stdlib_or_pkg",
+    "run_psi2": "in_repo",
+    "sgcv6_verify": "in_repo",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [
+    "live_test"
+   ],
+   "external_signals": {
+    "missing_imports": [
+     "live_test"
+    ],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": true
+  },
+  {
+   "path": "easycore/verify.py",
+   "n_lines": 220,
+   "top_imports": [
+    "core_sgc_lm6",
+    "json",
+    "numpy",
+    "os",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<expr: _HERE>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "verify_entry",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "core_sgc_lm6": "in_repo",
+    "json": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/__init__.py",
+   "n_lines": 40,
+   "top_imports": [
+    "os",
+    "sys"
+   ],
+   "lazy_imports": [
+    "easy_adapt",
+    "numpy"
+   ],
+   "path_injections": [
+    "<expr: _HERE>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "verify_entry",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "easy_adapt": "in_repo",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/__main__.py",
+   "n_lines": 106,
+   "top_imports": [
+    "json",
+    "sys"
+   ],
+   "lazy_imports": [
+    "easycore",
+    "harness",
+    "numpy"
+   ],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "verify_entry",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "easycore": "stdlib_or_pkg",
+    "harness": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "tools/build_easycore.py",
+   "n_lines": 106,
+   "top_imports": [
+    "glob",
+    "os",
+    "re",
+    "shutil"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [
+    "/data/workspace"
+   ],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "build_tool",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "glob": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "re": "stdlib_or_pkg",
+    "shutil": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": [
+     "/data/workspace"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "harness/run_psi2.py",
+   "n_lines": 311,
+   "top_imports": [
+    "argparse",
+    "core_forever12",
+    "core_forever13",
+    "core_forever14",
+    "core_forever15",
+    "core_forever16",
+    "core_forever17",
+    "core_forever18",
+    "core_forever19",
+    "core_forever20",
+    "core_forever21",
+    "core_forever22",
+    "core_sgc_lm",
+    "core_sgc_lm2",
+    "core_sgc_lm3",
+    "core_sgc_lm4",
+    "core_sgc_lm5",
+    "core_sgc_lm6",
+    "core_sgc_lm7",
+    "core_sgc_lm8",
+    "json",
+    "live_test",
+    "numpy",
+    "os",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [
+    "copy"
+   ],
+   "path_injections": [
+    "<computed: os.path.dirname(os.path.abspath(__file__))>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "harness",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "live_test.py",
+     "src/ 语料",
+     "历轮 JSON"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "argparse": "stdlib_or_pkg",
+    "copy": "stdlib_or_pkg",
+    "core_forever12": "in_repo",
+    "core_forever13": "in_repo",
+    "core_forever14": "missing_in_repo",
+    "core_forever15": "missing_in_repo",
+    "core_forever16": "missing_in_repo",
+    "core_forever17": "missing_in_repo",
+    "core_forever18": "missing_in_repo",
+    "core_forever19": "missing_in_repo",
+    "core_forever20": "missing_in_repo",
+    "core_forever21": "missing_in_repo",
+    "core_forever22": "missing_in_repo",
+    "core_sgc_lm": "in_repo",
+    "core_sgc_lm2": "in_repo",
+    "core_sgc_lm3": "in_repo",
+    "core_sgc_lm4": "missing_in_repo",
+    "core_sgc_lm5": "missing_in_repo",
+    "core_sgc_lm6": "in_repo",
+    "core_sgc_lm7": "in_repo",
+    "core_sgc_lm8": "in_repo",
+    "json": "stdlib_or_pkg",
+    "live_test": "missing_in_repo",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [
+    "core_forever14",
+    "core_forever15",
+    "core_forever16",
+    "core_forever17",
+    "core_forever18",
+    "core_forever19",
+    "core_forever20",
+    "core_forever21",
+    "core_forever22",
+    "core_sgc_lm4",
+    "core_sgc_lm5",
+    "live_test"
+   ],
+   "external_signals": {
+    "missing_imports": [
+     "core_forever14",
+     "core_forever15",
+     "core_forever16",
+     "core_forever17",
+     "core_forever18",
+     "core_forever19",
+     "core_forever20",
+     "core_forever21",
+     "core_forever22",
+     "core_sgc_lm4",
+     "core_sgc_lm5",
+     "live_test"
+    ],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": true
+  },
+  {
+   "path": "harness/run_sgc_neg.py",
+   "n_lines": 118,
+   "top_imports": [
+    "argparse",
+    "core_forever13",
+    "core_sgc_lm3",
+    "json",
+    "live_test",
+    "numpy",
+    "run_psi2",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [
+    "core_sgc_lm6"
+   ],
+   "path_injections": [
+    "<computed: os.path.dirname(os.path.abspath(__file__))>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "harness",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "原始会话数据底座"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "argparse": "stdlib_or_pkg",
+    "core_forever13": "in_repo",
+    "core_sgc_lm3": "in_repo",
+    "core_sgc_lm6": "in_repo",
+    "json": "stdlib_or_pkg",
+    "live_test": "missing_in_repo",
+    "numpy": "third_party",
+    "run_psi2": "in_repo",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [
+    "live_test"
+   ],
+   "external_signals": {
+    "missing_imports": [
+     "live_test"
+    ],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": true
+  },
+  {
+   "path": "harness/judge_cheap.py",
+   "n_lines": 82,
+   "top_imports": [
+    "argparse",
+    "json",
+    "numpy",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "harness",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "历轮 JSON 判定文件"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "argparse": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/sgcv6_final_judge.py",
+   "n_lines": 151,
+   "top_imports": [
+    "json",
+    "math",
+    "numpy",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "harness",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "历轮 JSON 判定文件"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/analyze_sgc18.py",
+   "n_lines": 171,
+   "top_imports": [
+    "json",
+    "math",
+    "numpy",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "harness",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "历轮 JSON 判定文件"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/sgc_superpose.py",
+   "n_lines": 298,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "easy_borrow",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sgc30m",
+    "simplcore50m",
+    "sys",
+    "time",
+    "train80"
+   ],
+   "lazy_imports": [
+    "ast",
+    "iso_scale"
+   ],
+   "path_injections": [
+    "/data/workspace/cpu50m",
+    "/data/workspace/lm_lab"
+   ],
+   "absolute_path_refs": [
+    "/data/workspace/cpu50m",
+    "/data/workspace/lm_lab",
+    "/data/workspace/lm_lab/easy_borrow.py"
+   ],
+   "has_absolute_path_injection": true,
+   "parse_ok": true,
+   "registry": {
+    "category": "buried_executable",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "/data/workspace/lm_lab",
+     "simplcore50m",
+     "sgc30m",
+     "easy_borrow",
+     "train80"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "ast": "stdlib_or_pkg",
+    "easy_borrow": "missing_in_repo",
+    "iso_scale": "missing_in_repo",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sgc30m": "missing_in_repo",
+    "simplcore50m": "missing_in_repo",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg",
+    "train80": "missing_in_repo"
+   },
+   "missing": [
+    "easy_borrow",
+    "iso_scale",
+    "sgc30m",
+    "simplcore50m",
+    "train80"
+   ],
+   "external_signals": {
+    "missing_imports": [
+     "easy_borrow",
+     "iso_scale",
+     "sgc30m",
+     "simplcore50m",
+     "train80"
+    ],
+    "path_injections": [
+     "/data/workspace/cpu50m",
+     "/data/workspace/lm_lab"
+    ],
+    "absolute_path_refs": [
+     "/data/workspace/cpu50m",
+     "/data/workspace/lm_lab",
+     "/data/workspace/lm_lab/easy_borrow.py"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_official_50m.py",
+   "n_lines": 229,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sgc30m",
+    "sgc_superpose",
+    "simplcore50m",
+    "sys",
+    "time",
+    "train80"
+   ],
+   "lazy_imports": [
+    "summarize_iso"
+   ],
+   "path_injections": [
+    "/data/workspace/cpu50m",
+    "/data/workspace/lm_lab"
+   ],
+   "absolute_path_refs": [
+    "/data/workspace/cpu50m",
+    "/data/workspace/lm_lab"
+   ],
+   "has_absolute_path_injection": true,
+   "parse_ok": true,
+   "registry": {
+    "category": "buried_executable",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "simplcore50m",
+     "sgc30m",
+     "sgc_superpose",
+     "train80"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sgc30m": "missing_in_repo",
+    "sgc_superpose": "in_repo",
+    "simplcore50m": "missing_in_repo",
+    "summarize_iso": "missing_in_repo",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg",
+    "train80": "missing_in_repo"
+   },
+   "missing": [
+    "sgc30m",
+    "simplcore50m",
+    "summarize_iso",
+    "train80"
+   ],
+   "external_signals": {
+    "missing_imports": [
+     "sgc30m",
+     "simplcore50m",
+     "summarize_iso",
+     "train80"
+    ],
+    "path_injections": [
+     "/data/workspace/cpu50m",
+     "/data/workspace/lm_lab"
+    ],
+    "absolute_path_refs": [
+     "/data/workspace/cpu50m",
+     "/data/workspace/lm_lab"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_official.py",
+   "n_lines": 197,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "p22_official_50m",
+    "sgc30m",
+    "sgc_superpose",
+    "simplcore50m",
+    "sys",
+    "time",
+    "train80"
+   ],
+   "lazy_imports": [
+    "summarize_iso"
+   ],
+   "path_injections": [
+    "/data/workspace/cpu50m"
+   ],
+   "absolute_path_refs": [
+    "/data/workspace/cpu50m"
+   ],
+   "has_absolute_path_injection": true,
+   "parse_ok": true,
+   "registry": {
+    "category": "buried_executable",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "sgc_superpose",
+     "p22_official_50m"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "p22_official_50m": "in_repo",
+    "sgc30m": "missing_in_repo",
+    "sgc_superpose": "in_repo",
+    "simplcore50m": "missing_in_repo",
+    "summarize_iso": "missing_in_repo",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg",
+    "train80": "missing_in_repo"
+   },
+   "missing": [
+    "sgc30m",
+    "simplcore50m",
+    "summarize_iso",
+    "train80"
+   ],
+   "external_signals": {
+    "missing_imports": [
+     "sgc30m",
+     "simplcore50m",
+     "summarize_iso",
+     "train80"
+    ],
+    "path_injections": [
+     "/data/workspace/cpu50m"
+    ],
+    "absolute_path_refs": [
+     "/data/workspace/cpu50m"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_official.py",
+   "n_lines": 185,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "p22_official_50m",
+    "p23_official",
+    "simplcore50m",
+    "sys",
+    "time",
+    "train80"
+   ],
+   "lazy_imports": [
+    "summarize_iso"
+   ],
+   "path_injections": [
+    "/data/workspace/cpu50m"
+   ],
+   "absolute_path_refs": [
+    "/data/workspace/cpu50m"
+   ],
+   "has_absolute_path_injection": true,
+   "parse_ok": true,
+   "registry": {
+    "category": "buried_executable",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "p23_official",
+     "p22_official_50m",
+     "train80"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "p22_official_50m": "in_repo",
+    "p23_official": "in_repo",
+    "simplcore50m": "missing_in_repo",
+    "summarize_iso": "missing_in_repo",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg",
+    "train80": "missing_in_repo"
+   },
+   "missing": [
+    "simplcore50m",
+    "summarize_iso",
+    "train80"
+   ],
+   "external_signals": {
+    "missing_imports": [
+     "simplcore50m",
+     "summarize_iso",
+     "train80"
+    ],
+    "path_injections": [
+     "/data/workspace/cpu50m"
+    ],
+    "absolute_path_refs": [
+     "/data/workspace/cpu50m"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_official.py",
+   "n_lines": 215,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "p22_official_50m",
+    "p23_official",
+    "p24_official",
+    "simplcore50m",
+    "sys",
+    "time",
+    "train80"
+   ],
+   "lazy_imports": [
+    "math",
+    "summarize_iso"
+   ],
+   "path_injections": [
+    "/data/workspace/cpu50m"
+   ],
+   "absolute_path_refs": [
+    "/data/workspace/cpu50m"
+   ],
+   "has_absolute_path_injection": true,
+   "parse_ok": true,
+   "registry": {
+    "category": "buried_executable",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "p23_official",
+     "p24_official",
+     "p22_official_50m"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "p22_official_50m": "in_repo",
+    "p23_official": "in_repo",
+    "p24_official": "in_repo",
+    "simplcore50m": "missing_in_repo",
+    "summarize_iso": "missing_in_repo",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg",
+    "train80": "missing_in_repo"
+   },
+   "missing": [
+    "simplcore50m",
+    "summarize_iso",
+    "train80"
+   ],
+   "external_signals": {
+    "missing_imports": [
+     "simplcore50m",
+     "summarize_iso",
+     "train80"
+    ],
+    "path_injections": [
+     "/data/workspace/cpu50m"
+    ],
+    "absolute_path_refs": [
+     "/data/workspace/cpu50m"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_placebo.py",
+   "n_lines": 111,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "itertools",
+    "json",
+    "lm_lab",
+    "numpy",
+    "os",
+    "placebo_lab",
+    "sys"
+   ],
+   "lazy_imports": [
+    "math"
+   ],
+   "path_injections": [
+    "/data/workspace/native_final",
+    "/data/workspace/lm_lab",
+    "/data/workspace/cpu50m"
+   ],
+   "absolute_path_refs": [
+    "/data/workspace/cpu50m",
+    "/data/workspace/lm_lab",
+    "/data/workspace/native_final"
+   ],
+   "has_absolute_path_injection": true,
+   "parse_ok": true,
+   "registry": {
+    "category": "buried_executable",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "/data/workspace/native_final",
+     "/data/workspace/lm_lab",
+     "placebo_lab",
+     "lm_lab"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "itertools": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "lm_lab": "missing_in_repo",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "placebo_lab": "missing_in_repo",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [
+    "lm_lab",
+    "placebo_lab"
+   ],
+   "external_signals": {
+    "missing_imports": [
+     "lm_lab",
+     "placebo_lab"
+    ],
+    "path_injections": [
+     "/data/workspace/native_final",
+     "/data/workspace/lm_lab",
+     "/data/workspace/cpu50m"
+    ],
+    "absolute_path_refs": [
+     "/data/workspace/cpu50m",
+     "/data/workspace/lm_lab",
+     "/data/workspace/native_final"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py",
+   "n_lines": 138,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "gc",
+    "json",
+    "numpy",
+    "os",
+    "p23_official",
+    "sgc30m",
+    "sgc_superpose",
+    "simplcore50m",
+    "sys"
+   ],
+   "lazy_imports": [
+    "ast",
+    "psutil"
+   ],
+   "path_injections": [
+    "/data/workspace/cpu50m"
+   ],
+   "absolute_path_refs": [
+    "/data/workspace/cpu50m"
+   ],
+   "has_absolute_path_injection": true,
+   "parse_ok": true,
+   "registry": {
+    "category": "buried_executable",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "simplcore50m",
+     "sgc30m",
+     "sgc_superpose",
+     "p23_official"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "ast": "stdlib_or_pkg",
+    "gc": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "p23_official": "in_repo",
+    "psutil": "third_party",
+    "sgc30m": "missing_in_repo",
+    "sgc_superpose": "in_repo",
+    "simplcore50m": "missing_in_repo",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [
+    "sgc30m",
+    "simplcore50m"
+   ],
+   "external_signals": {
+    "missing_imports": [
+     "sgc30m",
+     "simplcore50m"
+    ],
+    "path_injections": [
+     "/data/workspace/cpu50m"
+    ],
+    "absolute_path_refs": [
+     "/data/workspace/cpu50m"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py",
+   "n_lines": 135,
+   "top_imports": [
+    "__future__",
+    "ctypes",
+    "importlib",
+    "json",
+    "numpy",
+    "os",
+    "subprocess",
+    "sys"
+   ],
+   "lazy_imports": [
+    "re"
+   ],
+   "path_injections": [],
+   "absolute_path_refs": [
+    "/data/workspace"
+   ],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "buried_executable",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "/data/workspace/simplcore_cloud_latest",
+     "/data/workspace/cpu50m",
+     "gcc",
+     "ctypes",
+     "backend_contract.py",
+     "sc_ref_backend.c",
+     "validate_backend.py"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "ctypes": "stdlib_or_pkg",
+    "importlib": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "re": "stdlib_or_pkg",
+    "subprocess": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": [
+     "/data/workspace"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "easycore/easy_adapt.py",
+   "n_lines": 1220,
+   "top_imports": [
+    "core_forever12",
+    "core_sgc_lm",
+    "core_sgc_lm6",
+    "icsp_free",
+    "math",
+    "numpy",
+    "os",
+    "sys"
+   ],
+   "lazy_imports": [
+    "ast"
+   ],
+   "path_injections": [
+    "<expr: _HERE>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "reservoir_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "ast": "stdlib_or_pkg",
+    "core_forever12": "in_repo",
+    "core_sgc_lm": "in_repo",
+    "core_sgc_lm6": "in_repo",
+    "icsp_free": "in_repo",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/icsp_free.py",
+   "n_lines": 299,
+   "top_imports": [
+    "core_forever12",
+    "core_sgc_lm",
+    "core_sgc_lm6",
+    "math",
+    "numpy",
+    "os",
+    "sys"
+   ],
+   "lazy_imports": [
+    "ast"
+   ],
+   "path_injections": [
+    "<expr: _HERE>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "reservoir_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "ast": "stdlib_or_pkg",
+    "core_forever12": "in_repo",
+    "core_sgc_lm": "in_repo",
+    "core_sgc_lm6": "in_repo",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/verify_easy.py",
+   "n_lines": 1301,
+   "top_imports": [
+    "easy_adapt",
+    "icsp_free",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys"
+   ],
+   "lazy_imports": [
+    "easycore",
+    "harness"
+   ],
+   "path_injections": [
+    "<expr: _HERE>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "reservoir_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "easy_adapt": "in_repo",
+    "easycore": "stdlib_or_pkg",
+    "harness": "stdlib_or_pkg",
+    "icsp_free": "in_repo",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/verify_icsp.py",
+   "n_lines": 177,
+   "top_imports": [
+    "icsp_free",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<expr: _HERE>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "reservoir_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "icsp_free": "in_repo",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/verify_cap.py",
+   "n_lines": 363,
+   "top_imports": [
+    "easy_adapt",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys"
+   ],
+   "lazy_imports": [
+    "harness"
+   ],
+   "path_injections": [
+    "<expr: _HERE>",
+    "<expr: _ROOT>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "reservoir_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "easy_adapt": "in_repo",
+    "harness": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/real_text_eval.py",
+   "n_lines": 1239,
+   "top_imports": [
+    "ast",
+    "collections",
+    "easycore",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "re",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [
+    "easycore"
+   ],
+   "path_injections": [
+    "<expr: _ROOT>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "reservoir_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "ast": "stdlib_or_pkg",
+    "collections": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "re": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/stat_validation.py",
+   "n_lines": 293,
+   "top_imports": [
+    "concurrent",
+    "easycore",
+    "harness",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [
+    "math",
+    "scipy"
+   ],
+   "path_injections": [
+    "<expr: _ROOT>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "reservoir_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "concurrent": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "harness": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "scipy": "third_party",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/capability_probe.py",
+   "n_lines": 399,
+   "top_imports": [
+    "collections",
+    "easycore",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [
+    "math"
+   ],
+   "path_injections": [
+    "<expr: _ROOT>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "reservoir_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "collections": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/boundary_audit.py",
+   "n_lines": 329,
+   "top_imports": [
+    "easycore",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys",
+    "time",
+    "traceback"
+   ],
+   "lazy_imports": [
+    "harness"
+   ],
+   "path_injections": [
+    "<expr: _ROOT>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "reservoir_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "easycore": "stdlib_or_pkg",
+    "harness": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg",
+    "traceback": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/ledger_matrix.py",
+   "n_lines": 298,
+   "top_imports": [
+    "easy_adapt",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys",
+    "time",
+    "verify_easy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<expr: _p>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "reservoir_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "easy_adapt": "in_repo",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg",
+    "verify_easy": "in_repo"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/final_check.py",
+   "n_lines": 142,
+   "top_imports": [
+    "harness",
+    "json",
+    "os",
+    "sys",
+    "time",
+    "verify_cap",
+    "verify_easy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<expr: _p>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "reservoir_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "harness": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg",
+    "verify_cap": "in_repo",
+    "verify_easy": "in_repo"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/registry.py",
+   "n_lines": 407,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "importlib",
+    "json",
+    "os",
+    "sys"
+   ],
+   "lazy_imports": [
+    "easycore"
+   ],
+   "path_injections": [
+    "<expr: here>",
+    "<expr: here>"
+   ],
+   "absolute_path_refs": [
+    "/data/workspace/cpu50m",
+    "/data/workspace/lm_lab",
+    "/data/workspace/native_final",
+    "/data/workspace/simplcore_cloud_latest"
+   ],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "importlib": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": [
+     "/data/workspace/cpu50m",
+     "/data/workspace/lm_lab",
+     "/data/workspace/native_final",
+     "/data/workspace/simplcore_cloud_latest"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "easycore/compat.py",
+   "n_lines": 161,
+   "top_imports": [
+    "__future__",
+    "builtins",
+    "numpy",
+    "os",
+    "sys",
+    "types"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "builtins": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "types": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/verify_registry.py",
+   "n_lines": 183,
+   "top_imports": [
+    "__future__",
+    "easycore",
+    "json",
+    "numpy",
+    "os",
+    "subprocess",
+    "sys"
+   ],
+   "lazy_imports": [
+    "easycore"
+   ],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "subprocess": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/revive.py",
+   "n_lines": 238,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "easycore",
+    "json",
+    "math",
+    "numpy",
+    "time"
+   ],
+   "lazy_imports": [
+    "contextlib",
+    "core_forever13",
+    "core_sgc_lm3",
+    "core_sgc_lm6",
+    "io",
+    "run_psi2",
+    "sgc_fft_dual",
+    "sgc_numpy_test",
+    "sgc_property_audit",
+    "sgc_stream_dual",
+    "sgcv6_property_audit",
+    "sgcv6_real_cost",
+    "sgcv6_verify"
+   ],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "contextlib": "stdlib_or_pkg",
+    "core_forever13": "in_repo",
+    "core_sgc_lm3": "in_repo",
+    "core_sgc_lm6": "in_repo",
+    "easycore": "stdlib_or_pkg",
+    "io": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "run_psi2": "in_repo",
+    "sgc_fft_dual": "in_repo",
+    "sgc_numpy_test": "in_repo",
+    "sgc_property_audit": "in_repo",
+    "sgc_stream_dual": "in_repo",
+    "sgcv6_property_audit": "in_repo",
+    "sgcv6_real_cost": "in_repo",
+    "sgcv6_verify": "in_repo",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/contract_index.py",
+   "n_lines": 172,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "json",
+    "os",
+    "re"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "re": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/dep_audit.py",
+   "n_lines": 300,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "ast",
+    "collections",
+    "easycore",
+    "json",
+    "os",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [
+    "/data/workspace",
+    "/opt/"
+   ],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "ast": "stdlib_or_pkg",
+    "collections": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": [
+     "/data/workspace",
+     "/opt/"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "easycore/contract_audit.py",
+   "n_lines": 244,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "collections",
+    "easycore",
+    "json",
+    "os",
+    "re",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "collections": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "re": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/overview.py",
+   "n_lines": 166,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "easycore",
+    "json",
+    "os",
+    "subprocess",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "subprocess": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/verify_revival.py",
+   "n_lines": 166,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "easycore",
+    "json",
+    "os",
+    "subprocess",
+    "sys"
+   ],
+   "lazy_imports": [
+    "easycore"
+   ],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "subprocess": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/revive_audit.py",
+   "n_lines": 131,
+   "top_imports": [
+    "__future__",
+    "easycore",
+    "json",
+    "os",
+    "subprocess",
+    "sys"
+   ],
+   "lazy_imports": [
+    "easycore"
+   ],
+   "path_injections": [
+    "<expr: ROOT>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "subprocess": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/run_p22.py",
+   "n_lines": 47,
+   "top_imports": [
+    "__future__",
+    "json",
+    "os",
+    "p22_official_50m",
+    "subprocess",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "/data/workspace/cpu50m"
+   ],
+   "absolute_path_refs": [
+    "/data/workspace/cpu50m"
+   ],
+   "has_absolute_path_injection": true,
+   "parse_ok": true,
+   "registry": {
+    "category": "buried_executable",
+    "runnable": false,
+    "compat_required": false,
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "p22_official_50m"
+    ],
+    "scope": "core"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "p22_official_50m": "in_repo",
+    "subprocess": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [
+     "/data/workspace/cpu50m"
+    ],
+    "absolute_path_refs": [
+     "/data/workspace/cpu50m"
+    ]
+   },
+   "is_external": true
+  }
+ ],
+ "missing_module_counts": {
+  "simplcore50m": 6,
+  "train80": 5,
+  "live_test": 4,
+  "sgc30m": 4,
+  "summarize_iso": 4,
+  "core_forever14": 1,
+  "core_forever15": 1,
+  "core_forever16": 1,
+  "core_forever17": 1,
+  "core_forever18": 1,
+  "core_forever19": 1,
+  "core_forever20": 1,
+  "core_forever21": 1,
+  "core_forever22": 1,
+  "core_sgc_lm4": 1,
+  "core_sgc_lm5": 1,
+  "easy_borrow": 1,
+  "iso_scale": 1,
+  "lm_lab": 1,
+  "placebo_lab": 1
+ },
+ "n_missing_names": 20,
+ "absolute_path_injections": [
+  "/data/workspace/cpu50m",
+  "/data/workspace/lm_lab",
+  "/data/workspace/native_final"
+ ],
+ "registry_drift": [],
+ "unverified_deps": [],
+ "summary": {
+  "n_files": 56,
+  "n_in_repo_names": 56,
+  "n_missing_names": 20,
+  "n_absolute_injections": 3,
+  "n_drift": 0,
+  "n_unverified_deps": 0,
+  "n_files_with_missing": 11,
+  "n_files_with_lazy_imports": 28,
+  "n_files_with_path_refs": 12,
+  "n_core_lazy_external": 2,
+  "missing_module_counts": {
+   "simplcore50m": 6,
+   "train80": 5,
+   "live_test": 4,
+   "sgc30m": 4,
+   "summarize_iso": 4,
+   "core_forever14": 1,
+   "core_forever15": 1,
+   "core_forever16": 1,
+   "core_forever17": 1,
+   "core_forever18": 1,
+   "core_forever19": 1,
+   "core_forever20": 1,
+   "core_forever21": 1,
+   "core_forever22": 1,
+   "core_sgc_lm4": 1,
+   "core_sgc_lm5": 1,
+   "easy_borrow": 1,
+   "iso_scale": 1,
+   "lm_lab": 1,
+   "placebo_lab": 1
+  },
+  "registry_drift_types": []
+ },
+ "checks": {
+  "ALL_FILES_PARSE": true,
+  "NO_REGISTRY_DRIFT": true,
+  "NO_UNVERIFIED_DEPS": true,
+  "MISSING_NAMES_DETECTED": true,
+  "COMPAT_MARKED_MATCHES_AST": true,
+  "CALL_DEPS_REGISTERED": true,
+  "CALL_DEPS_DISTINCT_FROM_IMPORT": true,
+  "BURRIED_SCRIPTS_EXTERNAL": true,
+  "DYNAMIC_EXTERNAL_REFS_DETECTED": true,
+  "ABSOLUTE_INJECTIONS_FOUND": true,
+  "LAZY_IMPORT_DISTINGUISHED": true
+ },
+ "ALL_PASS": true
+}

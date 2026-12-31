@@ -1,0 +1,789 @@
+{
+ "title": "EasyCore 契约可核验性地图",
+ "branch": "feat/sgc-revival",
+ "method": "read-only text/AST audit; NO contract verdict, NO replay",
+ "disclaimer": "Contract criteria are indexed but NOT judged here: statistical criteria (CI95/bootstrap/paired seeds/Holm) require the session data substrate absent from this repo; structural criteria were certified by revive.py under an explicitly SYNTHETIC corpus.",
+ "contracts": [
+  {
+   "path": "contracts/CONTRACT.md",
+   "name": "CONTRACT.md",
+   "title": "契约先于代码：什么算「真正的永远便宜」。",
+   "n_lines": 40,
+   "labels": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "无 QK",
+    "(L,L)",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著"
+   ],
+   "protocol": [],
+   "checkable_here": false,
+   "verdict_markers": [
+    "ALL = True",
+    "达成",
+    "未达成",
+    "如实判失败"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "seeds 配对",
+    "判定 JSON",
+    "对照架构"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_OMEGA.md",
+   "name": "CONTRACT_OMEGA.md",
+   "title": "契约 Ω：便宜 + 无条件超越 attention（或条件小到微不足道）",
+   "n_lines": 60,
+   "labels": [
+    "Ω1",
+    "Ω2",
+    "Ω3",
+    "Ω4",
+    "Ω5"
+   ],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "零参数",
+    "无 QK",
+    "(L,L)",
+    "因果",
+    "对偶",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "CI95",
+    "bootstrap",
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "统一口径",
+    "V=65",
+    "L=128",
+    "800",
+    "min_gap",
+    "50000",
+    "plain Adam",
+    "词表",
+    "同预算"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "达成",
+    "未达成",
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "800 步 / L=128",
+    "corpus 语料",
+    "corpus.txt",
+    "seeds 配对",
+    "判定 JSON",
+    "对照架构"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_PSI.md",
+   "name": "CONTRACT_PSI.md",
+   "title": "契约 Ψ：全轴",
+   "n_lines": 40,
+   "labels": [
+    "Ψ1",
+    "Ψ2",
+    "Ψ3",
+    "Ψ4",
+    "Ω2",
+    "Ω4"
+   ],
+   "structural": [
+    "state_bytes",
+    "O(1)"
+   ],
+   "statistical": [
+    "CI95",
+    "bootstrap",
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "负控",
+    "不放宽"
+   ],
+   "protocol": [
+    "50000",
+    "墙钟"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "corpus 语料",
+    "seeds 配对",
+    "对照架构"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_PSI2.md",
+   "name": "CONTRACT_PSI2.md",
+   "title": "契约 Ψ′：修正 Ψ4 口径错配，用真扩词表语料重判外推轴",
+   "n_lines": 48,
+   "labels": [
+    "Ψ1",
+    "Ψ4",
+    "Ω1",
+    "Ω2",
+    "Ω3"
+   ],
+   "structural": [
+    "gradcheck",
+    "零参数"
+   ],
+   "statistical": [
+    "CI95",
+    "配对",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "V=65",
+    "L=128",
+    "800",
+    "min_gap",
+    "plain Adam",
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "达成",
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [
+    "live_test"
+   ],
+   "replay_gates": [
+    "800 步 / L=128",
+    "corpus 语料",
+    "corpus.txt",
+    "live_test.py",
+    "seeds 配对",
+    "vocab.json"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_PSI3.md",
+   "name": "CONTRACT_PSI3.md",
+   "title": "契约 Ψ″：全轴都超或达到 attention（同档对比，继续到达成）",
+   "n_lines": 42,
+   "labels": [],
+   "structural": [
+    "state_bytes",
+    "gradcheck",
+    "零额外参数"
+   ],
+   "statistical": [
+    "CI95",
+    "bootstrap",
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "负控",
+    "不放宽"
+   ],
+   "protocol": [
+    "50000",
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "达成",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "corpus 语料",
+    "seeds 配对",
+    "对照架构"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_Q.md",
+   "name": "CONTRACT_Q.md",
+   "title": "契约 Q：在「槽数受限」下守住永远便宜（2026-12-12 第五轮）。",
+   "n_lines": 21,
+   "labels": [],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "(L,L)",
+    "因果",
+    "对偶",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "6 seeds",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "ALL = True",
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "seeds 配对"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_R.md",
+   "name": "CONTRACT_R.md",
+   "title": "契约 R：无词表设计（2026-12-12 第六轮）。",
+   "n_lines": 17,
+   "labels": [],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "因果",
+    "对偶",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "V=65",
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "seeds 配对",
+    "对照架构"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_S.md",
+   "name": "CONTRACT_S.md",
+   "title": "契约 S：无词表检索攻坚（2026-12-12 第七轮）",
+   "n_lines": 28,
+   "labels": [],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "因果",
+    "对偶",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "V=65",
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "ALL = False",
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "seeds 配对",
+    "对照架构"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_T.md",
+   "name": "CONTRACT_T.md",
+   "title": "契约 T：梯度路由——检验「质量-检索前沿」能否零代价破开",
+   "n_lines": 34,
+   "labels": [],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "因果",
+    "对偶",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "V=65",
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "达成",
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "seeds 配对",
+    "对照架构"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_U.md",
+   "name": "CONTRACT_U.md",
+   "title": "契约 U：独立检索输出通路——检验「参数共享」这堵墙能否在不加状态的前提下破开",
+   "n_lines": 41,
+   "labels": [
+    "X0"
+   ],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "因果",
+    "对偶",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "V=65",
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "seeds 配对"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_V.md",
+   "name": "CONTRACT_V.md",
+   "title": "契约 V：结构性门——让检索通路在 filler 位结构上无信息",
+   "n_lines": 38,
+   "labels": [],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "零参数",
+    "因果",
+    "对偶",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "V=65",
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "corpus 语料",
+    "seeds 配对"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_W.md",
+   "name": "CONTRACT_W.md",
+   "title": "契约 W：零额外状态换地址机制——检验「EM 上限是地址容量」假说",
+   "n_lines": 44,
+   "labels": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5"
+   ],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "零参数",
+    "无 QK",
+    "(L,L)",
+    "因果",
+    "对偶",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "V=65",
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "seeds 配对"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_X.md",
+   "name": "CONTRACT_X.md",
+   "title": "契约 X：零参数「等待步数」门——把 filler 误开压到 ≈0",
+   "n_lines": 47,
+   "labels": [
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5"
+   ],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "零参数",
+    "无 QK",
+    "(L,L)",
+    "因果",
+    "对偶",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "V=65",
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "seeds 配对"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_Y.md",
+   "name": "CONTRACT_Y.md",
+   "title": "契约 Y：输入侧查询标记——把门信号歧义从 2% 压到 0",
+   "n_lines": 62,
+   "labels": [
+    "X3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4",
+    "Y5"
+   ],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "零参数",
+    "零状态",
+    "无 QK",
+    "(L,L)",
+    "因果",
+    "对偶",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "V=65",
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "corpus 语料",
+    "seeds 配对"
+   ]
+  },
+  {
+   "path": "contracts/CONTRACT_Z.md",
+   "name": "CONTRACT_Z.md",
+   "title": "契约 Z：削掉两项定价，同时守住 `ALL=True`",
+   "n_lines": 65,
+   "labels": [
+    "Y3",
+    "Z1",
+    "Z2",
+    "Z3",
+    "Z4",
+    "Z5"
+   ],
+   "structural": [
+    "O(1)",
+    "gradcheck",
+    "零参数",
+    "因果",
+    "对偶",
+    "参数 ≤"
+   ],
+   "statistical": [
+    "配对",
+    "6 seeds",
+    "seeds",
+    "显著",
+    "不放宽"
+   ],
+   "protocol": [
+    "V=65",
+    "词表"
+   ],
+   "checkable_here": false,
+   "verdict_markers": [
+    "ALL = True",
+    "ALL_ANY = True",
+    "如实判失败",
+    "不放宽"
+   ],
+   "external_modules_mentioned": [],
+   "replay_gates": [
+    "seeds 配对"
+   ]
+  },
+  {
+   "path": "contracts/INDEX.md",
+   "name": "INDEX.md",
+   "title": "contracts 索引",
+   "n_lines": 19,
+   "labels": [],
+   "structural": [],
+   "statistical": [],
+   "protocol": [],
+   "checkable_here": false,
+   "verdict_markers": [],
+   "external_modules_mentioned": [],
+   "replay_gates": []
+  }
+ ],
+ "n_contracts": 16,
+ "n_with_structural": 15,
+ "n_with_statistical": 15,
+ "n_with_protocol": 14,
+ "n_checkable_here": 0,
+ "n_with_labels": 9,
+ "label_coverage": {
+  "P1": 1,
+  "P2": 1,
+  "P3": 1,
+  "P4": 1,
+  "Ω1": 2,
+  "Ω2": 3,
+  "Ω3": 2,
+  "Ω4": 2,
+  "Ω5": 1,
+  "Ψ1": 2,
+  "Ψ2": 1,
+  "Ψ3": 1,
+  "Ψ4": 2,
+  "X0": 1,
+  "W1": 1,
+  "W2": 1,
+  "W3": 1,
+  "W4": 1,
+  "W5": 1,
+  "X1": 1,
+  "X2": 1,
+  "X3": 2,
+  "X4": 1,
+  "X5": 1,
+  "Y1": 1,
+  "Y2": 1,
+  "Y3": 2,
+  "Y4": 1,
+  "Y5": 1,
+  "Z1": 1,
+  "Z2": 1,
+  "Z3": 1,
+  "Z4": 1,
+  "Z5": 1
+ },
+ "replay_gates": [
+  {
+   "gate": "seeds 配对",
+   "n_contracts": 15,
+   "present_in_repo": null,
+   "status": "NOT_A_FILE_REQUIREMENT"
+  },
+  {
+   "gate": "对照架构",
+   "n_contracts": 7,
+   "present_in_repo": null,
+   "status": "NOT_A_FILE_REQUIREMENT"
+  },
+  {
+   "gate": "corpus 语料",
+   "n_contracts": 6,
+   "present_in_repo": null,
+   "status": "NOT_A_FILE_REQUIREMENT"
+  },
+  {
+   "gate": "判定 JSON",
+   "n_contracts": 2,
+   "present_in_repo": true,
+   "status": "PRESENT"
+  },
+  {
+   "gate": "corpus.txt",
+   "n_contracts": 2,
+   "present_in_repo": false,
+   "status": "MISSING"
+  },
+  {
+   "gate": "800 步 / L=128",
+   "n_contracts": 2,
+   "present_in_repo": null,
+   "status": "NOT_A_FILE_REQUIREMENT"
+  },
+  {
+   "gate": "vocab.json",
+   "n_contracts": 1,
+   "present_in_repo": false,
+   "status": "MISSING"
+  },
+  {
+   "gate": "live_test.py",
+   "n_contracts": 1,
+   "present_in_repo": false,
+   "status": "MISSING"
+  }
+ ],
+ "evidence_stock": {
+  "n_files": 154,
+  "n_bytes": 1433631,
+  "by_group": {
+   "(root)": 41,
+   "simplcore_sgc_crosscheck": 113
+  },
+  "by_ext": {
+   "md": 18,
+   "json": 127,
+   "py": 9
+  }
+ },
+ "missing_module_names": 20,
+ "missing_modules": {
+  "simplcore50m": 6,
+  "train80": 5,
+  "live_test": 4,
+  "sgc30m": 4,
+  "summarize_iso": 4,
+  "core_forever14": 1,
+  "core_forever15": 1,
+  "core_forever16": 1,
+  "core_forever17": 1,
+  "core_forever18": 1,
+  "core_forever19": 1,
+  "core_forever20": 1,
+  "core_forever21": 1,
+  "core_forever22": 1,
+  "core_sgc_lm4": 1,
+  "core_sgc_lm5": 1,
+  "easy_borrow": 1,
+  "iso_scale": 1,
+  "lm_lab": 1,
+  "placebo_lab": 1
+ },
+ "summary": {
+  "n_contracts": 16,
+  "n_with_structural": 15,
+  "n_with_statistical": 15,
+  "n_with_protocol": 14,
+  "n_checkable_here": 0,
+  "n_with_labels": 9,
+  "n_gates": 8,
+  "n_gates_missing": 3,
+  "evidence_files": 154,
+  "missing_modules": 20
+ },
+ "checks": {
+  "ALL_CONTRACTS_INDEXED": true,
+  "CRITERIA_TRICHOTOMY": true,
+  "NO_SYNTHETIC_VERDICT_CLAIM": true,
+  "LABELS_EXTRACTED": true,
+  "REPLAY_GATES_MISSING_SUBSTRATE": true,
+  "EVIDENCE_STOCK_ACCOUNTED": true,
+  "MISSING_MODULES_CROSSCHECKED": true,
+  "NO_VERDICT_MARKERS_PROMOTED": true
+ },
+ "ALL_PASS": true
+}

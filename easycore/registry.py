@@ -55,12 +55,14 @@ CATEGORIES = {
 
 
 def _m(path, cat, importance, symbols=(), deps=(), runnable=True,
-       note='', compat_required=False, import_error='', scope='core'):
+       note='', compat_required=False, import_error='',
+       call_deps=(), scope='core'):
     return dict(path=path, category=cat, importance=importance,
                 symbols=list(symbols), external_deps=list(deps),
                 runnable=bool(runnable), note=note,
                 compat_required=bool(compat_required),
-                import_error=import_error, scope=scope)
+                import_error=import_error,
+                call_deps=list(call_deps), scope=scope)
 
 
 # ---------------------------------------------------------------------------
@@ -118,9 +120,15 @@ MODULES = [
     _m('easycore/sgcv6_property_audit.py', 'audit_cost', 'high', ['check', 'main'],
        note='v6 谱块特性核验。', compat_required=True, import_error="ModuleNotFoundError: No module named 'run_psi2'", deps=['run_psi2 (session data harness)', 'sgcv6_verify']),
     _m('easycore/sgc_real_cost.py', 'audit_cost', 'high',
-       ['baseline_kb', 'make', 'main'], note='静态权重与常驻状态真实字节账本。'),
+       ['baseline_kb', 'make', 'main'],
+       call_deps=['run_psi2 (lazy)', 'live_test (lazy)',
+                  'sgc_fft_dual (lazy)', 'sgc_stream_dual (lazy)'],
+       note='静态权重与常驻状态真实字节账本；顶层可导入，但 make() '
+            '内部惰性 import 会话底座，调用需外部依赖（第二十五轮 AST 审计发现）。'),
     _m('easycore/sgcv6_real_cost.py', 'audit_cost', 'high', ['make', 'main'],
-       note='v6 谱块真实成本账本。', compat_required=True, import_error="NameError: name 'os' is not defined", deps=['run_psi2 (session data harness)', 'missing import os']),
+       call_deps=['run_psi2 (lazy)', 'live_test (lazy)',
+                  'sgcv6_verify (lazy)'],
+       note='v6 谱块真实成本账本；调用期依赖会话底座。', compat_required=True, import_error="NameError: name 'os' is not defined", deps=['run_psi2 (session data harness)', 'missing import os']),
     # === 自包含入口 ========================================================
     _m('easycore/verify.py', 'verify_entry', 'critical',
        ['synth', 'impulse', 'fft_yn', 'fft_forward', 'stream', 'run'],
@@ -252,6 +260,19 @@ MODULES = [
        ['index', 'find', 'by_axis', 'summary', 'parse_contract'],
        scope='extended', note='第二十四轮：16 份预注册契约的结构化判定口径索引，'
             '补齐 README/docs 导航零引用；只读解析，不判定、不重算实验。'),
+    _m('easycore/dep_audit.py', 'revival_layer', 'critical',
+       ['audit_file', 'audit', 'summary', 'checks', 'missing_modules'],
+       scope='extended', note='第二十五轮：登记依赖 AST 自动审计，区分顶层/惰性 '
+            'import、绝对路径注入与登记漂移，解释 9 个脚本为何不可跑。'),
+    _m('easycore/contract_audit.py', 'revival_layer', 'critical',
+       ['audit', 'summary', 'checks'],
+       scope='extended', note='第二十五轮：契约可核验性地图，把判据分为结构型/'
+            '统计型/统一口径型，明确统计判据 NOT_VERIFIABLE_HERE；'
+            '只读，不判定契约。'),
+    _m('easycore/overview.py', 'revival_layer', 'critical',
+       ['ENTRIES', 'nav', 'checks'],
+       scope='extended', note='第二十五轮：仓库统一导航卡，汇总登记/埋没信号/'
+            '两份审计/机制复活/18 个 CLI 入口。'),
     _m('easycore/verify_revival.py', 'revival_layer', 'critical', (),
        scope='extended', note='第二十四轮：分支开发统一验收入口（机制复活 + '
             '契约索引 + 登记层 + main 零改动 + 核心 9 项）。'),

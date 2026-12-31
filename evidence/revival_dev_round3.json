@@ -1,0 +1,656 @@
+{
+ "title": "feat/sgc-revival 分支开发统一验收（第二十五轮）",
+ "branch": "feat/sgc-revival",
+ "base": "e79cc39",
+ "synthetic": true,
+ "disclaimer": "Synthetic stand-in corpus via numpy.default_rng; these readings certify mechanism identities and structural properties ONLY, not experimental reproduction, not capability numbers, not contract verdicts.",
+ "revive": {
+  "title": "EasyCore 被埋没机制真复活验证",
+  "branch": "feat/sgc-revival",
+  "synthetic": true,
+  "disclaimer": "Synthetic stand-in corpus via numpy.default_rng; these readings certify mechanism identities and structural properties ONLY, not experimental reproduction, not capability numbers, not contract verdicts.",
+  "modules_verified": [
+   "easycore/sgc_stream_dual.py",
+   "easycore/sgc_fft_dual.py",
+   "easycore/sgcv6_verify.py",
+   "easycore/core_forever13.py",
+   "easycore/sgc_numpy_test.py",
+   "easycore/sgc_property_audit.py",
+   "easycore/sgcv6_property_audit.py",
+   "easycore/sgcv6_real_cost.py"
+  ],
+  "readings": {
+   "stream_dual": [
+    {
+     "L": 128,
+     "logits_max_abs": 1.0824674490095276e-15,
+     "Z_max_abs": 3.3306690738754696e-16,
+     "state_bytes": 6529,
+     "Z_shape": [
+      64,
+      8
+     ],
+     "y1_shape": [
+      16,
+      32
+     ],
+     "buf_shape": [
+      3,
+      32
+     ]
+    },
+    {
+     "L": 256,
+     "logits_max_abs": 1.2212453270876722e-15,
+     "Z_max_abs": 3.3306690738754696e-16,
+     "state_bytes": 6529,
+     "Z_shape": [
+      64,
+      8
+     ],
+     "y1_shape": [
+      16,
+      32
+     ],
+     "buf_shape": [
+      3,
+      32
+     ]
+    },
+    {
+     "L": 512,
+     "logits_max_abs": 1.27675647831893e-15,
+     "Z_max_abs": 3.3306690738754696e-16,
+     "state_bytes": 6529,
+     "Z_shape": [
+      64,
+      8
+     ],
+     "y1_shape": [
+      16,
+      32
+     ],
+     "buf_shape": [
+      3,
+      32
+     ]
+    }
+   ],
+   "fft_dual": [
+    {
+     "L": 128,
+     "dtype": "float64",
+     "logits_max_abs": 1.27675647831893e-15,
+     "YN_max_abs": 7.338574192772285e-14
+    },
+    {
+     "L": 128,
+     "dtype": "float32",
+     "logits_max_abs": 3.533024369728466e-07,
+     "YN_max_abs": 4.832869782211979e-05
+    },
+    {
+     "L": 256,
+     "dtype": "float64",
+     "logits_max_abs": 2.2898349882893854e-15,
+     "YN_max_abs": 2.4558133304708463e-13
+    },
+    {
+     "L": 256,
+     "dtype": "float32",
+     "logits_max_abs": 6.557665632178633e-07,
+     "YN_max_abs": 0.00013121611305000336
+    }
+   ],
+   "fft_yn_vs_iir": {
+    "max_abs": 3.206324095117452e-13,
+    "causal_kernel_head": 0.9964134275161134
+   },
+   "v6_dual": {
+    "fft_logits": 1.5543122344752192e-15,
+    "stream_logits": 1.1379786002407855e-15,
+    "state_bytes": 6529
+   },
+   "direct_read": {
+    "extra_params": 0,
+    "state_bytes": 4096,
+    "logits_shape": [
+     1,
+     128,
+     65
+    ],
+    "finite": true,
+    "has_direct": true,
+    "has_uk": true,
+    "uk_max": 1.0
+   },
+   "dictionary": {
+    "psi_shape": [
+     16,
+     64
+    ],
+    "psi_rank": 13,
+    "kernel_shape": [
+     64
+    ],
+    "kernel_head": 2.8168702125549316,
+    "state_bytes": 4480,
+    "step_finite": true
+   },
+   "audit_modules": {
+    "sgc_property_audit_check": true,
+    "sgcv6_real_cost_make": true,
+    "sgcv6_property_audit_callable": true
+   }
+  },
+  "checks": {
+   "stream_dual_bitexact": true,
+   "stream_state_constant": true,
+   "fft_dual_1e4": true,
+   "fft_yn_vs_iir": true,
+   "v6_dual_bitexact": true,
+   "direct_read_zero_extra": true,
+   "dictionary_constructible": true,
+   "audit_modules_live": true
+  },
+  "ALL_PASS": true,
+  "n_checks": 8,
+  "n_modules_verified": 8,
+  "elapsed_s": 0.15
+ },
+ "contract_index": {
+  "n_contracts": 16,
+  "n_contract_files": 16,
+  "n_with_criteria": 16,
+  "n_with_axes": 15,
+  "n_with_verdict_marker": 15,
+  "n_total_lines": 646,
+  "n_total_bytes": 37972,
+  "criteria_coverage": {
+   "CI95": 4,
+   "bootstrap": 3,
+   "配对": 14,
+   "6 seeds": 14,
+   "6-seed": 0,
+   "ALL=": 4,
+   "ALL=True": 3,
+   "ALL_PASS": 0,
+   "gradcheck": 14,
+   "Holm": 0,
+   "Bonferroni": 0,
+   "安慰剂": 0,
+   "负控": 2,
+   "状态": 14,
+   "O(1)": 13,
+   "参数": 15,
+   "state_bytes": 2,
+   "不显著": 15,
+   "显著赢": 2,
+   "预注册": 0,
+   "判据": 16,
+   "预注册判据": 0,
+   "不放宽": 14,
+   "如实": 15
+  },
+  "axes_coverage": {
+   "bpc_mix": 1,
+   "bpc_pure_full": 1,
+   "bpc": 15,
+   "em_main": 1,
+   "em_gen": 1,
+   "em_noprior": 1,
+   "em_leak": 1,
+   "nll_main": 1,
+   "params": 2,
+   "state_bytes": 2,
+   "wall_mean": 1,
+   "collapsed": 2,
+   "检索 EM": 12,
+   "去先验 EM": 4,
+   "查询 nll": 3,
+   "纯 bpc": 12,
+   "bpc 混": 14
+  },
+  "all_names": [
+   "CONTRACT.md",
+   "CONTRACT_OMEGA.md",
+   "CONTRACT_PSI.md",
+   "CONTRACT_PSI2.md",
+   "CONTRACT_PSI3.md",
+   "CONTRACT_Q.md",
+   "CONTRACT_R.md",
+   "CONTRACT_S.md",
+   "CONTRACT_T.md",
+   "CONTRACT_U.md",
+   "CONTRACT_V.md",
+   "CONTRACT_W.md",
+   "CONTRACT_X.md",
+   "CONTRACT_Y.md",
+   "CONTRACT_Z.md",
+   "INDEX.md"
+  ]
+ },
+ "registry_summary": {
+  "n_modules": 72,
+  "categories": {
+   "spectral_core": 9,
+   "selective_addressing": 1,
+   "dual_form": 3,
+   "audit_cost": 4,
+   "verify_entry": 3,
+   "build_tool": 1,
+   "contracts": 16,
+   "harness": 5,
+   "buried_executable": 9,
+   "reservoir_series": 11,
+   "revival_layer": 10
+  }
+ },
+ "checks": {
+  "REVIVE_STREAM_DUAL_BITEXACT": true,
+  "REVIVE_STREAM_STATE_CONSTANT": true,
+  "REVIVE_FFT_DUAL_1E4": true,
+  "REVIVE_FFT_YN_VS_IIR": true,
+  "REVIVE_V6_DUAL_BITEXACT": true,
+  "REVIVE_DIRECT_READ_ZERO_EXTRA": true,
+  "REVIVE_DICTIONARY_CONSTRUCTIBLE": true,
+  "REVIVE_AUDIT_MODULES_LIVE": true,
+  "REVIVE_SYNTHETIC_HONEST": true,
+  "REVIVE_ALL_MODULES": true,
+  "CONTRACT_INDEX_COMPLETE": true,
+  "CONTRACT_INDEX_CRITERIA": true,
+  "CONTRACT_INDEX_QUERYABLE": true,
+  "REGISTRY_COVERS_BRANCH": true,
+  "COMPAT_FULL_IMPORT": true,
+  "REGISTRY_EXTENDED": true,
+  "DEPAUDIT_ALL_FILES_PARSE": true,
+  "DEPAUDIT_NO_REGISTRY_DRIFT": true,
+  "DEPAUDIT_NO_UNVERIFIED_DEPS": true,
+  "DEPAUDIT_MISSING_NAMES_DETECTED": true,
+  "DEPAUDIT_COMPAT_MARKED_MATCHES_AST": true,
+  "DEPAUDIT_CALL_DEPS_REGISTERED": true,
+  "DEPAUDIT_CALL_DEPS_DISTINCT_FROM_IMPORT": true,
+  "DEPAUDIT_BURRIED_SCRIPTS_EXTERNAL": true,
+  "DEPAUDIT_DYNAMIC_EXTERNAL_REFS_DETECTED": true,
+  "DEPAUDIT_ABSOLUTE_INJECTIONS_FOUND": true,
+  "DEPAUDIT_LAZY_IMPORT_DISTINGUISHED": true,
+  "DEPAUDIT_SUBSTANCE": true,
+  "CONTRACTAUDIT_ALL_CONTRACTS_INDEXED": true,
+  "CONTRACTAUDIT_CRITERIA_TRICHOTOMY": true,
+  "CONTRACTAUDIT_NO_SYNTHETIC_VERDICT_CLAIM": true,
+  "CONTRACTAUDIT_LABELS_EXTRACTED": true,
+  "CONTRACTAUDIT_REPLAY_GATES_MISSING_SUBSTRATE": true,
+  "CONTRACTAUDIT_EVIDENCE_STOCK_ACCOUNTED": true,
+  "CONTRACTAUDIT_MISSING_MODULES_CROSSCHECKED": true,
+  "CONTRACTAUDIT_NO_VERDICT_MARKERS_PROMOTED": true,
+  "CONTRACTAUDIT_SUBSTANCE": true,
+  "OVERVIEW_ON_REVIVAL_BRANCH": true,
+  "OVERVIEW_REGISTRY_COMPLETE": true,
+  "OVERVIEW_BURIAL_SIGNALS_PRESERVED": true,
+  "OVERVIEW_AUDITS_PASS": true,
+  "OVERVIEW_ENTRIES_EXIST": true,
+  "OVERVIEW_SYNTHETIC_HONEST": true,
+  "OVERVIEW_ENTRIES": true,
+  "MAIN_FILES_UNTOUCHED": true,
+  "CORE_VERIFY_UNCHANGED": true
+ },
+ "details": {
+  "REVIVE_STREAM_DUAL_BITEXACT": "",
+  "REVIVE_STREAM_STATE_CONSTANT": "",
+  "REVIVE_FFT_DUAL_1E4": "",
+  "REVIVE_FFT_YN_VS_IIR": "",
+  "REVIVE_V6_DUAL_BITEXACT": "",
+  "REVIVE_DIRECT_READ_ZERO_EXTRA": "",
+  "REVIVE_DICTIONARY_CONSTRUCTIBLE": "",
+  "REVIVE_AUDIT_MODULES_LIVE": "",
+  "REVIVE_SYNTHETIC_HONEST": "disclaimer explicitly forbids capability claims",
+  "REVIVE_ALL_MODULES": "8 modules / 8 checks / 0.15s",
+  "CONTRACT_INDEX_COMPLETE": "16 contracts / 646 lines / 37972 B",
+  "CONTRACT_INDEX_CRITERIA": "gradcheck=14 CI95=4 bootstrap=3",
+  "CONTRACT_INDEX_QUERYABLE": "find(\"bootstrap\")=3, by_axis(\"bpc\")=15",
+  "contract_index": {
+   "n_contracts": 16,
+   "n_contract_files": 16,
+   "n_with_criteria": 16,
+   "n_with_axes": 15,
+   "n_with_verdict_marker": 15,
+   "n_total_lines": 646,
+   "n_total_bytes": 37972,
+   "criteria_coverage": {
+    "CI95": 4,
+    "bootstrap": 3,
+    "配对": 14,
+    "6 seeds": 14,
+    "6-seed": 0,
+    "ALL=": 4,
+    "ALL=True": 3,
+    "ALL_PASS": 0,
+    "gradcheck": 14,
+    "Holm": 0,
+    "Bonferroni": 0,
+    "安慰剂": 0,
+    "负控": 2,
+    "状态": 14,
+    "O(1)": 13,
+    "参数": 15,
+    "state_bytes": 2,
+    "不显著": 15,
+    "显著赢": 2,
+    "预注册": 0,
+    "判据": 16,
+    "预注册判据": 0,
+    "不放宽": 14,
+    "如实": 15
+   },
+   "axes_coverage": {
+    "bpc_mix": 1,
+    "bpc_pure_full": 1,
+    "bpc": 15,
+    "em_main": 1,
+    "em_gen": 1,
+    "em_noprior": 1,
+    "em_leak": 1,
+    "nll_main": 1,
+    "params": 2,
+    "state_bytes": 2,
+    "wall_mean": 1,
+    "collapsed": 2,
+    "检索 EM": 12,
+    "去先验 EM": 4,
+    "查询 nll": 3,
+    "纯 bpc": 12,
+    "bpc 混": 14
+   },
+   "all_names": [
+    "CONTRACT.md",
+    "CONTRACT_OMEGA.md",
+    "CONTRACT_PSI.md",
+    "CONTRACT_PSI2.md",
+    "CONTRACT_PSI3.md",
+    "CONTRACT_Q.md",
+    "CONTRACT_R.md",
+    "CONTRACT_S.md",
+    "CONTRACT_T.md",
+    "CONTRACT_U.md",
+    "CONTRACT_V.md",
+    "CONTRACT_W.md",
+    "CONTRACT_X.md",
+    "CONTRACT_Y.md",
+    "CONTRACT_Z.md",
+    "INDEX.md"
+   ]
+  },
+  "REGISTRY_COVERS_BRANCH": "56 py / 56 registered",
+  "COMPAT_FULL_IMPORT": "20/20 core modules importable",
+  "REGISTRY_EXTENDED": "72 entries / 6 compat_required",
+  "DEPAUDIT_ALL_FILES_PARSE": "",
+  "DEPAUDIT_NO_REGISTRY_DRIFT": "",
+  "DEPAUDIT_NO_UNVERIFIED_DEPS": "",
+  "DEPAUDIT_MISSING_NAMES_DETECTED": "",
+  "DEPAUDIT_COMPAT_MARKED_MATCHES_AST": "",
+  "DEPAUDIT_CALL_DEPS_REGISTERED": "",
+  "DEPAUDIT_CALL_DEPS_DISTINCT_FROM_IMPORT": "",
+  "DEPAUDIT_BURRIED_SCRIPTS_EXTERNAL": "",
+  "DEPAUDIT_DYNAMIC_EXTERNAL_REFS_DETECTED": "",
+  "DEPAUDIT_ABSOLUTE_INJECTIONS_FOUND": "",
+  "DEPAUDIT_LAZY_IMPORT_DISTINGUISHED": "",
+  "DEPAUDIT_SUBSTANCE": "20 missing names / 0 drift / 12 path-ref files",
+  "dep_audit": {
+   "n_files": 56,
+   "n_in_repo_names": 56,
+   "n_missing_names": 20,
+   "n_absolute_injections": 3,
+   "n_drift": 0,
+   "n_unverified_deps": 0,
+   "n_files_with_missing": 11,
+   "n_files_with_lazy_imports": 28,
+   "n_files_with_path_refs": 12,
+   "n_core_lazy_external": 2,
+   "missing_module_counts": {
+    "simplcore50m": 6,
+    "train80": 5,
+    "live_test": 4,
+    "sgc30m": 4,
+    "summarize_iso": 4,
+    "core_forever14": 1,
+    "core_forever15": 1,
+    "core_forever16": 1,
+    "core_forever17": 1,
+    "core_forever18": 1,
+    "core_forever19": 1,
+    "core_forever20": 1,
+    "core_forever21": 1,
+    "core_forever22": 1,
+    "core_sgc_lm4": 1,
+    "core_sgc_lm5": 1,
+    "easy_borrow": 1,
+    "iso_scale": 1,
+    "lm_lab": 1,
+    "placebo_lab": 1
+   },
+   "registry_drift_types": []
+  },
+  "CONTRACTAUDIT_ALL_CONTRACTS_INDEXED": "",
+  "CONTRACTAUDIT_CRITERIA_TRICHOTOMY": "",
+  "CONTRACTAUDIT_NO_SYNTHETIC_VERDICT_CLAIM": "",
+  "CONTRACTAUDIT_LABELS_EXTRACTED": "",
+  "CONTRACTAUDIT_REPLAY_GATES_MISSING_SUBSTRATE": "",
+  "CONTRACTAUDIT_EVIDENCE_STOCK_ACCOUNTED": "",
+  "CONTRACTAUDIT_MISSING_MODULES_CROSSCHECKED": "",
+  "CONTRACTAUDIT_NO_VERDICT_MARKERS_PROMOTED": "",
+  "CONTRACTAUDIT_SUBSTANCE": "0 contracts judgeable here, 3 replay gates missing",
+  "contract_audit": {
+   "n_contracts": 16,
+   "n_with_structural": 15,
+   "n_with_statistical": 15,
+   "n_with_protocol": 14,
+   "n_checkable_here": 0,
+   "n_with_labels": 9,
+   "n_gates": 8,
+   "n_gates_missing": 3,
+   "evidence_files": 154,
+   "missing_modules": 20
+  },
+  "OVERVIEW_ON_REVIVAL_BRANCH": "",
+  "OVERVIEW_REGISTRY_COMPLETE": "",
+  "OVERVIEW_BURIAL_SIGNALS_PRESERVED": "",
+  "OVERVIEW_AUDITS_PASS": "",
+  "OVERVIEW_ENTRIES_EXIST": "",
+  "OVERVIEW_SYNTHETIC_HONEST": "",
+  "OVERVIEW_ENTRIES": "18 CLI entries",
+  "overview": {
+   "title": "EasyCore 仓库统一导航",
+   "branch": "feat/sgc-revival",
+   "head": "4bb5b8f",
+   "base_main": "e79cc39",
+   "registry": {
+    "n_modules": 72,
+    "n_critical": 44,
+    "n_runnable": 58,
+    "n_compat_required": 6,
+    "categories": {
+     "spectral_core": 9,
+     "selective_addressing": 1,
+     "dual_form": 3,
+     "audit_cost": 4,
+     "verify_entry": 3,
+     "build_tool": 1,
+     "contracts": 16,
+     "harness": 5,
+     "buried_executable": 9,
+     "reservoir_series": 11,
+     "revival_layer": 10
+    }
+   },
+   "burial_signals": {
+    "doctor_coverage": "6/20",
+    "raw_importable": "14/20",
+    "compat_importable": "20/20",
+    "buried_executables": 9,
+    "contract_nav_refs": 0
+   },
+   "dep_audit": {
+    "n_files": 56,
+    "n_in_repo_names": 56,
+    "n_missing_names": 20,
+    "n_absolute_injections": 3,
+    "n_drift": 0,
+    "n_unverified_deps": 0,
+    "n_files_with_missing": 11,
+    "n_files_with_lazy_imports": 28,
+    "n_files_with_path_refs": 12,
+    "n_core_lazy_external": 2,
+    "missing_module_counts": {
+     "simplcore50m": 6,
+     "train80": 5,
+     "live_test": 4,
+     "sgc30m": 4,
+     "summarize_iso": 4,
+     "core_forever14": 1,
+     "core_forever15": 1,
+     "core_forever16": 1,
+     "core_forever17": 1,
+     "core_forever18": 1,
+     "core_forever19": 1,
+     "core_forever20": 1,
+     "core_forever21": 1,
+     "core_forever22": 1,
+     "core_sgc_lm4": 1,
+     "core_sgc_lm5": 1,
+     "easy_borrow": 1,
+     "iso_scale": 1,
+     "lm_lab": 1,
+     "placebo_lab": 1
+    },
+    "registry_drift_types": []
+   },
+   "contract_audit": {
+    "n_contracts": 16,
+    "n_with_structural": 15,
+    "n_with_statistical": 15,
+    "n_with_protocol": 14,
+    "n_checkable_here": 0,
+    "n_with_labels": 9,
+    "n_gates": 8,
+    "n_gates_missing": 3,
+    "evidence_files": 154,
+    "missing_modules": 20
+   },
+   "contract_index": {
+    "n_contracts": 16,
+    "n_lines": 646,
+    "criteria_coverage": {
+     "CI95": 4,
+     "bootstrap": 3,
+     "配对": 14,
+     "6 seeds": 14,
+     "6-seed": 0,
+     "ALL=": 4,
+     "ALL=True": 3,
+     "ALL_PASS": 0,
+     "gradcheck": 14,
+     "Holm": 0,
+     "Bonferroni": 0,
+     "安慰剂": 0,
+     "负控": 2,
+     "状态": 14,
+     "O(1)": 13,
+     "参数": 15,
+     "state_bytes": 2,
+     "不显著": 15,
+     "显著赢": 2,
+     "预注册": 0,
+     "判据": 16,
+     "预注册判据": 0,
+     "不放宽": 14,
+     "如实": 15
+    }
+   },
+   "revival": {
+    "n_modules_verified": 8,
+    "n_checks": 8,
+    "ALL_PASS": true,
+    "synthetic": true
+   },
+   "entries": [
+    {
+     "cmd": "python -m easycore --doctor",
+     "desc": "核心包 doctor（覆盖 6/20 的缺口证据）"
+    },
+    {
+     "cmd": "python -m easycore --verify",
+     "desc": "9 项自包含机制断言"
+    },
+    {
+     "cmd": "python -m easycore --verify-icsp",
+     "desc": "ICSP 零训练模式断言"
+    },
+    {
+     "cmd": "python -m easycore --verify-cap",
+     "desc": "攻坚系列守护"
+    },
+    {
+     "cmd": "python -m easycore.registry",
+     "desc": "66+ 项模块分类清单"
+    },
+    {
+     "cmd": "python -m easycore.registry --doctor",
+     "desc": "逐模块导入诊断"
+    },
+    {
+     "cmd": "python -m easycore.verify_registry",
+     "desc": "登记层 14 项断言"
+    },
+    {
+     "cmd": "python -m easycore.revive",
+     "desc": "被埋没机制真复活（SYNTHETIC）"
+    },
+    {
+     "cmd": "python -m easycore.contract_index",
+     "desc": "16 份契约判定口径索引"
+    },
+    {
+     "cmd": "python -m easycore.contract_index --find bootstrap",
+     "desc": "按判据关键词检索契约"
+    },
+    {
+     "cmd": "python -m easycore.contract_index --axis bpc",
+     "desc": "按判定轴检索契约"
+    },
+    {
+     "cmd": "python -m easycore.dep_audit",
+     "desc": "登记依赖 AST 自动审计"
+    },
+    {
+     "cmd": "python -m easycore.dep_audit --missing",
+     "desc": "列出仓库内缺失模块"
+    },
+    {
+     "cmd": "python -m easycore.contract_audit",
+     "desc": "契约可核验性地图"
+    },
+    {
+     "cmd": "python -m easycore.contract_audit --gates",
+     "desc": "判定重跑门槛"
+    },
+    {
+     "cmd": "python -m easycore.verify_revival",
+     "desc": "分支开发统一验收"
+    },
+    {
+     "cmd": "python -m easycore.overview",
+     "desc": "本导航卡"
+    },
+    {
+     "cmd": "python harness/revive_audit.py",
+     "desc": "main git 历史审计 + 证据生成"
+    }
+   ],
+   "red_line": "Synthetic stand-in corpus via numpy.default_rng; these readings certify mechanism identities and structural properties ONLY, not experimental reproduction, not capability numbers, not contract verdicts."
+  },
+  "MAIN_FILES_UNTOUCHED": "11 added / 0 modified-deleted vs origin/main",
+  "CORE_VERIFY_UNCHANGED": "9/9 core checks"
+ },
+ "ALL_PASS": true,
+ "n_checks": 46
+}

@@ -21,7 +21,9 @@ import os
 import subprocess
 import sys
 
-from easycore import compat, contract_index as CI, registry as R, revive
+from easycore import (compat, contract_audit as CA,
+                     contract_index as CI, dep_audit as DA,
+                     overview as OV, registry as R, revive)
 
 ROOT = R.ROOT
 CHECKS = {}
@@ -43,7 +45,7 @@ def _git(*a):
 
 def main():
     if '--json' not in sys.argv:
-        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 24)')
+        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 25)')
 
     # --- 1. 机制真复活 ---------------------------------------------------
     rv = revive.run(verbose=False)
@@ -98,9 +100,35 @@ def main():
           sum(v is True for v in full.values()) == 20 and len(full) == 20,
           '20/20 core modules importable')
     check('REGISTRY_EXTENDED',
-          len(R.MODULES) == 69 and inv['n_compat_required'] == 6,
+          len(R.MODULES) == 72 and inv['n_compat_required'] == 6,
           '{} entries / {} compat_required'.format(
               len(R.MODULES), inv['n_compat_required']))
+
+    # --- 4. 第二十五轮：依赖审计 / 契约可核验性 / 统一导航 ---------------
+    for k, v in DA.checks().items():
+        check('DEPAUDIT_' + k.upper(), v)
+    ds = DA.summary()
+    check('DEPAUDIT_SUBSTANCE',
+          ds['n_missing_names'] >= 15 and ds['n_drift'] == 0
+          and ds['n_files_with_path_refs'] >= 6,
+          '{} missing names / {} drift / {} path-ref files'.format(
+              ds['n_missing_names'], ds['n_drift'],
+              ds['n_files_with_path_refs']))
+    DETAILS['dep_audit'] = ds
+    for k, v in CA.checks().items():
+        check('CONTRACTAUDIT_' + k.upper(), v)
+    cs = CA.summary()
+    check('CONTRACTAUDIT_SUBSTANCE',
+          cs['n_checkable_here'] == 0 and cs['n_gates_missing'] >= 3,
+          '0 contracts judgeable here, {} replay gates missing'.format(
+              cs['n_gates_missing']))
+    DETAILS['contract_audit'] = cs
+    for k, v in OV.checks().items():
+        check('OVERVIEW_' + k.upper(), v)
+    check('OVERVIEW_ENTRIES',
+          len(OV.ENTRIES) >= 18 and OV.nav()['revival']['ALL_PASS'],
+          '{} CLI entries'.format(len(OV.ENTRIES)))
+    DETAILS['overview'] = OV.nav()
 
     # --- 4. 不冲突与核心不变 ---------------------------------------------
     diff = _git('diff', '--name-status', 'origin/main').splitlines()
@@ -115,7 +143,7 @@ def main():
                                      len(v['checks'])))
 
     out = dict(
-        title='feat/sgc-revival 分支开发统一验收（第二十四轮）',
+        title='feat/sgc-revival 分支开发统一验收（第二十五轮）',
         branch='feat/sgc-revival',
         base=_git('rev-parse', '--short', 'origin/main'),
         synthetic=True,
