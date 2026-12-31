@@ -31,6 +31,26 @@ def main():
         if as_json:
             print(json.dumps(r, indent=1, ensure_ascii=False))
         return 0 if r['ALL_PASS'] else 1
+    if '--verify-boundary' in a:
+        from harness import boundary_audit as BA
+        r = BA.run(verbose=False)
+        assert r['ALL_PASS'], 'boundary audit checks failed'
+        assert r['results']['saturation']['silent_saturation'], \
+            'uint16 saturation semantics must stay identified'
+        assert all(x['fail_loud'] for x in r['results']['V257'].values())
+        print('[PASS] verify-boundary: 5/5 checks, V257 fail-loud, '
+              'uint16 saturation identified as SILENT')
+        return 0
+    if '--verify-probe' in a:
+        from harness import capability_probe as CP
+        r = CP.run(quick=True, verbose=False)
+        # 自检只验框架与格式可运行，统计判定以全量证据为准
+        assert len(r['results']) == 4
+        assert all(len(v) >= 3 for v in r['results'].values())
+        assert r['preregistered']['seed'] == 20261231
+        print('[PASS] verify-probe quick: format/stream/models ok, '
+              'n_samples={}'.format(r['n_samples_effective']))
+        return 0
     if '--verify-stat' in a:
         from harness import stat_validation
         as_json = '--json' in a

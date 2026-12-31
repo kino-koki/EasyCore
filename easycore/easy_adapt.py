@@ -281,7 +281,7 @@ class DeepBackoff:
         return out
 
     def read(self, counts, prev_tok, slot2, fam='base', ncont=None,
-             p_low=None):
+             p_low=None, kn_w_low='off'):
         # 按阶解析浓度 a_k = KLOCAL·log V / 2^min(k-2, 2)：
         # 低阶样本稠密→大浓度更信任回退；高阶样本稀疏→小浓度更信任
         # 已观测的高阶计数，但 4 阶以上不再继续减半（高阶表本身已很稀疏，
@@ -348,7 +348,13 @@ class DeepBackoff:
             # 零梯度、零 checkpoint、零拟合超参，K 与遗憾界不变。
             # 7 个解析候选 × 2 语料扫描只有此式跨设定一致为正，
             # 其余 6 式（sat/sat2/sqrt/ratio/inv/零地板系）均否决、不落地。
-            if self.kn_w == 'on' and k >= 3:
+            # 攻坚 P5（opt-in）：把同一 N1+(slot) 解析回退权重的作用域
+            # 从 k>=3 的哈希阶扩展到 k=1（精确 V 槽）与 k=2（精确 V² 槽）。
+            # 之前 kn_w 只在 k>=3 生效是保守切分；k=1/2 的 z 本来就是
+            # 既有 O(V) 读出缓冲，count_nonzero 即时统计、零新增常驻状态、
+            # 无新公式、无拟合超参。18-seed × 8 组预登记判据全过。
+            if ((self.kn_w == 'on' and k >= 3)
+                    or (kn_w_low == 'on' and k <= 2)):
                 a = a * (1.0 + float(np.count_nonzero(z)) / self.V)
             p = (z + a * p) / (z.sum() + a)
         return np.log(p + 1e-12), slots
@@ -747,6 +753,8 @@ class Easy:
             cfg.setdefault('kn_w', 'on')
             cfg.setdefault('narrow_idx', 'on')
         self.idx_mode = 'auto' if cfg.get('narrow_idx', 'off') == 'on' else 'int32'
+        # 攻坚 P5（opt-in）：N1+ 回退权重的低阶作用域，默认 off 逐位不变
+        self.kn_w_low = cfg.get('kn_w_low', 'off')
         self.mem2 = ContextMemory(
             self.V, J_root=cfg.get('j2_root', self.V),
             beta_hop=cfg.get('beta_hop2', 32.0),
@@ -953,10 +961,10 @@ class Easy:
                                           self.mem2.J_root)
             deep, self._deep_slots = self.deep.read(
                 counts, self.prev_tok, slot2_d, fam='base',
-                ncont=_nc, p_low=_p_low)
+                ncont=_nc, p_low=_p_low, kn_w_low=self.kn_w_low)
             steep, _ = self.deep.read(
                 counts, self.prev_tok, slot2_d, fam='steep',
-                ncont=_nc, p_low=_p_low)
+                ncont=_nc, p_low=_p_low, kn_w_low=self.kn_w_low)
             return (fast, mem, mem2, spec, prior, uniform,
                     back, deep, steep)
         return fast, mem, mem2, spec, prior, uniform, back

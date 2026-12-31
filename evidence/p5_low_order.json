@@ -1,0 +1,718 @@
+{
+ "轮次": "P5 能力轴攻坚：N1+ 回退权重的低阶作用域（kn_w_low）",
+ "日期口径": "2026-12-31，提交 ccbd767 之后；沙盒 3 核 / NumPy 2.5.5 / Python 3.12",
+ "预登记判据_18seed": {
+  "mode": "p5_capability_validation",
+  "preregistered": {
+   "seed_axis": "18 block-shuffle corpus-composition seeds",
+   "corpora": [
+    "english_prose",
+    "python_code",
+    "switch",
+    "interleave"
+   ],
+   "modes": [
+    "on",
+    "max"
+   ],
+   "L": 8192,
+   "block": 512,
+   "n_boot": 10000,
+   "boot_seed": 20261230,
+   "margin": 0.001,
+   "A": "cap1+narrow+kn_back+kn_backoff+kn_w",
+   "B": "A + kn_new=w12 (N1+ weight on k=1 and k=2)",
+   "note": "P5 周期2 strict criterion; same stream/seed axis as P0"
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "elapsed_s": 557.6,
+  "n_pairs": 144,
+  "groups": {
+   "on@english_prose": {
+    "n": 18,
+    "mean_delta_bit": 0.008483,
+    "sd": 0.001015,
+    "ci95": [
+     0.008034,
+     0.008938
+    ],
+    "min": 0.006762,
+    "max": 0.010145,
+    "pos": 18,
+    "neg": 0,
+    "zero": 0,
+    "p_sign": 7.62939453125e-06,
+    "p_tost_equivalence": 0.9999999999999999,
+    "tost_equivalent": false,
+    "exceeds_prereg_margin": true,
+    "state_same": true,
+    "deltas": [
+     0.009812,
+     0.009133,
+     0.010055,
+     0.007574,
+     0.008801,
+     0.007053,
+     0.009141,
+     0.007524,
+     0.007823,
+     0.010145,
+     0.009035,
+     0.008634,
+     0.008026,
+     0.008648,
+     0.009176,
+     0.006762,
+     0.007595,
+     0.007757
+    ],
+    "p_sign_holm": 6.103515625e-05,
+    "significant_holm": true
+   },
+   "max@english_prose": {
+    "n": 18,
+    "mean_delta_bit": 0.002875,
+    "sd": 0.000909,
+    "ci95": [
+     0.002484,
+     0.003291
+    ],
+    "min": 0.001551,
+    "max": 0.004375,
+    "pos": 18,
+    "neg": 0,
+    "zero": 0,
+    "p_sign": 7.62939453125e-06,
+    "p_tost_equivalence": 0.9999999470344725,
+    "tost_equivalent": false,
+    "exceeds_prereg_margin": true,
+    "state_same": true,
+    "deltas": [
+     0.004168,
+     0.00345,
+     0.004375,
+     0.001945,
+     0.002624,
+     0.002325,
+     0.003121,
+     0.002203,
+     0.001801,
+     0.004362,
+     0.003173,
+     0.003081,
+     0.002401,
+     0.003098,
+     0.003955,
+     0.001551,
+     0.001916,
+     0.002201
+    ],
+    "p_sign_holm": 5.340576171875e-05,
+    "significant_holm": true
+   },
+   "on@python_code": {
+    "n": 18,
+    "mean_delta_bit": 0.006706,
+    "sd": 0.000887,
+    "ci95": [
+     0.006306,
+     0.007103
+    ],
+    "min": 0.005007,
+    "max": 0.008309,
+    "pos": 18,
+    "neg": 0,
+    "zero": 0,
+    "p_sign": 7.62939453125e-06,
+    "p_tost_equivalence": 0.9999999999999991,
+    "tost_equivalent": false,
+    "exceeds_prereg_margin": true,
+    "state_same": true,
+    "deltas": [
+     0.005825,
+     0.006146,
+     0.007016,
+     0.005601,
+     0.008309,
+     0.006526,
+     0.005712,
+     0.008143,
+     0.007125,
+     0.006924,
+     0.007243,
+     0.006153,
+     0.006358,
+     0.007644,
+     0.007149,
+     0.005007,
+     0.006515,
+     0.00732
+    ],
+    "p_sign_holm": 4.57763671875e-05,
+    "significant_holm": true
+   },
+   "max@python_code": {
+    "n": 18,
+    "mean_delta_bit": 0.003502,
+    "sd": 0.000751,
+    "ci95": [
+     0.00317,
+     0.003842
+    ],
+    "min": 0.002198,
+    "max": 0.004931,
+    "pos": 18,
+    "neg": 0,
+    "zero": 0,
+    "p_sign": 7.62939453125e-06,
+    "p_tost_equivalence": 0.9999999999601658,
+    "tost_equivalent": false,
+    "exceeds_prereg_margin": true,
+    "state_same": true,
+    "deltas": [
+     0.002368,
+     0.003287,
+     0.003736,
+     0.002672,
+     0.004931,
+     0.003486,
+     0.002536,
+     0.004279,
+     0.003907,
+     0.003368,
+     0.003569,
+     0.00324,
+     0.003854,
+     0.00454,
+     0.003564,
+     0.002198,
+     0.003182,
+     0.004327
+    ],
+    "p_sign_holm": 3.814697265625e-05,
+    "significant_holm": true
+   },
+   "on@switch": {
+    "n": 18,
+    "mean_delta_bit": 0.006144,
+    "sd": 0.000767,
+    "ci95": [
+     0.005801,
+     0.006488
+    ],
+    "min": 0.004653,
+    "max": 0.007522,
+    "pos": 18,
+    "neg": 0,
+    "zero": 0,
+    "p_sign": 7.62939453125e-06,
+    "p_tost_equivalence": 0.9999999999999996,
+    "tost_equivalent": false,
+    "exceeds_prereg_margin": true,
+    "state_same": true,
+    "deltas": [
+     0.006098,
+     0.005885,
+     0.007522,
+     0.004653,
+     0.006495,
+     0.006424,
+     0.005372,
+     0.006086,
+     0.006031,
+     0.007334,
+     0.00663,
+     0.005179,
+     0.005903,
+     0.007013,
+     0.006218,
+     0.004989,
+     0.006107,
+     0.00665
+    ],
+    "p_sign_holm": 3.0517578125e-05,
+    "significant_holm": true
+   },
+   "max@switch": {
+    "n": 18,
+    "mean_delta_bit": 0.002285,
+    "sd": 0.000726,
+    "ci95": [
+     0.001954,
+     0.002608
+    ],
+    "min": 0.000733,
+    "max": 0.00345,
+    "pos": 18,
+    "neg": 0,
+    "zero": 0,
+    "p_sign": 7.62939453125e-06,
+    "p_tost_equivalence": 0.9999995709838391,
+    "tost_equivalent": false,
+    "exceeds_prereg_margin": true,
+    "state_same": true,
+    "deltas": [
+     0.002416,
+     0.002155,
+     0.00345,
+     0.000733,
+     0.00247,
+     0.002894,
+     0.001424,
+     0.002256,
+     0.001887,
+     0.003304,
+     0.002486,
+     0.001537,
+     0.002057,
+     0.00338,
+     0.002348,
+     0.001443,
+     0.002123,
+     0.002763
+    ],
+    "p_sign_holm": 2.288818359375e-05,
+    "significant_holm": true
+   },
+   "on@interleave": {
+    "n": 18,
+    "mean_delta_bit": 0.006207,
+    "sd": 0.000805,
+    "ci95": [
+     0.005856,
+     0.006567
+    ],
+    "min": 0.004912,
+    "max": 0.007705,
+    "pos": 18,
+    "neg": 0,
+    "zero": 0,
+    "p_sign": 7.62939453125e-06,
+    "p_tost_equivalence": 0.9999999999999992,
+    "tost_equivalent": false,
+    "exceeds_prereg_margin": true,
+    "state_same": true,
+    "deltas": [
+     0.006442,
+     0.005876,
+     0.007486,
+     0.005229,
+     0.006647,
+     0.0053,
+     0.006624,
+     0.00701,
+     0.006117,
+     0.007705,
+     0.005913,
+     0.005147,
+     0.005415,
+     0.006148,
+     0.006578,
+     0.004912,
+     0.006268,
+     0.006918
+    ],
+    "p_sign_holm": 1.52587890625e-05,
+    "significant_holm": true
+   },
+   "max@interleave": {
+    "n": 18,
+    "mean_delta_bit": 0.002439,
+    "sd": 0.000574,
+    "ci95": [
+     0.002183,
+     0.002696
+    ],
+    "min": 0.00142,
+    "max": 0.003632,
+    "pos": 18,
+    "neg": 0,
+    "zero": 0,
+    "p_sign": 7.62939453125e-06,
+    "p_tost_equivalence": 0.9999999968770971,
+    "tost_equivalent": false,
+    "exceeds_prereg_margin": true,
+    "state_same": true,
+    "deltas": [
+     0.002866,
+     0.002331,
+     0.003632,
+     0.001599,
+     0.002648,
+     0.001978,
+     0.002461,
+     0.002582,
+     0.001992,
+     0.003361,
+     0.002151,
+     0.001743,
+     0.002365,
+     0.002614,
+     0.002774,
+     0.00142,
+     0.002506,
+     0.002883
+    ],
+    "p_sign_holm": 7.62939453125e-06,
+    "significant_holm": true
+   }
+  },
+  "checks": {
+   "DIRECTION_CONSISTENT": true,
+   "CI_EXCLUDES_ZERO": true,
+   "EXCEEDS_PREREG_MARGIN": true,
+   "HOLM_SIGNIFICANT": true,
+   "STATE_IDENTICAL": true,
+   "NO_TOST_EQUIVALENCE": true
+  },
+  "limitations": [
+   "与 P0 同一分块重排 seed 轴，不与原始连续四设定 bpc 连线比较",
+   "seed 是语料构成 seed，不是模型初始化随机性（架构冻结）",
+   "TOST margin=0.001 bit 为预登记值，调整须重跑",
+   "仅字符级 prequential bpc、L=8192、2 档、4 类真实文本流",
+   "toy 机制层对照，不宣称规模化质量、不宣称超越任何预训练模型"
+  ],
+  "ALL_PASS": true
+ },
+ "原始连续四设定与合成轴": {
+  "settings": {
+   "on@english_prose@16384": {
+    "bpc_A": 2.5807,
+    "bpc_B": 2.5712,
+    "delta": 0.0095,
+    "state": 699352,
+    "windows_delta": [
+     0.0087,
+     0.0103
+    ],
+    "state_same": true
+   },
+   "wide@english_prose@16384": {
+    "bpc_A": 2.5565,
+    "bpc_B": 2.547,
+    "delta": 0.0095,
+    "state": 1305560,
+    "windows_delta": [
+     0.0087,
+     0.0103
+    ],
+    "state_same": true
+   },
+   "max@english_prose@16384": {
+    "bpc_A": 2.5199,
+    "bpc_B": 2.5143,
+    "delta": 0.0056,
+    "state": 5401576,
+    "windows_delta": [
+     0.0039,
+     0.0072
+    ],
+    "state_same": true
+   },
+   "on@python_code@16384": {
+    "bpc_A": 2.4593,
+    "bpc_B": 2.451,
+    "delta": 0.0083,
+    "state": 694360,
+    "windows_delta": [
+     0.01,
+     0.0066
+    ],
+    "state_same": true
+   },
+   "wide@python_code@16384": {
+    "bpc_A": 2.4382,
+    "bpc_B": 2.4298,
+    "delta": 0.0083,
+    "state": 1300568,
+    "windows_delta": [
+     0.01,
+     0.0066
+    ],
+    "state_same": true
+   },
+   "max@python_code@16384": {
+    "bpc_A": 2.4103,
+    "bpc_B": 2.4063,
+    "delta": 0.004,
+    "state": 5396584,
+    "windows_delta": [
+     0.004,
+     0.004
+    ],
+    "state_same": true
+   },
+   "on@english_prose@65536": {
+    "bpc_A": 2.3341,
+    "bpc_B": 2.3281,
+    "delta": 0.006,
+    "state": 757432,
+    "windows_delta": [
+     0.0076,
+     0.0091,
+     0.005,
+     0.0053,
+     0.0056,
+     0.0058,
+     0.0057,
+     0.0039
+    ],
+    "state_same": true
+   },
+   "wide@english_prose@65536": {
+    "bpc_A": 2.2913,
+    "bpc_B": 2.2852,
+    "delta": 0.006,
+    "state": 1363640,
+    "windows_delta": [
+     0.0076,
+     0.0091,
+     0.0059,
+     0.0044,
+     0.0056,
+     0.0059,
+     0.0058,
+     0.004
+    ],
+    "state_same": true
+   },
+   "max@english_prose@65536": {
+    "bpc_A": 2.2439,
+    "bpc_B": 2.2393,
+    "delta": 0.0046,
+    "state": 5459656,
+    "windows_delta": [
+     0.0034,
+     0.0062,
+     0.0044,
+     0.0042,
+     0.0048,
+     0.0051,
+     0.0051,
+     0.0033
+    ],
+    "state_same": true
+   },
+   "on@python_code@65536": {
+    "bpc_A": 1.8167,
+    "bpc_B": 1.8114,
+    "delta": 0.0053,
+    "state": 719800,
+    "windows_delta": [
+     0.0094,
+     0.0061,
+     0.0092,
+     0.0041,
+     0.0053,
+     0.002,
+     0.0026,
+     0.0038
+    ],
+    "state_same": true
+   },
+   "wide@python_code@65536": {
+    "bpc_A": 1.7829,
+    "bpc_B": 1.7774,
+    "delta": 0.0055,
+    "state": 1326008,
+    "windows_delta": [
+     0.0094,
+     0.0061,
+     0.0092,
+     0.0041,
+     0.0068,
+     0.0021,
+     0.0027,
+     0.0039
+    ],
+    "state_same": true
+   },
+   "max@python_code@65536": {
+    "bpc_A": 1.7427,
+    "bpc_B": 1.7392,
+    "delta": 0.0035,
+    "state": 5422024,
+    "windows_delta": [
+     0.0037,
+     0.0037,
+     0.0065,
+     0.0028,
+     0.0051,
+     0.0012,
+     0.0021,
+     0.0029
+    ],
+    "state_same": true
+   }
+  },
+  "synth": {
+   "bigram": [
+    2.3456,
+    2.3456,
+    0.0
+   ],
+   "trigram": [
+    5.8138,
+    5.8138,
+    0.0
+   ],
+   "repeat": [
+    0.8357,
+    0.837,
+    -0.0013
+   ],
+   "random": [
+    6.0345,
+    6.0345,
+    0.0
+   ]
+  },
+  "no_kn": {
+   "english_prose": [
+    2.6955,
+    2.6836,
+    0.012
+   ],
+   "python_code": [
+    2.9417,
+    2.9308,
+    0.011
+   ]
+  }
+ },
+ "周期1_quick扫描": {
+  "口径": "8192 两语料 × 3 档，基线=全开 opt-in；Δ 为 基线−候选（正=候选更好）",
+  "english_prose": {
+   "on": {
+    "base": 2.6897,
+    "low2": -0.0063,
+    "prior": 0.0,
+    "prior2": 0.0,
+    "mix": -0.0,
+    "w2": 0.0043
+   },
+   "wide": {
+    "base": 2.67,
+    "low2": -0.0063,
+    "mix": -0.0,
+    "w2": 0.0043
+   },
+   "max": {
+    "base": 2.6469,
+    "low2": -0.002,
+    "w2": 0.0019
+   }
+  },
+  "python_code": {
+   "on": {
+    "base": 2.9276,
+    "low2": -0.0164,
+    "mix": 0.0,
+    "w2": 0.0026
+   },
+   "wide": {
+    "base": 2.9117,
+    "low2": -0.0163,
+    "w2": 0.0026
+   },
+   "max": {
+    "base": 2.9015,
+    "low2": -0.0129,
+    "w2": 0.0008
+   }
+  },
+  "结论": "low2/mix 退化，prior/prior2 恰好 0（该臂权重为 0），仅 w2 方向为正"
+ },
+ "周期2_作用域完整扫描": {
+  "口径": "16384 两语料 × 3 档，Δ 为 基线−候选",
+  "english_prose_16k": {
+   "on": {
+    "w1": 0.0053,
+    "w2": 0.0042,
+    "w12": 0.0095
+   },
+   "wide": {
+    "w1": 0.0053,
+    "w2": 0.0042,
+    "w12": 0.0095
+   },
+   "max": {
+    "w1": 0.0032,
+    "w2": 0.0024,
+    "w12": 0.0056
+   }
+  },
+  "python_code_16k": {
+   "on": {
+    "w1": 0.0051,
+    "w2": 0.0032,
+    "w12": 0.0083
+   },
+   "wide": {
+    "w1": 0.0051,
+    "w2": 0.0032,
+    "w12": 0.0083
+   },
+   "max": {
+    "w1": 0.0025,
+    "w2": 0.0016,
+    "w12": 0.004
+   }
+  },
+  "结论": "w12 ≈ w1+w2，两阶自由度独立有效；6/6 全赢"
+ },
+ "落地逐位比对": {
+  "pairs": 4,
+  "max_dloss": 0.0,
+  "note": "实验目录 kn_new=w12 与主工作区 kn_w_low=on 逐位一致（16k 两语料 × on/max）"
+ },
+ "验证": {
+  "--verify-cap": "11/11 PASS（新增 kn_w_low_zero_state_gain）",
+  "--verify-easy": "37/37 PASS（默认 off 逐位不变）",
+  "--verify-stat": "quick 3-seed 自检 ALL_PASS=True",
+  "p5_18seed": "144 配对，8/8 组 CI 下界 > 0.001 bit 预注册界，18/0/0 无反转，Holm 最大 p=6.10e-05"
+ },
+ "否决登记": {
+  "周期1": [
+   "low2 二阶接续分布替换",
+   "prior / prior2（臂权重为 0，恰好无效果）",
+   "mix 两阶等权解析混合"
+  ],
+  "既有": [
+   "26 个按槽总计数浓度候选",
+   "kn_a",
+   "kn_w 六候选",
+   "kn_cache 增量维护",
+   "cap_mult_mem2=1"
+  ],
+  "停止条件": "P5 路线图允许最多两个候选周期，本轮用满；不再扫浓度公式或二阶接续变体"
+ },
+ "口径": "字符级 prequential bpc；英文 pydoc / Python 源码；toy 机制层对照，不宣称规模化质量",
+ "合并 apex 后复验": {
+  "触发": "推送时远端并入第十八轮 apex 档（order=7 长跨度 ctx、cap1+KN 联合默认），本地 P5 提交 rebase 到 8c4f4db",
+  "--verify-cap": "11/11 PASS",
+  "--verify-easy": "38/38 PASS（含新增 apex_capability_frontier：order=7 ctx_tail=[16,12,9,6,4,2,0]，gain_vs_ultra_8192 英文 0.031 / Python 0.0356，state 179137624 B）",
+  "--verify-stat": "quick 3-seed 自检 ALL_PASS=True",
+  "逐位核对": "实验目录 kn_new=w12 与 rebase 后主工作区 kn_w_low=on，16k 两语料 × on/max 四组 max|Δloss|=0.00e+00，状态与 K 相同",
+  "正交性": "kn_w_low 与 apex 的 order=7 / ctx / 联合默认无冲突（rebase 无代码冲突）"
+ }
+}

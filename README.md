@@ -598,3 +598,115 @@ TOST 全部拒绝"差异可忽略"，144 配对状态逐点相同。
 `(V,V)` 全表扫描。再压需跨 predict 派生缓存与失效逻辑，本质等价于已否决的
 `kn_cache` 增量维护路径（写路径维护开销 > 扫描节省），按路线图停止、不重做旧路。
 本轮 +13.13% 与历史报告"约 +8%"是不同档位/流长口径，不可连线比较。
+
+## P5：N1+ 回退权重的低阶作用域（能力轴，零状态）
+
+> 报告 `docs/P5_LOW_ORDER.md`，判定数据 `evidence/p5_low_order.json`，
+> 复现 `python -m easycore --verify-cap`（11 条断言）。
+
+第五轮的 `kn_w` 只对 k≥3 哈希阶生效（保守切分）；k=1 精确 V 槽与
+k=2 精确 V² 槽本就用同一个 `N1+(slot)` 统计量，只是未启用。
+`kn_w_low='on'` 把**同一条解析式**扩展到这两个低阶槽：
+**无新公式、无新系数、零新增常驻状态、K 与遗憾界不变**，
+沿用 P1 每步复用口径（不新增全表扫描）。
+
+- **18-seed 预登记判据全过**（与 P0 同分块重排口径，144 配对）：
+  8/8 组平均 Δ `+0.00229~+0.00848` bit，CI 下界均 > 0.001 bit 预注册界，
+  `18/0/0` 无 seed 反转，Holm 最大 p = `6.10e-05`，TOST 全部拒绝可忽略，
+  状态逐点相同
+- **原始连续四设定 12/12 全赢**（2 语料 × 16k/65k × 3 档），
+  Δ `+0.0035~+0.0095` bit，状态逐点相同；8192 分窗不差于基线
+- 不依赖 KN 接续（关掉仍 +0.0120/+0.0110）；合成轴 bigram/trigram/random
+  逐位相同，`repeat` 微幅 +0.0013 在容差内
+- `--verify-cap` **11/11**（新增 `kn_w_low_zero_state_gain`）、
+  `--verify-easy` 默认 off **37/37**、`--verify-stat` quick 全过
+
+**六轮叠加**：`max` 全开仍 **5.40MB**，四设定 `2.5143/2.4063/2.2393/1.7392`
+（相对原 15.11MB 档各低 `0.0191~0.0404` bit）；`on` 全开 **0.70MB**，
+65k 长流 `2.3281/1.8114`。
+
+```python
+Easy(deep='max', cap_mult=1, narrow_idx='on',
+     kn_back='on', kn_backoff='on', kn_w='on', kn_w_low='on')
+```
+
+**否决登记（P5 两周期用满，停止）**：二阶接续分布 `low2` 全部退化
+−0.0020~−0.0164；两阶等权混合 `mix` 无增益；`prior`/`prior2` 恰好 0
+（该臂聚合权重为 0）；`w1`/`w2` 单独档只作诊断。否决方案未落地，
+不再扫浓度公式或二阶接续变体。口径红线同前。
+
+**与同期 `apex` 档（order=7）合并后复验**：rebase 无冲突，
+`--verify-cap` 11/11、`--verify-easy` 38/38（含 `apex_capability_frontier`）、
+`--verify-stat` quick 全过；实验版与落地版四组逐位一致。
+
+## P2：最小结构能力探针（能力轴的失败边界）
+
+> 报告 `docs/P2_CAPABILITY_PROBE.md`，判定数据 `evidence/capability_probe.json`；
+> 复现 `python -m harness.capability_probe` / `--shielded`，
+> 自检 `python -m easycore --verify-probe`。
+
+固定格式 `<payload> # <query> ? <ANSWER>`，8 个可精确判定任务
+（长距回忆、反转、奇偶、计数、回文、重排、嵌套括号、加法），
+每任务 320 样本 = 160 短 payload + 160 长 payload，一条连续流
+**严格 prequential 在线适应**（无任务训练/监督微调/提示工程），
+只测答案位置的 `acc_full` / `acc_choices` / `nll_choices`，
+Wilson CI + 单侧二项检验 + 8 任务 Holm 校正；
+对照 uniform、在线 trigram 回退、`easy_base`、`easy_full`。
+
+**先抓假象**：未屏障时 `count`/`palindrome`/`bracket`/`add` 四任务显著高于随机，
+但**全是格式捷径**——只看 `?` 前 c 字符的查表护栏给出
+`bracket` c3=**0.997**（easy 0.988）、`add` c4=**0.775**（easy_full 0.381）、
+`palindrome` c4=0.731（easy 0.588）。`bracket` 0.988 不是括号栈推理。
+
+**抗泄漏变体**（`?` 前插 3~6 随机符号）后局部上限全部回到随机地板，
+`easy_full` 也回到地板：
+
+| 任务 | 未屏障 | 屏障后 | 随机地板 |
+|---|---:|---:|---:|
+| bracket | 0.988 | **0.519** | 0.500 |
+| palindrome | 0.588 | 0.500 | 0.500 |
+| add | 0.381 | 0.100 | 0.100 |
+| anagram | 0.444 | 0.500 | 0.500 |
+| parity | 0.516 | 0.450 | 0.500 |
+
+Holm 校正后仅 `count` 仍显著（0.309），但 **ngram 基线同样显著**、
+局部 c1=0.388 高于它 → 弱统计线索，非计数能力。
+`copy_last` Holm 后不显著且 nll 5.156 ≈ 解析地板 5.170；
+`reverse_last`/`copy_last`/`add` 的 nll 均不低于均匀地板。
+
+**能力轴直接回答**：屏障版 `easy_full` vs `easy_base` 的 Δacc 在 **±0.019** 内，
+六轮质量 opt-in **没有转化为结构能力**。命中路线图两条预设失败信号
+（记忆表高分、指标受提示格式主导），属声明校准而非路线失败。
+
+如实登记：`leak_audit(shielded=True)` 首版未透传 shielded 导致局部上限显示
+未屏障值，已定位修正并重跑，前后读数都在证据里，未用错误值下结论。
+未做在线 SGD 小 LSTM/SSM 对照（违反无梯度红线）；与 from-scratch 监督训练
+口径不可直接比较。**能力轴在"解析白得"路径上已触顶**；若需结构推理能力，
+应转向预训练表示、可学习层次结构、外部记忆/检索或任务监督。口径红线同前。
+
+## P3：V≤256 生产边界审计（只审计，不扩规模）
+
+> 报告 `docs/P3_BOUNDARY_AUDIT.md`，判定数据 `evidence/boundary_audit.json`；
+> 复现 `python -m harness.boundary_audit`，自检 `python -m easycore --verify-boundary`。
+
+**发现一条判据与实现不符**：路线图 P3 期待「V=257 与 65536 计数均 fail-loud」，
+实测 65536 计数是 **`SILENT_SATURATION`**（`min(val+w,65535)`，不抛错、不回绕）。
+代码里的 `UINT16_NO_SATURATION` 断言守护的是「已测流长上最大观测未触 cap」，
+**不是**「触达时报错」——两者分开记账，不包装成 fail-loud。
+
+- **V=257**：`default`/`on`/`max` 三档均 `ValueError` fail-loud ✓
+- **饱和可达性**：65k 长流最大计数 1588（英文）/ **13142**（Python，占 cap 20.05%），
+  线性外推约 **32.7 万 token** 触达 65535 → **可达的静默风险，非纯理论**
+- **哨兵**：`C<65535` 才用 uint16（`END=65535`），合法编号 ≤65534 无冲突；
+  大表自动退回 int32
+- **状态分解**：V=256 总 2,914,232 B，其中 mem2 的 V² 槽 2,099,208 B（**72%**）
+- **时延**：V=256 吞吐 2074.3 字符/秒（相对 V=65 降 25.6%），p99 0.650 ms
+- **hash 冲突**：冲突率 **6.86%~8.18%**，最大每槽 3~4 个不同上下文，无自适应
+  （既有红线的首份定量读数）
+- **32k BPE** 只给解析外推口径（V² 槽上界 1.07e9），**不启动全量实验**
+
+**fail-loud 仅覆盖两处**：V>256 的 `ValueError`、节点池 `OverflowError`。
+uint16 计数饱和、AssocMemory.Zval 的隐式 V 约束、hash 冲突均不 fail-loud。
+本轮**不改主实现**（避免破坏逐位等价），建议部署侧加饱和余量监测；
+若要改成触达即抛错，属新研究项目。5 条自动判据全过，
+`--verify-cap` 11/11、`--verify-easy` 38/38 不变。口径红线同前。
