@@ -158,7 +158,7 @@
   },
   "apex_capability_frontier": {
    "PASS": true,
-   "detail": "order=7 ctx_tail=[16, 12, 9, 6, 4, 2, 0] cap=1.0 kn=on kn_w=on idx=auto ledger=True gain_vs_ultra_8192={'english_prose': 0.031, 'python_code': 0.0356} synth_delta=[2e-05, 0.0003, 0.00029] binding=24 ctx_best=c7_161296420 state=179137624 B"
+   "detail": "order=7 ctx_tail=[16, 12, 9, 6, 4, 2, 0] cap=1.0 kn=on kn_w=on idx=auto ledger=True gain_vs_ultra_8192={'english_prose': 0.0364, 'python_code': 0.0394} synth_delta=[2e-05, 0.0003, 0.00029] binding=24 ctx_best=c7_161296420 state=179137624 B"
   },
   "apex_eff_frontier": {
    "PASS": true,
@@ -848,13 +848,14 @@
    "kn_backoff": "on",
    "kn_w": "on",
    "idx_mode": "auto",
+   "kn_w_low": "on",
    "gain_vs_ultra_8192": {
-    "english_prose": 0.031,
-    "python_code": 0.0356
+    "english_prose": 0.0364,
+    "python_code": 0.0394
    },
    "synthetic_bigram_delta": [
-    2.2e-05,
-    0.000303,
+    2.1e-05,
+    0.000302,
     0.000294
    ],
    "induction_hits": 24,

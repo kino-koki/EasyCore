@@ -774,10 +774,14 @@ ROUND19_LONGSTREAM = {
 
 
 def round19_scan():
-    """复现第十九轮 17 个解析候选读数（--deep-arch-scan 触发）。"""
+    """复现第十九轮 34 个解析候选读数（--deep-arch-scan 触发）。
+
+    口径固定为 kn_w_low=off（登记读数时的 apex 状态）；apex 后续
+    联合开启 kn_w_low 不影响本扫描的可复现性。
+    """
     from easycore.easy_adapt import DeepBackoff
     def run(seq, V, lm=2.0, hm=1.0, ctx=None, growth=2.0):
-        m = Easy(V=V, deep='apex')
+        m = Easy(V=V, deep='apex', kn_w_low='off')
         m.deep = DeepBackoff(V, m.mem, m.mem2, scale=0.03125, order=7,
                             low_mult=lm, ctx=R19_BASE + (ctx or R19_CUR),
                             cap_mult=1, idx=m.idx_mode, kn_w='on',
@@ -961,6 +965,7 @@ def evaluate_deep():
             low_mult=float(m.deep.low_mult),
             cap_mult=float(m.cap_mult), kn_backoff=str(m.kn_backoff),
             kn_w=str(m.deep.kn_w), idx_mode=str(m.idx_mode),
+            kn_w_low=str(m.kn_w_low),
             sparse_nnz_over_C=max(z.n / z.C for z in m.deep.Z),
             max_observed_count=max(int(z.max()) for z in m.deep.Z),
             final_expert_weights={k: round(float(v), 4)
@@ -990,6 +995,7 @@ def evaluate_deep():
             deep_slots=[int(x) for x in m.deep.S],
             slot_growth=float(m.deep_slot_growth),
             K=int(m.K), kn_w=str(m.deep.kn_w), idx_mode=str(m.idx_mode),
+            kn_w_low=str(m.kn_w_low),
             sparse_nnz_over_C=max(z.n / z.C for z in m.deep.Z),
             final_expert_weights={k: round(float(v), 4)
                                   for k, v in m._gates().items()

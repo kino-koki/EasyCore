@@ -752,6 +752,7 @@ class Easy:
             cfg.setdefault('kn_backoff', 'on')
             cfg.setdefault('kn_w', 'on')
             cfg.setdefault('narrow_idx', 'on')
+            cfg.setdefault('kn_w_low', 'on')
         self.idx_mode = 'auto' if cfg.get('narrow_idx', 'off') == 'on' else 'int32'
         # 攻坚 P5（opt-in）：N1+ 回退权重的低阶作用域，默认 off 逐位不变
         self.kn_w_low = cfg.get('kn_w_low', 'off')
@@ -788,6 +789,8 @@ class Easy:
             # 窄指针），二者归属 f06c1b3 / a784fee，不冒领。
             cfg.setdefault('kn_w', 'on')
             cfg.setdefault('narrow_idx', 'on')
+            # 第十九轮续：并行上游 54b4614 的 k=1/k=2 N1+
+            # 回退权重亦在上方提前块纳入联合默认。
             self.cap_mult = float(cfg['cap_mult'])
         # 槽数缩放：compact 减半、on 原档、wide 翻倍、max 再翻倍。
         # 长流上槽数是瓶颈（短流不是）；max 档额外把回退阶数

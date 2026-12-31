@@ -1214,6 +1214,7 @@ def run(verbose=True):
                   and m.deep.low_mult == 2.0 and m.cap_mult == 1.0
                   and m.kn_backoff == 'on' and m.deep.kn == 'on'
                   and m.deep.kn_w == 'on' and m.idx_mode == 'auto'
+                  and m.kn_w_low == 'on'
                   and m.deep.ctx[-1] == [16, 12, 9, 6, 4, 2, 0])
         # SparseCnt: C*(col1+val2+nxt4) + S*head4 + 8，cap_mult=1 → 11S+8
         analytic = sum(7 * m.cap_mult * ss + 4 * ss + 8
@@ -1259,6 +1260,7 @@ def run(verbose=True):
             'ledger_ok': bool(ledger),
             'cap_mult': float(m.cap_mult), 'kn_backoff': str(m.kn_backoff),
             'kn_w': str(m.deep.kn_w), 'idx_mode': str(m.idx_mode),
+            'kn_w_low': str(m.kn_w_low),
             'gain_vs_ultra_8192': rows,
             'synthetic_bigram_delta': [round(x, 6) for x in sd],
             'induction_hits': int(hc[0]),
@@ -1289,7 +1291,7 @@ def run(verbose=True):
                                    int(512 * DEEP_S3 * 1.75 ** 3 / 8.0)]
                   and m.deep.low_mult == 2.0 and m.cap_mult == 1.0
                   and m.kn_backoff == 'on' and m.deep.kn_w == 'on'
-                  and m.idx_mode == 'auto'
+                  and m.idx_mode == 'auto' and m.kn_w_low == 'on'
                   and m.deep.ctx == a.deep.ctx)
         # cap_mult=1 的解析账本：C*(col1+val2+nxt4)+S*head4+8 = 11S+8
         analytic = (sum(11 * ss + 8 for ss in m.deep.S)
