@@ -596,3 +596,7 @@ Easy(deep='max', cap_mult=1, narrow_idx='on',
 −0.0020~−0.0164；两阶等权混合 `mix` 无增益；`prior`/`prior2` 恰好 0
 （该臂聚合权重为 0）；`w1`/`w2` 单独档只作诊断。否决方案未落地，
 不再扫浓度公式或二阶接续变体。口径红线同前。
+
+**与同期 `apex` 档（order=7）合并后复验**：rebase 无冲突，
+`--verify-cap` 11/11、`--verify-easy` 38/38（含 `apex_capability_frontier`）、
+`--verify-stat` quick 全过；实验版与落地版四组逐位一致。

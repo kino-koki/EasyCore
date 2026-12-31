@@ -136,3 +136,16 @@ toy 机制层对照，不是可用模型、不是 SOTA 声明；无离线预训�
 不宣称超越任何预训练模型、不外推规模化质量；
 与 18-seed 全轴判定、ICSP-FREE 10 断言、`--verify-easy` 37 断言、
 `--verify-cap` 11 断言是各自成立的口径，不互相冲抵、不挑一张报。
+
+## 八、与同期 `apex` 档合并后的复验
+
+推送时远端并入第十八轮 `apex` 档（order=7、长跨度 `ctx_tail=[16,12,9,6,4,2,0]`、
+cap1+KN 联合默认）。本地 P5 提交 rebase 到 `8c4f4db`，**无代码冲突**：
+
+- `--verify-cap` **11/11**；`--verify-easy` **38/38**
+  （含新增 `apex_capability_frontier`，`gain_vs_ultra_8192` 英文 0.031 / Python 0.0356）
+- `--verify-stat` quick 3-seed 自检 `ALL_PASS=True`
+- 实验版 `kn_new=w12` 与 rebase 后主工作区 `kn_w_low=on` 在
+  16k 两语料 × on/max 四组 `max|Δloss| = 0.00e+00`，状态与 K 相同
+
+`kn_w_low` 只改低阶浓度作用域，与 apex 的阶数/延迟/联合默认正交。

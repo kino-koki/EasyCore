@@ -706,5 +706,13 @@
   ],
   "停止条件": "P5 路线图允许最多两个候选周期，本轮用满；不再扫浓度公式或二阶接续变体"
  },
- "口径": "字符级 prequential bpc；英文 pydoc / Python 源码；toy 机制层对照，不宣称规模化质量"
+ "口径": "字符级 prequential bpc；英文 pydoc / Python 源码；toy 机制层对照，不宣称规模化质量",
+ "合并 apex 后复验": {
+  "触发": "推送时远端并入第十八轮 apex 档（order=7 长跨度 ctx、cap1+KN 联合默认），本地 P5 提交 rebase 到 8c4f4db",
+  "--verify-cap": "11/11 PASS",
+  "--verify-easy": "38/38 PASS（含新增 apex_capability_frontier：order=7 ctx_tail=[16,12,9,6,4,2,0]，gain_vs_ultra_8192 英文 0.031 / Python 0.0356，state 179137624 B）",
+  "--verify-stat": "quick 3-seed 自检 ALL_PASS=True",
+  "逐位核对": "实验目录 kn_new=w12 与 rebase 后主工作区 kn_w_low=on，16k 两语料 × on/max 四组 max|Δloss|=0.00e+00，状态与 K 相同",
+  "正交性": "kn_w_low 与 apex 的 order=7 / ctx / 联合默认无冲突（rebase 无代码冲突）"
+ }
 }
