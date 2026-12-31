@@ -1,0 +1,20 @@
+{
+ "title": "S 轴修正：冻结打分是类别错误，prequential 才是有效口径",
+ "boot_s": 60.4,
+ "n_sentences": 16,
+ "n_words": 158,
+ "state_start": 5505544,
+ "state_after": 5505544,
+ "state_constant": true,
+ "state_bytes": 5505544,
+ "frozen_bpc_after": 17.73,
+ "prequential_bpc_after": 2.1748,
+ "prequential_bpc_before_generation": 2.1743,
+ "drift": 0.0005,
+ "uniform_bpc": 6.7004,
+ "excluded": {
+  "frozen_bpc": 17.73,
+  "reason": "predict 不推进上下文 → 用单一分布给整段打分；与 E4-A 同类，该架构无冻结部署模态"
+ },
+ "note": "生成 16 句后状态账本不变；有效口径下 held-out bpc 无实质漂移"
+}
