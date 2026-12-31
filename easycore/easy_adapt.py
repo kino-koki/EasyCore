@@ -225,7 +225,9 @@ class DeepBackoff:
     def __init__(self, V, mem, mem2, scale=1, order=4, low_mult=1.0,
                  ctx=None, cap_mult=KLOCAL, idx='int32',
                  kn_w='off', hi_mult=1.0, decay_cap=2,
-                 slot_growth=2.0):
+                 slot_growth=2.0, hash_mode='single',
+                 kn_discount_hi='off',
+                 p_low_mix=0.0):
         self.V = int(V)
         self.mem, self.mem2 = mem, mem2
         self.kn = 'off'            # opt-in 接续计数读出口径（由 Easy 注入）
@@ -239,6 +241,14 @@ class DeepBackoff:
         self.decay_cap = int(decay_cap)
         # 第十九轮：按阶槽数增长率（默认 2.0 与既有口径一致）
         self.slot_growth = float(slot_growth)
+        # 第二十轮：上下文哈希的解析自由度（默认 single 逐位不变）。
+        # 只改 slots() 的槽号映射，零新增常驻状态、零梯度、严格因果。
+        self.hash_mode = hash_mode
+        # 第二十一轮：k>=3 阶的 KN 绝对折扣（默认 off 逐位不变）。
+        self.kn_discount_hi = kn_discount_hi
+        # 第二十一轮：k>=3 阶回退分布与 KN 接续分布的解析插值
+        # （Jelinek-Mercer 式；默认 0.0 逐位不变）。
+        self.p_low_mix = float(p_low_mix)
         # 每阶的上下文相对延迟（0=最近），从旧到新；
         # None = contiguous，与原实现逐位一致（pos=[k-1..0]）。
         self.ctx = (ctx if ctx is not None else
@@ -272,12 +282,21 @@ class DeepBackoff:
 
     def slots(self):
         out = []
-        for pos, S in zip(self.ctx, self.S):
-            h = 0
-            for d in pos:
+        for i, (pos, S) in enumerate(zip(self.ctx, self.S)):
+            # 第二十轮解析候选：single=原口径；per_order=每阶错开奇底数；
+            # lag_weight=按延迟整数加权；dual=双底数哈希混合；
+            # reverse=反转延迟处理次序。均只改槽号映射，不改表结构。
+            base = (DEEP_P + 2 * i if self.hash_mode == 'per_order'
+                    else DEEP_P)
+            ps = pos if self.hash_mode != 'reverse' else pos[::-1]
+            h = h2 = 0
+            for d in ps:
                 t = self.hist[-1 - d] if self.hist_len > d else 0
-                h = (h * DEEP_P + (int(t) + 1)) % S
-            out.append(h)
+                v = (int(t) + 1) * (1 + d) if self.hash_mode == 'lag_weight' else (int(t) + 1)
+                h = (h * base + v) % S
+                if self.hash_mode == 'dual':
+                    h2 = (h2 * (base + 2) + v) % S
+            out.append((h + 131 * h2) % S if self.hash_mode == 'dual' else h)
         return out
 
     def read(self, counts, prev_tok, slot2, fam='base', ncont=None,
@@ -353,10 +372,30 @@ class DeepBackoff:
             # 之前 kn_w 只在 k>=3 生效是保守切分；k=1/2 的 z 本来就是
             # 既有 O(V) 读出缓冲，count_nonzero 即时统计、零新增常驻状态、
             # 无新公式、无拟合超参。18-seed × 8 组预登记判据全过。
+            # 第二十一轮（opt-in）：把 k=1 层已有的 KN 绝对折扣推广到
+            # k>=3 稀疏计数层。D = n1/(n1+2n2) 由槽内计数即时解析；
+            # 省下的质量 D·N1+(slot) 并入回退浓度 a，使分母
+            # z.sum()+a 逐位不变（只在已观测频次与回退分布间重分配）。
+            # 零新增常驻状态、零梯度、严格因果。
+            if self.kn_discount_hi == 'on' and k >= 3:
+                n1 = float(np.count_nonzero(z == 1))
+                n2 = float(np.count_nonzero(z == 2))
+                den = n1 + 2.0 * n2
+                D = n1 / den if den > 0 else 0.0
+                if D > 0.0:
+                    n1p = float(np.count_nonzero(z))
+                    z = np.maximum(z - D, 0.0)
+                    a = a + D * n1p
             if ((self.kn_w == 'on' and k >= 3)
                     or (kn_w_low == 'on' and k <= 2)):
                 a = a * (1.0 + float(np.count_nonzero(z)) / self.V)
-            p = (z + a * p) / (z.sum() + a)
+            # 稀疏高阶槽的回退分布注入一份全局接续计数分布：
+            # p_use = (1-λ)·p + λ·p_low，两者皆归一，分母不变。
+            # 零新增常驻状态（p_low 由本步 _components 复用）。
+            pu = p
+            if self.p_low_mix > 0.0 and k >= 3 and p_low is not None:
+                pu = (1.0 - self.p_low_mix) * p + self.p_low_mix * p_low
+            p = (z + a * pu) / (z.sum() + a)
         return np.log(p + 1e-12), slots
 
     def observe(self, tok, slots):
@@ -747,7 +786,9 @@ class Easy:
         # 默认 off 与既有档逐位不变；per-table auto 保证大表自动退回 int32。
         # apex / apex_eff 档的联合默认需要在 cap_mult / idx_mode /
         # mem2 构造之前落定
-        if cfg.get('deep') in ('apex', 'apex_eff'):
+        if cfg.get('deep') in ('apex', 'apex_eff',
+                              'apex_lite', 'apex_nano',
+                              'apex8', 'apex8_eff'):
             cfg.setdefault('cap_mult', 1)
             cfg.setdefault('kn_backoff', 'on')
             cfg.setdefault('kn_w', 'on')
@@ -777,11 +818,15 @@ class Easy:
         self.deep_mode = cfg.get('deep', 'off')
         self.deep_on = self.deep_mode in ('on', 'compact', 'wide',
                                          'max', 'ultra', 'apex',
-                                         'apex_eff')
+                                         'apex_eff', 'apex_lite',
+                                         'apex_nano', 'apex8',
+                                         'apex8_eff')
         # 第十八轮 apex 档：能力优先、显式付费。默认把稀疏节点池
         # 压到 C=S（远端 cap_mult 白得，实测逐位等价）并开启 KN
         # 接续计数回退；用户仍可用 cfg 覆盖这两个开关。
-        if self.deep_mode in ('apex', 'apex_eff'):
+        if self.deep_mode in ('apex', 'apex_eff',
+                                   'apex_lite', 'apex_nano',
+                                   'apex8', 'apex8_eff'):
             cfg.setdefault('cap_mult', 1)
             cfg.setdefault('kn_backoff', 'on')
             # 第十八轮续：把并行上游提交的两项 opt-in 增益也纳入能力档
@@ -798,12 +843,19 @@ class Easy:
         self.deep_scale = {'compact': 2, 'on': 1, 'wide': 0.5,
                             'max': 0.25, 'ultra': 0.0625,
                             'apex': 0.03125,
-                            'apex_eff': 0.03125}.get(
+                            'apex_eff': 0.03125,
+                            'apex_lite': 0.0625,
+                            'apex_nano': 0.125,
+                            'apex8': 0.03125,
+                            'apex8_eff': 0.03125}.get(
             self.deep_mode, 1)
-        self.deep_order = (7 if self.deep_mode in ('apex', 'apex_eff')
+        self.deep_order = (8 if self.deep_mode in ('apex8',
+                                    'apex8_eff')
+                           else (7 if self.deep_mode in (
+            'apex', 'apex_eff', 'apex_lite', 'apex_nano')
                            else (6 if self.deep_mode == 'ultra'
                                  else (5 if self.deep_mode == 'max'
-                                       else 4)))
+                                       else 4))))
         # 第十七轮：ultra 档用长跨度上下文（解析候选扫描给出），
         # 既有档保持 contiguous（None）逐位不变。
         # 第十八轮 apex 档追加第 7 阶长跨度延迟，来自 8 个解析
@@ -811,10 +863,18 @@ class Easy:
         self.deep_ctx = ([[2, 1, 0], [3, 2, 1, 0],
                           [8, 5, 3, 1, 0], [10, 7, 5, 3, 1, 0]]
                          + ([[16, 12, 9, 6, 4, 2, 0]]
-                            if self.deep_mode in ('apex', 'apex_eff')
+                            if self.deep_mode in (
+                                'apex', 'apex_eff', 'apex_lite',
+                                'apex_nano', 'apex8', 'apex8_eff')
+                            else [])
+                         + ([[20, 15, 11, 8, 5, 3, 1, 0]]
+                            if self.deep_mode in ('apex8', 'apex8_eff')
                             else [])
                          if self.deep_mode in ('ultra', 'apex',
-                                               'apex_eff')
+                                               'apex_eff',
+                                               'apex_lite',
+                                               'apex_nano',
+                                               'apex8', 'apex8_eff')
                          else None)
         self.K = 9 if self.deep_on else 7
         self.DEEP_FAMS = ('base', 'steep') if self.deep_on else ()
@@ -826,13 +886,18 @@ class Easy:
         # 低阶浓度倍数：max 档用 2·KLOCAL·log V（4 设定 × 3 解析
         # 候选扫描的跨设定最优），既有档保持 1.0 逐位不变。
         self.deep_low_mult = (2.0 if self.deep_mode in
-                            ('max', 'ultra', 'apex', 'apex_eff')
+                            ('max', 'ultra', 'apex', 'apex_eff',
+                             'apex_lite', 'apex_nano',
+                             'apex8', 'apex8_eff')
                             else 1.0)
-        # 第十九轮能力-状态前沿：apex_eff 把按阶槽数增长率
-        # 从 2.0 降到 1.75（解析候选扫描的甜点）。
-        self.deep_slot_growth = (1.75
-                                 if self.deep_mode == 'apex_eff'
-                                 else 2.0)
+        # 能力-状态前沿：apex_eff 取 1.75；第二十轮 scale×growth
+        # 二维网格（7 点、4 设定确认）给出两个更便宜的 Pareto 甜点。
+        self.deep_slot_growth = {'apex_eff': 1.75,
+                                 'apex_lite': 1.75,
+                                 'apex_nano': 2.0,
+                                 'apex8': 1.75,
+                                 'apex8_eff': 1.5}.get(
+            self.deep_mode, 2.0)
         self.deep = (DeepBackoff(self.V, self.mem, self.mem2,
                             scale=self.deep_scale,
                             order=self.deep_order,
@@ -848,6 +913,8 @@ class Easy:
         self.kn_backoff = cfg.get('kn_backoff', 'off')
         self.kn_back = cfg.get('kn_back', 'off')
         self.kn_discount = cfg.get('kn_discount', 'off')
+        self.kn_discount_hi = cfg.get('kn_discount_hi', 'off')
+        self.p_low_mix = float(cfg.get('p_low_mix', 0.0))
         # 'on' 时分配 2V 字节增量缓存，把接续计数从每步 O(V²) 扫描降到 O(1)。
         self.kn_cache = cfg.get('kn_cache', 'off')
         if self.kn_cache == 'on' and (self.kn_backoff == 'on'
@@ -856,6 +923,8 @@ class Easy:
         if self.deep_on:
             self.deep.kn = self.kn_backoff
             self.deep.kn_discount = self.kn_discount
+            self.deep.kn_discount_hi = self.kn_discount_hi
+            self.deep.p_low_mix = self.p_low_mix
         # 默认为 0：均匀兜底已由常醒专家承担，无需再摊地板（摊地板会
         # 给噪声专家留份额、造成 0.03+ bit 的退化）。保留参数供对照。
         self.share_rate = float(cfg.get('share', 0.0))

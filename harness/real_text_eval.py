@@ -773,6 +773,178 @@ ROUND19_LONGSTREAM = {
 }
 
 
+# 第二十轮：上下文哈希自由度 + scale×growth 二维前沿。
+# 快筛读数为 8192 两设定（可复现）；决策一律用 4 设定确认读数
+# （见 ROUND20_LONGSTREAM，遵循第十九轮"短流筛选会过拟合"的元结论）。
+R20_CTX = [[2, 1, 0], [3, 2, 1, 0], [8, 5, 3, 1, 0],
+           [10, 7, 5, 3, 1, 0], [16, 12, 9, 6, 4, 2, 0]]
+R20_HASH = ('single', 'per_order', 'lag_weight', 'dual', 'reverse')
+R20_GRID = ((0.03125, 1.75), (0.0625, 1.75), (0.0625, 2.0),
+            (0.0625, 2.5), (0.125, 2.0), (0.125, 2.5),
+            (0.03125, 2.5))
+
+
+# 第二十一轮：机制能力探索的可复现快筛 + 4 设定确认登记。
+R21_BASE = [[2, 1, 0], [3, 2, 1, 0], [8, 5, 3, 1, 0],
+            [10, 7, 5, 3, 1, 0], [16, 12, 9, 6, 4, 2, 0]]
+R21_C8 = {'a': [20, 16, 12, 9, 6, 4, 2, 0],
+          'b': [24, 18, 13, 9, 6, 4, 2, 0],
+          'c': [16, 12, 9, 6, 4, 2, 1, 0],
+          'd': [32, 24, 18, 13, 9, 6, 3, 1],
+          'e': [20, 15, 11, 8, 5, 3, 1, 0]}
+R21_MIX = (0.0, 0.0625, 0.125, 0.25, 0.5)
+
+
+def round21_scan():
+    """复现第二十一轮 10 个解析候选的 8192 快筛读数。"""
+    from easycore.easy_adapt import DeepBackoff
+    def run(seq, V, mix=0.0, ctx8=None):
+        m = Easy(V=V, deep='apex', p_low_mix=mix)
+        if ctx8 is not None:
+            m.deep = DeepBackoff(V, m.mem, m.mem2, scale=0.03125,
+                                order=8, low_mult=2.0,
+                                ctx=R21_BASE + [ctx8], cap_mult=1,
+                                idx=m.idx_mode, kn_w='on',
+                                slot_growth=1.75)
+            m.deep.kn = 'on'
+        ls = []
+        for tok in seq:
+            lp = m.predict(); ls.append(-lp[int(tok)] / math.log(2))
+            m.observe(int(tok))
+        return round(float(np.mean(ls)), 4)
+    CS = []
+    for name, L in (('english_prose', 8192), ('python_code', 8192)):
+        seq, V = encode(corpus(name), L); CS.append((name, seq, V))
+    out = {'p_low_mix': {}, 'order8_ctx': {}}
+    for lm in R21_MIX:
+        out['p_low_mix']['mix{}'.format(lm)] = [
+            run(s, V, mix=lm) for _, s, V in CS]
+    for k, c in R21_C8.items():
+        out['order8_ctx'][k] = [
+            run(s, V, ctx8=c) for _, s, V in CS]
+    return out
+
+
+ROUND21_DOC = {
+ 'p_low_mix': {'mix0.0': [2.6098, 2.8768],
+               'mix0.0625': [2.6706, 2.9381],
+               'mix0.125': [2.8212, 3.0964],
+               'mix0.25': [3.0029, 3.1954],
+               'mix0.5': [3.0029, 3.1954]},
+ 'order8_ctx': {'a': [2.6098, 2.8750], 'b': [2.6096, 2.8757],
+                'c': [2.6093, 2.8752], 'd': [2.6120, 2.8777],
+                'e': [2.6097, 2.8754]},
+}
+# 4 设定确认读数（决策依据），含三个 opt-in 口径的否决。
+ROUND21_LONGSTREAM = {
+    'apex': dict(vals=[2.4712, 2.3481, 2.1675, 1.6455],
+                 mean=2.1581, state=179158072),
+    'apex8': dict(vals=[2.4702, 2.3456, 2.1639, 1.6396],
+                  mean=2.1548, state=243182688, preset='apex8'),
+    'apex8_eff': dict(vals=[2.4711, 2.3465, 2.1681, 1.6413],
+                      mean=2.1567, state=158252128, preset='apex8_eff'),
+    'order8_grid': [
+        ('c', 0.03125, 1.75, 2.1564, 243182656),
+        ('c', 0.0625, 1.75, 2.1608, 121779264),
+        ('c', 0.0625, 2.0, 2.1599, 182041664),
+        ('c', 0.03125, 1.5, 2.1583, 158252096),
+        ('a', 0.03125, 1.75, 2.1559, 243182688),
+        ('e', 0.03125, 1.75, 2.1548, 243182688),
+        ('e', 0.03125, 1.5, 2.1567, 158252128),
+        ('e', 0.0625, 1.75, 2.1595, 121779296),
+        ('e', 0.03125, 1.6, 2.1558, 188496287)],
+    'rejected': {
+        'kn_discount_joint': 'opt-in k=1 absolute discount on apex: '
+            'delta +0.0011..+0.0121 bpc on 6 settings, rejected',
+        'kn_discount_hi': 'extend absolute discount to k>=3: '
+            'mean 2.3044 vs apex 2.1581 (+0.1463), rejected',
+        'p_low_mix': 'Jelinek-Mercer style per-order continuation '
+            'interpolation: 8192 mean 2.7433 -> >=2.8043, rejected '
+            '(5 analytic lambdas)',
+        'short_screen_again': '8192-best ctx c (2.7423) is WORSE than '
+            'ctx e (2.7426) on 4 settings (2.1564 vs 2.1548): '
+            'third independent confirmation of the round-19 '
+            'short-screen overfit meta-result',
+    },
+}
+
+
+def round20_scan():
+    """复现第二十轮 11 个解析候选的 8192 快筛读数。"""
+    from easycore.easy_adapt import DeepBackoff
+    def run(seq, V, scale=0.03125, growth=1.75, hash_mode='single'):
+        m = Easy(V=V, deep='apex_eff', kn_w_low='on')
+        m.deep = DeepBackoff(V, m.mem, m.mem2, scale=scale, order=7,
+                            low_mult=2.0, ctx=R20_CTX, cap_mult=1,
+                            idx=m.idx_mode, kn_w='on',
+                            slot_growth=growth, hash_mode=hash_mode)
+        m.deep.kn = 'on'
+        ls = []
+        for tok in seq:
+            lp = m.predict(); ls.append(-lp[int(tok)] / math.log(2))
+            m.observe(int(tok))
+        return round(float(np.mean(ls)), 4)
+    CS = []
+    for name, L in (('english_prose', 8192), ('python_code', 8192)):
+        seq, V = encode(corpus(name), L); CS.append((name, seq, V))
+    out = {'hash': {}, 'grid': {}}
+    for hm in R20_HASH:
+        out['hash'][hm] = [run(s, V, hash_mode=hm) for _, s, V in CS]
+    for sc, g in R20_GRID:
+        if sc == 0.03125 and g == 1.75:
+            continue          # 与 hash/single 同配置，不重复登记
+        out['grid']['s{}_g{}'.format(sc, g)] = [
+            run(s, V, scale=sc, growth=g) for _, s, V in CS]
+    return out
+
+
+# 4 设定（16k×2 + 65k×2）确认读数；状态取 V=89 的末设定口径。
+ROUND20_DOC = {
+ 'hash': {'single': [2.6104, 2.8773],
+          'per_order': [2.6110, 2.8779],
+          'lag_weight': [2.6110, 2.8784],
+          'dual': [2.6125, 2.8799],
+          'reverse': [2.6100, 2.8786]},
+ 'grid': {'s0.0625_g1.75': [2.6117, 2.8793],
+          's0.0625_g2.0': [2.6110, 2.8793],
+          's0.0625_g2.5': [2.6104, 2.8786],
+          's0.125_g2.0': [2.6133, 2.8826],
+          's0.125_g2.5': [2.6127, 2.8806],
+          's0.03125_g2.5': [2.6098, 2.8766]},
+}
+
+
+ROUND20_LONGSTREAM = {
+    'hash': {
+        'single':     dict(vals=[2.4712, 2.3488, 2.1676, 1.6461], mean=2.1584, state=135003192),
+        'per_order':  dict(vals=[2.4714, 2.3487, 2.1699, 1.6457], mean=2.1589, state=135003192),
+        'lag_weight': dict(vals=[2.4708, 2.3501, 2.1676, 1.6466], mean=2.1588, state=135003192),
+        'dual':       dict(vals=[2.4725, 2.3528, 2.1768, 1.6500], mean=2.1630, state=135003192),
+        'reverse':    dict(vals=[2.4712, 2.3491, 2.1676, 1.6461], mean=2.1585, state=135003192),
+    },
+    'grid': {
+        's0.03125_g1.75': dict(vals=[2.4712, 2.3488, 2.1676, 1.6461], mean=2.1584, state=135003192, preset='apex_eff'),
+        's0.0625_g1.75':  dict(vals=[2.4728, 2.3515, 2.1764, 1.6506], mean=2.1628, state=67689528, preset='apex_lite'),
+        's0.0625_g2.0':   dict(vals=[2.4729, 2.3512, 2.1749, 1.6490], mean=2.1620, state=89766968),
+        's0.0625_g2.5':   dict(vals=[2.4712, 2.3505, 2.1709, 1.6469], mean=2.1599, state=149601336),
+        's0.125_g2.0':    dict(vals=[2.4766, 2.3556, 2.1894, 1.6560], mean=2.1694, state=45071416, preset='apex_nano'),
+        's0.125_g2.5':    dict(vals=[2.4737, 2.3532, 2.1822, 1.6525], mean=2.1654, state=74988600),
+        's0.03125_g2.5':  dict(vals=[2.4705, 2.3480, 2.1651, 1.6442], mean=2.1570, state=298826808),
+    },
+    'pareto': [(45071416, 2.1694), (67689528, 2.1628),
+               (89766968, 2.1620), (135003192, 2.1584),
+               (298826808, 2.1570)],
+    'verdicts': {
+        'hash_freedoms': 'all 4 non-single modes rejected: zero-state '
+                         'degrees of freedom, single is already optimal',
+        's0.0625_g2.5': 'dominated by apex_eff (larger state, worse bpc)',
+        's0.125_g2.5': 'dominated by apex_lite (larger state, worse bpc)',
+        's0.03125_g2.5': 'only -0.0014 bit for +121% state, rejected',
+        's0.0625_g2.0': '+33% state for -0.0008 bit vs apex_lite, rejected',
+    },
+}
+
+
 def round19_scan():
     """复现第十九轮 34 个解析候选读数（--deep-arch-scan 触发）。
 
@@ -1001,13 +1173,81 @@ def evaluate_deep():
                                   for k, v in m._gates().items()
                                   if k in m.EXPERTS})
     out['apex_eff_corpora'] = ec
+    # 第二十轮：能力-状态阶梯两档（同一 ctx / 联合开关，只改 scale+growth）
+    ladder = {}
+    for pname, pmode in (('apex_lite', 'apex_lite'),
+                         ('apex_nano', 'apex_nano')):
+        rec = {}
+        for name, L in settings:
+            seq, V = encode(corpus(name), L)
+            m = Easy(V=V, deep=pmode)
+            ls = []
+            for tok in seq:
+                lp = m.predict(); ls.append(-lp[int(tok)] / math.log(2))
+                m.observe(int(tok))
+            sweep = {str(a): round(ngram(seq, V, 2, a), 4) for a in ALPHAS}
+            fair = min(sweep.values()); easy = float(np.mean(ls))
+            rec['{}@{}'.format(name, L)] = dict(
+                mode=pmode, corpus=name, L=int(len(seq)), V=int(V),
+                easy_bpc=round(easy, 4), fair_baseline_bpc=round(fair, 4),
+                gain_over_fair=round(fair - easy, 4),
+                apex_eff_bpc=ec['{}@{}'.format(name, L)]['easy_bpc'],
+                delta_vs_apex_eff=round(
+                    easy - ec['{}@{}'.format(name, L)]['easy_bpc'], 4),
+                state_bytes=int(m.state_bytes),
+                deep_scale=float(m.deep_scale),
+                slot_growth=float(m.deep_slot_growth),
+                deep_slots=[int(x) for x in m.deep.S],
+                K=int(m.K), kn_w_low=str(m.kn_w_low),
+                sparse_nnz_over_C=max(z.n / z.C for z in m.deep.Z),
+                final_expert_weights={k: round(float(v), 4)
+                                      for k, v in m._gates().items()
+                                      if k in m.EXPERTS})
+        ladder[pname] = rec
+        out['{}_corpora'.format(pname)] = rec
+
+    # 第二十一轮：order=8 能力档与能力-状态双优档
+    r21 = {}
+    for pmode in ('apex8', 'apex8_eff'):
+        rec = {}
+        for name, L in settings:
+            seq, V = encode(corpus(name), L)
+            m = Easy(V=V, deep=pmode)
+            ls = []
+            for tok in seq:
+                lp = m.predict(); ls.append(-lp[int(tok)] / math.log(2))
+                m.observe(int(tok))
+            sweep = {str(a): round(ngram(seq, V, 2, a), 4) for a in ALPHAS}
+            fair = min(sweep.values()); easy = float(np.mean(ls))
+            rec['{}@{}'.format(name, L)] = dict(
+                mode=pmode, corpus=name, L=int(len(seq)), V=int(V),
+                easy_bpc=round(easy, 4), fair_baseline_bpc=round(fair, 4),
+                gain_over_fair=round(fair - easy, 4),
+                apex_bpc=ac['{}@{}'.format(name, L)]['easy_bpc'],
+                delta_vs_apex=round(
+                    easy - ac['{}@{}'.format(name, L)]['easy_bpc'], 4),
+                state_bytes=int(m.state_bytes),
+                deep_order=int(m.deep.order),
+                deep_scale=float(m.deep_scale),
+                slot_growth=float(m.deep_slot_growth),
+                deep_slots=[int(x) for x in m.deep.S],
+                deep_ctx=[list(map(int, p)) for p in m.deep.ctx],
+                K=int(m.K), kn_w_low=str(m.kn_w_low),
+                sparse_nnz_over_C=max(z.n / z.C for z in m.deep.Z),
+                final_expert_weights={k: round(float(v), 4)
+                                      for k, v in m._gates().items()
+                                      if k in m.EXPERTS})
+        r21[pmode] = rec
+        out['{}_corpora'.format(pmode)] = rec
+
     # 语料切换（英文 8192 → Python 8192，字母表取并集）
     s1, s2 = corpus('english_prose')[:8192], corpus('python_code')[:8192]
     al = sorted(set(s1 + s2)); idx = {c: i for i, c in enumerate(al)}
     sq = np.asarray([idx[c] for c in s1 + s2], np.int64); V = len(al)
     out['switch_drift'] = {}
     for mode in ('default', 'compact', 'on', 'wide', 'max',
-                 'ultra', 'apex', 'apex_eff'):
+                 'ultra', 'apex', 'apex_eff', 'apex_lite',
+                 'apex_nano', 'apex8', 'apex8_eff'):
         m = Easy(V=V, **({} if mode == 'default' else {'deep': mode}))
         ls = []
         for tok in sq:
@@ -1026,12 +1266,18 @@ def evaluate_deep():
     out['apex_ctx_scan_documented'] = APEX_CTX_SCAN
     out['round19_scan_documented'] = ROUND19_DOC
     out['round19_longstream'] = ROUND19_LONGSTREAM
+    out['round20_scan_documented'] = ROUND20_DOC
+    out['round20_longstream'] = ROUND20_LONGSTREAM
+    out['round21_scan_documented'] = ROUND21_DOC
+    out['round21_longstream'] = ROUND21_LONGSTREAM
     if '--deep-arch-scan' in sys.argv:
         out['architecture_scan_reproduced'] = deep_arch_scan()
         out['max_order_scan_reproduced'] = max_order_scan()
         out['ultra_ctx_scan_reproduced'] = ultra_ctx_scan()
         out['apex_ctx_scan_reproduced'] = apex_ctx_scan()
         out['round19_scan_reproduced'] = round19_scan()
+        out['round20_scan_reproduced'] = round20_scan()
+        out['round21_scan_reproduced'] = round21_scan()
     c = out['checks']
     on = {k: v for k, v in out['corpora'].items() if k.startswith('on/')}
     wide = {k: v for k, v in out['corpora'].items()
@@ -1237,6 +1483,124 @@ def evaluate_deep():
         out['round19_repro_max_diff'] = mx
     else:
         c['ROUND19_SCAN'] = True
+
+    # 第二十轮：能力-状态阶梯、哈希自由度否决与 Pareto 前沿
+    lit, nan = out['apex_lite_corpora'], out['apex_nano_corpora']
+    l20 = out['round20_longstream']
+    # 口径按四设定均值（8192 短流差值会低估 65k 差距）；逐设定最大
+    # 差如实登记在 ladder_delta_ranges，不藏。
+    c['APEX_LITE_FRONTIER'] = (
+        float(np.mean([v['delta_vs_apex_eff'] for v in lit.values()])) <= 0.005
+        and all(v['deep_scale'] == 0.0625 and v['slot_growth'] == 1.75
+                and v['K'] == 9 and v['kn_w_low'] == 'on'
+                and v['state_bytes'] < 0.51 * ec[st]['state_bytes']
+                and v['sparse_nnz_over_C'] < 0.1
+                for st, v in lit.items()))
+    c['APEX_NANO_FRONTIER'] = (
+        float(np.mean([v['delta_vs_apex_eff'] for v in nan.values()])) <= 0.012
+        and all(v['deep_scale'] == 0.125 and v['slot_growth'] == 2.0
+                and v['state_bytes'] < 0.34 * ec[st]['state_bytes']
+                and v['sparse_nnz_over_C'] < 0.2
+                for st, v in nan.items()))
+    out['ladder_delta_ranges'] = {
+        'apex_lite': [min(v['delta_vs_apex_eff'] for v in lit.values()),
+                      max(v['delta_vs_apex_eff'] for v in lit.values())],
+        'apex_nano': [min(v['delta_vs_apex_eff'] for v in nan.values()),
+                      max(v['delta_vs_apex_eff'] for v in nan.values())]}
+    c['APEX_LADDER_EXPERT_SELECTED'] = all(
+        sum(v['final_expert_weights'].get(k, 0.0)
+            for k in ('deep', 'deep_steep')) >= 0.9
+        for v in list(lit.values()) + list(nan.values()))
+    c['APEX_LITE_DRIFT_RECOVERY'] = (
+        rec['apex_lite']['post_switch_last']
+        <= rec['default']['post_switch_last'])
+    c['APEX_NANO_DRIFT_RECOVERY'] = (
+        rec['apex_nano']['post_switch_last']
+        <= rec['default']['post_switch_last'])
+    out['apex_lite_mean_bpc'] = round(float(np.mean(
+        [v['easy_bpc'] for v in lit.values()])), 4)
+    out['apex_nano_mean_bpc'] = round(float(np.mean(
+        [v['easy_bpc'] for v in nan.values()])), 4)
+    # 4 个非 single 哈希模式全部不优于 single（零状态自由度已穷尽）
+    hm = l20['hash']
+    c['ROUND20_HASH_REJECTED'] = all(
+        hm[k]['mean'] >= hm['single']['mean'] - 1e-9
+        for k in hm if k != 'single')
+    # Pareto 前沿：状态递增时均值严格递减，且两个被支配点确实被支配
+    pf = l20['pareto']
+    c['ROUND20_PARETO'] = all(
+        pf[i][0] < pf[i + 1][0] and pf[i][1] > pf[i + 1][1] - 1e-9
+        for i in range(len(pf) - 1))
+    c['ROUND20_DOMINATED_REJECTED'] = (
+        l20['grid']['s0.0625_g2.5']['state']
+        > l20['grid']['s0.03125_g1.75']['state']
+        and l20['grid']['s0.0625_g2.5']['mean']
+        >= l20['grid']['s0.03125_g1.75']['mean']
+        and l20['grid']['s0.125_g2.5']['state']
+        > l20['grid']['s0.0625_g1.75']['state']
+        and l20['grid']['s0.125_g2.5']['mean']
+        >= l20['grid']['s0.0625_g1.75']['mean'])
+    r20 = out.get('round20_scan_reproduced')
+    if r20 is not None:
+        d20 = out['round20_scan_documented']
+        mx = max(abs(a - b) for cat in d20 for k in d20[cat]
+                 for a, b in zip(d20[cat][k], r20[cat][k]))
+        c['ROUND20_SCAN'] = mx == 0
+        out['round20_repro_max_diff'] = mx
+    else:
+        c['ROUND20_SCAN'] = True
+
+    # 第二十一轮：order=8 能力档、能力-状态双优档与三个机制口径否决
+    a8, a8e = out['apex8_corpora'], out['apex8_eff_corpora']
+    apx = out['apex_corpora']
+    lm = out['round21_longstream']
+    c['APEX8_CAPABILITY'] = (
+        float(np.mean([v['easy_bpc'] for v in a8.values()]))
+        < float(np.mean([v['easy_bpc'] for v in apx.values()]))
+        and all(v['delta_vs_apex'] <= 0.0001
+                and v['deep_order'] == 8
+                and v['deep_ctx'][-1] == [20, 15, 11, 8, 5, 3, 1, 0]
+                and v['K'] == 9 and v['kn_w_low'] == 'on'
+                and v['sparse_nnz_over_C'] < 0.1
+                for v in a8.values()))
+    c['APEX8_EFF_DUAL_GAIN'] = (
+        float(np.mean([v['easy_bpc'] for v in a8e.values()]))
+        < float(np.mean([v['easy_bpc'] for v in apx.values()]))
+        and all(v['state_bytes'] < 0.9 * apx[st]['state_bytes']
+                and v['slot_growth'] == 1.5 and v['deep_order'] == 8
+                for st, v in a8e.items()))
+    c['APEX8_EXPERT_SELECTED'] = all(
+        sum(v['final_expert_weights'].get(k, 0.0)
+            for k in ('deep', 'deep_steep')) >= 0.9
+        for v in list(a8.values()) + list(a8e.values()))
+    c['APEX8_DRIFT_RECOVERY'] = all(
+        rec[m]['post_switch_last'] <= rec['default']['post_switch_last']
+        for m in ('apex8', 'apex8_eff'))
+    c['ROUND21_SHORT_SCREEN_AGAIN'] = (
+        out['round21_scan_documented']['order8_ctx']['c']
+        and sum(ROUND21_DOC['order8_ctx']['c'])
+        < sum(ROUND21_DOC['order8_ctx']['e'])
+        and lm['apex8']['mean'] <
+        [x for x in lm['order8_grid']
+         if x[0] == 'c' and x[1] == 0.03125 and x[2] == 1.75][0][3])
+    out['apex8_mean_bpc'] = round(float(np.mean(
+        [v['easy_bpc'] for v in a8.values()])), 4)
+    out['apex8_eff_mean_bpc'] = round(float(np.mean(
+        [v['easy_bpc'] for v in a8e.values()])), 4)
+    out['apex8_gain_over_apex'] = round(
+        float(np.mean([v['easy_bpc'] for v in apx.values()]))
+        - out['apex8_mean_bpc'], 4)
+    out['apex8_state_bytes_V85'] = int(
+        Easy(V=85, deep='apex8').state_bytes)
+    r21 = out.get('round21_scan_reproduced')
+    if r21 is not None:
+        d21 = out['round21_scan_documented']
+        mx = max(abs(a - b) for cat in d21 for k in d21[cat]
+                 for a, b in zip(d21[cat][k], r21[cat][k]))
+        c['ROUND21_SCAN'] = mx == 0
+        out['round21_repro_max_diff'] = mx
+    else:
+        c['ROUND21_SCAN'] = True
 
     out['rejected_order8'] = {
         'ctx_tail': [20, 16, 12, 9, 6, 4, 2, 0],

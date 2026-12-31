@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：39 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：41 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -43,6 +43,8 @@
   [PASS] ultra_capability_frontier order=6 长跨度上下文、跨设定优于 max
   [PASS] apex_capability_frontier order=7、cap_mult=1、KN on，能力档再推进
   [PASS] apex_eff_frontier slot_growth=1.75，−24.6% 状态仅差 0.0004 bit
+  [PASS] apex_ladder 两档能力-状态阶梯与哈希自由度否决登记
+  [PASS] apex8_capability order=8 机制能力档与双优前沿
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
   状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
@@ -1350,6 +1352,170 @@ def run(verbose=True):
     except Exception as exc:
         ok39, detail = False, 'apex_eff harness unavailable: {}'.format(exc)
     check("apex_eff_frontier", ok39, detail)
+
+    # 40. 第二十轮能力-状态阶梯 + 哈希自由度否决
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        from harness.real_text_eval import ROUND20_LONGSTREAM as _R20
+        from easycore.easy_adapt import DEEP_S3
+        eff = Easy(V=85, deep='apex_eff')
+        lit, nan = Easy(V=85, deep='apex_lite'), Easy(V=85, deep='apex_nano')
+        def ledger(m):
+            return m.deep.state_bytes == (
+                sum(11 * ss + 8 for ss in m.deep.S)
+                + m.deep.hist_len * 8)
+        struct = (all(m.K == 9 and m.deep.order == 7
+                      and m.kn_w_low == 'on' and m.deep.kn_w == 'on'
+                      and m.idx_mode == 'auto' and m.cap_mult == 1.0
+                      and m.deep.ctx == eff.deep.ctx
+                      for m in (lit, nan))
+                  and lit.deep_scale == 0.0625 and lit.deep_slot_growth == 1.75
+                  and nan.deep_scale == 0.125 and nan.deep_slot_growth == 2.0
+                  and ledger(lit) and ledger(nan))
+        rows = {}
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            ms = {k: Easy(V=VV, deep=k)
+                  for k in ('apex_eff', 'apex_lite', 'apex_nano')}
+            ls = {k: [] for k in ms}
+            for tt in sq:
+                for k, mm in ms.items():
+                    lp = mm.predict()
+                    ls[k].append(-lp[int(tt)] / math.log(2))
+                    mm.observe(int(tt))
+            rows[nm] = {k: round(float(np.mean(ls[k]))
+                                 - float(np.mean(ls['apex_eff'])), 4)
+                        for k in ('apex_lite', 'apex_nano')}
+        sd = []
+        for sd_ in (1, 2, 3):
+            bg = EA.bigram_seq(np.random.default_rng(sd_), 1024)[0]
+            base = Easy(V=65, deep='apex_eff').score(bg)['bpc']
+            sd.append([Easy(V=65, deep=k).score(bg)['bpc'] - base
+                       for k in ('apex_lite', 'apex_nano')])
+        hc = recall_hits(**dict(deep='apex_lite'))
+        hn = recall_hits(**dict(deep='apex_nano'))
+        h20 = _R20['hash']; pf = _R20['pareto']
+        ok40 = (struct and lit.state_bytes < 0.51 * eff.state_bytes
+                and nan.state_bytes < 0.34 * eff.state_bytes
+                and max(r['apex_lite'] for r in rows.values()) <= 0.005
+                and max(r['apex_nano'] for r in rows.values()) <= 0.012
+                and max(abs(x) for p in sd for x in p) <= 0.002
+                and hc[0] == 24 and hn[0] == 24
+                and all(h20[k]['mean'] >= h20['single']['mean'] - 1e-9
+                        for k in h20 if k != 'single')
+                and len(pf) == 5)
+        detail = ('lite={:.2f} MB nano={:.2f} MB (eff {:.2f} MB) ledger={} '
+                  'delta_8192={} synth_delta={} binding={}/{} '
+                  'hash_rejected=4 pareto={}'.format(
+                      lit.state_bytes / 1e6, nan.state_bytes / 1e6,
+                      eff.state_bytes / 1e6, struct, rows,
+                      [[round(x, 5) for x in p] for p in sd], hc[0], hn[0],
+                      len(pf)))
+        out['negative_results']['apex_ladder'] = {
+            'lite': {'deep_scale': float(lit.deep_scale),
+                     'slot_growth': float(lit.deep_slot_growth),
+                     'deep_slots': [int(x) for x in lit.deep.S],
+                     'state_bytes_V85': int(lit.state_bytes),
+                     'state_saving_vs_apex_eff': round(
+                         1.0 - lit.state_bytes / eff.state_bytes, 4)},
+            'nano': {'deep_scale': float(nan.deep_scale),
+                     'slot_growth': float(nan.deep_slot_growth),
+                     'deep_slots': [int(x) for x in nan.deep.S],
+                     'state_bytes_V85': int(nan.state_bytes),
+                     'state_saving_vs_apex_eff': round(
+                         1.0 - nan.state_bytes / eff.state_bytes, 4)},
+            'analytic_ledger_ok': bool(ledger(lit) and ledger(nan)),
+            'delta_vs_apex_eff_8192': rows,
+            'synthetic_bigram_delta': [[round(x, 6) for x in p]
+                                       for p in sd],
+            'induction_hits': [int(hc[0]), int(hn[0])],
+            'hash_modes_rejected': 4,
+            'pareto_len': len(pf),
+            'note': 'capability-state ladder within the registered '
+                    'prequential character-level evaluation'}
+    except Exception as exc:
+        ok40, detail = False, 'apex ladder harness unavailable: {}'.format(exc)
+    check("apex_ladder", ok40, detail)
+
+    # 41. 第二十一轮 order=8 机制能力档 + 三个机制口径否决
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        from harness.real_text_eval import ROUND21_LONGSTREAM as _R21
+        ap = Easy(V=85, deep='apex')
+        a8, a8e = Easy(V=85, deep='apex8'), Easy(V=85, deep='apex8_eff')
+        def ledger(m):
+            return m.deep.state_bytes == (
+                sum(11 * ss + 8 for ss in m.deep.S)
+                + m.deep.hist_len * 8)
+        ctx8 = [20, 15, 11, 8, 5, 3, 1, 0]
+        struct = (all(m.K == 9 and m.deep.order == 8
+                      and m.kn_w_low == 'on' and m.deep.kn_w == 'on'
+                      and m.idx_mode == 'auto' and m.cap_mult == 1.0
+                      and m.deep.ctx[-1] == ctx8
+                      and len(m.deep.S) == 6 and ledger(m)
+                      for m in (a8, a8e))
+                  and a8.deep_slot_growth == 1.75
+                  and a8e.deep_slot_growth == 1.5
+                  and a8.deep_scale == a8e.deep_scale == 0.03125)
+        rows = {}
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            ms = {k: Easy(V=VV, deep=k)
+                  for k in ('apex', 'apex8', 'apex8_eff')}
+            ls = {k: [] for k in ms}
+            for tt in sq:
+                for k, mm in ms.items():
+                    lp = mm.predict()
+                    ls[k].append(-lp[int(tt)] / math.log(2))
+                    mm.observe(int(tt))
+            rows[nm] = {k: round(float(np.mean(ls[k]))
+                                 - float(np.mean(ls['apex'])), 4)
+                        for k in ('apex8', 'apex8_eff')}
+        sd = []
+        for sd_ in (1, 2, 3):
+            bg = EA.bigram_seq(np.random.default_rng(sd_), 1024)[0]
+            base = Easy(V=65, deep='apex').score(bg)['bpc']
+            sd.append([Easy(V=65, deep=k).score(bg)['bpc'] - base
+                       for k in ('apex8', 'apex8_eff')])
+        h8 = recall_hits(**dict(deep='apex8'))
+        h8e = recall_hits(**dict(deep='apex8_eff'))
+        ok41 = (struct and a8.state_bytes > ap.state_bytes
+                and a8e.state_bytes < ap.state_bytes
+                and max(r['apex8'] for r in rows.values()) <= 0.0
+                and max(r['apex8_eff'] for r in rows.values()) <= 0.0
+                and max(abs(x) for p in sd for x in p) <= 0.002
+                and h8[0] == 24 and h8e[0] == 24
+                and _R21['apex8']['mean'] < _R21['apex']['mean']
+                and _R21['apex8_eff']['mean'] < _R21['apex']['mean'])
+        detail = ('apex8={:.2f} MB apex8_eff={:.2f} MB (apex {:.2f}) '
+                  'ledger={} delta_8192={} synth={} binding={}/{} '
+                  '4setting={}/{}/{}'.format(
+                      a8.state_bytes / 1e6, a8e.state_bytes / 1e6,
+                      ap.state_bytes / 1e6, struct, rows,
+                      [[round(x, 5) for x in p] for p in sd],
+                      h8[0], h8e[0], _R21['apex']['mean'],
+                      _R21['apex8']['mean'], _R21['apex8_eff']['mean']))
+        out['negative_results']['apex8_capability'] = {
+            'apex8': {'state_bytes_V85': int(a8.state_bytes),
+                      'deep_slots': [int(x) for x in a8.deep.S],
+                      'slot_growth': float(a8.deep_slot_growth)},
+            'apex8_eff': {'state_bytes_V85': int(a8e.state_bytes),
+                          'deep_slots': [int(x) for x in a8e.deep.S],
+                          'slot_growth': float(a8e.deep_slot_growth)},
+            'analytic_ledger_ok': bool(ledger(a8) and ledger(a8e)),
+            'delta_vs_apex_8192': rows,
+            'synthetic_bigram_delta': [[round(x, 6) for x in p]
+                                       for p in sd],
+            'induction_hits': [int(h8[0]), int(h8e[0])],
+            'rejected_mechanisms': list(_R21['rejected'].keys()),
+            'short_screen_again': _R21['rejected']['short_screen_again'],
+            'note': 'capability advance within the registered '
+                    'prequential character-level evaluation'}
+    except Exception as exc:
+        ok41, detail = False, 'apex8 harness unavailable: {}'.format(exc)
+    check("apex8_capability", ok41, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']

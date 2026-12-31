@@ -163,6 +163,14 @@
   "apex_eff_frontier": {
    "PASS": true,
    "detail": "growth=1.75 S=[524288, 1048576, 1835008, 3211264, 5619712] ledger=True state=134982744 B (75.4% of apex) delta_apex_8192={'english_prose': 0.0005, 'python_code': 0.0005} synth_delta=[0.0, 0.0, 0.0] binding=24"
+  },
+  "apex_ladder": {
+   "PASS": true,
+   "detail": "lite=67.67 MB nano=45.05 MB (eff 134.98 MB) ledger=True delta_8192={'english_prose': {'apex_lite': 0.0013, 'apex_nano': 0.0029}, 'python_code': {'apex_lite': 0.002, 'apex_nano': 0.0053}} synth_delta=[[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]] binding=24/24 hash_rejected=4 pareto=5"
+  },
+  "apex8_capability": {
+   "PASS": true,
+   "detail": "apex8=243.16 MB apex8_eff=158.23 MB (apex 179.14) ledger=True delta_8192={'english_prose': {'apex8': -0.0002, 'apex8_eff': -0.0001}, 'python_code': {'apex8': -0.0014, 'apex8_eff': -0.001}} synth=[[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]] binding=24/24 4setting=2.1581/2.1548/2.1567"
   }
  },
  "negative_results": {
@@ -466,7 +474,7 @@
       2.9462
      ],
      "state_bytes": 311072,
-     "elapsed_s": 3.3,
+     "elapsed_s": 3.2,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -519,7 +527,7 @@
       3.0303
      ],
      "state_bytes": 406304,
-     "elapsed_s": 3.5,
+     "elapsed_s": 3.2,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -906,6 +914,129 @@
    },
    "growth_2p5_rejected": "0.0011 bit for +67% state",
    "note": "capability-state frontier within the registered prequential character-level evaluation"
+  },
+  "apex_ladder": {
+   "lite": {
+    "deep_scale": 0.0625,
+    "slot_growth": 1.75,
+    "deep_slots": [
+     262144,
+     524288,
+     917504,
+     1605632,
+     2809856
+    ],
+    "state_bytes_V85": 67669080,
+    "state_saving_vs_apex_eff": 0.4987
+   },
+   "nano": {
+    "deep_scale": 0.125,
+    "slot_growth": 2.0,
+    "deep_slots": [
+     131072,
+     262144,
+     524288,
+     1048576,
+     2097152
+    ],
+    "state_bytes_V85": 45050968,
+    "state_saving_vs_apex_eff": 0.6662
+   },
+   "analytic_ledger_ok": true,
+   "delta_vs_apex_eff_8192": {
+    "english_prose": {
+     "apex_lite": 0.0013,
+     "apex_nano": 0.0029
+    },
+    "python_code": {
+     "apex_lite": 0.002,
+     "apex_nano": 0.0053
+    }
+   },
+   "synthetic_bigram_delta": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "induction_hits": [
+    24,
+    24
+   ],
+   "hash_modes_rejected": 4,
+   "pareto_len": 5,
+   "note": "capability-state ladder within the registered prequential character-level evaluation"
+  },
+  "apex8_capability": {
+   "apex8": {
+    "state_bytes_V85": 243162240,
+    "deep_slots": [
+     524288,
+     1048576,
+     1835008,
+     3211264,
+     5619712,
+     9834496
+    ],
+    "slot_growth": 1.75
+   },
+   "apex8_eff": {
+    "state_bytes_V85": 158231680,
+    "deep_slots": [
+     524288,
+     1048576,
+     1572864,
+     2359296,
+     3538944,
+     5308416
+    ],
+    "slot_growth": 1.5
+   },
+   "analytic_ledger_ok": true,
+   "delta_vs_apex_8192": {
+    "english_prose": {
+     "apex8": -0.0002,
+     "apex8_eff": -0.0001
+    },
+    "python_code": {
+     "apex8": -0.0014,
+     "apex8_eff": -0.001
+    }
+   },
+   "synthetic_bigram_delta": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "induction_hits": [
+    24,
+    24
+   ],
+   "rejected_mechanisms": [
+    "kn_discount_joint",
+    "kn_discount_hi",
+    "p_low_mix",
+    "short_screen_again"
+   ],
+   "short_screen_again": "8192-best ctx c (2.7423) is WORSE than ctx e (2.7426) on 4 settings (2.1564 vs 2.1548): third independent confirmation of the round-19 short-screen overfit meta-result",
+   "note": "capability advance within the registered prequential character-level evaluation"
   },
   "random_corpus_bpc": 6.0473,
   "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",

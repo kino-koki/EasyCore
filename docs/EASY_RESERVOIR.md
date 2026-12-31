@@ -3,13 +3,13 @@
 > 2026-12-28，纯 NumPy / 无 torch / 无 GPU，零离线预训练、零 checkpoint。
 > 合成判定数据：`evidence/easy_reservoir.json`；复现：`python -m easycore --verify-easy`。
 > **真实文本判定**：`evidence/real_text_eval.json`；复现：`python -m easycore --real-eval`。
-> 实现：`easycore/easy_adapt.py`；验证：`easycore/verify_easy.py`（39 条断言，
+> 实现：`easycore/easy_adapt.py`；验证：`easycore/verify_easy.py`（41 条断言，
 > 含 `real_text_learning`、`state_bitexact_frontier`、`sparse_cap_guard`、
 > `no_dead_key_state`、`mem2_count_dtype`、`assoc_count_dtype`
 > 与 `max_capability_frontier`、`ultra_capability_frontier`、
-> `apex_capability_frontier`、`apex_eff_frontier`）；
-> 评测 harness：`harness/real_text_eval.py`。
-> 本文件为第十九轮迭代后的最终形态；前几轮的对照读数在「负结果与权衡」节如实登记。
+> `apex_capability_frontier`、`apex_eff_frontier`、`apex_ladder`、
+> `apex8_capability`）；评测 harness：`harness/real_text_eval.py`。
+> 本文件为第二十一轮迭代后的最终形态；前几轮的对照读数在「负结果与权衡」节如实登记。
 
 ## 一、为什么选这套架构
 
@@ -184,6 +184,18 @@ EasyCore 恰好已经具备这套栈的骨架：SGC 的阻尼振荡基字典 + �
     同轮新增 `hi_mult` / `decay_cap` 解析扫描自由度（默认不变），
     并否决第三浓度族专家（零增益、+472 B、K 变大）。
 
+12. **能力-状态阶梯（第二十轮）**：`DeepBackoff` 新增
+    `hash_mode`（默认 single 逐位不变），四个零状态候选
+    经 4 设定确认全部否决；`scale × slot_growth` 二维网格
+    给出 `apex_lite`（67.67 MB / 2.1628）与 `apex_nano`
+    （45.05 MB / 2.1694）两档 Pareto 甜点。
+
+13. **第 8 阶上下文能力档（第二十一轮）**：`apex8`
+    （order=8、`growth=1.75`、243.16 MB、四设定 `2.1548`）
+    与 `apex8_eff`（`growth=1.5`、158.23 MB、`2.1567`），
+    相对 apex `2.1581` 分别提升 `0.0033 / 0.0014 bit`；
+    后者能力更强且状态更小。三个零状态 KN/插值口径全部否决。
+
 效果：短演示精确绑定 **24/24**（纯 AA 与无证据门都是 `9/24`），噪声上下文的
 代价降到 `6.0473`（差 0.025，K=7 后 AA 瞬态略增）。`sleep_scale='startup'`
 （独立累积损失直接参与聚合、不经折算）保留作对照：同样 24/24，但学费
@@ -251,7 +263,7 @@ share=..., evidence=..., sleep_scale=..., n_sleep=..., j2_root=..., order2=...)`
 提供状态重置与架构诊断。
 
 ```bash
-python -m easycore --verify-easy          # 39 条断言（含真实文本评测）
+python -m easycore --verify-easy          # 41 条断言（含真实文本评测）
 python -m easycore --verify-easy --json   # 纯 JSON
 python -m easycore --real-eval            # 真实文本 L=16384 评测
 python -m easycore --easy-demo            # 一行看 bpc / acc / 状态
@@ -545,6 +557,69 @@ apex 的阶数、ctx、浓度、专家数在 170+17+24+5 项解析扫描读数�
 稳健的局部最优。口径红线不变。
 
 
+## 六·补四、第二十轮：哈希自由度穷尽与能力-状态阶梯
+
+**哈希自由度（零状态）全否决**：`per_order`（每阶错开奇底数）、
+`lag_weight`（按延迟整数加权）、`dual`（双底数混合）、
+`reverse`（反转延迟次序）四设定均值
+`2.1589 / 2.1588 / 2.1630 / 2.1585`，均不优于 `single` `2.1584`。
+`slots()` 的槽号映射也是稳健局部最优。
+
+**scale × growth 网格（7 点、每点 4 设定确认）**：
+
+| 档位 | scale | growth | 均值 | 状态 |
+|---|---:|---:|---:|---:|
+| `apex_nano` | 0.125 | 2.0 | 2.1694 | 45.05 MB |
+| `apex_lite` | 0.0625 | 1.75 | 2.1628 | 67.67 MB |
+| `apex_eff` | 0.03125 | 1.75 | 2.1584 | 134.98 MB |
+| `apex` | 0.03125 | 2.0 | 2.1581 | 179.14 MB |
+
+`apex_lite` 省 62.2% 状态只差 `0.0047 bit`，`apex_nano` 省
+74.8% 差 `0.0113 bit`；Pareto 前沿 5 点状态递增、均值单调
+`2.1694→2.1570`。`0.0625/2.5` 与 `0.125/2.5` 被支配，
+`0.03125/2.5` 以 +121% 状态换 `0.0014 bit` 否决，
+`0.0625/2.0` 以 +33% 状态换 `0.0008 bit` 否决。
+
+两档合成 bigram 逐位等价、`24/24` 绑定不变，8192 相对
+apex_eff 差 `0.0013/0.0020` 与 `0.0029/0.0053`。
+`round20_scan()` 的 11 项 8192 读数只作可复现登记（11/11
+max|diff| = 0），**决策全部来自 4 设定确认**，遵守第十九轮
+元结论。40 条断言 `ALL_PASS=True`，累计 215 个可复现候选。
+
+
+## 六·补五、第二十一轮：order=8 机制能力档
+
+**三个零状态机制口径全否决**：k=1 KN 绝对折扣与 apex 联合
+（6 设定 `+0.0011..+0.0121`）；折扣推广到 k>=3
+（4 设定 `2.3044` vs `2.1581`，`+0.1463`）；
+每阶回退分布与 KN 接续分布做 Jelinek-Mercer 插值
+（5 个解析 λ，8192 均值 `2.7433 → ≥2.8043`）。
+回退链已把上下文信息用得更好，注入全局分布反而稀释。
+
+**第 8 阶上下文**：`deep='apex8'` order=8、槽 6 张、
+第 8 阶延迟 `[20,15,11,8,5,3,1,0]`、`growth=1.75`；
+`apex8_eff` 同配置 `growth=1.5`。
+
+| 设置 | apex | apex8 | apex8_eff | 最优 trigram |
+|---|---:|---:|---:|---:|
+| 英文 16k | 2.4712 | **2.4702** | 2.4711 | 3.2391 |
+| Python 16k | 2.3481 | **2.3456** | 2.3465 | 3.0519 |
+| 英文 65536 | 2.1675 | **2.1639** | 2.1681 | 2.9496 |
+| Python 65536 | 1.6455 | **1.6396** | 1.6413 | 2.3073 |
+
+均值 `2.1581 → 2.1548`（−`0.0033`）与 `2.1567`（−`0.0014`）。
+apex8_eff 是**能力与状态双优**（158.23 MB < 179.14 MB）；
+apex8 能力最优但付费 243.16 MB（+36%）。两档 8192 亦为负差，
+合成逐位等价、`24/24` 绑定不变。
+
+第 8 阶延迟来自 5 个解析候选快筛 + 9 个 scale×growth 组合的
+4 设定确认（`round21_longstream.order8_grid`）。
+**元结论第三次独立印证**：快筛最优的 `c`（`2.7423`）
+四设定 `2.1564`，逊于次优的 `e`（`2.7426 → 2.1548`）。
+`round21_scan()` 复现 10 个候选 20/20 读数 `max|diff| = 0`；
+41 条断言 `ALL_PASS=True`，累计 225 个可复现候选。
+
+
 ## 七、它真正强在哪（合成实测，不是宣称）
 
 本节为合成 token 流、零离线训练、纯 NumPy，V=65，均匀基线 `log2(65)=6.0224`。
@@ -572,7 +647,7 @@ apex 的阶数、ctx、浓度、专家数在 170+17+24+5 项解析扫描读数�
 实质增益（L=16384）与 65k 长流、语料切换上的稳健性。
 **微幅波动不藏，净收益口径如实登记。**
 
-## 八、39 条可运行断言
+## 八、41 条可运行断言
 
 | 断言 | 读数 |
 |---|---|
@@ -615,8 +690,10 @@ apex 的阶数、ctx、浓度、专家数在 170+17+24+5 项解析扫描读数�
 | `ultra_capability_frontier` | 第十七轮：order=6 长跨度上下文、四张稀疏表解析账本一致、24 项 ctx 扫描最优候选核对；L=8192 相对 max 增益 `0.0262/0.0160`，合成 bigram 差 `≤0.0001`、绑定 `24/24` |
 | `apex_capability_frontier` | 第十八轮：order=7、`cap_mult=1`、KN on、五张稀疏表解析账本（C=S 口径）一致、16 项 7 阶 ctx 扫描核对；L=8192 相对 ultra 增益 `0.0278/0.0329`，合成 bigram 差 `≤0.0003`、绑定 `24/24` |
 | `apex_eff_frontier` | 第十九轮：`slot_growth=1.75`、C=S 解析账本一致、growth 前沿与短流筛选泛化失败登记核对；状态 75.4% of apex、8192 差 `0.0005/0.0005`、合成逐位等价、绑定 `24/24` |
+| `apex_ladder` | 第二十轮：lite/nano 两档结构、C=S 解析账本、8192 差、合成逐位等价、`24/24` 绑定、4 个哈希模式否决与 5 点 Pareto 前沿核对 |
+| `apex8_capability` | 第二十一轮：apex8 / apex8_eff 结构、第 8 阶 ctx、C=S 解析账本、8192 差、合成逐位等价、`24/24` 绑定、三个机制口径否决与短流筛选再验证 |
 
-`ALL_PASS = True (39/39)`，全程约 128 秒（含真实文本 harness 的 L=8192 评测
+`ALL_PASS = True (41/41)`，全程约 137 秒（含真实文本 harness 的 L=8192 评测
 与 deep/compact/wide 三档短流对照、浓度族因果对照）。
 扩展评测 `--real-eval --full` 另加 65536 长流、语料切换、
 deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分钟；
@@ -630,7 +707,9 @@ deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分�
 `MAX_ORDER_SCAN` / `max_corpora` / `ULTRA_BEATS_MAX` /
 `ULTRA_CTX_SCAN` / `ultra_corpora` / `APEX_BEATS_ULTRA` /
 `APEX_CTX_SCAN` / `apex_corpora` / `APEX_EFF_FRONTIER` /
-`ROUND19_SCAN` / `apex_eff_corpora`）。
+`ROUND19_SCAN` / `apex_eff_corpora` / `APEX_LITE_FRONTIER` /
+`ROUND20_PARETO` / `apex_lite_corpora` / `apex_nano_corpora` /
+`APEX8_CAPABILITY` / `ROUND21_SCAN` / `apex8_corpora`）。
 
 ## 九、负结果与权衡（如实登记，不删不藏）
 
@@ -923,6 +1002,29 @@ deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分�
     growth 前沿 5 点单调，2.5 以 +67% 状态换 `0.0011 bit` 否决。
     **短流筛选在长流上系统性过拟合**是本轮元结论；
     `ROUND19_SCAN` 复现 34/34 候选读数 `max|diff| = 0`。
+
+27. **第二十轮阶梯与哈希否决**：新增 `apex_lite`（scale=0.0625,
+    growth=1.75, 67.67 MB, 2.1628）与 `apex_nano`（scale=0.125,
+    growth=2.0, 45.05 MB, 2.1694），与 apex_eff / apex 构成
+    45/68/135/179 MB 阶梯；相对 apex 分别省 62.2% / 74.8%
+    状态、差 0.0047 / 0.0113 bit。四个零状态哈希自由度
+    （per_order / lag_weight / dual / reverse）4 设定确认全部
+    不优于 single，登记在 `round20_longstream.hash`。
+    7 点 scale×growth 网格的 Pareto 前沿 5 点单调，两个被支配
+    点与两个边际不足点均否决（含 `0.03125/2.5` 仅 −0.0014 bit
+    却 +121% 状态）。`ROUND20_SCAN` 复现 11/11 快筛读数
+    max|diff| = 0，快筛不参与决策。
+
+28. **第二十一轮能力档与机制否决**：新增 `apex8`
+    （order=8, growth=1.75, 243.16 MB, 2.1548）与 `apex8_eff`
+    （growth=1.5, 158.23 MB, 2.1567），相对 apex 2.1581
+    分别提升 0.0033 / 0.0014 bit；apex8_eff 同时省 11.7% 状态。
+    三个零状态机制口径（kn_discount 联合 / kn_discount_hi /
+    p_low_mix）均经 4 设定或 6 设定确认后否决，读数登记在
+    `round21_longstream.rejected`。9 个 scale×growth 组合的
+    4 设定确认读数全部登记。快筛最优 ctx c 在长流再次不敌
+    次优 ctx e，为第十九轮元结论的第三次独立印证。
+    `ROUND21_SCAN` 复现 10 个候选 20/20 读数 max|diff| = 0。
 
 ## 十、口径红线（与 README「实验阶段定位」一致）
 
