@@ -1,0 +1,309 @@
+{
+ "轮次": "P1 接续计数每步复用（零状态逐位等价优化）",
+ "日期口径": "2026-12-31，提交 5aadac4 之后；沙盒 3 核 / NumPy 2.5.5 / Python 3.12",
+ "基线剖面": {
+  "口径": "max 档、8192 英文、质量 opt-in 全开、双 predict 循环（harness 既有口径）",
+  "total_s": 9.779,
+  "chars_per_s": 837.7,
+  "count_nonzero_calls": 147456,
+  "per_step": 18.0,
+  "cumulative_top": {
+   "_components": 5.755,
+   "deep.read": 3.039,
+   "absorb": 1.569,
+   "numeric.count_nonzero": 0.965,
+   "_weights": 0.829,
+   "SparseCnt.row": 0.373
+  },
+  "note": "cProfile 有额外开销，绝对时间与 perf 脚本不可直接比；用于分类耗时构成"
+ },
+ "优化后剖面": {
+  "total_s": 8.856,
+  "chars_per_s": 921.8,
+  "count_nonzero_calls": 114688,
+  "per_step": 14.0,
+  "cumulative_top": {
+   "_components": 4.892,
+   "deep.read": 2.177,
+   "absorb": 1.568,
+   "_weights": 0.828
+  },
+  "note": "全表 (V,V) 列非零扫描 6 次/步 → 2 次/步；剩余 12 次/步为 kn_w 的 O(V) 小数组统计"
+ },
+ "逐位等价": [
+  {
+   "setting": "_max_english_prose_16384_",
+   "max_dloss": 0.0,
+   "bpc": 2.5547,
+   "state_ref": 5401576,
+   "state_opt": 5401576,
+   "K": 9
+  },
+  {
+   "setting": "_max_english_prose_16384_kn_back=on_kn_backoff=on_kn_w=on",
+   "max_dloss": 0.0,
+   "bpc": 2.5199,
+   "state_ref": 5401576,
+   "state_opt": 5401576,
+   "K": 9
+  },
+  {
+   "setting": "_max_english_prose_65536_kn_back=on_kn_backoff=on_kn_w=on",
+   "max_dloss": 0.0,
+   "bpc": 2.2439,
+   "state_ref": 5459656,
+   "state_opt": 5459656,
+   "K": 9
+  },
+  {
+   "setting": "_max_python_code_16384_",
+   "max_dloss": 0.0,
+   "bpc": 2.4321,
+   "state_ref": 5396584,
+   "state_opt": 5396584,
+   "K": 9
+  },
+  {
+   "setting": "_max_python_code_16384_kn_back=on_kn_backoff=on_kn_w=on",
+   "max_dloss": 0.0,
+   "bpc": 2.4103,
+   "state_ref": 5396584,
+   "state_opt": 5396584,
+   "K": 9
+  },
+  {
+   "setting": "_max_python_code_65536_kn_back=on_kn_backoff=on_kn_w=on",
+   "max_dloss": 0.0,
+   "bpc": 1.7427,
+   "state_ref": 5422024,
+   "state_opt": 5422024,
+   "K": 9
+  },
+  {
+   "setting": "_on_english_prose_16384_",
+   "max_dloss": 0.0,
+   "bpc": 2.619,
+   "state_ref": 699352,
+   "state_opt": 699352,
+   "K": 9
+  },
+  {
+   "setting": "_on_english_prose_16384_kn_back=on_kn_backoff=on_kn_w=on",
+   "max_dloss": 0.0,
+   "bpc": 2.5807,
+   "state_ref": 699352,
+   "state_opt": 699352,
+   "K": 9
+  },
+  {
+   "setting": "_on_english_prose_65536_kn_back=on_kn_backoff=on_kn_w=on",
+   "max_dloss": 0.0,
+   "bpc": 2.3341,
+   "state_ref": 757432,
+   "state_opt": 757432,
+   "K": 9
+  },
+  {
+   "setting": "_on_python_code_16384_",
+   "max_dloss": 0.0,
+   "bpc": 2.4825,
+   "state_ref": 694360,
+   "state_opt": 694360,
+   "K": 9
+  },
+  {
+   "setting": "_on_python_code_16384_kn_back=on_kn_backoff=on_kn_w=on",
+   "max_dloss": 0.0,
+   "bpc": 2.4593,
+   "state_ref": 694360,
+   "state_opt": 694360,
+   "K": 9
+  },
+  {
+   "setting": "_on_python_code_65536_kn_back=on_kn_backoff=on_kn_w=on",
+   "max_dloss": 0.0,
+   "bpc": 1.8167,
+   "state_ref": 719800,
+   "state_opt": 719800,
+   "K": 9
+  },
+  {
+   "setting": "_wide_english_prose_16384_",
+   "max_dloss": 0.0,
+   "bpc": 2.5943,
+   "state_ref": 1305560,
+   "state_opt": 1305560,
+   "K": 9
+  },
+  {
+   "setting": "_wide_english_prose_16384_kn_back=on_kn_backoff=on_kn_w=on",
+   "max_dloss": 0.0,
+   "bpc": 2.5565,
+   "state_ref": 1305560,
+   "state_opt": 1305560,
+   "K": 9
+  },
+  {
+   "setting": "_wide_python_code_16384_",
+   "max_dloss": 0.0,
+   "bpc": 2.4611,
+   "state_ref": 1300568,
+   "state_opt": 1300568,
+   "K": 9
+  },
+  {
+   "setting": "_wide_python_code_16384_kn_back=on_kn_backoff=on_kn_w=on",
+   "max_dloss": 0.0,
+   "bpc": 2.4382,
+   "state_ref": 1300568,
+   "state_opt": 1300568,
+   "K": 9
+  }
+ ],
+ "性能": {
+  "A_base": {
+   "cfg": "",
+   "elapsed_med_s": 3.076,
+   "chars_per_s": 2663.1,
+   "p50_ms": 0.365,
+   "p99_ms": 0.53,
+   "rss_kb": 28720,
+   "runs": [
+    {
+     "elapsed": 3.1156955280002876,
+     "chars_per_s": 2629.2684655415546,
+     "p50_ms": 0.36579450033968897,
+     "p99_ms": 0.5957582001428818,
+     "rss_kb": 24208
+    },
+    {
+     "elapsed": 3.0760976769997797,
+     "chars_per_s": 2663.114393685291,
+     "p50_ms": 0.36502450029729516,
+     "p99_ms": 0.5300206004449138,
+     "rss_kb": 27696
+    },
+    {
+     "elapsed": 3.0437730550002016,
+     "chars_per_s": 2691.3964516974993,
+     "p50_ms": 0.36224949963070685,
+     "p99_ms": 0.520090499376238,
+     "rss_kb": 28720
+    }
+   ]
+  },
+  "B_KN_unoptimized": {
+   "cfg": "kn_back=on,kn_backoff=on,kn_w=on",
+   "elapsed_med_s": 3.48,
+   "chars_per_s": 2354.0,
+   "p50_ms": 0.41,
+   "p99_ms": 0.608,
+   "rss_kb": 28684,
+   "runs": [
+    {
+     "elapsed": 3.4799890029999005,
+     "chars_per_s": 2354.030427377254,
+     "p50_ms": 0.4097484998055734,
+     "p99_ms": 0.6075400098143291,
+     "rss_kb": 24156
+    },
+    {
+     "elapsed": 3.4258820810000543,
+     "chars_per_s": 2391.208981019178,
+     "p50_ms": 0.40668350038686185,
+     "p99_ms": 0.5854332103444906,
+     "rss_kb": 27660
+    },
+    {
+     "elapsed": 3.5323779119999017,
+     "chars_per_s": 2319.117660704087,
+     "p50_ms": 0.41488350007057306,
+     "p99_ms": 0.637906900010421,
+     "rss_kb": 28684
+    }
+   ],
+   "kn_overhead_vs_A_pct": 13.13
+  },
+  "C_ncont_reuse": {
+   "cfg": "kn_back=on,kn_backoff=on,kn_w=on",
+   "elapsed_med_s": 3.225,
+   "chars_per_s": 2539.9,
+   "p50_ms": 0.385,
+   "p99_ms": 0.575,
+   "rss_kb": 28848,
+   "runs": [
+    {
+     "elapsed": 3.195108218000314,
+     "chars_per_s": 2563.9194171416934,
+     "p50_ms": 0.3816140001617896,
+     "p99_ms": 0.5746686000929914,
+     "rss_kb": 24336
+    },
+    {
+     "elapsed": 3.29948363099993,
+     "chars_per_s": 2482.8127416766,
+     "p50_ms": 0.3867739997076569,
+     "p99_ms": 0.6041221101531847,
+     "rss_kb": 27824
+    },
+    {
+     "elapsed": 3.225334331999875,
+     "chars_per_s": 2539.891731137384,
+     "p50_ms": 0.3847739999400801,
+     "p99_ms": 0.5364009001004889,
+     "rss_kb": 28848
+    }
+   ],
+   "kn_overhead_vs_A_pct": 4.84
+  },
+  "D_plus_p_low_reuse": {
+   "cfg": "kn_back=on,kn_backoff=on,kn_w=on",
+   "elapsed_med_s": 3.182,
+   "chars_per_s": 2574.9,
+   "p50_ms": 0.381,
+   "p99_ms": 0.476,
+   "rss_kb": 28756,
+   "runs": [
+    {
+     "elapsed": 3.113059258999783,
+     "chars_per_s": 2631.4950402299974,
+     "p50_ms": 0.3735494997272326,
+     "p99_ms": 0.47620430076676723,
+     "rss_kb": 24204
+    },
+    {
+     "elapsed": 3.181519243999901,
+     "chars_per_s": 2574.8704853662216,
+     "p50_ms": 0.38179450029929285,
+     "p99_ms": 0.475718300040171,
+     "rss_kb": 27732
+    },
+    {
+     "elapsed": 3.2196858159995827,
+     "chars_per_s": 2544.347637676788,
+     "p50_ms": 0.3809035001722805,
+     "p99_ms": 0.5752390095221926,
+     "rss_kb": 28756
+    }
+   ],
+   "kn_overhead_vs_A_pct": 3.45
+  }
+ },
+ "验证": {
+  "--verify-cap": "10/10 PASS（新增 p1_reuse_bitexact，强制独立扫描对照 6 对逐位等价）",
+  "--verify-easy": "37/37 PASS",
+  "--verify-stat": "quick 3-seed 自检 ALL_PASS=True",
+  "pairs_total": 16,
+  "worst_max_dloss": 0.0
+ },
+ "旧负结果机制": {
+  "kn_cache": "分配 2V 字节增量缓存，在每次 AssocMemory.write 判断 fresh 并更新；实测 bpc 逐位一致但墙钟反略慢——写路径维护开销大于扫描节省",
+  "本轮差异": "不新增任何存储、不触及写路径，只在单个 _components 调用内复用派生量；因此避开旧方案的维护成本，也不是旧方案改名"
+ },
+ "停止条件": {
+  "剩余KN代价": "D 档 +3.43%（该口径），未达路线图 +2% 目标",
+  "原因": "双 predict 口径下每步仍有 2 次 (V,V) 全表列非零扫描",
+  "不再推进": "跨 predict 复用需派生缓存与失效逻辑，等价于已否决的 kn_cache 增量维护路径；按路线图「不得用同名方案重提」停止，形成质量换时间的明确报价"
+ },
+ "口径": "字符级 prequential bpc；英文 pydoc / Python 源码；toy 机制层对照，不宣称规模化质量"
+}

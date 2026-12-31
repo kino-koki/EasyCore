@@ -30,3 +30,11 @@ def doctor():
             ok[m] = '{}: {}'.format(type(e).__name__, str(e)[:120])
     return dict(brand=__brand__, version=__version__, package_dir=_HERE,
                 numpy=np.__version__, python=sys.version.split()[0], modules=ok)
+
+
+def __getattr__(name):
+    """``from easycore import Easy``：免预训练强能力入口（惰性导入）。"""
+    if name == 'Easy':
+        import easy_adapt
+        return easy_adapt.Easy
+    raise AttributeError("module 'easycore' has no attribute {!r}".format(name))

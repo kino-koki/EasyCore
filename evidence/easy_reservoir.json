@@ -1,0 +1,885 @@
+{
+ "mode": "easy_reservoir",
+ "V": 65,
+ "D": 32,
+ "M": 16,
+ "J": 64,
+ "H": 8,
+ "P": 105,
+ "K": 7,
+ "checks": {
+  "sgc_operator": {
+   "PASS": true,
+   "detail": "max|phi-F/||F|||=0.00e+00 frozen_params_identical=True"
+  },
+  "rls_identity": {
+   "PASS": true,
+   "detail": "max|W_stream - (Phi^T Phi + lambda I)^-1 Phi^T Y|=1.11e-15"
+  },
+  "no_gradient": {
+   "PASS": true,
+   "detail": "purity_hits=[] trainable=0 pretraining=False frozen=12000 online_state=32695 K=7"
+  },
+  "deterministic": {
+   "PASS": true,
+   "detail": "bpc=6.193648 twice"
+  },
+  "gate_identities": {
+   "PASS": true,
+   "detail": "c_max=0.249988@KL=0.700 sum_w(7)=1.000000000000 |alpha+e^-kl-1|=0.00e+00"
+  },
+  "prequential_causal": {
+   "PASS": true,
+   "detail": "prefix_max_diff=0.00e+00"
+  },
+  "o1_state": {
+   "PASS": true,
+   "detail": "state_bytes=305698 B (L=64..1024)"
+  },
+  "in_context_gain": {
+   "PASS": true,
+   "detail": "bpc=[2.3452, 2.2915, 2.3618] vs uniform=6.0224 vs zero_param=[5.7036, 5.6156, 5.6878] vs theory=[1.3567, 1.3556, 1.3755]"
+  },
+  "induction_recall": {
+   "PASS": true,
+   "detail": "exact_recall=24/24 mean_logp[target]=-0.678 (chance=-4.174)"
+  },
+  "mixture_additivity": {
+   "PASS": true,
+   "detail": "full ≤ best+4logK/n on all: drift=3.4828/3.4805 short=4.4185/4.4001 saturated=2.3103/2.3080 | tols={'drift': 0.0038, 'short': 0.0608, 'saturated': 0.0076}"
+  },
+  "length_extrap": {
+   "PASS": true,
+   "detail": "windows=[4.087, 3.282, 1.9515, 1.5614] state=305698 B"
+  },
+  "prompt_icl": {
+   "PASS": true,
+   "detail": "0-shot=3.2320 → with-prompt=1.9452"
+  },
+  "surprise_control": {
+   "PASS": true,
+   "detail": "mem_on=2.3600 mem_off=2.3194 delta_on=2.3194 (delta 门控在本语料未复现文献伤害效应)"
+  },
+  "sgc_native_intact": {
+   "PASS": true,
+   "detail": "verify_9=True verify_icsp_10=True"
+  },
+  "aa_regret_bound": {
+   "PASS": true,
+   "detail": "regret={'bigram': 1.94591, 'random': 1.94591} ≤ logK=1.945910 (bigram/random, T=2048)"
+  },
+  "evidence_gate": {
+   "PASS": true,
+   "detail": "induction default=24/24 aa_only=9/24 no_evidence=9/24; random default=6.0473 aa_only=6.0251 (代价=0.0222<0.1)"
+  },
+  "analytic_vs_experts": {
+   "PASS": true,
+   "detail": "{'bigram': {'experts': 2.3452, 'analytic': 2.4915}, 'random': {'experts': 6.0473, 'analytic': 6.7754}} (experts ≤ analytic on both)"
+  },
+  "window_convergence": {
+   "PASS": true,
+   "detail": "best_256_window=1.5077 theory=1.3567 gap=0.1510 windows=[3.7469, 1.9624, 1.8109, 1.8606, 1.7491, 1.5077, 1.52, 1.6743]"
+  },
+  "order2_gain": {
+   "PASS": true,
+   "detail": "on={'trigram': 5.6565, 'repeat': 0.8593, 'bigram': 2.3452, 'random': 6.0473} off={'trigram': 5.9904, 'repeat': 1.3094, 'bigram': 2.3452, 'random': 6.0463}"
+  },
+  "verbatim_recall": {
+   "PASS": true,
+   "detail": "repeat top1_acc=0.9045 bpc=0.8593 (chance=0.0154)"
+  },
+  "higher_order_convergence": {
+   "PASS": true,
+   "detail": "T=16384 windows(2048)=[5.3199, 4.5366, 4.0085, 3.5249, 3.3157, 2.9326, 2.7954, 2.6068] first→last=5.3199→2.6068 theory=1.3525 monotone=7/7"
+  },
+  "state_tradeoff": {
+   "PASS": true,
+   "detail": "sizes={'fast': 178690, 'balanced': 305698, 'strong': 305698, 'order2_off': 169970} | fast trigram=5.9997 bigram=2.3452 (vs balanced 5.6565/2.3452)"
+  },
+  "no_capability_loss": {
+   "PASS": true,
+   "detail": "vs b216b21 无实质退化(bit≤0.030, acc≤0.015): {'bigram': -0.0094, 'trigram': 0.006, 'repeat': 0.0246, 'random': 0.012, 'induction': 0.0, 'verbatim_acc': 0.0104, 'best_window': -0.027, 'trigram_long_last': -0.047} | now={'bigram': [2.3452, 2.2915, 2.3618], 'trigram': 5.656484406574256, 'repeat': 0.8592649718929453, 'random': 6.047268310188176, 'induction': 24, 'verbatim_acc': 0.9045, 'best_window': 1.5077, 'trigram_long_last': 2.6068}"
+  },
+  "sleeping_expert": {
+   "PASS": true,
+   "detail": "theory(default, bonus=(logV)^2): induction=24/24 tuition=0.0249; startup(对照): induction=24/24 tuition=0.3767 (uniform=6.0224)"
+  },
+  "noise_tuition_decay": {
+   "PASS": true,
+   "detail": "T=16384 windows(2048)=[6.0348, 6.0224, 6.0224, 6.0224, 6.0224, 6.0224, 6.0224, 6.0224] max_over_uniform=0.0124 last=6.0224=uniform"
+  },
+  "real_text_learning": {
+   "PASS": true,
+   "detail": "ALL_PASS=True gains=[0.2752, 0.3421] checks={'LEARNING_CURVE': True, 'BEATS_UNIFORM': True, 'BEATS_FAIR_BASELINE': True, 'NO_PRETRAIN': True} quarters={'english_prose': [3.4663, 2.7993, 2.8, 2.9462], 'python_code': [3.7382, 2.926, 3.0879, 3.0303]} | expert_weights={'english_prose': {'fast': 0.0, 'mem': 0.0, 'mem2': 0.0, 'spec': 0.0, 'prior': 0.0, 'uniform': 0.0, 'back': 1.0}, 'python_code': {'fast': 0.0, 'mem': 0.0, 'mem2': 0.0, 'spec': 0.0, 'prior': 0.0, 'uniform': 0.0, 'back': 1.0}}"
+  },
+  "deep_backoff_option": {
+   "PASS": true,
+   "detail": "gains_vs_default={'english_prose': 0.2832, 'python_code': 0.2342} synth_bigram_delta=[0.0004, -0.0003, -0.0] induction=24/24 final_deep_family_weight=1.000"
+  },
+  "deep_compact_frontier": {
+   "PASS": true,
+   "detail": "gains={'english_prose': 0.2562, 'python_code': 0.2054} overhead=787824 B synth_delta=[0.0004, -0.0003, -0.0] induction=24/24"
+  },
+  "deep_concentration_families": {
+   "PASS": true,
+   "detail": "K=9 fam_gain_vs_forced_single={'english_prose': 0.0026, 'python_code': 0.0135} zero_new_store=True deep_state=1572912 B (analytic 1572912)"
+  },
+  "deep_wide_frontier": {
+   "PASS": true,
+   "detail": "S=(32768, 65536) state=3145776 B (analytic 3145776) gain_vs_on_8192={'english_prose': 0.0201, 'python_code': 0.0163} K=9"
+  },
+  "state_bitexact_frontier": {
+   "PASS": true,
+   "detail": "uint16=True ledger=True max_count=208/65535 key_parse=True soft_readout=True deep_state=1572912 B default_state=426098 B"
+  },
+  "sparse_cap_guard": {
+   "PASS": true,
+   "detail": "uint16_bitexact=True float64_weighted_bitexact=True max_nnz_over_C=0.1103 V_free=True deep_state=1572912 B"
+  },
+  "no_dead_key_state": {
+   "PASS": true,
+   "detail": "no_Zkey=True ledger=True soft_readout_ok=True default_V65_state=305698 B default_V85_state=426098 B"
+  },
+  "mem2_count_dtype": {
+   "PASS": true,
+   "detail": "dtype_ok=True ledger=True uint16_eq_float64_w1=True max_mem2_count=309/65535 default_V85_state=426098 B"
+  },
+  "assoc_count_dtype": {
+   "PASS": true,
+   "detail": "dtype_ok=True ledger=True uint16_eq_float64_w1=True max_assoc_count=427/65535 ridge_asym=2.22e-16 triu_recon_diff=2.22e-16 default_V85_state=426098 B"
+  },
+  "max_capability_frontier": {
+   "PASS": true,
+   "detail": "order=5 S=[65536, 131072, 262144] low_mult=2.0 ledger=True gain_vs_wide_8192={'english_prose': 0.0272, 'python_code': 0.0129} synth_delta=[-9e-05, 1e-05, 5e-05] binding=24 state=15107618 B"
+  },
+  "ultra_capability_frontier": {
+   "PASS": true,
+   "detail": "order=6 S=[262144, 524288, 1048576, 2097152] ctx_ok=True ledger=True gain_vs_max_8192={'english_prose': 0.0262, 'python_code': 0.016} synth_delta=[0.0, 0.0, 0.0] binding=24 ctx_best=c6_1075310 state=126256730 B"
+  },
+  "apex_capability_frontier": {
+   "PASS": true,
+   "detail": "order=7 ctx_tail=[16, 12, 9, 6, 4, 2, 0] cap=1.0 kn=on kn_w=on idx=auto ledger=True gain_vs_ultra_8192={'english_prose': 0.031, 'python_code': 0.0356} synth_delta=[2e-05, 0.0003, 0.00029] binding=24 ctx_best=c7_161296420 state=179137624 B"
+  }
+ },
+ "negative_results": {
+  "in_context_gain_bpc": [
+   2.3452,
+   2.2915,
+   2.3618
+  ],
+  "zero_param_baseline_bpc": [
+   5.7036,
+   5.6156,
+   5.6878
+  ],
+  "theory_entropy_bpc": [
+   1.3567,
+   1.3556,
+   1.3755
+  ],
+  "uniform_baseline": 6.0224,
+  "induction_hits": 24,
+  "mixture_ablation_bpc": {
+   "full": 2.3103,
+   "fast": 4.4423,
+   "mem": 2.308,
+   "mem2": 3.1125,
+   "spec": 6.2134,
+   "prior": 5.7525,
+   "uniform": 6.0224,
+   "back": 3.0312
+  },
+  "mixture_ablation_short_bpc": {
+   "full": 4.4185,
+   "fast": 5.1703,
+   "mem": 4.4001,
+   "mem2": 5.2813,
+   "spec": 6.1641,
+   "prior": 5.9875,
+   "uniform": 6.0224,
+   "back": 5.1623
+  },
+  "mixture_ablation_drift_bpc": {
+   "full": 3.4828,
+   "fast": 4.5017,
+   "mem": 3.4805,
+   "mem2": 3.8635,
+   "spec": 6.1693,
+   "prior": 5.9649,
+   "uniform": 6.0224,
+   "back": 3.8148
+  },
+  "share_cost_note": "Fixed Share 地板(1/K)与上下文证据门保留非最优专家份额，短/饱和场景完整融合分别比最佳单臂差 0.0183/0.0023 bit（如实登记）；叠加净收益出现在分布漂移场景",
+  "length_window_bpc": [
+   4.087,
+   3.282,
+   1.9515,
+   1.5614
+  ],
+  "prompt_icl_bpc": [
+   3.232,
+   1.9452
+  ],
+  "surprise_control_bpc": {
+   "memory_gate_on": 2.36,
+   "memory_gate_off": 2.3194,
+   "delta_gate_on": 2.3194
+  },
+  "surprise_control_note": "文献报告 surprise 门控让联想记忆生效却伤害 delta rule（误差项重复计数）；本架构上记忆门控无益（2.36 vs 2.3194），delta 门控亦未复现伤害（2.3194 vs 2.3194）；默认关闭，只登记对照读数，不继承该云端实证结论",
+  "aa_regret": {
+   "bigram": 1.94591,
+   "random": 1.94591
+  },
+  "aa_regret_bound": 1.94591,
+  "evidence_gate_ablation": {
+   "default": 24,
+   "aa_only": 9,
+   "no_evidence": 9,
+   "random_default": 6.0473,
+   "random_aa_only": 6.0251,
+   "random_cost": 0.0222
+  },
+  "analytic_vs_experts_bpc": {
+   "bigram": {
+    "experts": 2.3452,
+    "analytic": 2.4915
+   },
+   "random": {
+    "experts": 6.0473,
+    "analytic": 6.7754
+   }
+  },
+  "window_bpc": [
+   3.7469,
+   1.9624,
+   1.8109,
+   1.8606,
+   1.7491,
+   1.5077,
+   1.52,
+   1.6743
+  ],
+  "window_theory_gap": 0.151,
+  "order2_ablation_bpc": {
+   "on": {
+    "trigram": 5.6565,
+    "repeat": 0.8593,
+    "bigram": 2.3452,
+    "random": 6.0473
+   },
+   "off": {
+    "trigram": 5.9904,
+    "repeat": 1.3094,
+    "bigram": 2.3452,
+    "random": 6.0463
+   }
+  },
+  "trigram_theory_bpc": 1.3525,
+  "order2_note": "1024 步二阶语料仅覆盖 4225 个 (t-2,t-1) 上下文的一小部分，绝对 bpc 仍高是**样本量**限制而非架构上限，见 higher_order_convergence 长流读数",
+  "verbatim_accuracy": 0.9045,
+  "trigram_long_window_bpc": [
+   5.3199,
+   4.5366,
+   4.0085,
+   3.5249,
+   3.3157,
+   2.9326,
+   2.7954,
+   2.6068
+  ],
+  "trigram_long_theory_bpc": 1.3525,
+  "state_tradeoff_bytes": {
+   "fast": 178690,
+   "balanced": 305698,
+   "strong": 305698,
+   "order2_off": 169970
+  },
+  "state_tradeoff_note": "默认 balanced 的 J²=4096 双射二阶槽把常驻状态抬到 0.306 MB；fast 档 (j2_root=16) 降到 0.179 MB、order2='off' 降到 0.170 MB，代价是二阶能力下降（fast trigram 5.9997 vs 5.6565）。状态仍与 L 无关，但**随 |V| 与槽数变化**，不宣称与 |V| 无关",
+  "no_capability_loss_history": {
+   "bigram": [
+    2.3546,
+    2.3073,
+    2.4568
+   ],
+   "trigram": 5.6505,
+   "repeat": 0.8347,
+   "random": 6.0353,
+   "induction": 24,
+   "verbatim_acc": 0.9149,
+   "best_window": 1.5347,
+   "trigram_long_last": 2.6538
+  },
+  "no_capability_loss_earlier_baselines": {
+   "7e48347": {
+    "bigram": [
+     2.3546,
+     2.3073,
+     2.4568
+    ],
+    "trigram": 5.6517,
+    "repeat": 0.8463,
+    "random": 6.0445,
+    "induction": 24,
+    "verbatim_acc": 0.9149,
+    "best_window": 1.5347,
+    "trigram_long_last": 2.6538
+   },
+   "18c60f5": {
+    "bigram": [
+     2.418,
+     2.3605,
+     2.5047
+    ],
+    "trigram": 5.6621,
+    "repeat": 0.9636,
+    "random": 6.0597,
+    "induction": 24,
+    "verbatim_acc": 0.9149,
+    "best_window": 1.6102,
+    "trigram_long_last": 2.7379
+   }
+  },
+  "no_capability_loss_now": {
+   "bigram": [
+    2.3452,
+    2.2915,
+    2.3618
+   ],
+   "trigram": 5.656484406574256,
+   "repeat": 0.8592649718929453,
+   "random": 6.047268310188176,
+   "induction": 24,
+   "verbatim_acc": 0.9045,
+   "best_window": 1.5077,
+   "trigram_long_last": 2.6068
+  },
+  "no_capability_loss_deltas": {
+   "bigram": -0.0094,
+   "trigram": 0.006,
+   "repeat": 0.0246,
+   "random": 0.012,
+   "induction": 0.0,
+   "verbatim_acc": 0.0104,
+   "best_window": -0.027,
+   "trigram_long_last": -0.047
+  },
+  "sleep_scale_tradeoff": {
+   "theory_default": {
+    "induction": 24,
+    "noise_tuition": 0.0249
+   },
+   "startup_control": {
+    "induction": 24,
+    "noise_tuition": 0.3767
+   }
+  },
+  "sleep_bonus_candidates": {
+   "note": "启动信任额度的候选均为 |V| 的解析函数、无拟合超参；在 theory 口径下扫描以下 6 个候选，记录 (induction_hits, random_bpc)。只有 4logV 与 (logV)^2 同时保住 24/24 且学费最低；(logV)^2 不含额外整数系数，故设为默认。",
+   "logV": [
+    9,
+    6.0252
+   ],
+   "4logV": [
+    24,
+    6.0347
+   ],
+   "logV^2": [
+    24,
+    6.0353
+   ],
+   "V/4": [
+    23,
+    6.0343
+   ],
+   "2sqrtV": [
+    23,
+    6.0342
+   ],
+   "(V-1)/2": [
+    24,
+    6.0462
+   ]
+  },
+  "noise_long_window_bpc": [
+   6.0348,
+   6.0224,
+   6.0224,
+   6.0224,
+   6.0224,
+   6.0224,
+   6.0224,
+   6.0224
+  ],
+  "real_text_eval": {
+   "mode": "real_text_prequential",
+   "L": 8192,
+   "alphas_scanned": [
+    0.01,
+    0.05,
+    0.1,
+    0.5,
+    1.0
+   ],
+   "corpora": {
+    "english_prose": {
+     "V": 66,
+     "chars": 8192,
+     "baselines": {
+      "uniform": 6.0444,
+      "unigram": 4.549,
+      "unigram_alpha_sweep": {
+       "0.01": 4.5769,
+       "0.05": 4.5606,
+       "0.1": 4.5548,
+       "0.5": 4.549,
+       "1.0": 4.5532
+      },
+      "bigram": 3.7258,
+      "bigram_alpha_sweep": {
+       "0.01": 3.8139,
+       "0.05": 3.7275,
+       "0.1": 3.7258,
+       "0.5": 3.8767,
+       "1.0": 4.0328
+      },
+      "trigram": 3.2782,
+      "trigram_alpha_sweep": {
+       "0.01": 3.3412,
+       "0.05": 3.2782,
+       "0.1": 3.3658,
+       "0.5": 3.9058,
+       "1.0": 4.2581
+      },
+      "aa_ngram": 3.2784
+     },
+     "easy_bpc": 3.003,
+     "fair_baseline_bpc": 3.2782,
+     "gain_over_fair": 0.2752,
+     "quarters_bpc": [
+      3.4663,
+      2.7993,
+      2.8,
+      2.9462
+     ],
+     "state_bytes": 311072,
+     "elapsed_s": 3.3,
+     "no_pretrain": true,
+     "final_expert_weights": {
+      "fast": 0.0,
+      "mem": 0.0,
+      "mem2": 0.0,
+      "spec": 0.0,
+      "prior": 0.0,
+      "uniform": 0.0,
+      "back": 1.0
+     }
+    },
+    "python_code": {
+     "V": 82,
+     "chars": 8192,
+     "baselines": {
+      "uniform": 6.3576,
+      "unigram": 5.1927,
+      "unigram_alpha_sweep": {
+       "0.01": 5.2321,
+       "0.05": 5.2114,
+       "0.1": 5.2037,
+       "0.5": 5.1927,
+       "1.0": 5.1936
+      },
+      "bigram": 3.9389,
+      "bigram_alpha_sweep": {
+       "0.01": 4.0566,
+       "0.05": 3.9389,
+       "0.1": 3.9448,
+       "0.5": 4.1804,
+       "1.0": 4.3945
+      },
+      "trigram": 3.5377,
+      "trigram_alpha_sweep": {
+       "0.01": 3.5393,
+       "0.05": 3.5377,
+       "0.1": 3.6764,
+       "0.5": 4.3327,
+       "1.0": 4.7058
+      },
+      "aa_ngram": 3.5379
+     },
+     "easy_bpc": 3.1956,
+     "fair_baseline_bpc": 3.5377,
+     "gain_over_fair": 0.3421,
+     "quarters_bpc": [
+      3.7382,
+      2.926,
+      3.0879,
+      3.0303
+     ],
+     "state_bytes": 406304,
+     "elapsed_s": 3.4,
+     "no_pretrain": true,
+     "final_expert_weights": {
+      "fast": 0.0,
+      "mem": 0.0,
+      "mem2": 0.0,
+      "spec": 0.0,
+      "prior": 0.0,
+      "uniform": 0.0,
+      "back": 1.0
+     }
+    }
+   },
+   "note": "真实系统文本、字符级、严格 prequential、零离线训练；基线平滑系数取最优以排除伪优势",
+   "checks": {
+    "LEARNING_CURVE": true,
+    "BEATS_UNIFORM": true,
+    "BEATS_FAIR_BASELINE": true,
+    "NO_PRETRAIN": true
+   },
+   "ALL_PASS": true
+  },
+  "deep_option": {
+   "gain_vs_default_8192": {
+    "english_prose": 0.2832,
+    "python_code": 0.2342
+   },
+   "synthetic_bigram": [
+    2.3456,
+    2.2912,
+    2.3618
+   ],
+   "synthetic_bigram_default": [
+    2.3452,
+    2.2915,
+    2.3618
+   ],
+   "induction": 24,
+   "state_overhead_bytes": 1574256
+  },
+  "deep_compact_frontier": {
+   "gain_vs_default_8192": {
+    "english_prose": {
+     "gain": 0.2562,
+     "overhead_bytes": 787568
+    },
+    "python_code": {
+     "gain": 0.2054,
+     "overhead_bytes": 787824
+    }
+   },
+   "synthetic_bigram": [
+    2.3456,
+    2.2912,
+    2.3618
+   ],
+   "induction": 24
+  },
+  "deep_concentration_families": {
+   "gain_vs_forced_single_8192": {
+    "english_prose": 0.0026,
+    "python_code": 0.0135
+   },
+   "deep_table_state_bytes": 1572912,
+   "analytic_state_bytes": 1572912,
+   "experts": [
+    "fast",
+    "mem",
+    "mem2",
+    "spec",
+    "prior",
+    "uniform",
+    "back",
+    "deep",
+    "deep_steep"
+   ]
+  },
+  "deep_wide_frontier": {
+   "gain_vs_on_8192": {
+    "english_prose": 0.0201,
+    "python_code": 0.0163
+   },
+   "deep_table_state_bytes": 3145776,
+   "analytic_state_bytes": 3145776,
+   "history_abcea1a": {
+    "english_prose@16384": [
+     2.7617,
+     53436728
+    ],
+    "python_code@16384": [
+     2.6041,
+     52652016
+    ],
+    "english_prose@65536": [
+     2.4994,
+     62417040
+    ],
+    "python_code@65536": [
+     1.9363,
+     56627256
+    ]
+   }
+  },
+  "state_bitexact_frontier": {
+   "uint16_dtype": true,
+   "analytic_ledger_ok": true,
+   "max_observed_count": 208,
+   "uint16_cap": 65535,
+   "context_keys_lazy": true,
+   "soft_readout_intact": true,
+   "deep_state_bytes": 1572912,
+   "default_state_bytes": 426098
+  },
+  "sparse_cap_guard": {
+   "dense_bitexact_uint16": true,
+   "dense_bitexact_float64_weighted": true,
+   "max_nnz_over_C": 0.1103,
+   "nnz_over_C_by_setting": {
+    "english_prose/compact/Z3": 0.0959,
+    "english_prose/compact/Z4": 0.0629,
+    "english_prose/compact/mem2": 0.1076,
+    "english_prose/on/Z3": 0.0481,
+    "english_prose/on/Z4": 0.0316,
+    "english_prose/on/mem2": 0.1076,
+    "english_prose/wide/Z3": 0.0242,
+    "english_prose/wide/Z4": 0.0158,
+    "english_prose/wide/mem2": 0.1076,
+    "python_code/compact/Z3": 0.1103,
+    "python_code/compact/Z4": 0.0676,
+    "python_code/compact/mem2": 0.0894,
+    "python_code/on/Z3": 0.0553,
+    "python_code/on/Z4": 0.0339,
+    "python_code/on/mem2": 0.0894,
+    "python_code/wide/Z3": 0.0277,
+    "python_code/wide/Z4": 0.017,
+    "python_code/wide/mem2": 0.0894
+   },
+   "deep_state_independent_of_V": true,
+   "deep_state_by_V": {
+    "65": 1572912,
+    "84": 1572912,
+    "85": 1572912,
+    "96": 1572912
+   },
+   "analytic_state_bytes": 1572912
+  },
+  "no_dead_key_state": {
+   "assoc_Zkey_removed": true,
+   "analytic_ledger_ok": true,
+   "soft_readout_matches_single_slot": true,
+   "default_state_V65": 305698,
+   "default_state_V85": 426098
+  },
+  "mem2_count_dtype": {
+   "default_dtype": "uint16",
+   "surprise_on_dtype": "float64",
+   "analytic_ledger_ok": true,
+   "analytic_state_bytes": 231208,
+   "uint16_eq_float64_unit_weight": true,
+   "max_observed_mem2_count": 309,
+   "default_state_V85": 426098,
+   "open_addressing_rejected": {
+    "note": "v14 trial: row-local linear probing",
+    "state_reduction": "about 20% vs linked list",
+    "wall_clock_regression": "+5% to +11%",
+    "root_cause": "mem2 row scan steps 13018 vs 2872 (4.5x), worst 175 vs 39, due to probe clustering"
+   }
+  },
+  "assoc_count_dtype": {
+   "default_dtype": "uint16",
+   "surprise_on_dtype": "float64",
+   "analytic_ledger_ok": true,
+   "uint16_eq_float64_unit_weight": true,
+   "max_observed_assoc_count": 427,
+   "default_state_V85": 426098,
+   "rejected_ridge_triu": {
+    "note": "Pinv is symmetric in exact arithmetic but not in float64",
+    "ridge_state_bytes": 136080,
+    "default_state_share": 0.4451,
+    "max_asymmetry": 2.220446049250313e-16,
+    "triu_reconstruction_max_diff": 2.220446049250313e-16,
+    "triu_elements": 5565,
+    "full_elements": 11025,
+    "conclusion": "rejected; compression breaks bit-exactness, ridge weights are irreducible online state"
+   }
+  },
+  "max_capability_frontier": {
+   "deep_order": 5,
+   "deep_slots": [
+    65536,
+    131072,
+    262144
+   ],
+   "low_mult": 2.0,
+   "analytic_deep_state_bytes": 14680128,
+   "ledger_ok": true,
+   "gain_vs_wide_8192": {
+    "english_prose": 0.0272,
+    "python_code": 0.0129
+   },
+   "gain_vs_fair_8192": {
+    "english_prose": 0.6057,
+    "python_code": 0.6055
+   },
+   "synthetic_bigram_delta": [
+    -9.3e-05,
+    9e-06,
+    4.5e-05
+   ],
+   "induction_hits": 24,
+   "state_bytes_V85": 15107618,
+   "note": "capability-optimal preset under the registered prequential character-level evaluation; not a global SOTA claim"
+  },
+  "ultra_capability_frontier": {
+   "deep_order": 6,
+   "deep_slots": [
+    262144,
+    524288,
+    1048576,
+    2097152
+   ],
+   "deep_ctx": [
+    [
+     2,
+     1,
+     0
+    ],
+    [
+     3,
+     2,
+     1,
+     0
+    ],
+    [
+     8,
+     5,
+     3,
+     1,
+     0
+    ],
+    [
+     10,
+     7,
+     5,
+     3,
+     1,
+     0
+    ]
+   ],
+   "analytic_deep_state_bytes": 125829240,
+   "ledger_ok": true,
+   "gain_vs_max_8192": {
+    "english_prose": 0.0262,
+    "python_code": 0.016
+   },
+   "synthetic_bigram_delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "induction_hits": 24,
+   "ctx_scan_means": {
+    "c6_1086420": 2.2113,
+    "c6_1296420": 2.2073,
+    "c6_1075310": 2.2066,
+    "c6_14107520": 2.2078,
+    "c6_864310": 2.2155,
+    "c6_16106420": 2.2072
+   },
+   "state_bytes_V85": 126256730,
+   "rejected_2x_state": {
+    "state_bytes": 252085850,
+    "mean_bpc_old_ctx": 2.201,
+    "note": "slot scaling saturated; no gain for 2x state"
+   },
+   "note": "capability-optimal preset within the registered prequential character-level evaluation"
+  },
+  "apex_capability_frontier": {
+   "deep_order": 7,
+   "deep_slots": [
+    524288,
+    1048576,
+    2097152,
+    4194304,
+    8388608
+   ],
+   "deep_ctx": [
+    [
+     2,
+     1,
+     0
+    ],
+    [
+     3,
+     2,
+     1,
+     0
+    ],
+    [
+     8,
+     5,
+     3,
+     1,
+     0
+    ],
+    [
+     10,
+     7,
+     5,
+     3,
+     1,
+     0
+    ],
+    [
+     16,
+     12,
+     9,
+     6,
+     4,
+     2,
+     0
+    ]
+   ],
+   "analytic_deep_state_bytes": 178782384,
+   "ledger_ok": true,
+   "cap_mult": 1.0,
+   "kn_backoff": "on",
+   "kn_w": "on",
+   "idx_mode": "auto",
+   "gain_vs_ultra_8192": {
+    "english_prose": 0.031,
+    "python_code": 0.0356
+   },
+   "synthetic_bigram_delta": [
+    2.2e-05,
+    0.000303,
+    0.000294
+   ],
+   "induction_hits": 24,
+   "ctx_scan_means": {
+    "c7_12975310": 2.4234,
+    "c7_141186420": 2.4223,
+    "c7_161296420": 2.4204,
+    "c7_131075310": 2.4215,
+    "c7_12864210": 2.4234,
+    "c7_contig": 2.4275,
+    "c7_2015107531": 2.4279,
+    "c7_16106420": 2.4207
+   },
+   "state_bytes_V85": 179137624,
+   "rejected_order8": {
+    "mean_bpc": 2.1684,
+    "state_bytes": 182120906
+   },
+   "note": "capability-optimal preset within the registered prequential character-level evaluation; cap_mult/KN credits to the parallel upstream commits"
+  },
+  "random_corpus_bpc": 6.0473,
+  "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",
+  "not_done": "本轮未做：端到端梯度真训对照、跨语料复现、TOST 统计等价检验、18-seed 全轴判定、规模化训练、GPU 吞吐/显存/FLOPs；三阶及以上上下文未实现（槽数按 J² 解析给出，继续升阶需显式扩表）"
+ },
+ "meta": {
+  "note": "合成 token 流、免预训练、零 checkpoint、纯 NumPy；toy 机制层判定，不是质量结论、不外推到规模化",
+  "self_contained": true,
+  "architecture": "reservoir_computing + NG-RC_polynomial_features + online_closed_form_fast_weights + fixed_size_1st_and_2nd_order_associative_memory + 1-mixable_specialist_aggregation + two_evidence_contextual_gate"
+ },
+ "state_bytes": 305698,
+ "ALL_PASS": true
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python -m easycore --version / --doctor / --verify"""
+"""python -m easycore --version / --doctor / --verify / --real-eval"""
 import sys, json
 
 
@@ -23,6 +23,81 @@ def main():
     if '--verify-json' in a:
         from easycore import verify
         print(json.dumps(verify.run(verbose=False), indent=1, ensure_ascii=False))
+        return 0
+    if '--verify-icsp' in a:
+        from easycore import verify_icsp
+        as_json = '--json' in a
+        r = verify_icsp.run(verbose=not as_json)
+        if as_json:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
+    if '--verify-matrix' in a:
+        from harness import ledger_matrix as LM
+        r = LM.run(verbose=False, full=False)   # quick：只跑两轴参数化替代表达
+        assert r['ALL_PASS'], 'ledger matrix substitutes failed'
+        assert r['checks']['SUBSTITUTES_BOTH_AXES']
+        assert r['checks']['APEX_AXIS_INVARIANT']
+        print('[PASS] verify-matrix: 9x2 parameterized ledger identities, '
+              'apex axis-invariant (default 38/38 unchanged)')
+        return 0
+    if '--verify-boundary' in a:
+        from harness import boundary_audit as BA
+        r = BA.run(verbose=False)
+        assert r['ALL_PASS'], 'boundary audit checks failed'
+        assert r['results']['saturation']['silent_saturation'], \
+            'uint16 saturation semantics must stay identified'
+        assert all(x['fail_loud'] for x in r['results']['V257'].values())
+        print('[PASS] verify-boundary: 5/5 checks, V257 fail-loud, '
+              'uint16 saturation identified as SILENT')
+        return 0
+    if '--verify-probe' in a:
+        from harness import capability_probe as CP
+        r = CP.run(quick=True, verbose=False)
+        # 自检只验框架与格式可运行，统计判定以全量证据为准
+        assert len(r['results']) == 4
+        assert all(len(v) >= 3 for v in r['results'].values())
+        assert r['preregistered']['seed'] == 20261231
+        print('[PASS] verify-probe quick: format/stream/models ok, '
+              'n_samples={}'.format(r['n_samples_effective']))
+        return 0
+    if '--verify-stat' in a:
+        from harness import stat_validation
+        as_json = '--json' in a
+        r = stat_validation.run(quick=True, verbose=not as_json)
+        if as_json:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
+    if '--verify-cap' in a:
+        from easycore import verify_cap
+        as_json = '--json' in a
+        r = verify_cap.run(verbose=not as_json)
+        if as_json:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
+    if '--verify-easy' in a:
+        from easycore import verify_easy
+        as_json = '--json' in a
+        r = verify_easy.run(verbose=not as_json)
+        if as_json:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
+    if '--real-eval' in a or '--real-eval-json' in a:
+        from harness import real_text_eval
+        as_json = '--real-eval-json' in a or '--json' in a
+        r = real_text_eval.run(verbose=not as_json)
+        if as_json:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
+    if '--easy-demo' in a:
+        from easycore import Easy
+        from easycore.easy_adapt import bigram_seq
+        import numpy as np
+        rng = np.random.default_rng(1)
+        seq, _ = bigram_seq(rng, 512)
+        m = Easy()
+        r = m.score(seq)
+        print('Easy(preset={}) bpc={:.4f} acc={:.4f} state={} B'.format(
+            m.preset, r['bpc'], r['accuracy'], r['state_bytes']))
         return 0
     return 0
 

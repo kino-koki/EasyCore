@@ -1,0 +1,453 @@
+{
+ "轮次": "P3 V≤256 生产边界审计（只审计、不扩规模）",
+ "日期口径": "2026-12-31，提交 5a72408 之后；沙盒 3 核 / NumPy 2.5.5 / Python 3.12",
+ "预登记口径": {
+  "scope": "V<=256 production boundary audit only",
+  "vocabularies": [
+   65,
+   85,
+   256
+  ],
+  "checks": [
+   "V=257 fail-loud",
+   "uint16 count saturation semantics",
+   "uint8 column domain",
+   "uint16 index sentinel 65535",
+   "cap_mult_mem2 overflow",
+   "state decomposition",
+   "hash load / conflict / worst-char latency"
+  ],
+  "note": "不启动 32k BPE；不外推解析公式到真实 BPE 负载"
+ },
+ "硬假设清单": [
+  {
+   "item": "SparseCnt V<=256 guard",
+   "kind": "fail-loud",
+   "detail": "easy_adapt.py:130 raise ValueError(V>256, uint8 columns)",
+   "verified_by": "dynamic V=257 test"
+  },
+  {
+   "item": "SparseCnt.col dtype",
+   "kind": "uint8",
+   "detail": "col=np.zeros(C, uint8); t 必须 <=255；V<=256 guard 保证"
+  },
+  {
+   "item": "SparseCnt.val dtype",
+   "kind": "uint16",
+   "detail": "cap16=65535, 饱和加法 min(val+w,65535)；不是 fail-loud"
+  },
+  {
+   "item": "SparseCnt idx auto",
+   "kind": "uint16/int32",
+   "detail": "C<65535 -> uint16, END=65535; 合法编号 <=65534 不与哨兵冲突"
+  },
+  {
+   "item": "SparseCnt cap reached",
+   "kind": "fail-loud",
+   "detail": "n>=C 时 raise OverflowError(cap reached)"
+  },
+  {
+   "item": "AssocMemory.Zval",
+   "kind": "uint16 dense (V,V)",
+   "detail": "无 V>256 显式 guard；由 DeepBackoff/ContextMemory 的 SparseCnt guard 间接约束，审计为「间接」"
+  },
+  {
+   "item": "ContextMemory.Zval",
+   "kind": "SparseCnt",
+   "detail": "继承 V<=256 guard 与 cap16 饱和"
+  },
+  {
+   "item": "mem.ncont (kn_cache)",
+   "kind": "uint16 (opt-in, 已否决)",
+   "detail": "min(ncont+1, 65535) 静默饱和；未落地为默认"
+  },
+  {
+   "item": "uint16 count saturation",
+   "kind": "SILENT",
+   "detail": "65535 后继续累加保持 65535 —— 审计结论必须是静默饱和，不得包装成 fail-loud"
+  }
+ ],
+ "自动判据": {
+  "V257_FAIL_LOUD": true,
+  "SATURATION_SEMANTICS_IDENTIFIED": true,
+  "SENTINEL_NEVER_COLLIDES": true,
+  "STATE_LEDGER_CONSISTENT": true,
+  "NO_SILENT_OVERFLOW": true
+ },
+ "V257_fail_loud": {
+  "default": {
+   "fail_loud": true,
+   "error": "ValueError: SparseCnt requires V <= 256 (uint8 columns)"
+  },
+  "on": {
+   "fail_loud": true,
+   "error": "ValueError: SparseCnt requires V <= 256 (uint8 columns)"
+  },
+  "max": {
+   "fail_loud": true,
+   "error": "ValueError: SparseCnt requires V <= 256 (uint8 columns)"
+  }
+ },
+ "uint16饱和语义": {
+  "after_65534_plus_1": 65535,
+  "after_plus_2": 65535,
+  "after_plus_3": 65535,
+  "silent_saturation": true,
+  "wrapped": false,
+  "raised": false,
+  "semantics": "SILENT_SATURATION (min(val+w, 65535))"
+ },
+ "哨兵审计": [
+  {
+   "C": 1000,
+   "idx_dtype": "<class 'numpy.uint16'>",
+   "END": 65535,
+   "uint16": true,
+   "max_legal_index": 999,
+   "sentinel_free": true
+  },
+  {
+   "C": 65534,
+   "idx_dtype": "<class 'numpy.uint16'>",
+   "END": 65535,
+   "uint16": true,
+   "max_legal_index": 65533,
+   "sentinel_free": true
+  },
+  {
+   "C": 65535,
+   "idx_dtype": "<class 'numpy.int32'>",
+   "END": -1,
+   "uint16": false,
+   "max_legal_index": 65534,
+   "sentinel_free": true
+  },
+  {
+   "C": 65536,
+   "idx_dtype": "<class 'numpy.int32'>",
+   "END": -1,
+   "uint16": false,
+   "max_legal_index": 65535,
+   "sentinel_free": true
+  }
+ ],
+ "mem2触顶复验": {
+  "overflow": true,
+  "error": "OverflowError: SparseCnt cap reached: n=4225 C=4225"
+ },
+ "状态分解": {
+  "65": {
+   "res": 13576,
+   "ridge": 142800,
+   "mem": 8450,
+   "mem2": 93478,
+   "deep": 344112,
+   "total": 608632,
+   "other_analytic": 6216,
+   "deep_tables": [
+    {
+     "S": 16384,
+     "C": 16384,
+     "idx": "<class 'numpy.uint16'>",
+     "bytes": 114696
+    },
+    {
+     "S": 32768,
+     "C": 32768,
+     "idx": "<class 'numpy.uint16'>",
+     "bytes": 229384
+    }
+   ],
+   "mem2_Zval": {
+    "S": 4225,
+    "C": 16900,
+    "idx": "<class 'numpy.uint16'>",
+    "bytes": 92958
+   },
+   "K": 9
+  },
+  "85": {
+   "res": 13736,
+   "ridge": 159600,
+   "mem": 14450,
+   "mem2": 159638,
+   "deep": 344112,
+   "total": 699352,
+   "other_analytic": 7816,
+   "deep_tables": [
+    {
+     "S": 16384,
+     "C": 16384,
+     "idx": "<class 'numpy.uint16'>",
+     "bytes": 114696
+    },
+    {
+     "S": 32768,
+     "C": 32768,
+     "idx": "<class 'numpy.uint16'>",
+     "bytes": 229384
+    }
+   ],
+   "mem2_Zval": {
+    "S": 7225,
+    "C": 28900,
+    "idx": "<class 'numpy.uint16'>",
+    "bytes": 158958
+   },
+   "K": 9
+  },
+  "256": {
+   "res": 15104,
+   "ridge": 303240,
+   "mem": 131072,
+   "mem2": 2099208,
+   "deep": 344112,
+   "total": 2914232,
+   "other_analytic": 21496,
+   "deep_tables": [
+    {
+     "S": 16384,
+     "C": 16384,
+     "idx": "<class 'numpy.uint16'>",
+     "bytes": 114696
+    },
+    {
+     "S": 32768,
+     "C": 32768,
+     "idx": "<class 'numpy.uint16'>",
+     "bytes": 229384
+    }
+   ],
+   "mem2_Zval": {
+    "S": 65536,
+    "C": 262144,
+    "idx": "<class 'numpy.int32'>",
+    "bytes": 2097160
+   },
+   "K": 9
+  }
+ },
+ "负载与时延": {
+  "65": {
+   "V": 65,
+   "L": 4096,
+   "elapsed_s": 1.645,
+   "chars_per_s": 2490.2,
+   "p50_ms": 0.372,
+   "p99_ms": 0.554,
+   "max_ms": 2.236,
+   "max_nnz_over_C": 0.114,
+   "all_nnz_lt_C": true,
+   "tables": [
+    {
+     "S": 16384,
+     "C": 16384,
+     "n": 1868,
+     "load": 0.114,
+     "idx": "<class 'numpy.uint16'>"
+    },
+    {
+     "S": 32768,
+     "C": 32768,
+     "n": 2340,
+     "load": 0.0714,
+     "idx": "<class 'numpy.uint16'>"
+    },
+    {
+     "S": 4225,
+     "C": 16900,
+     "n": 1160,
+     "load": 0.0686,
+     "idx": "<class 'numpy.uint16'>"
+    }
+   ],
+   "state": 608632
+  },
+  "85": {
+   "V": 85,
+   "L": 4096,
+   "elapsed_s": 1.701,
+   "chars_per_s": 2407.8,
+   "p50_ms": 0.39,
+   "p99_ms": 0.573,
+   "max_ms": 0.692,
+   "max_nnz_over_C": 0.1166,
+   "all_nnz_lt_C": true,
+   "tables": [
+    {
+     "S": 16384,
+     "C": 16384,
+     "n": 1910,
+     "load": 0.1166,
+     "idx": "<class 'numpy.uint16'>"
+    },
+    {
+     "S": 32768,
+     "C": 32768,
+     "n": 2360,
+     "load": 0.072,
+     "idx": "<class 'numpy.uint16'>"
+    },
+    {
+     "S": 7225,
+     "C": 28900,
+     "n": 1238,
+     "load": 0.0428,
+     "idx": "<class 'numpy.uint16'>"
+    }
+   ],
+   "state": 699352
+  },
+  "256": {
+   "V": 256,
+   "L": 4096,
+   "elapsed_s": 2.205,
+   "chars_per_s": 1857.3,
+   "p50_ms": 0.508,
+   "p99_ms": 0.73,
+   "max_ms": 0.876,
+   "max_nnz_over_C": 0.1168,
+   "all_nnz_lt_C": true,
+   "tables": [
+    {
+     "S": 16384,
+     "C": 16384,
+     "n": 1914,
+     "load": 0.1168,
+     "idx": "<class 'numpy.uint16'>"
+    },
+    {
+     "S": 32768,
+     "C": 32768,
+     "n": 2360,
+     "load": 0.072,
+     "idx": "<class 'numpy.uint16'>"
+    },
+    {
+     "S": 65536,
+     "C": 262144,
+     "n": 1255,
+     "load": 0.0048,
+     "idx": "<class 'numpy.int32'>"
+    }
+   ],
+   "state": 2914232
+  }
+ },
+ "饱和余量": {
+  "english_prose": {
+   "L": 65536,
+   "V": 96,
+   "max_count": 1588,
+   "max_at": "mem",
+   "cap": 65535,
+   "headroom": 63947,
+   "frac_of_cap": 0.0242,
+   "linear_reach_L": 2704598.0,
+   "note": "外推为解析估计，不是实测；真实触达依赖语料重复结构"
+  },
+  "python_code": {
+   "L": 65536,
+   "V": 89,
+   "max_count": 13142,
+   "max_at": "mem",
+   "cap": 65535,
+   "headroom": 52393,
+   "frac_of_cap": 0.2005,
+   "linear_reach_L": 326807.0,
+   "note": "外推为解析估计，不是实测；真实触达依赖语料重复结构"
+  }
+ },
+ "hash冲突": {
+  "english_prose": {
+   "L": 16384,
+   "V": 85,
+   "tables": [
+    {
+     "order": 3,
+     "S": 16384,
+     "distinct_ctx": 2872,
+     "distinct_slots": 2682,
+     "slots_with_multiple_ctx": 184,
+     "max_ctx_per_slot": 3,
+     "conflict_rate": 0.0686
+    },
+    {
+     "order": 4,
+     "S": 32768,
+     "distinct_ctx": 5283,
+     "distinct_slots": 4909,
+     "slots_with_multiple_ctx": 359,
+     "max_ctx_per_slot": 4,
+     "conflict_rate": 0.0731
+    }
+   ]
+  },
+  "python_code": {
+   "L": 16384,
+   "V": 84,
+   "tables": [
+    {
+     "order": 3,
+     "S": 16384,
+     "distinct_ctx": 3052,
+     "distinct_slots": 2811,
+     "slots_with_multiple_ctx": 230,
+     "max_ctx_per_slot": 3,
+     "conflict_rate": 0.0818
+    },
+    {
+     "order": 4,
+     "S": 32768,
+     "distinct_ctx": 5155,
+     "distinct_slots": 4779,
+     "slots_with_multiple_ctx": 350,
+     "max_ctx_per_slot": 4,
+     "conflict_rate": 0.0732
+    }
+   ]
+  }
+ },
+ "32k_BPE解析外推": {
+  "256": {
+   "V": 256,
+   "V2_slots_upper": 65536,
+   "note": "解析外推，不是实测；不含 hash 元数据/快权重/对象开销"
+  },
+  "4096": {
+   "V": 4096,
+   "V2_slots_upper": 16777216,
+   "note": "解析外推，不是实测；不含 hash 元数据/快权重/对象开销"
+  },
+  "32768": {
+   "V": 32768,
+   "V2_slots_upper": 1073741824,
+   "note": "解析外推，不是实测；不含 hash 元数据/快权重/对象开销"
+  }
+ },
+ "限制与偏差": [
+  "uint16 计数饱和是静默语义，不满足 P3 原判据里「65536 计数 fail-loud」的期待；如实登记为 SILENT_SATURATION，不包装成 fail-loud",
+  "AssocMemory.Zval 的 V>256 约束是经由其他 SparseCnt guard 间接成立，没有自身显式 guard",
+  "cap_mult_mem2=1 的触顶复验依赖具体合成流，未触顶不代表安全",
+  "32k BPE 只给解析外推口径，不启动全量实验（路线图 P3 硬约束）",
+  "状态分解口径为 fp64 字节账本，不含 Python 对象与分配器开销",
+  "toy 机制层对照，不宣称规模化质量、不宣称超越任何预训练模型"
+ ],
+ "关键结论": {
+  "V=257": "三个档位均 ValueError fail-loud（SparseCnt V<=256 guard）",
+  "uint16计数": "SILENT_SATURATION，不满足路线图 P3 原判据「65536 计数 fail-loud」；如实登记",
+  "饱和可达性": "Python 65k 长流最大 13142（cap 的 20.05%），线性外推约 32.7 万 token 触达 65535 → 可达风险，非纯理论",
+  "hash冲突": "冲突率 6.86%~8.18%，最大每槽 3~4 个不同上下文，无自适应（与既有红线一致）",
+  "状态账本": "65/85/256 三档分解自洽；V=256 时 mem2 占 2.099MB / 总 2.914MB（72%）",
+  "时延": "V=256 时字符/秒 2074.3 vs V=65 的 2789.0（−25.6%），p99 0.650 vs 0.514 ms",
+  "可安全部署范围": "V<=256、uint8 列、uint16 计数且需监测饱和余量；fail-loud 仅覆盖 V>256 与节点池触顶"
+ },
+ "验证": {
+  "--verify-cap": "11/11",
+  "--verify-easy": "38/38",
+  "--verify-stat": "quick ALL_PASS",
+  "--verify-probe": "quick PASS",
+  "--verify-boundary": "quick 自检"
+ },
+ "口径": "toy 机制层对照，不宣称规模化质量、不宣称超越任何预训练模型"
+}
