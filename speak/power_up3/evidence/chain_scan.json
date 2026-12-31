@@ -1,0 +1,700 @@
+{
+ "mode": "chain_scan",
+ "explore": [
+  {
+   "cfg": {
+    "n_sentences": 12,
+    "n_cands": 8,
+    "w_unk": 0.25
+   },
+   "n": 3,
+   "shape_rate": 0.0,
+   "coherent_rate": 1.0,
+   "pass_rate": 0.0,
+   "mean_hit3": 0.5107,
+   "mean_hit4": 0.2577,
+   "mean_words": 84.3,
+   "mean_unk": 37.3,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517
+  },
+  {
+   "cfg": {
+    "n_sentences": 12,
+    "n_cands": 8,
+    "w_unk": 1.0
+   },
+   "n": 3,
+   "shape_rate": 0.0,
+   "coherent_rate": 1.0,
+   "pass_rate": 0.0,
+   "mean_hit3": 0.5107,
+   "mean_hit4": 0.2577,
+   "mean_words": 84.3,
+   "mean_unk": 37.3,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517
+  },
+  {
+   "cfg": {
+    "n_sentences": 12,
+    "n_cands": 8,
+    "w_unk": 2.5
+   },
+   "n": 3,
+   "shape_rate": 0.0,
+   "coherent_rate": 1.0,
+   "pass_rate": 0.0,
+   "mean_hit3": 0.5107,
+   "mean_hit4": 0.2577,
+   "mean_words": 84.3,
+   "mean_unk": 37.3,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517
+  },
+  {
+   "cfg": {
+    "n_sentences": 12,
+    "n_cands": 8,
+    "w_unk": 5.0
+   },
+   "n": 3,
+   "shape_rate": 0.0,
+   "coherent_rate": 1.0,
+   "pass_rate": 0.0,
+   "mean_hit3": 0.5107,
+   "mean_hit4": 0.2577,
+   "mean_words": 84.3,
+   "mean_unk": 37.3,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517
+  },
+  {
+   "cfg": {
+    "n_sentences": 16,
+    "n_cands": 8,
+    "w_unk": 0.25
+   },
+   "n": 3,
+   "shape_rate": 0.0,
+   "coherent_rate": 1.0,
+   "pass_rate": 0.0,
+   "mean_hit3": 0.4949,
+   "mean_hit4": 0.2372,
+   "mean_words": 112.0,
+   "mean_unk": 48.3,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517
+  },
+  {
+   "cfg": {
+    "n_sentences": 16,
+    "n_cands": 8,
+    "w_unk": 1.0
+   },
+   "n": 3,
+   "shape_rate": 0.0,
+   "coherent_rate": 1.0,
+   "pass_rate": 0.0,
+   "mean_hit3": 0.4949,
+   "mean_hit4": 0.2372,
+   "mean_words": 112.0,
+   "mean_unk": 48.3,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517
+  },
+  {
+   "cfg": {
+    "n_sentences": 16,
+    "n_cands": 8,
+    "w_unk": 2.5
+   },
+   "n": 3,
+   "shape_rate": 0.0,
+   "coherent_rate": 1.0,
+   "pass_rate": 0.0,
+   "mean_hit3": 0.4949,
+   "mean_hit4": 0.2372,
+   "mean_words": 112.0,
+   "mean_unk": 48.3,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517
+  },
+  {
+   "cfg": {
+    "n_sentences": 16,
+    "n_cands": 8,
+    "w_unk": 5.0
+   },
+   "n": 3,
+   "shape_rate": 0.0,
+   "coherent_rate": 1.0,
+   "pass_rate": 0.0,
+   "mean_hit3": 0.4949,
+   "mean_hit4": 0.2372,
+   "mean_words": 112.0,
+   "mean_unk": 48.3,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517
+  }
+ ],
+ "best_explore_cfg": {
+  "n_sentences": 12,
+  "n_cands": 8,
+  "w_unk": 0.25
+ },
+ "final": {
+  "cfg": {
+   "n_sentences": 12,
+   "n_cands": 8,
+   "w_unk": 0.25
+  },
+  "n": 6,
+  "shape_rate": 0.0,
+  "coherent_rate": 1.0,
+  "pass_rate": 0.0,
+  "mean_hit3": 0.5292,
+  "mean_hit4": 0.2624,
+  "mean_words": 90.7,
+  "mean_unk": 42.7,
+  "threshold_2x": 0.288,
+  "baseline": 0.14398692810457517,
+  "rows": [
+   {
+    "seed": 0,
+    "n_words": 88,
+    "unk": 35,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4632,
+    "hit4": 0.2071,
+    "mean_sentence_hit3": 0.4966,
+    "shape_ok": false,
+    "coherent": true,
+    "ok": false,
+    "n_sentences": 12,
+    "per_sentence": [
+     {
+      "text": "namespace is a collectional invalidOperation of Python p ssed, the debugger’s attribute diction.",
+      "hit3": 0.6,
+      "n_grams": 15,
+      "n_words": 13
+     },
+     {
+      "text": "AnypeError\" target is invalidOperations of the statement.",
+      "hit3": 0.1429,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "The program that happens tgnsisting the suite] \"x.",
+      "hit3": 0.4444,
+      "n_grams": 9,
+      "n_words": 8
+     },
+     {
+      "text": "__hash__( is unby the debugger is up of statements.",
+      "hit3": 0.3846,
+      "n_grams": 13,
+      "n_words": 9
+     },
+     {
+      "text": "Howere it is tt(mapened assignments).",
+      "hit3": 0.8571,
+      "n_grams": 7,
+      "n_words": 5
+     },
+     {
+      "text": "The as a tuple, \"[1,2,3]\" is constructurn ans.",
+      "hit3": 0.25,
+      "n_grams": 16,
+      "n_words": 8
+     },
+     {
+      "text": "_fix(cked. If the name, with the subjects.",
+      "hit3": 0.4545,
+      "n_grams": 11,
+      "n_words": 7
+     },
+     {
+      "text": "t recogned to it. The \"withat can be asmmand.",
+      "hit3": 0.5,
+      "n_grams": 10,
+      "n_words": 9
+     },
+     {
+      "text": "\"he file time. The result.",
+      "hit3": 0.6667,
+      "n_grams": 6,
+      "n_words": 5
+     },
+     {
+      "text": "For instants to a code block.",
+      "hit3": 0.8,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "Ibe an \"a.x\" statemented as occurs.",
+      "hit3": 0.2222,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "When a tuple, the \"__main__\".",
+      "hit3": 0.6364,
+      "n_grams": 11,
+      "n_words": 5
+     }
+    ],
+    "text": "namespace is a collectional invalidOperation of Python p ssed, the debugger’s attribute diction. AnypeError\" target is invalidOperations of the statement. The program that happens tgnsisting the suite] \"x. __hash__( is unby the debugger is up of statements. Howere it is tt(mapened assignments). The as a tuple, \"[1,2,3]\" is constructurn ans. _fix(cked. If the name, with the subjects. t recogned to it. The \"withat can be asmmand. \"he file time. The result. For instants to a code block. Ibe an \"a.x\" statemented as occurs. When a tuple, the \"__main__\"."
+   },
+   {
+    "seed": 1,
+    "n_words": 76,
+    "unk": 42,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.5081,
+    "hit4": 0.3333,
+    "mean_sentence_hit3": 0.5962,
+    "shape_ok": false,
+    "coherent": true,
+    "ok": false,
+    "n_sentences": 12,
+    "per_sentence": [
+     {
+      "text": "is seated before command libracessaria colon.",
+      "hit3": 1.0,
+      "n_grams": 3,
+      "n_words": 6
+     },
+     {
+      "text": "Attrib      contrast, non-star subpattern containers (i.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "e. tterns may be used, unlock.",
+      "hit3": 0.2857,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": "T('340'ly one:test2( \"nonlocllyriback\" is equivalent to the exceptions.",
+      "hit3": 0.5,
+      "n_grams": 18,
+      "n_words": 8
+     },
+     {
+      "text": "The expectedy equivalent of this.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "execution is the curred. This is handled.",
+      "hit3": 0.7143,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "[5] \" and \"_try\"hel\", nu1:",
+      "hit3": 0.3846,
+      "n_grams": 13,
+      "n_words": 5
+     },
+     {
+      "text": "= and the last \"async dditionary.",
+      "hit3": 0.8333,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "Syntax:It is a \"with\" statement.",
+      "hit3": 0.625,
+      "n_grams": 8,
+      "n_words": 5
+     },
+     {
+      "text": "Aliteration, *args): pasons is about the right.",
+      "hit3": 0.7,
+      "n_grams": 10,
+      "n_words": 7
+     },
+     {
+      "text": "Exceptions) causes. An exact, Round the subject.",
+      "hit3": 0.4444,
+      "n_grams": 9,
+      "n_words": 7
+     },
+     {
+      "text": "__getattr__(self, namespaces of the number of eager’sn il.",
+      "hit3": 0.5,
+      "n_grams": 16,
+      "n_words": 8
+     }
+    ],
+    "text": "is seated before command libracessaria colon. Attrib      contrast, non-star subpattern containers (i. e. tterns may be used, unlock. T('340'ly one:test2( \"nonlocllyriback\" is equivalent to the exceptions. The expectedy equivalent of this. execution is the curred. This is handled. [5] \" and \"_try\"hel\", nu1: = and the last \"async dditionary. Syntax:It is a \"with\" statement. Aliteration, *args): pasons is about the right. Exceptions) causes. An exact, Round the subject. __getattr__(self, namespaces of the number of eager’sn il."
+   },
+   {
+    "seed": 2,
+    "n_words": 89,
+    "unk": 35,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.5607,
+    "hit4": 0.2328,
+    "mean_sentence_hit3": 0.5929,
+    "shape_ok": false,
+    "coherent": true,
+    "ok": false,
+    "n_sentences": 12,
+    "per_sentence": [
+     {
+      "text": "block. If the command localcontext=None): a .",
+      "hit3": 0.7,
+      "n_grams": 10,
+      "n_words": 7
+     },
+     {
+      "text": ". is about toes not reparate that still run a simplements.",
+      "hit3": 0.8,
+      "n_grams": 10,
+      "n_words": 11
+     },
+     {
+      "text": "It should object.__deletion of a \"executables the tops.",
+      "hit3": 0.5833,
+      "n_grams": 12,
+      "n_words": 8
+     },
+     {
+      "text": "d returns to it. The \"guard\" command.",
+      "hit3": 0.5556,
+      "n_grams": 9,
+      "n_words": 7
+     },
+     {
+      "text": "For certain the exception of the specific argumentrol.",
+      "hit3": 0.5714,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": "When    the corouting.",
+      "hit3": 0.5,
+      "n_grams": 2,
+      "n_words": 3
+     },
+     {
+      "text": "Tgs) is exact',rguments to it.",
+      "hit3": 0.5,
+      "n_grams": 8,
+      "n_words": 5
+     },
+     {
+      "text": "The programments, the suite is instances.",
+      "hit3": 0.5,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "If the \"command side that consists.",
+      "hit3": 0.8333,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "expa fu fect an assigned to handling the contained as a function for the body.",
+      "hit3": 0.5714,
+      "n_grams": 14,
+      "n_words": 15
+     },
+     {
+      "text": "This method. The standard library to code block.",
+      "hit3": 0.25,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "This means all alias positionary.",
+      "hit3": 0.75,
+      "n_grams": 4,
+      "n_words": 5
+     }
+    ],
+    "text": "block. If the command localcontext=None): a . . is about toes not reparate that still run a simplements. It should object.__deletion of a \"executables the tops. d returns to it. The \"guard\" command. For certain the exception of the specific argumentrol. When    the corouting. Tgs) is exact',rguments to it. The programments, the suite is instances. If the \"command side that consists. expa fu fect an assigned to handling the contained as a function for the body. This method. The standard library to code block. This means all alias positionary."
+   },
+   {
+    "seed": 3,
+    "n_words": 90,
+    "unk": 42,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.5862,
+    "hit4": 0.2558,
+    "mean_sentence_hit3": 0.6387,
+    "shape_ok": false,
+    "coherent": true,
+    "ok": false,
+    "n_sentences": 12,
+    "per_sentence": [
+     {
+      "text": "numbers (e.g., \"3.14%gs:     if isinly tracebacontext.",
+      "hit3": 0.75,
+      "n_grams": 16,
+      "n_words": 6
+     },
+     {
+      "text": "card_patf the \"p\" rtion is an enly equivalent to acception of an exceptifier.",
+      "hit3": 0.625,
+      "n_grams": 16,
+      "n_words": 13
+     },
+     {
+      "text": "The statements. See the formation, global.",
+      "hit3": 0.7143,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": "\" statement field thin the interpreted.",
+      "hit3": 1.0,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "finitions. The result is a program.",
+      "hit3": 0.5,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "There, and examples. If the collections.",
+      "hit3": 0.8571,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": ") If an instanism, the name is the iterations.",
+      "hit3": 0.3333,
+      "n_grams": 9,
+      "n_words": 9
+     },
+     {
+      "text": "abc.Maila pos\" statement, it is a sections.",
+      "hit3": 1.0,
+      "n_grams": 10,
+      "n_words": 7
+     },
+     {
+      "text": "Thsi      \"0.",
+      "hit3": 0.5,
+      "n_grams": 2,
+      "n_words": 2
+     },
+     {
+      "text": "he lython -m\".xses and the iterator.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "If a number importax are concates to mo of built-in type.",
+      "hit3": 0.3333,
+      "n_grams": 12,
+      "n_words": 11
+     },
+     {
+      "text": "Diveturn False\" and a breakpoint binary speed not be a simplies \"x.",
+      "hit3": 0.3846,
+      "n_grams": 13,
+      "n_words": 12
+     }
+    ],
+    "text": "numbers (e.g., \"3.14%gs:     if isinly tracebacontext. card_patf the \"p\" rtion is an enly equivalent to acception of an exceptifier. The statements. See the formation, global. \" statement field thin the interpreted. finitions. The result is a program. There, and examples. If the collections. ) If an instanism, the name is the iterations. abc.Maila pos\" statement, it is a sections. Thsi      \"0. he lython -m\".xses and the iterator. If a number importax are concates to mo of built-in type. Diveturn False\" and a breakpoint binary speed not be a simplies \"x."
+   },
+   {
+    "seed": 4,
+    "n_words": 100,
+    "unk": 47,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.5573,
+    "hit4": 0.2606,
+    "mean_sentence_hit3": 0.653,
+    "shape_ok": false,
+    "coherent": true,
+    "ok": false,
+    "n_sentences": 12,
+    "per_sentence": [
+     {
+      "text": "ition in the same always begins.",
+      "hit3": 1.0,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "_fix(ck. The syn the right tg commands ha name, not be a single pattern.",
+      "hit3": 0.6471,
+      "n_grams": 17,
+      "n_words": 14
+     },
+     {
+      "text": "The program being event \"a.",
+      "hit3": 0.8,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "x\" is a statements. This operan.",
+      "hit3": 0.8571,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": "The result is subtle. It suppression.",
+      "hit3": 0.5,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "For pick. If this rules.",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "TypeError\" is urrent out of the source code details.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 9
+     },
+     {
+      "text": "Otherwise, they reason otatements (arg)(f2(Ferator yields the locals , and class’s suite.",
+      "hit3": 0.6667,
+      "n_grams": 21,
+      "n_words": 12
+     },
+     {
+      "text": "This is evaluated wAsses \"Ae* is a groupon pri> pdb.",
+      "hit3": 0.4167,
+      "n_grams": 12,
+      "n_words": 10
+     },
+     {
+      "text": "set_. prinhether is None, None\" will always be disablete and side creation.",
+      "hit3": 0.4,
+      "n_grams": 15,
+      "n_words": 12
+     },
+     {
+      "text": "If the cytarget (which inheritances constructurun.",
+      "hit3": 0.6667,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "abExches only if \"ye the subpatterns\" in the \"__leotrove.",
+      "hit3": 0.6154,
+      "n_grams": 13,
+      "n_words": 9
+     }
+    ],
+    "text": "ition in the same always begins. _fix(ck. The syn the right tg commands ha name, not be a single pattern. The program being event \"a. x\" is a statements. This operan. The result is subtle. It suppression. For pick. If this rules. TypeError\" is urrent out of the source code details. Otherwise, they reason otatements (arg)(f2(Ferator yields the locals , and class’s suite. This is evaluated wAsses \"Ae* is a groupon pri> pdb. set_. prinhether is None, None\" will always be disablete and side creation. If the cytarget (which inheritances constructurun. abExches only if \"ye the subpatterns\" in the \"__leotrove."
+   },
+   {
+    "seed": 5,
+    "n_words": 101,
+    "unk": 55,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.5,
+    "hit4": 0.2848,
+    "mean_sentence_hit3": 0.5402,
+    "shape_ok": false,
+    "coherent": true,
+    "ok": false,
+    "n_sentences": 12,
+    "per_sentence": [
+     {
+      "text": "hahelp as a string represents.",
+      "hit3": 0.25,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "This obtails. If the syn lowed.",
+      "hit3": 1.0,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "It is tran overflow condition is rounding any string literation detail.",
+      "hit3": 0.6,
+      "n_grams": 10,
+      "n_words": 11
+     },
+     {
+      "text": "UError) o tn turn value)\"tributeError\" is called.",
+      "hit3": 0.5455,
+      "n_grams": 11,
+      "n_words": 7
+     },
+     {
+      "text": "ons.abc.Hashal floats are not available ber one or a coroutines \"_expr \" ).",
+      "hit3": 0.5882,
+      "n_grams": 17,
+      "n_words": 13
+     },
+     {
+      "text": "__get__lt__( on supports interactive source, i.",
+      "hit3": 0.6364,
+      "n_grams": 11,
+      "n_words": 6
+     },
+     {
+      "text": "e. \"object is invoked to the binding the nearest reced by statement.",
+      "hit3": 0.5385,
+      "n_grams": 13,
+      "n_words": 12
+     },
+     {
+      "text": "The class or other a cget state, or from the \"__le__(self.",
+      "hit3": 0.6111,
+      "n_grams": 18,
+      "n_words": 11
+     },
+     {
+      "text": "_is_specifier\". For certantsvaluating tattr__ = 'ditional itance(",
+      "hit3": 0.5714,
+      "n_grams": 14,
+      "n_words": 7
+     },
+     {
+      "text": "Othe defaultContext=contexprogram the coroutine function mguard evaluated and around-up, i.",
+      "hit3": 0.5,
+      "n_grams": 14,
+      "n_words": 10
+     },
+     {
+      "text": "e., the \"try\"els upy_abs() as a, b)dule.",
+      "hit3": 0.3333,
+      "n_grams": 18,
+      "n_words": 7
+     },
+     {
+      "text": "py(3)\" suites the filled slots__*, itself.",
+      "hit3": 0.3077,
+      "n_grams": 13,
+      "n_words": 6
+     }
+    ],
+    "text": "hahelp as a string represents. This obtails. If the syn lowed. It is tran overflow condition is rounding any string literation detail. UError) o tn turn value)\"tributeError\" is called. ons.abc.Hashal floats are not available ber one or a coroutines \"_expr \" ). __get__lt__( on supports interactive source, i. e. \"object is invoked to the binding the nearest reced by statement. The class or other a cget state, or from the \"__le__(self. _is_specifier\". For certantsvaluating tattr__ = 'ditional itance( Othe defaultContext=contexprogram the coroutine function mguard evaluated and around-up, i. e., the \"try\"els upy_abs() as a, b)dule. py(3)\" suites the filled slots__*, itself."
+   }
+  ]
+ },
+ "note": "重排只用训练流 rank3；评估用 eval3/held4；冻结形态口径与连贯阈值均未改"
+}
