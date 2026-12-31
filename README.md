@@ -432,3 +432,40 @@ Easy(deep='wide', cap_mult=1, kn_back='on', kn_backoff='on')  # 前沿甜点
 `--verify-cap` 6/6、`--verify-easy` 37/37（含 `ultra_capability_frontier`）全过；
 `ultra` 档 126.26MB → **43.68MB（省 65%）** 且 `max|Δloss| = 0.00e+00`，
 `ultra`+KN+cap1 在 16k 两语料达 `2.4873/2.3668`。
+
+## 窄索引位宽白得（opt-in，NARROW-IDX）
+
+> 增量模式，默认 `narrow_idx='off'` 与既有档逐位不变。详见
+> `docs/KN_NARROW_IDX.md`，判定数据 `evidence/kn_narrow_idx.json`，
+> 复现 `python -m easycore --verify-cap`（8 条断言）。
+
+`SparseCnt` 的 `nxt`/`head` 原为 `int32`（4B）指针，在 `on`+cap1 档占状态
+**40.6%**。节点编号只需覆盖 `0..C−1`，`C < 65535` 时可放 `uint16`，
+链尾哨兵取 `65535`（不占合法编号）；`narrow_idx='on'` 时每张表
+**per-table auto** 选位宽，大表自动退回 int32，触顶仍 fail-loud。
+
+| 档（cap1, V=85） | int32 | narrow | 省 |
+|---|---:|---:|---:|
+| `default` | 426,098 | **353,848** | **17.0%** |
+| `on` | 968,210 | **699,352** | **27.8%** |
+| `wide` | 1,508,882 | **1,305,560** | 13.5% |
+| `max` | 5,473,826 | **5,401,576** | 1.3% |
+| `ultra` | 43,681,370 | **43,609,120** | 0.2% |
+
+合成 40 对 + 真实文本 16k 10 对 + 65k 长流 `max|Δloss| = 0.00e+00`；
+`--verify-cap` **8/8**（新增 `narrow_idx_bitexact` / `narrow_idx_ledger`），
+`--verify-easy` 默认 off **37/37**。与 KN、cap_mult、ultra 的 order=6/`ctx` 全正交。
+
+**四轮叠加**：`max`+KN+cap1+narrow 以 **5.46MB** 四设定全面优于原 15.11MB `max`；
+`on`+KN+cap1+narrow 仅 **0.76MB（省 95%）**，65k 长流仍 `2.3401/1.8208`。
+
+```python
+Easy(deep='max', cap_mult=1, narrow_idx='on',
+     kn_back='on', kn_backoff='on')
+Easy(deep='on',  cap_mult=1, narrow_idx='on',
+     kn_back='on', kn_backoff='on')
+```
+
+**否决登记**：攻坚 G 把 `back` 的 `a0=V` 换成按槽 `N1+(slot)` 的解析回退浓度，
+quick 扫描跨设定不一致（Python 单独 +0.0323，但与 KN 联合英文退化 0.0084 bit），
+否决、不落地。口径红线同前。

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""EasyCore 稀疏节点池解析倍数（攻坚 E）独立验证：6 条可运行断言。
+"""EasyCore 稀疏节点池解析倍数（攻坚 E）独立验证：8 条可运行断言。
 
 与 verify_easy.py 互补：既有 36 条守护**基线档**（cap_mult=KLOCAL=4）的
 历史状态账本，开启 opt-in 后那些写死解析值的守护不适用；本脚本专验
-opt-in 自己的口径：逐位等价、未触顶、状态账本、零训练纯度、KN 联合增益。
+opt-in 自己的口径：逐位等价、未触顶、状态账本、零训练纯度、KN 联合增益、
+窄索引位宽与 per-table auto 账本。
 只依赖 NumPy、包内模块与 harness 的系统真实文本，不需 torch/GPU/checkpoint。
 """
 import os
@@ -38,10 +39,12 @@ def _nnz_over_C(m):
 
 
 def _analytic_deep_state(m):
-    """C·(col1+val2+nxt4) + S·head4 + hist(order·8)，逐项可核对。"""
+    """C·(col1+val2+nxt) + S·head + 8/表 + hist，按实际指针 dtype 逐项核对。"""
     if not m.deep_on:
         return 0
-    return int(sum(z.C * 7 + z.S * 4 + 8 for z in m.deep.Z)
+    return int(sum(z.C * (1 + 2 + z.nxt.dtype.itemsize)
+                   + z.S * z.head.dtype.itemsize + 8
+                   for z in m.deep.Z)
                + m.deep.hist.nbytes)
 
 
@@ -158,6 +161,55 @@ def run(verbose=True):
         out['negative_results']['kn_joint_gain'] = gains
     except Exception as exc:
         check('kn_joint_gain', False, 'unavailable: {}'.format(exc))
+
+    # 7. 攻坚 F：窄索引位宽逐位等价（opt-in）
+    try:
+        from harness.real_text_eval import corpus, encode
+        n_worst = 0.0
+        n_pairs = 0
+        for mode in ('default', 'on', 'wide', 'max'):
+            cfg = {} if mode == 'default' else {'deep': mode}
+            for nm, seq in synth.items():
+                c = dict(cfg, cap_mult=1)
+                a = _losses(EA.Easy(V=65, **c), seq)
+                b = _losses(EA.Easy(V=65, narrow_idx='on', **c), seq)
+                n_worst = max(n_worst, float(np.abs(a - b).max()))
+                n_pairs += 1
+        for name in ('english_prose', 'python_code'):
+            seq, V = encode(corpus(name), 8192)
+            c = dict(deep='wide', cap_mult=1, kn_back='on',
+                     kn_backoff='on')
+            a = _losses(EA.Easy(V=V, **c), seq)
+            b = _losses(EA.Easy(V=V, narrow_idx='on', **c), seq)
+            n_worst = max(n_worst, float(np.abs(a - b).max()))
+            n_pairs += 1
+        check('narrow_idx_bitexact', n_worst == 0.0,
+              '{} pairs, max|dLoss|={:.2e}'.format(n_pairs, n_worst))
+    except Exception as exc:
+        check('narrow_idx_bitexact', False, 'unavailable: {}'.format(exc))
+
+    # 8. 攻坚 F：per-table auto 位宽、解析账本、未触顶、状态严格更小
+    ledgers2, ledger_ok = {}, True
+    for mode in ('default', 'on', 'wide', 'max', 'ultra'):
+        cfg = {} if mode == 'default' else {'deep': mode}
+        a = EA.Easy(V=85, cap_mult=1, **cfg)
+        b = EA.Easy(V=85, cap_mult=1, narrow_idx='on', **cfg)
+        zs = list(b.deep.Z) + [b.mem2.Zval] if b.deep_on else [b.mem2.Zval]
+        auto_ok = all(
+            (z.idx_dt == np.uint16) == (z.C < 65535) for z in zs)
+        ledger_ok &= (auto_ok and b.state_bytes < a.state_bytes
+                      and b.K == a.K
+                      and (not b.deep_on
+                           or b.deep.state_bytes
+                           == _analytic_deep_state(b)))
+        ledgers2[mode] = {'int32': a.state_bytes, 'narrow': b.state_bytes,
+                          'saved': a.state_bytes - b.state_bytes,
+                          'auto_ok': bool(auto_ok),
+                          'idx': [str(z.idx_dt) for z in zs]}
+    check('narrow_idx_ledger', ledger_ok,
+          json.dumps({k: (v['saved'], v['auto_ok']) for k, v
+                      in ledgers2.items()}, ensure_ascii=False))
+    out['negative_results']['narrow_idx_ledgers'] = ledgers2
 
     # 负结果登记：mem2 压缩在饱和合成语料上触顶（fail-loud，否决）
     hit = None

@@ -1,0 +1,1112 @@
+{
+ "第四轮_窄索引逐位等价与长流": {
+  "synth": {
+   "pairs": 40,
+   "max_dloss": 0.0
+  },
+  "real16k": {
+   "pairs": 10,
+   "max_dloss": 0.0,
+   "rows": {
+    "english_prose/default": 0.0,
+    "english_prose/on": 0.0,
+    "english_prose/wide": 0.0,
+    "english_prose/max": 0.0,
+    "english_prose/ultra": 0.0,
+    "python_code/default": 0.0,
+    "python_code/on": 0.0,
+    "python_code/wide": 0.0,
+    "python_code/max": 0.0,
+    "python_code/ultra": 0.0
+   }
+  },
+  "long65k": {
+   "english_prose/on": {
+    "bpc": 2.3401,
+    "state": 757432,
+    "int32_state": 1046200,
+    "saved": 288768,
+    "max_nnz_over_C": 0.757,
+    "all_nnz_lt_C": true,
+    "deep_idx": [
+     "<class 'numpy.uint16'>",
+     "<class 'numpy.uint16'>"
+    ],
+    "elapsed": 29.2
+   },
+   "english_prose/wide": {
+    "bpc": 2.2966,
+    "state": 1363640,
+    "int32_state": 1586872,
+    "saved": 223232,
+    "max_nnz_over_C": 0.3813,
+    "all_nnz_lt_C": true,
+    "deep_idx": [
+     "<class 'numpy.uint16'>",
+     "<class 'numpy.int32'>"
+    ],
+    "elapsed": 29.4
+   },
+   "english_prose/max": {
+    "bpc": 2.2515,
+    "state": 5459656,
+    "int32_state": 5551816,
+    "saved": 92160,
+    "max_nnz_over_C": 0.1912,
+    "all_nnz_lt_C": true,
+    "deep_idx": [
+     "<class 'numpy.int32'>",
+     "<class 'numpy.int32'>",
+     "<class 'numpy.int32'>"
+    ],
+    "elapsed": 31.1
+   },
+   "python_code/on": {
+    "bpc": 1.8208,
+    "state": 719800,
+    "int32_state": 995618,
+    "saved": 275818,
+    "max_nnz_over_C": 0.6253,
+    "all_nnz_lt_C": true,
+    "deep_idx": [
+     "<class 'numpy.uint16'>",
+     "<class 'numpy.uint16'>"
+    ],
+    "elapsed": 31.6
+   },
+   "python_code/wide": {
+    "bpc": 1.7875,
+    "state": 1326008,
+    "int32_state": 1536290,
+    "saved": 210282,
+    "max_nnz_over_C": 0.3146,
+    "all_nnz_lt_C": true,
+    "deep_idx": [
+     "<class 'numpy.uint16'>",
+     "<class 'numpy.int32'>"
+    ],
+    "elapsed": 30.2
+   },
+   "python_code/max": {
+    "bpc": 1.7482,
+    "state": 5422024,
+    "int32_state": 5501234,
+    "saved": 79210,
+    "max_nnz_over_C": 0.1676,
+    "all_nnz_lt_C": true,
+    "deep_idx": [
+     "<class 'numpy.int32'>",
+     "<class 'numpy.int32'>",
+     "<class 'numpy.int32'>"
+    ],
+    "elapsed": 32.2
+   }
+  }
+ },
+ "第四轮_kn_a否决扫描": {
+  "english_8192": {
+   "base": 3.003,
+   "kn_back": 2.983,
+   "kn_a": 2.9991,
+   "kn_a+kn_back": 2.9914
+  },
+  "python_8192": {
+   "base": 3.1956,
+   "kn_back": 3.171,
+   "kn_a": 3.1633,
+   "kn_a+kn_back": 3.164
+  },
+  "note": "跨设定不一致：kn_a 单独在 python 有 +0.0323，但与 KN 联合时英文退化 0.0084 bit，否决"
+ },
+ "第三轮_节点池压缩": {
+  "第三轮_16k逐位等价": null,
+  "第三轮_16k联合前沿": {
+   "english_prose@16384": {
+    "V": 85,
+    "fair": 3.2391,
+    "points": {
+     "max/cap4/kn_off": {
+      "bpc": 2.5547,
+      "state": 15107618,
+      "gain": 0.6844,
+      "nnz_over_C": 0.0994
+     },
+     "max/cap1/kn_off": {
+      "bpc": 2.5547,
+      "state": 5322101,
+      "gain": 0.6844,
+      "nnz_over_C": 0.3975
+     },
+     "max/cap1/kn_on": {
+      "bpc": 2.5243,
+      "state": 5322101,
+      "gain": 0.7148,
+      "nnz_over_C": 0.3975
+     },
+     "wide/cap1/kn_on": {
+      "bpc": 2.5606,
+      "state": 1357157,
+      "gain": 0.6785,
+      "nnz_over_C": 0.3975
+     },
+     "on/cap1/kn_on": {
+      "bpc": 2.5851,
+      "state": 816485,
+      "gain": 0.654,
+      "nnz_over_C": 0.3975
+     },
+     "default/cap1/kn_on": {
+      "bpc": 2.9582,
+      "state": 274373,
+      "gain": 0.2809,
+      "nnz_over_C": 0.3975
+     }
+    }
+   },
+   "python_code@16384": {
+    "V": 84,
+    "fair": 3.0519,
+    "points": {
+     "max/cap4/kn_off": {
+      "bpc": 2.4321,
+      "state": 15100936,
+      "gain": 0.6198,
+      "nnz_over_C": 0.1081
+     },
+     "max/cap1/kn_off": {
+      "bpc": 2.4321,
+      "state": 5318968,
+      "gain": 0.6198,
+      "nnz_over_C": 0.4325
+     },
+     "max/cap1/kn_on": {
+      "bpc": 2.4163,
+      "state": 5318968,
+      "gain": 0.6356,
+      "nnz_over_C": 0.4325
+     },
+     "wide/cap1/kn_on": {
+      "bpc": 2.4425,
+      "state": 1354024,
+      "gain": 0.6094,
+      "nnz_over_C": 0.4325
+     },
+     "on/cap1/kn_on": {
+      "bpc": 2.4638,
+      "state": 813352,
+      "gain": 0.5881,
+      "nnz_over_C": 0.4325
+     },
+     "default/cap1/kn_on": {
+      "bpc": 2.8101,
+      "state": 271256,
+      "gain": 0.2418,
+      "nnz_over_C": 0.4325
+     }
+    }
+   }
+  },
+  "第三轮_65k长流与联合": {
+   "english_prose@65536": {
+    "V": 96,
+    "fair": 2.9496,
+    "points": {
+     "max/cap4/kn_off": {
+      "bpc": 2.2699,
+      "state": 15185608,
+      "cap": 4,
+      "kn": "off",
+      "max_nnz_over_C": 0.1477,
+      "max_dloss_vs_max4": "0.00e+00",
+      "gain": 0.6797,
+      "elapsed": 27.1,
+      "ok": true,
+      "err": ""
+     },
+     "max/cap1/kn_off": {
+      "bpc": 2.2699,
+      "state": 5358280,
+      "cap": 1,
+      "kn": "off",
+      "max_nnz_over_C": 0.5908,
+      "max_dloss_vs_max4": "0.00e+00",
+      "gain": 0.6797,
+      "elapsed": 27.2,
+      "ok": true,
+      "err": ""
+     },
+     "max/cap1/kn_on": {
+      "bpc": 2.2515,
+      "state": 5358280,
+      "cap": 1,
+      "kn": "on",
+      "max_nnz_over_C": 0.5908,
+      "max_dloss_vs_max4": "5.23e+00",
+      "gain": 0.6981,
+      "elapsed": 30.6,
+      "ok": true,
+      "err": ""
+     },
+     "wide/cap1/kn_on": {
+      "bpc": 2.2966,
+      "state": 1393336,
+      "cap": 1,
+      "kn": "on",
+      "max_nnz_over_C": 0.5908,
+      "max_dloss_vs_max4": "1.26e+01",
+      "gain": 0.653,
+      "elapsed": 31.3,
+      "ok": true,
+      "err": ""
+     },
+     "on/cap1/kn_on": {
+      "bpc": 2.3401,
+      "state": 852664,
+      "cap": 1,
+      "kn": "on",
+      "max_nnz_over_C": 0.757,
+      "max_dloss_vs_max4": "2.13e+01",
+      "gain": 0.6095,
+      "elapsed": 30.0,
+      "ok": true,
+      "err": ""
+     },
+     "default/cap1/kn_on": {
+      "bpc": 2.8131,
+      "state": 310376,
+      "cap": 1,
+      "kn": "on",
+      "max_nnz_over_C": 0.5908,
+      "max_dloss_vs_max4": "1.97e+01",
+      "gain": 0.1365,
+      "elapsed": 24.4,
+      "ok": true,
+      "err": ""
+     }
+    }
+   },
+   "python_code@65536": {
+    "V": 89,
+    "fair": 2.3073,
+    "points": {
+     "max/cap4/kn_off": {
+      "bpc": 1.7583,
+      "state": 15135026,
+      "cap": 4,
+      "kn": "off",
+      "max_nnz_over_C": 0.1676,
+      "max_dloss_vs_max4": "0.00e+00",
+      "gain": 0.5489,
+      "elapsed": 29.5,
+      "ok": true,
+      "err": ""
+     },
+     "max/cap1/kn_off": {
+      "bpc": 1.7583,
+      "state": 5334893,
+      "cap": 1,
+      "kn": "off",
+      "max_nnz_over_C": 0.6702,
+      "max_dloss_vs_max4": "0.00e+00",
+      "gain": 0.5489,
+      "elapsed": 30.4,
+      "ok": true,
+      "err": ""
+     },
+     "max/cap1/kn_on": {
+      "bpc": 1.7482,
+      "state": 5334893,
+      "cap": 1,
+      "kn": "on",
+      "max_nnz_over_C": 0.6702,
+      "max_dloss_vs_max4": "4.98e+00",
+      "gain": 0.5591,
+      "elapsed": 33.3,
+      "ok": true,
+      "err": ""
+     },
+     "wide/cap1/kn_on": {
+      "bpc": 1.7875,
+      "state": 1369949,
+      "cap": 1,
+      "kn": "on",
+      "max_nnz_over_C": 0.6702,
+      "max_dloss_vs_max4": "1.30e+01",
+      "gain": 0.5198,
+      "elapsed": 32.2,
+      "ok": true,
+      "err": ""
+     },
+     "on/cap1/kn_on": {
+      "bpc": 1.8208,
+      "state": 829277,
+      "cap": 1,
+      "kn": "on",
+      "max_nnz_over_C": 0.6702,
+      "max_dloss_vs_max4": "1.29e+01",
+      "gain": 0.4865,
+      "elapsed": 30.7,
+      "ok": true,
+      "err": ""
+     },
+     "default/cap1/kn_on": {
+      "bpc": 2.1981,
+      "state": 287101,
+      "cap": 1,
+      "kn": "on",
+      "max_nnz_over_C": 0.6702,
+      "max_dloss_vs_max4": "2.19e+01",
+      "gain": 0.1092,
+      "elapsed": 20.0,
+      "ok": true,
+      "err": ""
+     }
+    }
+   }
+  },
+  "第二轮_16k前沿": {
+   "english_prose@16384": {
+    "V": 85,
+    "fair": 3.2391,
+    "points": {
+     "default/off": {
+      "bpc": 2.9875,
+      "state": 426098,
+      "K": 7,
+      "gain": 0.2516,
+      "elapsed": 4.4
+     },
+     "default/on": {
+      "bpc": 2.9582,
+      "state": 426098,
+      "K": 7,
+      "gain": 0.2809,
+      "elapsed": 4.8
+     },
+     "compact/off": {
+      "bpc": 2.6582,
+      "state": 1213970,
+      "K": 9,
+      "gain": 0.5809,
+      "elapsed": 6.0
+     },
+     "compact/on": {
+      "bpc": 2.6245,
+      "state": 1213970,
+      "K": 9,
+      "gain": 0.6146,
+      "elapsed": 6.8
+     },
+     "on/off": {
+      "bpc": 2.619,
+      "state": 2000402,
+      "K": 9,
+      "gain": 0.6201,
+      "elapsed": 5.9
+     },
+     "on/on": {
+      "bpc": 2.5851,
+      "state": 2000402,
+      "K": 9,
+      "gain": 0.654,
+      "elapsed": 7.0
+     },
+     "wide/off": {
+      "bpc": 2.5943,
+      "state": 3573266,
+      "K": 9,
+      "gain": 0.6448,
+      "elapsed": 6.0
+     },
+     "wide/on": {
+      "bpc": 2.5606,
+      "state": 3573266,
+      "K": 9,
+      "gain": 0.6785,
+      "elapsed": 6.9
+     },
+     "max/off": {
+      "bpc": 2.5547,
+      "state": 15107618,
+      "K": 9,
+      "gain": 0.6844,
+      "elapsed": 6.3
+     },
+     "max/on": {
+      "bpc": 2.5243,
+      "state": 15107618,
+      "K": 9,
+      "gain": 0.7148,
+      "elapsed": 7.1
+     }
+    }
+   },
+   "python_code@16384": {
+    "V": 84,
+    "fair": 3.0519,
+    "points": {
+     "default/off": {
+      "bpc": 2.8244,
+      "state": 419432,
+      "K": 7,
+      "gain": 0.2274,
+      "elapsed": 4.4
+     },
+     "default/on": {
+      "bpc": 2.8101,
+      "state": 419432,
+      "K": 7,
+      "gain": 0.2418,
+      "elapsed": 4.8
+     },
+     "compact/off": {
+      "bpc": 2.5268,
+      "state": 1207288,
+      "K": 9,
+      "gain": 0.5251,
+      "elapsed": 5.8
+     },
+     "compact/on": {
+      "bpc": 2.508,
+      "state": 1207288,
+      "K": 9,
+      "gain": 0.5439,
+      "elapsed": 6.9
+     },
+     "on/off": {
+      "bpc": 2.4825,
+      "state": 1993720,
+      "K": 9,
+      "gain": 0.5694,
+      "elapsed": 6.4
+     },
+     "on/on": {
+      "bpc": 2.4638,
+      "state": 1993720,
+      "K": 9,
+      "gain": 0.5881,
+      "elapsed": 7.0
+     },
+     "wide/off": {
+      "bpc": 2.4611,
+      "state": 3566584,
+      "K": 9,
+      "gain": 0.5908,
+      "elapsed": 6.1
+     },
+     "wide/on": {
+      "bpc": 2.4425,
+      "state": 3566584,
+      "K": 9,
+      "gain": 0.6094,
+      "elapsed": 6.8
+     },
+     "max/off": {
+      "bpc": 2.4321,
+      "state": 15100936,
+      "K": 9,
+      "gain": 0.6198,
+      "elapsed": 6.3
+     },
+     "max/on": {
+      "bpc": 2.4163,
+      "state": 15100936,
+      "K": 9,
+      "gain": 0.6356,
+      "elapsed": 7.6
+     }
+    }
+   }
+  },
+  "第二轮_65k前沿": {
+   "english_prose@65536": {
+    "V": 96,
+    "fair": 2.9496,
+    "points": {
+     "default/off": {
+      "bpc": 2.8315,
+      "state": 503912,
+      "gain": 0.1181,
+      "elapsed": 19.2
+     },
+     "on/on": {
+      "bpc": 2.3401,
+      "state": 2078392,
+      "gain": 0.6095,
+      "elapsed": 29.3
+     },
+     "wide/on": {
+      "bpc": 2.2966,
+      "state": 3651256,
+      "gain": 0.653,
+      "elapsed": 29.3
+     },
+     "max/off": {
+      "bpc": 2.2699,
+      "state": 15185608,
+      "gain": 0.6797,
+      "elapsed": 27.5
+     },
+     "max/on": {
+      "bpc": 2.2515,
+      "state": 15185608,
+      "gain": 0.6981,
+      "elapsed": 65.2
+     }
+    }
+   },
+   "python_code@65536": {
+    "V": 89,
+    "fair": 2.3073,
+    "points": {
+     "default/off": {
+      "bpc": 2.2081,
+      "state": 453442,
+      "gain": 0.0991,
+      "elapsed": 24.1
+     },
+     "on/on": {
+      "bpc": 1.8208,
+      "state": 2027810,
+      "gain": 0.4865,
+      "elapsed": 32.3
+     },
+     "wide/on": {
+      "bpc": 1.7875,
+      "state": 3600674,
+      "gain": 0.5198,
+      "elapsed": 31.5
+     },
+     "max/off": {
+      "bpc": 1.7583,
+      "state": 15135026,
+      "gain": 0.5489,
+      "elapsed": 29.1
+     },
+     "max/on": {
+      "bpc": 1.7482,
+      "state": 15135026,
+      "gain": 0.5591,
+      "elapsed": 32.7
+     }
+    }
+   }
+  },
+  "第一轮_接续主结果": {
+   "english_prose@16384": {
+    "V": 85,
+    "L": 16384,
+    "fair": 3.2391,
+    "trigram_sweep": {
+     "0.01": 3.2492,
+     "0.05": 3.2391,
+     "0.1": 3.3398,
+     "0.5": 3.8965,
+     "1.0": 4.2627
+    },
+    "off": {
+     "bpc": 2.5547,
+     "state": 15107618,
+     "K": 9,
+     "windows": [
+      2.6765,
+      2.4328
+     ],
+     "final_weights": {
+      "fast": 0.0,
+      "mem": 0.0,
+      "mem2": 0.0,
+      "spec": 0.0,
+      "prior": 0.0,
+      "uniform": 0.0,
+      "back": 0.0,
+      "deep": 1.0,
+      "deep_steep": 0.0
+     },
+     "elapsed": 6.4
+    },
+    "on": {
+     "bpc": 2.5243,
+     "state": 15107618,
+     "K": 9,
+     "windows": [
+      2.6579,
+      2.3907
+     ],
+     "final_weights": {
+      "fast": 0.0,
+      "mem": 0.0,
+      "mem2": 0.0,
+      "spec": 0.0,
+      "prior": 0.0,
+      "uniform": 0.0,
+      "back": 0.0,
+      "deep": 1.0,
+      "deep_steep": 0.0
+     },
+     "elapsed": 7.0
+    },
+    "delta_bpc": 0.0304
+   },
+   "python_code@16384": {
+    "V": 84,
+    "L": 16384,
+    "fair": 3.0519,
+    "trigram_sweep": {
+     "0.01": 3.0519,
+     "0.05": 3.0695,
+     "0.1": 3.1888,
+     "0.5": 3.7876,
+     "1.0": 4.1623
+    },
+    "off": {
+     "bpc": 2.4321,
+     "state": 15100936,
+     "K": 9,
+     "windows": [
+      2.9331,
+      1.9312
+     ],
+     "final_weights": {
+      "fast": 0.0,
+      "mem": 0.0,
+      "mem2": 0.0,
+      "spec": 0.0,
+      "prior": 0.0,
+      "uniform": 0.0,
+      "back": 0.0,
+      "deep": 0.0,
+      "deep_steep": 1.0
+     },
+     "elapsed": 6.4
+    },
+    "on": {
+     "bpc": 2.4162,
+     "state": 15100936,
+     "K": 9,
+     "windows": [
+      2.9067,
+      1.9256
+     ],
+     "final_weights": {
+      "fast": 0.0,
+      "mem": 0.0,
+      "mem2": 0.0,
+      "spec": 0.0,
+      "prior": 0.0,
+      "uniform": 0.0,
+      "back": 0.0,
+      "deep": 0.0,
+      "deep_steep": 1.0
+     },
+     "elapsed": 7.2
+    },
+    "delta_bpc": 0.0159
+   },
+   "english_prose@65536": {
+    "V": 96,
+    "L": 65536,
+    "fair": 2.9496,
+    "trigram_sweep": {
+     "0.01": 2.9496,
+     "0.05": 2.9556,
+     "0.1": 3.0225,
+     "0.5": 3.4185,
+     "1.0": 3.7128
+    },
+    "off": {
+     "bpc": 2.2699,
+     "state": 15185608,
+     "K": 9,
+     "windows": [
+      2.6853,
+      2.4392,
+      2.2346,
+      2.0481,
+      2.0349,
+      2.189,
+      2.2906,
+      2.2377
+     ],
+     "final_weights": {
+      "fast": 0.0,
+      "mem": 0.0,
+      "mem2": 0.0,
+      "spec": 0.0,
+      "prior": 0.0,
+      "uniform": 0.0,
+      "back": 0.0,
+      "deep": 1.0,
+      "deep_steep": 0.0
+     },
+     "elapsed": 27.3
+    },
+    "on": {
+     "bpc": 2.2515,
+     "state": 15185608,
+     "K": 9,
+     "windows": [
+      2.668,
+      2.3977,
+      2.2234,
+      2.0366,
+      2.0196,
+      2.1699,
+      2.2716,
+      2.225
+     ],
+     "final_weights": {
+      "fast": 0.0,
+      "mem": 0.0,
+      "mem2": 0.0,
+      "spec": 0.0,
+      "prior": 0.0,
+      "uniform": 0.0,
+      "back": 0.0,
+      "deep": 1.0,
+      "deep_steep": 0.0
+     },
+     "elapsed": 29.4
+    },
+    "delta_bpc": 0.0184
+   },
+   "python_code@65536": {
+    "V": 89,
+    "L": 65536,
+    "fair": 2.3073,
+    "trigram_sweep": {
+     "0.01": 2.3073,
+     "0.05": 2.316,
+     "0.1": 2.3805,
+     "0.5": 2.746,
+     "1.0": 3.0082
+    },
+    "off": {
+     "bpc": 1.7583,
+     "state": 15135026,
+     "K": 9,
+     "windows": [
+      2.9377,
+      1.9305,
+      1.8949,
+      1.484,
+      1.8077,
+      1.2369,
+      1.1522,
+      1.6228
+     ],
+     "final_weights": {
+      "fast": 0.0,
+      "mem": 0.0,
+      "mem2": 0.0,
+      "spec": 0.0,
+      "prior": 0.0,
+      "uniform": 0.0,
+      "back": 0.0,
+      "deep": 1.0,
+      "deep_steep": 0.0
+     },
+     "elapsed": 29.0
+    },
+    "on": {
+     "bpc": 1.7482,
+     "state": 15135026,
+     "K": 9,
+     "windows": [
+      2.9119,
+      1.9252,
+      1.88,
+      1.4785,
+      1.7976,
+      1.2343,
+      1.1452,
+      1.6125
+     ],
+     "final_weights": {
+      "fast": 0.0,
+      "mem": 0.0,
+      "mem2": 0.0,
+      "spec": 0.0,
+      "prior": 0.0,
+      "uniform": 0.0,
+      "back": 0.0,
+      "deep": 1.0,
+      "deep_steep": 0.0
+     },
+     "elapsed": 31.4
+    },
+    "delta_bpc": 0.0101
+   }
+  },
+  "第一轮_便宜档与消融": {
+   "english_prose@16384": {
+    "V": 85,
+    "fair": 3.2391,
+    "base": {
+     "bpc": 2.9875,
+     "state": 426098,
+     "K": 7,
+     "windows": [
+      3.0099,
+      2.9651
+     ],
+     "elapsed": 4.6
+    },
+    "kn_back": {
+     "bpc": 2.9582,
+     "state": 426098,
+     "K": 7,
+     "windows": [
+      2.9934,
+      2.923
+     ],
+     "elapsed": 5.0
+    },
+    "delta": 0.0293
+   },
+   "python_code@16384": {
+    "V": 84,
+    "fair": 3.0519,
+    "base": {
+     "bpc": 2.8244,
+     "state": 419432,
+     "K": 7,
+     "windows": [
+      3.1968,
+      2.452
+     ],
+     "elapsed": 4.6
+    },
+    "kn_back": {
+     "bpc": 2.8101,
+     "state": 419432,
+     "K": 7,
+     "windows": [
+      3.1724,
+      2.4478
+     ],
+     "elapsed": 5.0
+    },
+    "delta": 0.0143
+   },
+   "english_prose@65536": {
+    "V": 96,
+    "fair": 2.9496,
+    "base": {
+     "bpc": 2.8315,
+     "state": 503912,
+     "K": 7,
+     "windows": [
+      3.0141,
+      2.9648,
+      2.7374,
+      2.6495,
+      2.7801,
+      2.7832,
+      2.8753,
+      2.8474
+     ],
+     "elapsed": 18.9
+    },
+    "kn_back": {
+     "bpc": 2.8131,
+     "state": 503912,
+     "K": 7,
+     "windows": [
+      2.9994,
+      2.9234,
+      2.7263,
+      2.638,
+      2.7645,
+      2.7633,
+      2.8558,
+      2.8338
+     ],
+     "elapsed": 20.5
+    },
+    "delta": 0.0184
+   },
+   "python_code@65536": {
+    "V": 89,
+    "fair": 2.3073,
+    "base": {
+     "bpc": 2.2081,
+     "state": 453442,
+     "K": 7,
+     "windows": [
+      3.2001,
+      2.4522,
+      2.2494,
+      1.9631,
+      2.1822,
+      1.7743,
+      1.7539,
+      2.0897
+     ],
+     "elapsed": 19.0
+    },
+    "kn_back": {
+     "bpc": 2.1981,
+     "state": 453442,
+     "K": 7,
+     "windows": [
+      3.1761,
+      2.4482,
+      2.2331,
+      1.9575,
+      2.1715,
+      1.7726,
+      1.747,
+      2.0786
+     ],
+     "elapsed": 19.8
+    },
+    "delta": 0.01
+   },
+   "discount_ablation": {
+    "english_prose@16384": {
+     "base": 2.5547,
+     "kn": 2.5243,
+     "disc": 2.5609,
+     "kn+disc": 2.5285
+    },
+    "python_code@16384": {
+     "base": 2.4321,
+     "kn": 2.4162,
+     "disc": 2.4399,
+     "kn+disc": 2.422
+    }
+   }
+  },
+  "第一轮_合成轴与切换": {
+   "default": {
+    "off": {
+     "bigram": [
+      2.3452,
+      2.2915,
+      2.3618
+     ],
+     "trigram": 5.8131,
+     "repeat": 0.8593,
+     "random": 6.0454,
+     "induction": 6.1637
+    },
+    "on": {
+     "bigram": [
+      2.3452,
+      2.2916,
+      2.362
+     ],
+     "trigram": 5.8136,
+     "repeat": 0.8593,
+     "random": 6.046,
+     "induction": 6.1351
+    }
+   },
+   "max": {
+    "off": {
+     "bigram": [
+      2.3455,
+      2.2912,
+      2.3619
+     ],
+     "trigram": 5.8132,
+     "repeat": 0.7492,
+     "random": 6.0457,
+     "induction": 6.1684
+    },
+    "on": {
+     "bigram": [
+      2.3456,
+      2.2916,
+      2.3623
+     ],
+     "trigram": 5.8137,
+     "repeat": 0.761,
+     "random": 6.0465,
+     "induction": 6.1223
+    }
+   },
+   "switch_drift": {
+    "default": {
+     "windows": [
+      3.496,
+      2.8024,
+      2.7999,
+      2.9444,
+      3.8621,
+      3.2047,
+      3.0917,
+      2.9613
+     ],
+     "post_first": 3.8621,
+     "post_last": 2.9613,
+     "recovery": 0.9008,
+     "state": 439634
+    },
+    "kn_back": {
+     "windows": [
+      3.4881,
+      2.8013,
+      2.7838,
+      2.9047,
+      3.7371,
+      3.0747,
+      3.0521,
+      2.9501
+     ],
+     "post_first": 3.7371,
+     "post_last": 2.9501,
+     "recovery": 0.787,
+     "state": 439634
+    },
+    "max": {
+     "windows": [
+      3.2748,
+      2.4753,
+      2.4094,
+      2.5549,
+      3.5658,
+      2.623,
+      2.7686,
+      2.6248
+     ],
+     "post_first": 3.5658,
+     "post_last": 2.6248,
+     "recovery": 0.941,
+     "state": 15121186
+    },
+    "max_kn": {
+     "windows": [
+      3.2616,
+      2.4709,
+      2.3927,
+      2.5156,
+      3.4466,
+      2.4953,
+      2.7324,
+      2.6141
+     ],
+     "post_first": 3.4466,
+     "post_last": 2.6141,
+     "recovery": 0.8325,
+     "state": 15121186
+    }
+   }
+  },
+  "验证": {
+   "--verify-cap": "6/6 PASS",
+   "--verify-easy 默认off": "36/36 PASS",
+   "--verify-easy 开启态": "31/36，5 条历史解析账本守护不适用（写死基线值），核心能力/理论 31 条全过",
+   "cap_mult_mem2=1": "饱和合成语料触顶 OverflowError: n=4225 C=4225，fail-loud，否决"
+  },
+  "口径": "字符级 prequential bpc；英文 pydoc / Python 源码；公平基线为 α 扫到最优的 trigram"
+ },
+ "验证": {
+  "--verify-cap": "8/8 PASS（新增 narrow_idx_bitexact / narrow_idx_ledger）",
+  "--verify-easy": "37/37 PASS（默认 off，既有档逐位不变）",
+  "合成逐位等价": "40 对 (5 档×4 语料×KN off/on) max|Δloss|=0",
+  "真实文本逐位等价": "10 对 (5 档×2 语料×16k) max|Δloss|=0"
+ },
+ "口径": "字符级 prequential bpc；英文 pydoc / Python 源码；公平基线为 α 扫到最优的 trigram"
+}
