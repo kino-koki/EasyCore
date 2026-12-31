@@ -1,0 +1,242 @@
+{
+ "mode": "corr11",
+ "tiers": {
+  "m100": {
+   "tier": "100m",
+   "corr": {
+    "ll_vs_train_score3": 0.1758,
+    "ll_vs_full_hit3": -0.06,
+    "ll_vs_pure_hit3": -0.1522,
+    "train_score3_vs_full_hit3": 0.6101,
+    "n": 512,
+    "note": "ll_vs_train_score3 只用训练流与模型分布（合法）；含 hit3 的两项是评估诊断，不参与生成/重排"
+   },
+   "self_eval": {
+    "mu": -0.9215913127965654,
+    "sigma": 0.2151312883486518,
+    "n": 512,
+    "wall_s": 23.4
+   },
+   "negative_rows": [
+    {
+     "w_ll": -0.1,
+     "ALL": 0.938,
+     "g1": 0.969,
+     "g2": 1.0,
+     "g3": 1.0,
+     "g4": 0.969,
+     "full_hit3": 0.5866,
+     "full_ci": [
+      0.5148,
+      0.6587
+     ],
+     "pure_hit3": 0.0082,
+     "pure_pos": 2,
+     "mean_distinct_ratio": 0.9914,
+     "union_distinct_3grams": 252,
+     "U": 0.7744,
+     "boot_s": 13.9,
+     "state_bytes": 98763328,
+     "pool_wall_s": 0.0,
+     "ll_wall_s": 23.4,
+     "tier": "100m"
+    },
+    {
+     "w_ll": -0.3,
+     "ALL": 0.938,
+     "g1": 0.969,
+     "g2": 1.0,
+     "g3": 1.0,
+     "g4": 0.969,
+     "full_hit3": 0.4777,
+     "full_ci": [
+      0.4088,
+      0.5486
+     ],
+     "pure_hit3": 0.0075,
+     "pure_pos": 1,
+     "mean_distinct_ratio": 0.9924,
+     "union_distinct_3grams": 292,
+     "U": 0.744,
+     "boot_s": 13.9,
+     "state_bytes": 98763328,
+     "pool_wall_s": 0.0,
+     "ll_wall_s": 23.4,
+     "tier": "100m"
+    },
+    {
+     "w_ll": -0.6,
+     "ALL": 0.938,
+     "g1": 1.0,
+     "g2": 1.0,
+     "g3": 1.0,
+     "g4": 0.938,
+     "full_hit3": 0.4368,
+     "full_ci": [
+      0.3682,
+      0.5084
+     ],
+     "pure_hit3": 0.0159,
+     "pure_pos": 4,
+     "mean_distinct_ratio": 0.9918,
+     "union_distinct_3grams": 331,
+     "U": 0.7419,
+     "boot_s": 13.9,
+     "state_bytes": 98763328,
+     "pool_wall_s": 0.0,
+     "ll_wall_s": 23.4,
+     "tier": "100m"
+    },
+    {
+     "w_ll": -1.0,
+     "ALL": 0.938,
+     "g1": 1.0,
+     "g2": 1.0,
+     "g3": 1.0,
+     "g4": 0.938,
+     "full_hit3": 0.4324,
+     "full_ci": [
+      0.366,
+      0.501
+     ],
+     "pure_hit3": 0.0198,
+     "pure_pos": 5,
+     "mean_distinct_ratio": 0.9883,
+     "union_distinct_3grams": 337,
+     "U": 0.7446,
+     "boot_s": 13.9,
+     "state_bytes": 98763328,
+     "pool_wall_s": 0.0,
+     "ll_wall_s": 23.4,
+     "tier": "100m"
+    }
+   ]
+  },
+  "m5": {
+   "tier": "5m",
+   "corr": {
+    "ll_vs_train_score3": 0.0248,
+    "ll_vs_full_hit3": -0.0746,
+    "ll_vs_pure_hit3": -0.0068,
+    "train_score3_vs_full_hit3": 0.6688,
+    "n": 512,
+    "note": "ll_vs_train_score3 只用训练流与模型分布（合法）；含 hit3 的两项是评估诊断，不参与生成/重排"
+   },
+   "self_eval": {
+    "mu": -0.9492628442053884,
+    "sigma": 0.18421639288001654,
+    "n": 512,
+    "wall_s": 16.1
+   },
+   "negative_rows": [
+    {
+     "w_ll": -0.1,
+     "ALL": 0.969,
+     "g1": 1.0,
+     "g2": 1.0,
+     "g3": 0.969,
+     "g4": 1.0,
+     "full_hit3": 0.6132,
+     "full_ci": [
+      0.5402,
+      0.6843
+     ],
+     "pure_hit3": 0.007,
+     "pure_pos": 2,
+     "mean_distinct_ratio": 0.9859,
+     "union_distinct_3grams": 243,
+     "U": 0.8904,
+     "boot_s": 13.8,
+     "state_bytes": 5505544,
+     "pool_wall_s": 0.0,
+     "ll_wall_s": 16.1,
+     "tier": "5m"
+    },
+    {
+     "w_ll": -0.3,
+     "ALL": 0.938,
+     "g1": 1.0,
+     "g2": 1.0,
+     "g3": 0.969,
+     "g4": 0.969,
+     "full_hit3": 0.5123,
+     "full_ci": [
+      0.4372,
+      0.5886
+     ],
+     "pure_hit3": 0.0059,
+     "pure_pos": 2,
+     "mean_distinct_ratio": 0.9844,
+     "union_distinct_3grams": 281,
+     "U": 0.852,
+     "boot_s": 13.8,
+     "state_bytes": 5505544,
+     "pool_wall_s": 0.0,
+     "ll_wall_s": 16.1,
+     "tier": "5m"
+    },
+    {
+     "w_ll": -0.6,
+     "ALL": 0.875,
+     "g1": 1.0,
+     "g2": 1.0,
+     "g3": 0.969,
+     "g4": 0.906,
+     "full_hit3": 0.4431,
+     "full_ci": [
+      0.3652,
+      0.5208
+     ],
+     "pure_hit3": 0.0073,
+     "pure_pos": 2,
+     "mean_distinct_ratio": 0.9899,
+     "union_distinct_3grams": 290,
+     "U": 0.8165,
+     "boot_s": 13.8,
+     "state_bytes": 5505544,
+     "pool_wall_s": 0.0,
+     "ll_wall_s": 16.1,
+     "tier": "5m"
+    },
+    {
+     "w_ll": -1.0,
+     "ALL": 0.875,
+     "g1": 1.0,
+     "g2": 1.0,
+     "g3": 0.969,
+     "g4": 0.906,
+     "full_hit3": 0.4317,
+     "full_ci": [
+      0.3529,
+      0.5094
+     ],
+     "pure_hit3": 0.0073,
+     "pure_pos": 2,
+     "mean_distinct_ratio": 0.9899,
+     "union_distinct_3grams": 299,
+     "U": 0.8134,
+     "boot_s": 13.8,
+     "state_bytes": 5505544,
+     "pool_wall_s": 0.0,
+     "ll_wall_s": 16.1,
+     "tier": "5m"
+    }
+   ]
+  }
+ },
+ "reference": {
+  "m100": {
+   "full": 0.5958,
+   "pure": 0.002,
+   "ALL": 1.0,
+   "union": 270
+  },
+  "m5": {
+   "full": 0.6136,
+   "pure": 0.0144,
+   "ALL": 1.0,
+   "union": 228
+  }
+ },
+ "note": "负权重作方向对照（典型性 vs 似然）；不落地为默认；主判据一字未改"
+}

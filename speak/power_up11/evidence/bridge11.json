@@ -1,0 +1,355 @@
+{
+ "mode": "bridge11",
+ "cfg_rerank": {
+  "n_cands": 16,
+  "w_copy": 0.6,
+  "w_end": 0.08,
+  "w_unk": 0.25,
+  "w_bi": 0.2,
+  "w_4": 0.0,
+  "w_len": 0.0
+ },
+ "model_cfg_100m": {
+  "deep": "ultra",
+  "cap_mult": 3.0,
+  "narrow_idx": "on",
+  "kn_back": "on",
+  "kn_backoff": "on",
+  "kn_w": "on",
+  "kn_w_low": "on"
+ },
+ "model_cfg_5m": {
+  "deep": "max",
+  "cap_mult": 1,
+  "narrow_idx": "on",
+  "kn_back": "on",
+  "kn_backoff": "on",
+  "kn_w": "on",
+  "kn_w_low": "on"
+ },
+ "tiers": {
+  "m100": {
+   "tier": "100m",
+   "boot_s": 13.76,
+   "state_bytes": 98763328,
+   "self_eval": {
+    "n": 512,
+    "mu": -0.9215913127965654,
+    "sigma": 0.2151312883486518,
+    "wall_s": 20.2,
+    "note": "teacher-forcing 自评只用模型 predict()；在副本上进行、不写回主状态；z 归一化只用候选自身集合"
+   },
+   "rows": [
+    {
+     "w_ll": 0.0,
+     "ALL": 1.0,
+     "g1": 1.0,
+     "g2": 1.0,
+     "g3": 1.0,
+     "g4": 1.0,
+     "full_hit3": 0.5958,
+     "full_ci": [
+      0.529,
+      0.6625
+     ],
+     "pure_hit3": 0.002,
+     "pure_pos": 1,
+     "mean_distinct_ratio": 0.9958,
+     "union_distinct_3grams": 270,
+     "U": 0.7893,
+     "boot_s": 13.8,
+     "state_bytes": 98763328,
+     "pool_wall_s": 50.6,
+     "ll_wall_s": 20.2,
+     "tier": "100m"
+    },
+    {
+     "w_ll": 0.1,
+     "ALL": 0.906,
+     "g1": 1.0,
+     "g2": 1.0,
+     "g3": 1.0,
+     "g4": 0.906,
+     "full_hit3": 0.5087,
+     "full_ci": [
+      0.4291,
+      0.5876
+     ],
+     "pure_hit3": 0.0,
+     "pure_pos": 0,
+     "mean_distinct_ratio": 1.0,
+     "union_distinct_3grams": 284,
+     "U": 0.7355,
+     "boot_s": 13.8,
+     "state_bytes": 98763328,
+     "pool_wall_s": 50.6,
+     "ll_wall_s": 20.2,
+     "tier": "100m"
+    },
+    {
+     "w_ll": 0.3,
+     "ALL": 0.844,
+     "g1": 0.969,
+     "g2": 1.0,
+     "g3": 0.938,
+     "g4": 0.875,
+     "full_hit3": 0.445,
+     "full_ci": [
+      0.365,
+      0.5243
+     ],
+     "pure_hit3": 0.0024,
+     "pure_pos": 1,
+     "mean_distinct_ratio": 0.9917,
+     "union_distinct_3grams": 289,
+     "U": 0.7014,
+     "boot_s": 13.8,
+     "state_bytes": 98763328,
+     "pool_wall_s": 50.6,
+     "ll_wall_s": 20.2,
+     "tier": "100m"
+    },
+    {
+     "w_ll": 0.6,
+     "ALL": 0.781,
+     "g1": 0.938,
+     "g2": 1.0,
+     "g3": 0.906,
+     "g4": 0.875,
+     "full_hit3": 0.4095,
+     "full_ci": [
+      0.3405,
+      0.4775
+     ],
+     "pure_hit3": 0.0024,
+     "pure_pos": 1,
+     "mean_distinct_ratio": 0.9986,
+     "union_distinct_3grams": 312,
+     "U": 0.6735,
+     "boot_s": 13.8,
+     "state_bytes": 98763328,
+     "pool_wall_s": 50.6,
+     "ll_wall_s": 20.2,
+     "tier": "100m"
+    },
+    {
+     "w_ll": 1.0,
+     "ALL": 0.781,
+     "g1": 0.938,
+     "g2": 1.0,
+     "g3": 0.906,
+     "g4": 0.875,
+     "full_hit3": 0.4067,
+     "full_ci": [
+      0.3388,
+      0.4747
+     ],
+     "pure_hit3": 0.0072,
+     "pure_pos": 3,
+     "mean_distinct_ratio": 0.9986,
+     "union_distinct_3grams": 325,
+     "U": 0.678,
+     "boot_s": 13.8,
+     "state_bytes": 98763328,
+     "pool_wall_s": 50.6,
+     "ll_wall_s": 20.2,
+     "tier": "100m"
+    },
+    {
+     "w_ll": 2.0,
+     "ALL": 0.75,
+     "g1": 0.938,
+     "g2": 1.0,
+     "g3": 0.875,
+     "g4": 0.844,
+     "full_hit3": 0.3706,
+     "full_ci": [
+      0.3005,
+      0.4417
+     ],
+     "pure_hit3": 0.0048,
+     "pure_pos": 2,
+     "mean_distinct_ratio": 1.0,
+     "union_distinct_3grams": 321,
+     "U": 0.6561,
+     "boot_s": 13.8,
+     "state_bytes": 98763328,
+     "pool_wall_s": 50.6,
+     "ll_wall_s": 20.2,
+     "tier": "100m"
+    }
+   ]
+  },
+  "m5": {
+   "tier": "5m",
+   "boot_s": 13.52,
+   "state_bytes": 5505544,
+   "self_eval": {
+    "n": 512,
+    "mu": -0.9492628442053884,
+    "sigma": 0.18421639288001654,
+    "wall_s": 16.1,
+    "note": "teacher-forcing 自评只用模型 predict()；在副本上进行、不写回主状态；z 归一化只用候选自身集合"
+   },
+   "rows": [
+    {
+     "w_ll": 0.0,
+     "ALL": 1.0,
+     "g1": 1.0,
+     "g2": 1.0,
+     "g3": 1.0,
+     "g4": 1.0,
+     "full_hit3": 0.6136,
+     "full_ci": [
+      0.5375,
+      0.688
+     ],
+     "pure_hit3": 0.0144,
+     "pure_pos": 4,
+     "mean_distinct_ratio": 0.9836,
+     "union_distinct_3grams": 228,
+     "U": 0.9077,
+     "boot_s": 13.5,
+     "state_bytes": 5505544,
+     "pool_wall_s": 34.4,
+     "ll_wall_s": 16.1,
+     "tier": "5m"
+    },
+    {
+     "w_ll": 0.1,
+     "ALL": 0.906,
+     "g1": 1.0,
+     "g2": 1.0,
+     "g3": 0.969,
+     "g4": 0.938,
+     "full_hit3": 0.5043,
+     "full_ci": [
+      0.414,
+      0.5977
+     ],
+     "pure_hit3": 0.0082,
+     "pure_pos": 2,
+     "mean_distinct_ratio": 0.9903,
+     "union_distinct_3grams": 252,
+     "U": 0.8436,
+     "boot_s": 13.5,
+     "state_bytes": 5505544,
+     "pool_wall_s": 34.4,
+     "ll_wall_s": 16.1,
+     "tier": "5m"
+    },
+    {
+     "w_ll": 0.3,
+     "ALL": 0.938,
+     "g1": 1.0,
+     "g2": 1.0,
+     "g3": 0.969,
+     "g4": 0.969,
+     "full_hit3": 0.4883,
+     "full_ci": [
+      0.4098,
+      0.5673
+     ],
+     "pure_hit3": 0.0101,
+     "pure_pos": 3,
+     "mean_distinct_ratio": 0.9867,
+     "union_distinct_3grams": 243,
+     "U": 0.8503,
+     "boot_s": 13.5,
+     "state_bytes": 5505544,
+     "pool_wall_s": 34.4,
+     "ll_wall_s": 16.1,
+     "tier": "5m"
+    },
+    {
+     "w_ll": 0.6,
+     "ALL": 0.844,
+     "g1": 0.969,
+     "g2": 1.0,
+     "g3": 0.969,
+     "g4": 0.906,
+     "full_hit3": 0.45,
+     "full_ci": [
+      0.3655,
+      0.5368
+     ],
+     "pure_hit3": 0.0132,
+     "pure_pos": 4,
+     "mean_distinct_ratio": 0.9885,
+     "union_distinct_3grams": 255,
+     "U": 0.8153,
+     "boot_s": 13.5,
+     "state_bytes": 5505544,
+     "pool_wall_s": 34.4,
+     "ll_wall_s": 16.1,
+     "tier": "5m"
+    },
+    {
+     "w_ll": 1.0,
+     "ALL": 0.844,
+     "g1": 0.969,
+     "g2": 1.0,
+     "g3": 0.969,
+     "g4": 0.906,
+     "full_hit3": 0.453,
+     "full_ci": [
+      0.3673,
+      0.5399
+     ],
+     "pure_hit3": 0.0063,
+     "pure_pos": 2,
+     "mean_distinct_ratio": 0.9885,
+     "union_distinct_3grams": 264,
+     "U": 0.8086,
+     "boot_s": 13.5,
+     "state_bytes": 5505544,
+     "pool_wall_s": 34.4,
+     "ll_wall_s": 16.1,
+     "tier": "5m"
+    },
+    {
+     "w_ll": 2.0,
+     "ALL": 0.812,
+     "g1": 0.969,
+     "g2": 1.0,
+     "g3": 0.969,
+     "g4": 0.875,
+     "full_hit3": 0.4386,
+     "full_ci": [
+      0.3534,
+      0.5248
+     ],
+     "pure_hit3": 0.0063,
+     "pure_pos": 2,
+     "mean_distinct_ratio": 0.9885,
+     "union_distinct_3grams": 263,
+     "U": 0.7953,
+     "boot_s": 13.5,
+     "state_bytes": 5505544,
+     "pool_wall_s": 34.4,
+     "ll_wall_s": 16.1,
+     "tier": "5m"
+    }
+   ]
+  }
+ },
+ "reference": {
+  "m100": {
+   "full": 0.5958,
+   "pure": 0.002,
+   "ALL": 1.0,
+   "U": 0.7854,
+   "bpc": 2.1918,
+   "union": 270
+  },
+  "m5": {
+   "full": 0.6136,
+   "pure": 0.0144,
+   "ALL": 1.0,
+   "U": 0.9077,
+   "bpc": 2.279,
+   "union": 228
+  }
+ },
+ "note": "w_ll=0 应与第十轮 100M / 第九轮 5.5MB 逐位一致；自评只用模型 predict() 与候选自身集合；主判据一字未改；U 权重沿用 FREEZE8"
+}
