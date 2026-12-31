@@ -42,8 +42,11 @@ def main():
     print('EasyCore 模块复兴断言  ({} 登记项)'.format(inv['n_modules']))
 
     # 1. 清单覆盖 main 树里的全部 Python 文件
-    py_files = {p for p in _git('ls-tree', '-r', '--name-only',
-                                'HEAD').splitlines() if p.endswith('.py')}
+    py_files = {p for p in (_git('ls-tree', '-r', '--name-only',
+                                 'HEAD').splitlines()
+                             + _git('ls-files', '-o',
+                                    '--exclude-standard').splitlines())
+                if p.endswith('.py')}
     main_py = {p for p in _git('ls-tree', '-r', '--name-only',
                                'origin/main').splitlines() if p.endswith('.py')}
     registered_py = {m['path'] for m in R.MODULES if m['path'].endswith('.py')}

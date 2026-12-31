@@ -243,6 +243,18 @@ MODULES = [
        scope='extended', note='可移植兼容层（合成替身，非实验复现）。'),
     _m('easycore/verify_registry.py', 'revival_layer', 'critical', (),
        scope='extended', note='复兴登记 13 项断言入口。'),
+    _m('easycore/revive.py', 'revival_layer', 'critical',
+       ['run', 'SYNTHETIC', 'DISCLAIMER'],
+       scope='extended', note='第二十四轮：被埋没机制真复活验证。用合成替身真跑 '
+            'O(1) 流式对偶 / FFT-IIR 双形式 / v6 复核 / 直达 logits 通路 / '
+            '字典构造，8 项断言；显式 SYNTHETIC，不产实验数字。'),
+    _m('easycore/contract_index.py', 'revival_layer', 'critical',
+       ['index', 'find', 'by_axis', 'summary', 'parse_contract'],
+       scope='extended', note='第二十四轮：16 份预注册契约的结构化判定口径索引，'
+            '补齐 README/docs 导航零引用；只读解析，不判定、不重算实验。'),
+    _m('easycore/verify_revival.py', 'revival_layer', 'critical', (),
+       scope='extended', note='第二十四轮：分支开发统一验收入口（机制复活 + '
+            '契约索引 + 登记层 + main 零改动 + 核心 9 项）。'),
     _m('harness/revive_audit.py', 'revival_layer', 'high', (),
        scope='extended', note='main git 历史审计 + 证据生成。'),
     _m('evidence/simplcore_sgc_crosscheck/run_p22.py',

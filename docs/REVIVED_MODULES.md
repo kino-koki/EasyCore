@@ -168,10 +168,34 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
    P0–P5 系列后，本分支干净合并且零冲突。两条线各管各的：
    对方改能力实现，本轮只做历史整合与导航，后续开发在本分支进行。
 
-## 六、当前状态
+## 六·补、后续开发（第二十四轮，同分支）
 
-`python -m easycore.verify_registry` → `ALL_PASS = True (14/14)`：
+整合收尾后在本分支继续开发，补上"只登记、未真跑"与"契约导航零引用"
+两个缺口，详见 [REVIVAL_DEV_ROUND2.md](REVIVAL_DEV_ROUND2.md)：
+
+- `easycore/revive.py`：用合成替身**真调用** 6 个沉睡模块 +
+  `core_forever13` + `sgc_numpy_test`，8 项断言全过
+  （流式对偶 `logitsΔ ≤ 1.28e-15`、状态恒 6529 B、FFT/IIR `3.21e-13`、
+  直达通路 `extra_params=0`）；
+- `easycore/contract_index.py`：16 份契约 → 可查询判定口径索引
+  （646 行 / 37972 B，`--find` / `--axis`）；
+- `easycore/verify_revival.py`：18 项统一验收 `ALL_PASS`，
+  登记层扩到 **69 项（53 py + 16 契约）**；
+- `evidence/revival_dev_round2.json` 显式标 `synthetic: true`，
+  只证明机制恒等式与结构属性，不冒领实验数字或契约判定。
+
+`main` 既有文件依旧 **0 修改/删除**，核心 9 项 `--verify` 未受影响。
+
+## 七、当前状态
+
+`python -m easycore.verify_registry` → `ALL_PASS = True (14/14)`；
+`python -m easycore.verify_revival` → `ALL_PASS = True (18/18)`。
+
+整合轮口径：
 `50/50` 分支 py 文件（含 `46/46` 最新 main py）与 `16/16` 契约登记齐全、
 66 项路径真实存在、
 原始导入 `14/20` → compat `20/20`、`__init__.doctor()` 覆盖缺口 `6/20`
 被量化、核心 9 项断言仍全过、`origin/main` 既有文件 **0 改动**。
+
+当前轮（第二十四轮）口径：`53/53` 分支 py + `16/16` 契约 =
+**69 项**登记；8 个沉睡模块机制真复活、18 项统一验收全过。

@@ -332,7 +332,7 @@
   },
   "finding": "前 16 提交里 d5479e0 一次性落盘 76 个文件，其后 15 个几乎全是 docs/evidence 追加；远端 main 后来并行合入 P0–P5 系列至 e79cc39（52 提交 / 234 文件），旧核心模块仍无统一导航与导入守护"
  },
- "branch_py_files": 50,
+ "branch_py_files": 53,
  "buried_evidence": {
   "doctor_modules": [
    "core_forever12",
@@ -410,11 +410,11 @@
    "harness": 5,
    "buried_executable": 9,
    "reservoir_series": 11,
-   "revival_layer": 4
+   "revival_layer": 7
   },
-  "n_modules": 66,
-  "n_critical": 38,
-  "n_runnable": 52,
+  "n_modules": 69,
+  "n_critical": 41,
+  "n_runnable": 55,
   "n_compat_required": 6,
   "modules": [
    {
@@ -1368,6 +1368,52 @@
     "external_deps": [],
     "runnable": true,
     "note": "复兴登记 13 项断言入口。",
+    "compat_required": false,
+    "import_error": "",
+    "scope": "extended"
+   },
+   {
+    "path": "easycore/revive.py",
+    "category": "revival_layer",
+    "importance": "critical",
+    "symbols": [
+     "run",
+     "SYNTHETIC",
+     "DISCLAIMER"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "第二十四轮：被埋没机制真复活验证。用合成替身真跑 O(1) 流式对偶 / FFT-IIR 双形式 / v6 复核 / 直达 logits 通路 / 字典构造，8 项断言；显式 SYNTHETIC，不产实验数字。",
+    "compat_required": false,
+    "import_error": "",
+    "scope": "extended"
+   },
+   {
+    "path": "easycore/contract_index.py",
+    "category": "revival_layer",
+    "importance": "critical",
+    "symbols": [
+     "index",
+     "find",
+     "by_axis",
+     "summary",
+     "parse_contract"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "第二十四轮：16 份预注册契约的结构化判定口径索引，补齐 README/docs 导航零引用；只读解析，不判定、不重算实验。",
+    "compat_required": false,
+    "import_error": "",
+    "scope": "extended"
+   },
+   {
+    "path": "easycore/verify_revival.py",
+    "category": "revival_layer",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "第二十四轮：分支开发统一验收入口（机制复活 + 契约索引 + 登记层 + main 零改动 + 核心 9 项）。",
     "compat_required": false,
     "import_error": "",
     "scope": "extended"

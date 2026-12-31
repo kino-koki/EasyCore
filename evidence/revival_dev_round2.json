@@ -1,0 +1,363 @@
+{
+ "title": "feat/sgc-revival 分支开发统一验收（第二十四轮）",
+ "branch": "feat/sgc-revival",
+ "base": "e79cc39",
+ "synthetic": true,
+ "disclaimer": "Synthetic stand-in corpus via numpy.default_rng; these readings certify mechanism identities and structural properties ONLY, not experimental reproduction, not capability numbers, not contract verdicts.",
+ "revive": {
+  "title": "EasyCore 被埋没机制真复活验证",
+  "branch": "feat/sgc-revival",
+  "synthetic": true,
+  "disclaimer": "Synthetic stand-in corpus via numpy.default_rng; these readings certify mechanism identities and structural properties ONLY, not experimental reproduction, not capability numbers, not contract verdicts.",
+  "modules_verified": [
+   "easycore/sgc_stream_dual.py",
+   "easycore/sgc_fft_dual.py",
+   "easycore/sgcv6_verify.py",
+   "easycore/core_forever13.py",
+   "easycore/sgc_numpy_test.py",
+   "easycore/sgc_property_audit.py",
+   "easycore/sgcv6_property_audit.py",
+   "easycore/sgcv6_real_cost.py"
+  ],
+  "readings": {
+   "stream_dual": [
+    {
+     "L": 128,
+     "logits_max_abs": 1.0824674490095276e-15,
+     "Z_max_abs": 3.3306690738754696e-16,
+     "state_bytes": 6529,
+     "Z_shape": [
+      64,
+      8
+     ],
+     "y1_shape": [
+      16,
+      32
+     ],
+     "buf_shape": [
+      3,
+      32
+     ]
+    },
+    {
+     "L": 256,
+     "logits_max_abs": 1.2212453270876722e-15,
+     "Z_max_abs": 3.3306690738754696e-16,
+     "state_bytes": 6529,
+     "Z_shape": [
+      64,
+      8
+     ],
+     "y1_shape": [
+      16,
+      32
+     ],
+     "buf_shape": [
+      3,
+      32
+     ]
+    },
+    {
+     "L": 512,
+     "logits_max_abs": 1.27675647831893e-15,
+     "Z_max_abs": 3.3306690738754696e-16,
+     "state_bytes": 6529,
+     "Z_shape": [
+      64,
+      8
+     ],
+     "y1_shape": [
+      16,
+      32
+     ],
+     "buf_shape": [
+      3,
+      32
+     ]
+    }
+   ],
+   "fft_dual": [
+    {
+     "L": 128,
+     "dtype": "float64",
+     "logits_max_abs": 1.27675647831893e-15,
+     "YN_max_abs": 7.338574192772285e-14
+    },
+    {
+     "L": 128,
+     "dtype": "float32",
+     "logits_max_abs": 3.533024369728466e-07,
+     "YN_max_abs": 4.832869782211979e-05
+    },
+    {
+     "L": 256,
+     "dtype": "float64",
+     "logits_max_abs": 2.2898349882893854e-15,
+     "YN_max_abs": 2.4558133304708463e-13
+    },
+    {
+     "L": 256,
+     "dtype": "float32",
+     "logits_max_abs": 6.557665632178633e-07,
+     "YN_max_abs": 0.00013121611305000336
+    }
+   ],
+   "fft_yn_vs_iir": {
+    "max_abs": 3.206324095117452e-13,
+    "causal_kernel_head": 0.9964134275161134
+   },
+   "v6_dual": {
+    "fft_logits": 1.5543122344752192e-15,
+    "stream_logits": 1.1379786002407855e-15,
+    "state_bytes": 6529
+   },
+   "direct_read": {
+    "extra_params": 0,
+    "state_bytes": 4096,
+    "logits_shape": [
+     1,
+     128,
+     65
+    ],
+    "finite": true,
+    "has_direct": true,
+    "has_uk": true,
+    "uk_max": 1.0
+   },
+   "dictionary": {
+    "psi_shape": [
+     16,
+     64
+    ],
+    "psi_rank": 13,
+    "kernel_shape": [
+     64
+    ],
+    "kernel_head": 2.8168702125549316,
+    "state_bytes": 4480,
+    "step_finite": true
+   },
+   "audit_modules": {
+    "sgc_property_audit_check": true,
+    "sgcv6_real_cost_make": true,
+    "sgcv6_property_audit_callable": true
+   }
+  },
+  "checks": {
+   "stream_dual_bitexact": true,
+   "stream_state_constant": true,
+   "fft_dual_1e4": true,
+   "fft_yn_vs_iir": true,
+   "v6_dual_bitexact": true,
+   "direct_read_zero_extra": true,
+   "dictionary_constructible": true,
+   "audit_modules_live": true
+  },
+  "ALL_PASS": true,
+  "n_checks": 8,
+  "n_modules_verified": 8,
+  "elapsed_s": 0.17
+ },
+ "contract_index": {
+  "n_contracts": 16,
+  "n_contract_files": 16,
+  "n_with_criteria": 16,
+  "n_with_axes": 15,
+  "n_with_verdict_marker": 15,
+  "n_total_lines": 646,
+  "n_total_bytes": 37972,
+  "criteria_coverage": {
+   "CI95": 4,
+   "bootstrap": 3,
+   "配对": 14,
+   "6 seeds": 14,
+   "6-seed": 0,
+   "ALL=": 4,
+   "ALL=True": 3,
+   "ALL_PASS": 0,
+   "gradcheck": 14,
+   "Holm": 0,
+   "Bonferroni": 0,
+   "安慰剂": 0,
+   "负控": 2,
+   "状态": 14,
+   "O(1)": 13,
+   "参数": 15,
+   "state_bytes": 2,
+   "不显著": 15,
+   "显著赢": 2,
+   "预注册": 0,
+   "判据": 16,
+   "预注册判据": 0,
+   "不放宽": 14,
+   "如实": 15
+  },
+  "axes_coverage": {
+   "bpc_mix": 1,
+   "bpc_pure_full": 1,
+   "bpc": 15,
+   "em_main": 1,
+   "em_gen": 1,
+   "em_noprior": 1,
+   "em_leak": 1,
+   "nll_main": 1,
+   "params": 2,
+   "state_bytes": 2,
+   "wall_mean": 1,
+   "collapsed": 2,
+   "检索 EM": 12,
+   "去先验 EM": 4,
+   "查询 nll": 3,
+   "纯 bpc": 12,
+   "bpc 混": 14
+  },
+  "all_names": [
+   "CONTRACT.md",
+   "CONTRACT_OMEGA.md",
+   "CONTRACT_PSI.md",
+   "CONTRACT_PSI2.md",
+   "CONTRACT_PSI3.md",
+   "CONTRACT_Q.md",
+   "CONTRACT_R.md",
+   "CONTRACT_S.md",
+   "CONTRACT_T.md",
+   "CONTRACT_U.md",
+   "CONTRACT_V.md",
+   "CONTRACT_W.md",
+   "CONTRACT_X.md",
+   "CONTRACT_Y.md",
+   "CONTRACT_Z.md",
+   "INDEX.md"
+  ]
+ },
+ "registry_summary": {
+  "n_modules": 69,
+  "categories": {
+   "spectral_core": 9,
+   "selective_addressing": 1,
+   "dual_form": 3,
+   "audit_cost": 4,
+   "verify_entry": 3,
+   "build_tool": 1,
+   "contracts": 16,
+   "harness": 5,
+   "buried_executable": 9,
+   "reservoir_series": 11,
+   "revival_layer": 7
+  }
+ },
+ "checks": {
+  "REVIVE_STREAM_DUAL_BITEXACT": true,
+  "REVIVE_STREAM_STATE_CONSTANT": true,
+  "REVIVE_FFT_DUAL_1E4": true,
+  "REVIVE_FFT_YN_VS_IIR": true,
+  "REVIVE_V6_DUAL_BITEXACT": true,
+  "REVIVE_DIRECT_READ_ZERO_EXTRA": true,
+  "REVIVE_DICTIONARY_CONSTRUCTIBLE": true,
+  "REVIVE_AUDIT_MODULES_LIVE": true,
+  "REVIVE_SYNTHETIC_HONEST": true,
+  "REVIVE_ALL_MODULES": true,
+  "CONTRACT_INDEX_COMPLETE": true,
+  "CONTRACT_INDEX_CRITERIA": true,
+  "CONTRACT_INDEX_QUERYABLE": true,
+  "REGISTRY_COVERS_BRANCH": true,
+  "COMPAT_FULL_IMPORT": true,
+  "REGISTRY_EXTENDED": true,
+  "MAIN_FILES_UNTOUCHED": true,
+  "CORE_VERIFY_UNCHANGED": true
+ },
+ "details": {
+  "REVIVE_STREAM_DUAL_BITEXACT": "",
+  "REVIVE_STREAM_STATE_CONSTANT": "",
+  "REVIVE_FFT_DUAL_1E4": "",
+  "REVIVE_FFT_YN_VS_IIR": "",
+  "REVIVE_V6_DUAL_BITEXACT": "",
+  "REVIVE_DIRECT_READ_ZERO_EXTRA": "",
+  "REVIVE_DICTIONARY_CONSTRUCTIBLE": "",
+  "REVIVE_AUDIT_MODULES_LIVE": "",
+  "REVIVE_SYNTHETIC_HONEST": "disclaimer explicitly forbids capability claims",
+  "REVIVE_ALL_MODULES": "8 modules / 8 checks / 0.17s",
+  "CONTRACT_INDEX_COMPLETE": "16 contracts / 646 lines / 37972 B",
+  "CONTRACT_INDEX_CRITERIA": "gradcheck=14 CI95=4 bootstrap=3",
+  "CONTRACT_INDEX_QUERYABLE": "find(\"bootstrap\")=3, by_axis(\"bpc\")=15",
+  "contract_index": {
+   "n_contracts": 16,
+   "n_contract_files": 16,
+   "n_with_criteria": 16,
+   "n_with_axes": 15,
+   "n_with_verdict_marker": 15,
+   "n_total_lines": 646,
+   "n_total_bytes": 37972,
+   "criteria_coverage": {
+    "CI95": 4,
+    "bootstrap": 3,
+    "配对": 14,
+    "6 seeds": 14,
+    "6-seed": 0,
+    "ALL=": 4,
+    "ALL=True": 3,
+    "ALL_PASS": 0,
+    "gradcheck": 14,
+    "Holm": 0,
+    "Bonferroni": 0,
+    "安慰剂": 0,
+    "负控": 2,
+    "状态": 14,
+    "O(1)": 13,
+    "参数": 15,
+    "state_bytes": 2,
+    "不显著": 15,
+    "显著赢": 2,
+    "预注册": 0,
+    "判据": 16,
+    "预注册判据": 0,
+    "不放宽": 14,
+    "如实": 15
+   },
+   "axes_coverage": {
+    "bpc_mix": 1,
+    "bpc_pure_full": 1,
+    "bpc": 15,
+    "em_main": 1,
+    "em_gen": 1,
+    "em_noprior": 1,
+    "em_leak": 1,
+    "nll_main": 1,
+    "params": 2,
+    "state_bytes": 2,
+    "wall_mean": 1,
+    "collapsed": 2,
+    "检索 EM": 12,
+    "去先验 EM": 4,
+    "查询 nll": 3,
+    "纯 bpc": 12,
+    "bpc 混": 14
+   },
+   "all_names": [
+    "CONTRACT.md",
+    "CONTRACT_OMEGA.md",
+    "CONTRACT_PSI.md",
+    "CONTRACT_PSI2.md",
+    "CONTRACT_PSI3.md",
+    "CONTRACT_Q.md",
+    "CONTRACT_R.md",
+    "CONTRACT_S.md",
+    "CONTRACT_T.md",
+    "CONTRACT_U.md",
+    "CONTRACT_V.md",
+    "CONTRACT_W.md",
+    "CONTRACT_X.md",
+    "CONTRACT_Y.md",
+    "CONTRACT_Z.md",
+    "INDEX.md"
+   ]
+  },
+  "REGISTRY_COVERS_BRANCH": "53 py / 53 registered",
+  "COMPAT_FULL_IMPORT": "20/20 core modules importable",
+  "REGISTRY_EXTENDED": "69 entries / 6 compat_required",
+  "MAIN_FILES_UNTOUCHED": "6 added / 0 modified-deleted vs origin/main",
+  "CORE_VERIFY_UNCHANGED": "9/9 core checks"
+ },
+ "ALL_PASS": true,
+ "n_checks": 18
+}

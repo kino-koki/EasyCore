@@ -78,11 +78,14 @@ def main():
     checks['registry_covers_all_python'] = (
         set(py) <= {m['path'] for m in R.MODULES
                    if m['path'].endswith('.py')})
-    branch_py = [p for p in git('ls-tree', '-r', '--name-only',
-                                'HEAD').splitlines() if p.endswith('.py')]
+    branch_py = sorted({p for p in (git('ls-tree', '-r', '--name-only',
+                                       'HEAD').splitlines()
+                                    + git('ls-files', '-o',
+                                          '--exclude-standard').splitlines())
+                        if p.endswith('.py')})
     checks['registry_covers_branch_python'] = (
         set(branch_py) == {m['path'] for m in R.MODULES
-                          if m['path'].endswith('.py')} and len(branch_py) == 50)
+                          if m['path'].endswith('.py')} and len(branch_py) == 53)
     checks['registry_covers_all_contracts'] = (
         {m['path'] for m in R.MODULES if m['category'] == 'contracts'}
         == set(contracts))
