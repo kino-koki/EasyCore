@@ -124,16 +124,23 @@ class SparseCnt:
     O(V) 临时向量，不新增常驻状态。
     """
 
-    def __init__(self, S, V, dtype=np.uint16, cap_mult=KLOCAL):
+    def __init__(self, S, V, dtype=np.uint16, cap_mult=KLOCAL,
+                 idx='int32'):
         self.S, self.V = int(S), int(V)
         if self.V > 256:
             raise ValueError('SparseCnt requires V <= 256 (uint8 columns)')
         self.C = int(cap_mult * self.S)
         self.dt = np.dtype(dtype)
+        # 攻坚 F（opt-in）：节点/槽指针位宽。'auto' 时若 C < 65535，
+        # 节点编号可完整放进 uint16，链尾哨兵取 65535（不占用合法编号）。
+        # 链表语义不变、不丢计数、触顶仍 fail-loud；默认 'int32' 逐位不变。
+        self.idx_dt = (np.uint16 if idx == 'auto' and self.C < 65535
+                       else np.int32)
+        self.END = 65535 if self.idx_dt == np.uint16 else -1
         self.col = np.zeros(self.C, np.uint8)
         self.val = np.zeros(self.C, self.dt)
-        self.nxt = np.full(self.C, -1, np.int32)
-        self.head = np.full(self.S, -1, np.int32)
+        self.nxt = np.full(self.C, self.END, self.idx_dt)
+        self.head = np.full(self.S, self.END, self.idx_dt)
         self.n = 0
         self.cap16 = int(np.iinfo(np.uint16).max) if self.dt == np.uint16 else None
 
@@ -155,8 +162,8 @@ class SparseCnt:
         return self.val[:self.n].max() if self.n else 0
 
     def add(self, s, t, w=1.0):
-        i = self.head[int(s)]; last = -1
-        while i != -1:
+        i = int(self.head[int(s)]); last = -1
+        while i != self.END:
             if int(self.col[i]) == t:
                 if self.cap16 is not None:
                     self.val[i] = min(int(self.val[i]) + int(w), self.cap16)
@@ -170,7 +177,7 @@ class SparseCnt:
         j = self.n; self.n += 1
         self.col[j] = t
         self.val[j] = w
-        self.nxt[j] = -1
+        self.nxt[j] = self.END
         if last == -1:
             self.head[int(s)] = j
         else:
@@ -178,8 +185,8 @@ class SparseCnt:
 
     def row(self, s, out):
         out[:] = 0.0
-        i = self.head[int(s)]
-        while i != -1:
+        i = int(self.head[int(s)])
+        while i != self.END:
             out[int(self.col[i])] = self.val[i]
             i = int(self.nxt[i])
         return out
@@ -216,11 +223,12 @@ class DeepBackoff:
     """
 
     def __init__(self, V, mem, mem2, scale=1, order=4, low_mult=1.0,
-                 ctx=None, cap_mult=KLOCAL):
+                 ctx=None, cap_mult=KLOCAL, idx='int32', kn_w='off'):
         self.V = int(V)
         self.mem, self.mem2 = mem, mem2
         self.kn = 'off'            # opt-in 接续计数读出口径（由 Easy 注入）
         self.kn_discount = 'off'   # opt-in KN 绝对折扣（由 Easy 注入）
+        self.kn_w = kn_w            # opt-in 每阶 N1+ 回退权重（由 Easy 注入）
         self.order = int(order)
         self.low_mult = float(low_mult)
         # 每阶的上下文相对延迟（0=最近），从旧到新；
@@ -240,7 +248,8 @@ class DeepBackoff:
         # 只要 C >= nnz 链表就是逐位等价（触顶即抛 OverflowError，fail-loud）。
         self.cap_mult = float(cap_mult)
         self.Z = [SparseCnt(ss, self.V, np.uint16,
-                            cap_mult=self.cap_mult) for ss in self.S]
+                            cap_mult=self.cap_mult, idx=idx)
+                  for ss in self.S]
         self.Z3, self.Z4 = self.Z[0], self.Z[1]   # 兼容既有诊断入口
         self.DCAP = int(np.iinfo(np.uint16).max)
         self.hist_len = max(max(pos) + 1 for pos in self.ctx)
@@ -309,6 +318,19 @@ class DeepBackoff:
             # 与 'base' 共用同一组表，零新增存储；由聚合器按真实损失选。
             if fam == 'steep' and k == self.order:
                 a = a / 2.0
+            # 攻坚 H（opt-in，默认 off）：k>=3 阶的回退浓度按该槽
+            # 「不同后继种类数」N1+(slot) = count_nonzero(z) 解析放大：
+            #     a <- a * (1 + N1+(slot)/V)
+            # 经典 KN 的回退权重 ∝ D·N1+(ctx)：上下文见过越多不同后继，
+            # 越该信任低阶回退分布。与第十一轮否决的「按槽总计数
+            # n_k=z.sum() 自适应浓度」是不同自由度；因子恒 >=1 且 <=2，
+            # 保证空槽时分母 z.sum()+a>0（首轮零地板候选的 0/0 NaN 已登记）。
+            # N1+ 只从既有 O(V) 读出缓冲即时统计：零新增常驻状态、
+            # 零梯度、零 checkpoint、零拟合超参，K 与遗憾界不变。
+            # 7 个解析候选 × 2 语料扫描只有此式跨设定一致为正，
+            # 其余 6 式（sat/sat2/sqrt/ratio/inv/零地板系）均否决、不落地。
+            if self.kn_w == 'on' and k >= 3:
+                a = a * (1.0 + float(np.count_nonzero(z)) / self.V)
             p = (z + a * p) / (z.sum() + a)
         return np.log(p + 1e-12), slots
 
@@ -572,7 +594,8 @@ class ContextMemory:
     """
 
     def __init__(self, V, J_root=J, K_dim=D, beta_hop=32.0,
-                 surprise='off', enabled=True, en=None, cap_mult=KLOCAL):
+                 surprise='off', enabled=True, en=None,
+                 cap_mult=KLOCAL, idx='int32'):
         self.V = int(V)
         self.J_root = int(J_root)
         self.enabled = bool(enabled)
@@ -594,7 +617,8 @@ class ContextMemory:
         # 时 uint16 饱和不适用），状态从 8C 降到 2C。surprise='on' 的
         # 加权对照口径则保留 float64，不改动任何数值。
         cnt_dt = np.float64 if self.surprise == 'on' else np.uint16
-        self.Zval = SparseCnt(self.J, self.V, cnt_dt, cap_mult=cap_mult)
+        self.Zval = SparseCnt(self.J, self.V, cnt_dt,
+                             cap_mult=cap_mult, idx=idx)
         self._buf = np.zeros(self.V)
 
     def _keys(self):
@@ -694,12 +718,15 @@ class Easy:
         # （fail-loud 实测登记为否决项），故单独保留 cap_mult_mem2=KLOCAL。
         self.cap_mult = float(cfg.get('cap_mult', KLOCAL))
         self.cap_mult_mem2 = float(cfg.get('cap_mult_mem2', KLOCAL))
+        # 攻坚 F（opt-in）：'on' 时各 SparseCnt 按 C 自动选 uint16/int32 指针，
+        # 默认 off 与既有档逐位不变；per-table auto 保证大表自动退回 int32。
+        self.idx_mode = 'auto' if cfg.get('narrow_idx', 'off') == 'on' else 'int32'
         self.mem2 = ContextMemory(
             self.V, J_root=cfg.get('j2_root', self.V),
             beta_hop=cfg.get('beta_hop2', 32.0),
             surprise=cfg['surprise'],
             enabled=(cfg.get('order2', 'on') == 'on'),
-            en=self.res.En, cap_mult=self.cap_mult_mem2)
+            en=self.res.En, cap_mult=self.cap_mult_mem2, idx=self.idx_mode)
         # 对照开关：对 delta rule 也做 surprise 门控（文献负结果，默认关闭）
         self.surprise_ridge = cfg.get('surprise_ridge', 'off')
         # 预测聚合：'experts' = anytime 在线专家聚合（默认，带遗憾界）；
@@ -758,7 +785,9 @@ class Easy:
                             order=self.deep_order,
                             low_mult=self.deep_low_mult,
                             ctx=self.deep_ctx,
-                            cap_mult=self.cap_mult)
+                            cap_mult=self.cap_mult,
+                            idx=self.idx_mode,
+                            kn_w=cfg.get('kn_w', 'off'))
                      if self.deep_on else None)
         # 攻坚开关：'on' 时把分层回退的最低阶分布换成接续计数，
         # 不改专家数 K、不改状态账本、不改浓度/阶数/槽数，默认 off。

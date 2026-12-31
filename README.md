@@ -445,3 +445,88 @@ Easy(deep='wide', cap_mult=1, kn_back='on', kn_backoff='on')  # 前沿甜点
 `--verify-cap` 6/6、`--verify-easy` 37/37（含 `ultra_capability_frontier`）全过；
 `ultra` 档 126.26MB → **43.68MB（省 65%）** 且 `max|Δloss| = 0.00e+00`，
 `ultra`+KN+cap1 在 16k 两语料达 `2.4873/2.3668`。
+
+## 窄索引位宽白得（opt-in，NARROW-IDX）
+
+> 增量模式，默认 `narrow_idx='off'` 与既有档逐位不变。详见
+> `docs/KN_NARROW_IDX.md`，判定数据 `evidence/kn_narrow_idx.json`，
+> 复现 `python -m easycore --verify-cap`（8 条断言）。
+
+`SparseCnt` 的 `nxt`/`head` 原为 `int32`（4B）指针，在 `on`+cap1 档占状态
+**40.6%**。节点编号只需覆盖 `0..C−1`，`C < 65535` 时可放 `uint16`，
+链尾哨兵取 `65535`（不占合法编号）；`narrow_idx='on'` 时每张表
+**per-table auto** 选位宽，大表自动退回 int32，触顶仍 fail-loud。
+
+| 档（cap1, V=85） | int32 | narrow | 省 |
+|---|---:|---:|---:|
+| `default` | 426,098 | **353,848** | **17.0%** |
+| `on` | 968,210 | **699,352** | **27.8%** |
+| `wide` | 1,508,882 | **1,305,560** | 13.5% |
+| `max` | 5,473,826 | **5,401,576** | 1.3% |
+| `ultra` | 43,681,370 | **43,609,120** | 0.2% |
+
+合成 40 对 + 真实文本 16k 10 对 + 65k 长流 `max|Δloss| = 0.00e+00`；
+`--verify-cap` **8/8**（新增 `narrow_idx_bitexact` / `narrow_idx_ledger`），
+`--verify-easy` 默认 off **37/37**。与 KN、cap_mult、ultra 的 order=6/`ctx` 全正交。
+
+**四轮叠加**：`max`+KN+cap1+narrow 以 **5.46MB** 四设定全面优于原 15.11MB `max`；
+`on`+KN+cap1+narrow 仅 **0.76MB（省 95%）**，65k 长流仍 `2.3401/1.8208`。
+
+```python
+Easy(deep='max', cap_mult=1, narrow_idx='on',
+     kn_back='on', kn_backoff='on')
+Easy(deep='on',  cap_mult=1, narrow_idx='on',
+     kn_back='on', kn_backoff='on')
+```
+
+**否决登记**：攻坚 G 把 `back` 的 `a0=V` 换成按槽 `N1+(slot)` 的解析回退浓度，
+quick 扫描跨设定不一致（Python 单独 +0.0323，但与 KN 联合英文退化 0.0084 bit），
+否决、不落地。口径红线同前。
+
+## 每阶 N1+ 解析回退权重（opt-in，KN-W）
+
+> 增量模式，默认 `kn_w='off'` 与既有档逐位不变。详见 `docs/KN_W.md`，
+> 判定数据 `evidence/kn_w.json`，复现 `python -m easycore --verify-cap`（9 条断言）。
+
+第十一轮曾否决 26 个「按槽**总计数** `n_k=z.sum()` 自适应浓度」候选；
+本轮换用经典 KN 的自变量——**不同后继种类数** `N1+(slot)=count_nonzero(z)`，
+从既有 O(V) 读出缓冲即时统计、零新增常驻状态。7 个纯解析候选中只有
+恒正因子 `a <- a·(1+N1+(slot)/V)`（仅 k>=3 阶）跨设定一致为正：
+
+- **12/12 全赢**（3 档 × 4 设定），Δ = `+0.0041 ~ +0.0076` bit，状态逐点相同
+- 不依赖 KN（关掉 KN 仍 +0.0042/+0.0034）；合成轴 bigram/trigram/random 逐位相同，
+  `repeat` 微幅 +0.0032 bit 在容差内
+- `--verify-cap` **9/9**（新增 `kn_w_zero_state_gain`）；`--verify-easy` 默认 off **37/37**
+
+**五轮叠加**：`max` 全开以 **5.40MB** 四设定全面优于原 15.11MB `max`；
+`on` 全开仅 **0.70MB（省 95%）**，65k 长流仍 `2.3341/1.8167`。
+
+```python
+Easy(deep='max', cap_mult=1, narrow_idx='on',
+     kn_back='on', kn_backoff='on', kn_w='on')
+```
+
+**否决登记**：`sat`/`sat2`/`sqrt`/`ratio`/`inv` 五式全部退化
+（任何压低解析浓度的方向都退化，与第十一轮、`kn_discount` 结论一致）；
+首轮"零地板"候选在空槽出 `0/0` NaN，定位为分母退化、改恒正因子后否决，
+读数未写进任何结论。口径红线同前。
+
+## P0：18-seed 全轴配对与 TOST 统计验证
+
+> 复现 `python -m easycore --verify-stat`（3 seed 自检）/
+> `python -m harness.stat_validation`（18 seed 全量，约 10 分钟/3 核）；
+> 报告 `docs/STAT_VALIDATION.md`，判定数据 `evidence/stat_validation.json`。
+
+预登记 18 个分块重排 seed × 4 类真实文本流（english_prose / python_code /
+switch / interleave）× 2 档（on / max），**144 个配对**：A = cap1+narrow 基线，
+B = A + `kn_back` + `kn_backoff` + `kn_w`，同步单循环、Δ = bpc_A − bpc_B。
+配对 bootstrap 10000 次、符号检验、8 组 Holm 校正、TOST 等效界 0.001 bit。
+
+**8/8 组全过**：平均 Δ `+0.03083 ~ +0.04576` bit，CI 下界全部 > 0.001 bit，
+`18/0/0` 正/负/零无 seed 反转，Holm 后最大 p = `6.10e-05`，
+TOST 全部拒绝"差异可忽略"，144 配对状态逐点相同。
+
+**口径限制**：seed 波动来自语料分块构成（本架构无随机初始化）；分块重排
+是新口径，Δ 明显大于原始连续四设定读数，两者**不可连线比较**，本轮只验证
+增益在语料构成波动下稳健，不更新原四设定 bpc。开启态历史账本 31/37 缺口属 P4，
+本轮未处理。toy 机制层对照，不宣称规模化质量、不宣称超越任何预训练模型。

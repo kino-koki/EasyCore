@@ -31,6 +31,13 @@ def main():
         if as_json:
             print(json.dumps(r, indent=1, ensure_ascii=False))
         return 0 if r['ALL_PASS'] else 1
+    if '--verify-stat' in a:
+        from harness import stat_validation
+        as_json = '--json' in a
+        r = stat_validation.run(quick=True, verbose=not as_json)
+        if as_json:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
     if '--verify-cap' in a:
         from easycore import verify_cap
         as_json = '--json' in a
