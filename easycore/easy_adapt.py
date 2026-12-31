@@ -714,21 +714,34 @@ class Easy:
         # uniform / back；deep 档再加深回退的两个浓度族（共 9）。
         self.deep_mode = cfg.get('deep', 'off')
         self.deep_on = self.deep_mode in ('on', 'compact', 'wide',
-                                         'max', 'ultra')
+                                         'max', 'ultra', 'apex')
+        # 第十八轮 apex 档：能力优先、显式付费。默认把稀疏节点池
+        # 压到 C=S（远端 cap_mult 白得，实测逐位等价）并开启 KN
+        # 接续计数回退；用户仍可用 cfg 覆盖这两个开关。
+        if self.deep_mode == 'apex':
+            cfg.setdefault('cap_mult', 1)
+            cfg.setdefault('kn_backoff', 'on')
+            self.cap_mult = float(cfg['cap_mult'])
         # 槽数缩放：compact 减半、on 原档、wide 翻倍、max 再翻倍。
         # 长流上槽数是瓶颈（短流不是）；max 档额外把回退阶数
         # 从 4 提到 5，是能力最优档（状态代价如实登记）。
         self.deep_scale = {'compact': 2, 'on': 1, 'wide': 0.5,
-                            'max': 0.25, 'ultra': 0.0625}.get(
-            self.deep_mode, 1)
-        self.deep_order = (6 if self.deep_mode == 'ultra'
-                           else (5 if self.deep_mode == 'max'
-                                 else 4))
+                            'max': 0.25, 'ultra': 0.0625,
+                            'apex': 0.03125}.get(self.deep_mode, 1)
+        self.deep_order = (7 if self.deep_mode == 'apex'
+                           else (6 if self.deep_mode == 'ultra'
+                                 else (5 if self.deep_mode == 'max'
+                                       else 4)))
         # 第十七轮：ultra 档用长跨度上下文（解析候选扫描给出），
         # 既有档保持 contiguous（None）逐位不变。
+        # 第十八轮 apex 档追加第 7 阶长跨度延迟，来自 8 个解析
+        # 候选的 16k 筛选 + 4 设定确认（长跨度一致优于 contiguous）。
         self.deep_ctx = ([[2, 1, 0], [3, 2, 1, 0],
                           [8, 5, 3, 1, 0], [10, 7, 5, 3, 1, 0]]
-                         if self.deep_mode == 'ultra' else None)
+                         + ([[16, 12, 9, 6, 4, 2, 0]]
+                            if self.deep_mode == 'apex' else [])
+                         if self.deep_mode in ('ultra', 'apex')
+                         else None)
         self.K = 9 if self.deep_on else 7
         self.DEEP_FAMS = ('base', 'steep') if self.deep_on else ()
         self.EXPERTS = (('fast', 'mem', 'mem2', 'spec', 'prior',
@@ -739,7 +752,7 @@ class Easy:
         # 低阶浓度倍数：max 档用 2·KLOCAL·log V（4 设定 × 3 解析
         # 候选扫描的跨设定最优），既有档保持 1.0 逐位不变。
         self.deep_low_mult = (2.0 if self.deep_mode in
-                            ('max', 'ultra') else 1.0)
+                            ('max', 'ultra', 'apex') else 1.0)
         self.deep = (DeepBackoff(self.V, self.mem, self.mem2,
                             scale=self.deep_scale,
                             order=self.deep_order,

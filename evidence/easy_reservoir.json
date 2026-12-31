@@ -155,6 +155,10 @@
   "ultra_capability_frontier": {
    "PASS": true,
    "detail": "order=6 S=[262144, 524288, 1048576, 2097152] ctx_ok=True ledger=True gain_vs_max_8192={'english_prose': 0.0262, 'python_code': 0.016} synth_delta=[0.0, 0.0, 0.0] binding=24 ctx_best=c6_1075310 state=126256730 B"
+  },
+  "apex_capability_frontier": {
+   "PASS": true,
+   "detail": "order=7 ctx_tail=[16, 12, 9, 6, 4, 2, 0] cap=1.0 kn=on ledger=True gain_vs_ultra_8192={'english_prose': 0.0278, 'python_code': 0.0329} synth_delta=[2e-05, 0.0003, 0.00029] binding=24 ctx_best=c7_161296420 state=179209874 B"
   }
  },
  "negative_results": {
@@ -458,7 +462,7 @@
       2.9462
      ],
      "state_bytes": 311072,
-     "elapsed_s": 3.4,
+     "elapsed_s": 3.3,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -511,7 +515,7 @@
       3.0303
      ],
      "state_bytes": 406304,
-     "elapsed_s": 3.3,
+     "elapsed_s": 3.2,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -787,6 +791,83 @@
     "note": "slot scaling saturated; no gain for 2x state"
    },
    "note": "capability-optimal preset within the registered prequential character-level evaluation"
+  },
+  "apex_capability_frontier": {
+   "deep_order": 7,
+   "deep_slots": [
+    524288,
+    1048576,
+    2097152,
+    4194304,
+    8388608
+   ],
+   "deep_ctx": [
+    [
+     2,
+     1,
+     0
+    ],
+    [
+     3,
+     2,
+     1,
+     0
+    ],
+    [
+     8,
+     5,
+     3,
+     1,
+     0
+    ],
+    [
+     10,
+     7,
+     5,
+     3,
+     1,
+     0
+    ],
+    [
+     16,
+     12,
+     9,
+     6,
+     4,
+     2,
+     0
+    ]
+   ],
+   "analytic_deep_state_bytes": 178782384,
+   "ledger_ok": true,
+   "cap_mult": 1.0,
+   "kn_backoff": "on",
+   "gain_vs_ultra_8192": {
+    "english_prose": 0.0278,
+    "python_code": 0.0329
+   },
+   "synthetic_bigram_delta": [
+    2.2e-05,
+    0.000303,
+    0.000294
+   ],
+   "induction_hits": 24,
+   "ctx_scan_means": {
+    "c7_12975310": 2.4234,
+    "c7_141186420": 2.4223,
+    "c7_161296420": 2.4204,
+    "c7_131075310": 2.4215,
+    "c7_12864210": 2.4234,
+    "c7_contig": 2.4275,
+    "c7_2015107531": 2.4279,
+    "c7_16106420": 2.4207
+   },
+   "state_bytes_V85": 179209874,
+   "rejected_order8": {
+    "mean_bpc": 2.1684,
+    "state_bytes": 182120906
+   },
+   "note": "capability-optimal preset within the registered prequential character-level evaluation; cap_mult/KN credits to the parallel upstream commits"
   },
   "random_corpus_bpc": 6.0473,
   "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",

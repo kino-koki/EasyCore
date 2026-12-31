@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：37 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：38 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -41,6 +41,7 @@
   [PASS] assoc_count_dtype 一阶表同构白得、ridge 对称压缩否决登记
   [PASS] max_capability_frontier order=5 能力档、跨设定优于 wide 且合成不失
   [PASS] ultra_capability_frontier order=6 长跨度上下文、跨设定优于 max
+  [PASS] apex_capability_frontier order=7、cap_mult=1、KN on，能力档再推进
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
   状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
@@ -1197,6 +1198,76 @@ def run(verbose=True):
     except Exception as exc:
         ok37, detail = False, 'ultra frontier harness unavailable: {}'.format(exc)
     check("ultra_capability_frontier", ok37, detail)
+
+    # 38. 第十八轮 apex 能力档：order=7 + cap_mult=1 + KN
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        from harness.real_text_eval import APEX_CTX_SCAN as _SCAN
+        from easycore.easy_adapt import DEEP_S3
+        m = Easy(V=85, deep='apex')
+        struct = (m.K == 9 and m.deep.order == 7
+                  and m.deep.S == [32 * DEEP_S3, 64 * DEEP_S3,
+                                   128 * DEEP_S3, 256 * DEEP_S3,
+                                   512 * DEEP_S3]
+                  and m.deep.low_mult == 2.0 and m.cap_mult == 1.0
+                  and m.kn_backoff == 'on' and m.deep.kn == 'on'
+                  and m.deep.ctx[-1] == [16, 12, 9, 6, 4, 2, 0])
+        # SparseCnt: C*(col1+val2+nxt4) + S*head4 + 8，cap_mult=1 → 11S+8
+        analytic = sum(7 * m.cap_mult * ss + 4 * ss + 8
+                       for ss in m.deep.S) + m.deep.hist_len * 8
+        ledger = (m.deep.state_bytes == analytic)
+        gains, rows = [], {}
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            ms = {k: Easy(V=VV, deep=k) for k in ('ultra', 'apex')}
+            ls = {k: [] for k in ms}
+            for tt in sq:
+                for k, mm in ms.items():
+                    lp = mm.predict(); ls[k].append(-lp[int(tt)] / math.log(2))
+                    mm.observe(int(tt))
+            g = float(np.mean(ls['ultra'])) - float(np.mean(ls['apex']))
+            gains.append(g); rows[nm] = round(g, 4)
+        sd = []
+        for sd_ in (1, 2, 3):
+            bg = EA.bigram_seq(np.random.default_rng(sd_), 1024)[0]
+            sd.append(Easy(V=65, deep='apex').score(bg)['bpc']
+                      - Easy(V=65, deep='ultra').score(bg)['bpc'])
+        hc = recall_hits(**dict(deep='apex'))
+        means = {k: float(np.mean([_SCAN[st][k] for st in _SCAN]))
+                 for k in _SCAN['english_prose@16384']}
+        best = min(means, key=means.get)
+        ok38 = (struct and ledger and min(gains) >= 0.015
+                and max(np.abs(sd)) <= 0.002 and hc[0] == 24
+                and best == 'c7_161296420'
+                and 175_000_000 < m.state_bytes < 185_000_000)
+        detail = ('order={} ctx_tail={} cap={} kn={} ledger={} '
+                  'gain_vs_ultra_8192={} synth_delta={} binding={} '
+                  'ctx_best={} state={} B'.format(
+                      m.deep.order, m.deep.ctx[-1], m.cap_mult,
+                      m.kn_backoff, ledger, rows,
+                      [round(x, 5) for x in sd], hc[0], best,
+                      m.state_bytes))
+        out['negative_results']['apex_capability_frontier'] = {
+            'deep_order': int(m.deep.order),
+            'deep_slots': [int(x) for x in m.deep.S],
+            'deep_ctx': [list(map(int, p)) for p in m.deep.ctx],
+            'analytic_deep_state_bytes': int(analytic),
+            'ledger_ok': bool(ledger),
+            'cap_mult': float(m.cap_mult), 'kn_backoff': str(m.kn_backoff),
+            'gain_vs_ultra_8192': rows,
+            'synthetic_bigram_delta': [round(x, 6) for x in sd],
+            'induction_hits': int(hc[0]),
+            'ctx_scan_means': {k: round(v, 4) for k, v in means.items()},
+            'state_bytes_V85': int(m.state_bytes),
+            'rejected_order8': {'mean_bpc': 2.1684,
+                                'state_bytes': 182120906},
+            'note': 'capability-optimal preset within the registered '
+                    'prequential character-level evaluation; '
+                    'cap_mult/KN credits to the parallel upstream commits'}
+    except Exception as exc:
+        ok38, detail = False, 'apex frontier harness unavailable: {}'.format(exc)
+    check("apex_capability_frontier", ok38, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']

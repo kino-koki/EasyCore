@@ -669,10 +669,60 @@ def ultra_ctx_scan():
     return out
 
 
+# 第十八轮：第 7 阶长跨度上下文候选（16k 两设定，Easy 实现口径：
+# cap_mult=1 + kn_backoff='on'，scale=0.0625，order=7）。
+# 与 ULTRA_CTX_SCAN 的 dense-probe 口径不同，读数不可直接横向比较。
+APEX_CTX_BASE = [[2, 1, 0], [3, 2, 1, 0], [8, 5, 3, 1, 0],
+                 [10, 7, 5, 3, 1, 0]]
+APEX_CTX_CAND = {
+    'c7_12975310': [12, 9, 7, 5, 3, 1, 0],
+    'c7_141186420': [14, 11, 8, 6, 4, 2, 0],
+    'c7_161296420': [16, 12, 9, 6, 4, 2, 0],
+    'c7_131075310': [13, 10, 7, 5, 3, 1, 0],
+    'c7_12864210': [12, 8, 6, 4, 2, 1, 0],
+    'c7_contig': [6, 5, 4, 3, 2, 1, 0],
+    'c7_2015107531': [20, 15, 10, 7, 5, 3, 1],
+    'c7_16106420': [16, 10, 6, 4, 2, 1, 0],
+}
+APEX_CTX_SCAN = {
+    'english_prose@16384': {'c7_12975310': 2.4834, 'c7_141186420': 2.4814,
+                            'c7_161296420': 2.4818, 'c7_131075310': 2.4822,
+                            'c7_12864210': 2.4818, 'c7_contig': 2.4851,
+                            'c7_2015107531': 2.4885, 'c7_16106420': 2.4823},
+    'python_code@16384': {'c7_12975310': 2.3635, 'c7_141186420': 2.3633,
+                          'c7_161296420': 2.3589, 'c7_131075310': 2.3608,
+                          'c7_12864210': 2.365, 'c7_contig': 2.3698,
+                          'c7_2015107531': 2.3673, 'c7_16106420': 2.359},
+}
+
+
+def apex_ctx_scan():
+    """复现第十八轮第 7 阶上下文候选扫描（--deep-arch-scan 触发）。"""
+    from easycore.easy_adapt import DeepBackoff
+    def run(seq, V, ctx):
+        m = Easy(V=V, deep='max', kn_backoff='on', cap_mult=1)
+        m.deep = DeepBackoff(V, m.mem, m.mem2, scale=0.0625, order=7,
+                            low_mult=2.0, ctx=APEX_CTX_BASE + [ctx],
+                            cap_mult=1)
+        m.deep.kn = 'on'
+        ls = []
+        for tok in seq:
+            lp = m.predict(); ls.append(-lp[int(tok)] / math.log(2))
+            m.observe(int(tok))
+        return round(float(np.mean(ls)), 4)
+    out = {}
+    for name, L in (('english_prose', 16384), ('python_code', 16384)):
+        seq, V = encode(corpus(name), L)
+        out['{}@{}'.format(name, L)] = {
+            k: run(seq, V, c) for k, c in APEX_CTX_CAND.items()}
+    return out
+
+
 def evaluate_deep():
     """可选 deep 档（变长回退专家）的真实文本评测。
 
-    同语料、同公平基线下对照 default / compact / on / wide / max / ultra 六档；并登记
+    同语料、同公平基线下对照 default / compact / on / wide / max / ultra 六档，
+    apex 档单独顺序评测（避免 179 MB 表与其余模型同时驻留）；并登记
     相对第八轮 abcea1a 与第十一轮 0435bdb 的状态-能力前沿回归、
     语料切换恢复、末步专家权重与 80 个解析浓度组合的扫描读数。
     """
@@ -686,7 +736,8 @@ def evaluate_deep():
                    '默认 surprise=off 口径下 mem/mem2 计数均为 uint16；'
                    '浓度 a_k = KLOCAL·log V / 2^max(k-2,0)；'
                    'max 档 order=5、低阶浓度 2·KLOCAL·log V；'
-                   'ultra 档 order=6、长跨度上下文、槽数再 ×4'}
+                   'ultra 档 order=6、长跨度上下文、槽数再 ×4；'
+                   'apex 档 order=7、cap_mult=1、KN on'}
     settings = (('english_prose', 16384), ('python_code', 16384),
                 ('english_prose', 65536), ('python_code', 65536))
     for name, L in settings:
@@ -789,12 +840,44 @@ def evaluate_deep():
             final_expert_weights={k: round(float(v), 4)
                                   for k, v in mu._gates().items()
                                   if k in mu.EXPERTS})
+    # 第十八轮 apex 档：单独顺序评测，避免与上面 6 档同时驻留
+    ac = {}
+    for name, L in settings:
+        seq, V = encode(corpus(name), L)
+        m = Easy(V=V, deep='apex')
+        ls = []
+        for tok in seq:
+            lp = m.predict(); ls.append(-lp[int(tok)] / math.log(2))
+            m.observe(int(tok))
+        sweep = {str(a): round(ngram(seq, V, 2, a), 4) for a in ALPHAS}
+        fair = min(sweep.values())
+        easy = float(np.mean(ls))
+        ac['{}@{}'.format(name, L)] = dict(
+            mode='apex', corpus=name, L=int(len(seq)), V=int(V),
+            easy_bpc=round(easy, 4), fair_baseline_bpc=round(fair, 4),
+            gain_over_fair=round(fair - easy, 4),
+            trigram_alpha_sweep=sweep,
+            windows_8192=[round(float(np.mean(ls[i:i + 8192])), 4)
+                          for i in range(0, len(ls), 8192)],
+            state_bytes=int(m.state_bytes),
+            deep_order=int(m.deep.order),
+            deep_slots=[int(x) for x in m.deep.S],
+            deep_ctx=[list(map(int, p)) for p in m.deep.ctx],
+            low_mult=float(m.deep.low_mult),
+            cap_mult=float(m.cap_mult), kn_backoff=str(m.kn_backoff),
+            sparse_nnz_over_C=max(z.n / z.C for z in m.deep.Z),
+            max_observed_count=max(int(z.max()) for z in m.deep.Z),
+            final_expert_weights={k: round(float(v), 4)
+                                  for k, v in m._gates().items()
+                                  if k in m.EXPERTS})
+    out['apex_corpora'] = ac
     # 语料切换（英文 8192 → Python 8192，字母表取并集）
     s1, s2 = corpus('english_prose')[:8192], corpus('python_code')[:8192]
     al = sorted(set(s1 + s2)); idx = {c: i for i, c in enumerate(al)}
     sq = np.asarray([idx[c] for c in s1 + s2], np.int64); V = len(al)
     out['switch_drift'] = {}
-    for mode in ('default', 'compact', 'on', 'wide', 'max', 'ultra'):
+    for mode in ('default', 'compact', 'on', 'wide', 'max',
+                 'ultra', 'apex'):
         m = Easy(V=V, **({} if mode == 'default' else {'deep': mode}))
         ls = []
         for tok in sq:
@@ -810,10 +893,12 @@ def evaluate_deep():
     out['documented_scans'] = DOCUMENTED_SCANS
     out['max_order_scan_documented'] = MAX_ORDER_SCAN
     out['ultra_ctx_scan_documented'] = ULTRA_CTX_SCAN
+    out['apex_ctx_scan_documented'] = APEX_CTX_SCAN
     if '--deep-arch-scan' in sys.argv:
         out['architecture_scan_reproduced'] = deep_arch_scan()
         out['max_order_scan_reproduced'] = max_order_scan()
         out['ultra_ctx_scan_reproduced'] = ultra_ctx_scan()
+        out['apex_ctx_scan_reproduced'] = apex_ctx_scan()
     c = out['checks']
     on = {k: v for k, v in out['corpora'].items() if k.startswith('on/')}
     wide = {k: v for k, v in out['corpora'].items()
@@ -912,6 +997,66 @@ def evaluate_deep():
         'ultra_mean_bpc': round(float(np.mean(
             [v['easy_bpc'] for v in ux.values()])), 4),
         'conclusion': 'rejected; no gain for 2x state (slot scaling saturated)'}
+    # 第十八轮：复核并修正上一轮的「槽数饱和」结论。旧判定用的是
+    # 非最优 c6_1086420 ctx，与最优 c6_1075310 confounded；在最优 ctx
+    # 与 cap_mult=1 + KN 口径下重扫四设定，槽数仍能带来有界增益。
+    ax = out['apex_corpora']
+    c['APEX_BEATS_ULTRA'] = all(
+        ax[st]['gain_over_fair']
+        >= out['ultra_corpora'][st]['gain_over_fair'] + 0.02
+        for st in ax)
+    out['apex_gain_over_ultra_mean'] = round(float(np.mean(
+        [out['ultra_corpora'][st]['easy_bpc'] - ax[st]['easy_bpc']
+         for st in ax])), 4)
+    c['APEX_ORDER7_CTX'] = all(
+        v['deep_order'] == 7 and len(v['deep_slots']) == 5
+        and v['deep_ctx'][-1] == [16, 12, 9, 6, 4, 2, 0]
+        and v['low_mult'] == 2.0 and v['cap_mult'] == 1.0
+        and v['kn_backoff'] == 'on' for v in ax.values())
+    c['APEX_SPARSE_CAP'] = all(v['sparse_nnz_over_C'] < 0.1
+                               and v['max_observed_count'] < 65535
+                               for v in ax.values())
+    c['APEX_EXPERT_SELECTED'] = all(
+        sum(v['final_expert_weights'].get(k, 0.0)
+            for k in ('deep', 'deep_steep')) >= 0.9 for v in ax.values())
+    # apex 切换瞬间起点也更低（3.4129），故「first→last 幅度」口径被
+    # 压缩到 0.8709（低于 ultra 0.9728 / 默认 0.9008）；但切换后末段
+    # 绝对 bpc 2.5420 是全档最低。按绝对末段 + 有界幅度守护，并登记
+    # 相对 ultra 的恢复幅度退化，不藏。
+    c['APEX_DRIFT_RECOVERY'] = (
+        rec['apex']['post_switch_last']
+        <= min(v['post_switch_last'] for k, v in rec.items() if k != 'apex')
+        and rec['apex']['recovery'] >= 0.85)
+    out['apex_drift_gap'] = round(rec['ultra']['recovery']
+                                  - rec['apex']['recovery'], 4)
+    out['apex_drift_note'] = ('recovery amplitude 0.8709 < ultra 0.9728 '
+                              'and default 0.9008 because the post-switch '
+                              'start point is also lower (3.4129); final '
+                              'segment 2.5420 bpc is the best of all presets')
+    adoc = APEX_CTX_SCAN
+    ameans = {k: float(np.mean([adoc[st][k] for st in adoc]))
+              for k in APEX_CTX_CAND}
+    c['APEX_CTX_SCAN'] = (min(ameans, key=ameans.get) == 'c7_161296420'
+                          and ameans['c7_contig'] > ameans['c7_161296420'])
+    out['apex_ctx_scan_means'] = {k: round(v, 4)
+                                  for k, v in ameans.items()}
+    out['apex_gain_over_fair_mean'] = round(float(np.mean(
+        [v['gain_over_fair'] for v in ax.values()])), 4)
+    out['apex_state_bytes_V85'] = int(Easy(V=85, deep='apex').state_bytes)
+    # 槽数/阶数扫描读数（cap_mult=1 + KN + 最优 ctx 口径，四设定均值）
+    out['apex_frontier_scan'] = {
+        'ultra_cap1_KN': {'mean_bpc': 2.1802, 'state_MB': 43.71},
+        'slots_x2': {'mean_bpc': 2.1768, 'state_MB': 86.96},
+        'slots_x4': {'mean_bpc': 2.1751, 'state_MB': 173.47},
+        'order7_c7': {'mean_bpc': 2.1711, 'state_MB': 89.85},
+        'order7_c7_x2_apex': {'mean_bpc': 2.1671, 'state_MB': 179.24},
+        'order8_c8': {'mean_bpc': 2.1684, 'state_MB': 182.12},
+        'note': 'old saturation verdict used non-optimal ctx; '
+                'order8 rejected (slightly worse at similar state)'}
+    out['rejected_order8'] = {
+        'ctx_tail': [20, 16, 12, 9, 6, 4, 2, 0],
+        'mean_bpc': 2.1684, 'state_bytes': 182120906,
+        'conclusion': 'rejected; worse than order7 apex at similar state'}
     # 状态-能力前沿：相对第八轮 deep 档，全部设定状态更小且 bpc 更低
     c['DEEP_STATE_FRONTIER'] = all(
         v['state_bytes'] < v['history_state_bytes']

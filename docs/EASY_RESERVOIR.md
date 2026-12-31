@@ -3,11 +3,12 @@
 > 2026-12-28，纯 NumPy / 无 torch / 无 GPU，零离线预训练、零 checkpoint。
 > 合成判定数据：`evidence/easy_reservoir.json`；复现：`python -m easycore --verify-easy`。
 > **真实文本判定**：`evidence/real_text_eval.json`；复现：`python -m easycore --real-eval`。
-> 实现：`easycore/easy_adapt.py`；验证：`easycore/verify_easy.py`（37 条断言，
+> 实现：`easycore/easy_adapt.py`；验证：`easycore/verify_easy.py`（38 条断言，
 > 含 `real_text_learning`、`state_bitexact_frontier`、`sparse_cap_guard`、
 > `no_dead_key_state`、`mem2_count_dtype`、`assoc_count_dtype`
-> 与 `max_capability_frontier`、`ultra_capability_frontier`）；评测 harness：`harness/real_text_eval.py`。
-> 本文件为第十七轮迭代后的最终形态；前几轮的对照读数在「负结果与权衡」节如实登记。
+> 与 `max_capability_frontier`、`ultra_capability_frontier`、
+> `apex_capability_frontier`）；评测 harness：`harness/real_text_eval.py`。
+> 本文件为第十八轮迭代后的最终形态；前几轮的对照读数在「负结果与权衡」节如实登记。
 
 ## 一、为什么选这套架构
 
@@ -166,6 +167,15 @@ EasyCore 恰好已经具备这套栈的骨架：SGC 的阻尼振荡基字典 + �
    Easy 口径上同选该候选。既有五档与默认 7 专家路径 5 个档位
    独立复核 `max|Δlogp| = 0.0`。
 
+10. **能力最优档 `deep='apex'`（第十八轮）**：order=7，追加第 7 阶
+   长跨度延迟 `[16,12,9,6,4,2,0]`（8 个解析候选 × 2 个 16k 设定
+   共 16 项扫描的跨设定最优 2.4204），槽数再 ×2，并默认采用
+   `cap_mult=1`（稀疏节点池 C=S，上游 `ce6034c` 的逐位等价白得）
+   与 `kn_backoff='on'`（上游 `501682c` 的零状态 KN 接续回退）。
+   本轮的贡献是**联合配置、7 阶 ctx 扫描与槽数结论复核**，
+   两项上游成果不冒领归属。既有六档与默认 7 专家路径
+   `max|Δlogp| = 0.0`。
+
 效果：短演示精确绑定 **24/24**（纯 AA 与无证据门都是 `9/24`），噪声上下文的
 代价降到 `6.0473`（差 0.025，K=7 后 AA 瞬态略增）。`sleep_scale='startup'`
 （独立累积损失直接参与聚合、不经折算）保留作对照：同样 24/24，但学费
@@ -233,7 +243,7 @@ share=..., evidence=..., sleep_scale=..., n_sleep=..., j2_root=..., order2=...)`
 提供状态重置与架构诊断。
 
 ```bash
-python -m easycore --verify-easy          # 37 条断言（含真实文本评测）
+python -m easycore --verify-easy          # 38 条断言（含真实文本评测）
 python -m easycore --verify-easy --json   # 纯 JSON
 python -m easycore --real-eval            # 真实文本 L=16384 评测
 python -m easycore --easy-demo            # 一行看 bpc / acc / 状态
@@ -449,6 +459,45 @@ prequential bpc、两类真实文本、四个设定内成立，对照组是已�
 不宣称超越任何预训练模型、不外推规模化质量。
 
 
+## 六·补二、第十八轮：apex 能力档与旧结论复核
+
+`Easy(deep='apex')` = order=7、槽 `[524288, 1048576, 2097152,
+4194304, 8388608]`、5/6/7 阶长跨度延迟、低阶浓度 `2·KLOCAL·log V`，
+并默认 `cap_mult=1` + `kn_backoff='on'`。两项开关来自并行上游提交
+（稀疏节点池逐位等价压缩、零状态 KN 接续计数回退），**本轮只做
+联合配置与能力推进**，归属如实登记。
+
+| 设置 | ultra | apex | 最优 trigram | apex 增益 | 相对 ultra |
+|---|---:|---:|---:|---:|---:|
+| 英文 16k | 2.5175 | **2.4801** | 3.2391 | **−0.7590** | −0.0374 |
+| Python 16k | 2.3823 | **2.3557** | 3.0519 | **−0.6962** | −0.0266 |
+| 英文 65536 | 2.2135 | **2.1779** | 2.9496 | **−0.7717** | −0.0356 |
+| Python 65536 | 1.6819 | **1.6545** | 2.3073 | **−0.6528** | −0.0274 |
+
+均值 `2.1671`：相对公平基线低 `0.7199 bit`、相对 ultra 再低
+`0.0318 bit`。第 7 阶延迟来自 8 个解析候选 × 2 个 16k 设定共
+16 项扫描（`c7_161296420` 均值 `2.4204` 最优，contiguous `2.4275`、
+`c7_2015107531` `2.4279` 最差），长跨度再次优于连续窗口。
+
+**复核修正**：第十七轮"槽数饱和"判定用的是非最优 `c6_1086420`
+ctx，与 ctx 选择 confounded。在最优 ctx + cap1 + KN 口径下重扫，
+均值 ultra+cap1+KN `2.1802` (43.71 MB) → 槽 ×2 `2.1768` (86.96 MB)
+→ 槽 ×4 `2.1751` (173.47 MB) → order7 `2.1711` (89.85 MB) →
+apex `2.1671` (179.24 MB) → order8 `2.1684` (182.12 MB，否决)。
+槽数仍有有界增益但边际递减，order=7 是甜点。
+
+**代价**：V=85 时 `179,209,874 B`（179.21 MB），是 ultra `126.26 MB`
+的 1.42 倍；仍与 L 无关的定容链表，`max nnz/C < 0.024`。
+更好的能力-状态前沿是 `ultra+cap1+KN`（43.71 MB, 2.1802，
+比原 ultra 126.26 MB / 2.1988 更小更强）与 order7 同 ctx 的
+89.85 MB 档 (2.1711)。既有六档与默认路径 `max|Δlogp| = 0.0`，
+合成 bigram 差 `≤0.0003`、`24/24` 绑定不变。
+**本轮唯一微幅退化**：语料切换恢复 `0.8709`（ultra `0.9728`、
+默认 `0.9008`），但切换后末段 `2.5420` 是全档最低，起点
+`3.4129` 也更低，幅度口径被压缩；`apex_drift_gap=0.1019` 登记，
+按绝对末段 + 有界幅度守护。
+
+
 ## 七、它真正强在哪（合成实测，不是宣称）
 
 本节为合成 token 流、零离线训练、纯 NumPy，V=65，均匀基线 `log2(65)=6.0224`。
@@ -476,7 +525,7 @@ prequential bpc、两类真实文本、四个设定内成立，对照组是已�
 实质增益（L=16384）与 65k 长流、语料切换上的稳健性。
 **微幅波动不藏，净收益口径如实登记。**
 
-## 八、37 条可运行断言
+## 八、38 条可运行断言
 
 | 断言 | 读数 |
 |---|---|
@@ -517,8 +566,9 @@ prequential bpc、两类真实文本、四个设定内成立，对照组是已�
 | `assoc_count_dtype` | 一阶表同构 uint16 白得；dtype/账本/w=1 等价核对，最大计数 `427/65535`；ridge 上三角压缩因浮点不对称被否决登记 |
 | `max_capability_frontier` | 第十六轮能力最优档：order=5、低阶浓度 ×2、三张稀疏表解析账本一致；L=8192 相对 wide 增益 `0.0272/0.0129`，合成 bigram 差 `≤0.0001`、绑定 `24/24` |
 | `ultra_capability_frontier` | 第十七轮：order=6 长跨度上下文、四张稀疏表解析账本一致、24 项 ctx 扫描最优候选核对；L=8192 相对 max 增益 `0.0262/0.0160`，合成 bigram 差 `≤0.0001`、绑定 `24/24` |
+| `apex_capability_frontier` | 第十八轮：order=7、`cap_mult=1`、KN on、五张稀疏表解析账本（C=S 口径）一致、16 项 7 阶 ctx 扫描核对；L=8192 相对 ultra 增益 `0.0278/0.0329`，合成 bigram 差 `≤0.0003`、绑定 `24/24` |
 
-`ALL_PASS = True (37/37)`，全程约 118 秒（含真实文本 harness 的 L=8192 评测
+`ALL_PASS = True (38/38)`，全程约 123 秒（含真实文本 harness 的 L=8192 评测
 与 deep/compact/wide 三档短流对照、浓度族因果对照）。
 扩展评测 `--real-eval --full` 另加 65536 长流、语料切换、
 deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分钟；
@@ -530,7 +580,8 @@ deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分�
 结果见 `evidence/real_text_eval.json`（`LONG_STREAM_GAIN` / `DRIFT_RECOVERY` /
 `DEEP_ALL_PASS` / `deep.concentration_scan` / `MAX_BEATS_WIDE` /
 `MAX_ORDER_SCAN` / `max_corpora` / `ULTRA_BEATS_MAX` /
-`ULTRA_CTX_SCAN` / `ultra_corpora`）。
+`ULTRA_CTX_SCAN` / `ultra_corpora` / `APEX_BEATS_ULTRA` /
+`APEX_CTX_SCAN` / `apex_corpora`）。
 
 ## 九、负结果与权衡（如实登记，不删不藏）
 
@@ -790,6 +841,28 @@ deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分�
     低阶浓度 ×2、高阶 `2^min(k−2,2)` 浓度规则在 ultra 档沿用
     第十六轮口径，未重新拟合。
 
+25. **第十八轮 apex 档、旧结论复核与归属**：`Easy(deep='apex')`
+    四设定均值 `2.1671`，相对公平基线低 `0.7199 bit`（ultra 为
+    0.6882）、相对 ultra 再低 `0.0317 bit`。第 7 阶 ctx 由 8 个
+    解析候选 × 2 个 16k 设定共 16 项扫描给出，`c7_161296420`
+    均值 `2.4204` 最优，contiguous `2.4275` 再次说明长跨度更可预测；
+    `--deep-arch-scan` 下 `apex_ctx_scan()` 逐位复现 16/16。
+    **唯一微幅退化**：切换恢复 `0.8709` < ultra `0.9728`，
+    但末段 `2.5420` 全档最低（起点 `3.4129` 亦最低），
+    `apex_drift_gap=0.1019` 如实登记。
+    **复核修正**：第十七轮"槽数饱和"用的是非最优 `c6_1086420`
+    ctx，与 ctx 选择 confounded；最优 ctx + cap1 + KN 口径下
+    ×2 槽仍得 0.0034、×4 槽再得 0.0017，边际递减但未饱和，
+    `deep.apex_frontier_scan` 登记六档读数。order=8
+    (`2.1684` / 182.12 MB) 在相近状态下差于 apex，否决
+    (`deep.rejected_order8`)。
+    **归属如实**：`cap_mult=1`（C=S 稀疏节点池、逐位等价状态
+    压缩）与 `kn_backoff='on'`（零状态 KN 接续计数回退）是并行
+    上游提交 `ce6034c` / `501682c` 的成果；本轮贡献是 order=7
+    长跨度 ctx 扫描、两开关的联合默认配置、能力前沿推进与旧
+    结论复核，不冒领。`ultra+cap1+KN` 43.71 MB / 2.1802 是
+    最优能力-状态前沿；apex 179.21 MB 是纯能力优先的付费档。
+
 ## 十、口径红线（与 README「实验阶段定位」一致）
 
 - 本模式是 **toy 机制层对照**，不是可用模型、不是 SOTA 声明；
@@ -819,7 +892,8 @@ deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分�
 并量化/否决开放寻址方案的时间债；第十五轮把一阶表同构降为 uint16，
 并探测/否决 ridge 上三角压缩；第十六轮泛化 DeepBackoff 阶数、
 新增 max 能力档与 20 项可复现阶数扫描；第十七轮泛化上下文
-延迟、新增 ultra 能力档与 24 项可复现位置扫描）；`easycore/__main__.py` 只加
+延迟、新增 ultra 能力档与 24 项可复现位置扫描；第十八轮新增
+apex 能力档、16 项 7 阶 ctx 扫描与槽数结论复核）；`easycore/__main__.py` 只加
 `--verify-easy` / `--easy-demo` / `--real-eval` 分支，`easycore/__init__.py` 只追加惰性
 `Easy` 入口，README 只追加一节。既有的 9 项 `--verify`、10 项
 `--verify-icsp`、`--doctor` 输出、README 既有段落、`evidence/` 既有判定

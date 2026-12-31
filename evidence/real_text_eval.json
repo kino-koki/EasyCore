@@ -50,7 +50,7 @@
     3.1443
    ],
    "state_bytes": 426098,
-   "elapsed_s": 6.7,
+   "elapsed_s": 7.3,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -103,7 +103,7 @@
     2.4013
    ],
    "state_bytes": 419432,
-   "elapsed_s": 7.0,
+   "elapsed_s": 6.8,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -151,7 +151,7 @@
     "0.5": 3.4185,
     "1.0": 3.7128
    },
-   "elapsed_s": 20.9
+   "elapsed_s": 20.3
   },
   "python_code": {
    "V": 89,
@@ -507,7 +507,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 41.4
+    "elapsed_s": 38.9
    },
    "compact/english_prose@16384": {
     "mode": "compact",
@@ -555,7 +555,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 41.4
+    "elapsed_s": 38.9
    },
    "wide/english_prose@16384": {
     "mode": "wide",
@@ -603,7 +603,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 41.4
+    "elapsed_s": 38.9
    },
    "on/python_code@16384": {
     "mode": "on",
@@ -651,7 +651,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 41.4
+    "elapsed_s": 39.7
    },
    "compact/python_code@16384": {
     "mode": "compact",
@@ -699,7 +699,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 41.4
+    "elapsed_s": 39.7
    },
    "wide/python_code@16384": {
     "mode": "wide",
@@ -747,7 +747,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 41.4
+    "elapsed_s": 39.7
    },
    "on/english_prose@65536": {
     "mode": "on",
@@ -801,7 +801,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 166.1
+    "elapsed_s": 162.2
    },
    "compact/english_prose@65536": {
     "mode": "compact",
@@ -855,7 +855,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 166.1
+    "elapsed_s": 162.2
    },
    "wide/english_prose@65536": {
     "mode": "wide",
@@ -909,7 +909,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 166.1
+    "elapsed_s": 162.2
    },
    "on/python_code@65536": {
     "mode": "on",
@@ -963,7 +963,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 181.1
+    "elapsed_s": 169.7
    },
    "compact/python_code@65536": {
     "mode": "compact",
@@ -1017,7 +1017,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 181.1
+    "elapsed_s": 169.7
    },
    "wide/python_code@65536": {
     "mode": "wide",
@@ -1071,7 +1071,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 181.1
+    "elapsed_s": 169.7
    }
   },
   "checks": {
@@ -1094,6 +1094,12 @@
    "ULTRA_SPARSE_CAP": true,
    "ULTRA_DRIFT_RECOVERY": true,
    "ULTRA_CTX_SCAN": true,
+   "APEX_BEATS_ULTRA": true,
+   "APEX_ORDER7_CTX": true,
+   "APEX_SPARSE_CAP": true,
+   "APEX_EXPERT_SELECTED": true,
+   "APEX_DRIFT_RECOVERY": true,
+   "APEX_CTX_SCAN": true,
    "DEEP_STATE_FRONTIER": true,
    "WIDE_BEATS_ON": true,
    "WIDE_STATE_FRONTIER": true,
@@ -1229,7 +1235,7 @@
     "state_bytes": 23408912
    }
   },
-  "note": "deep 复用默认档精确 V/V² 表；所有二阶/高阶计数表为精确链表稀疏 SparseCnt（C=KLOCAL·S，uint16）；一阶 AssocMemory.Zkey 死状态已清除、键按需解析；默认 surprise=off 口径下 mem/mem2 计数均为 uint16；浓度 a_k = KLOCAL·log V / 2^max(k-2,0)；max 档 order=5、低阶浓度 2·KLOCAL·log V；ultra 档 order=6、长跨度上下文、槽数再 ×4",
+  "note": "deep 复用默认档精确 V/V² 表；所有二阶/高阶计数表为精确链表稀疏 SparseCnt（C=KLOCAL·S，uint16）；一阶 AssocMemory.Zkey 死状态已清除、键按需解析；默认 surprise=off 口径下 mem/mem2 计数均为 uint16；浓度 a_k = KLOCAL·log V / 2^max(k-2,0)；max 档 order=5、低阶浓度 2·KLOCAL·log V；ultra 档 order=6、长跨度上下文、槽数再 ×4；apex 档 order=7、cap_mult=1、KN on",
   "max_corpora": {
    "english_prose@16384": {
     "mode": "max",
@@ -1674,6 +1680,348 @@
     }
    }
   },
+  "apex_corpora": {
+   "english_prose@16384": {
+    "mode": "apex",
+    "corpus": "english_prose",
+    "L": 16384,
+    "V": 85,
+    "easy_bpc": 2.4801,
+    "fair_baseline_bpc": 3.2391,
+    "gain_over_fair": 0.759,
+    "trigram_alpha_sweep": {
+     "0.01": 3.2492,
+     "0.05": 3.2391,
+     "0.1": 3.3398,
+     "0.5": 3.8965,
+     "1.0": 4.2627
+    },
+    "windows_8192": [
+     2.6297,
+     2.3305
+    ],
+    "state_bytes": 179209874,
+    "deep_order": 7,
+    "deep_slots": [
+     524288,
+     1048576,
+     2097152,
+     4194304,
+     8388608
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "low_mult": 2.0,
+    "cap_mult": 1.0,
+    "kn_backoff": "on",
+    "sparse_nnz_over_C": 0.010074615478515625,
+    "max_observed_count": 186,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0,
+     "deep_steep": 1.0
+    }
+   },
+   "python_code@16384": {
+    "mode": "apex",
+    "corpus": "python_code",
+    "L": 16384,
+    "V": 84,
+    "easy_bpc": 2.3557,
+    "fair_baseline_bpc": 3.0519,
+    "gain_over_fair": 0.6962,
+    "trigram_alpha_sweep": {
+     "0.01": 3.0519,
+     "0.05": 3.0695,
+     "0.1": 3.1888,
+     "0.5": 3.7876,
+     "1.0": 4.1623
+    },
+    "windows_8192": [
+     2.8845,
+     1.827
+    ],
+    "state_bytes": 179203192,
+    "deep_order": 7,
+    "deep_slots": [
+     524288,
+     1048576,
+     2097152,
+     4194304,
+     8388608
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "low_mult": 2.0,
+    "cap_mult": 1.0,
+    "kn_backoff": "on",
+    "sparse_nnz_over_C": 0.009828567504882812,
+    "max_observed_count": 604,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0,
+     "deep_steep": 1.0
+    }
+   },
+   "english_prose@65536": {
+    "mode": "apex",
+    "corpus": "english_prose",
+    "L": 65536,
+    "V": 96,
+    "easy_bpc": 2.1779,
+    "fair_baseline_bpc": 2.9496,
+    "gain_over_fair": 0.7717,
+    "trigram_alpha_sweep": {
+     "0.01": 2.9496,
+     "0.05": 2.9556,
+     "0.1": 3.0225,
+     "0.5": 3.4185,
+     "1.0": 3.7128
+    },
+    "windows_8192": [
+     2.6357,
+     2.3298,
+     2.1772,
+     1.9802,
+     1.8276,
+     2.1024,
+     2.2133,
+     2.1573
+    ],
+    "state_bytes": 179287864,
+    "deep_order": 7,
+    "deep_slots": [
+     524288,
+     1048576,
+     2097152,
+     4194304,
+     8388608
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "low_mult": 2.0,
+    "cap_mult": 1.0,
+    "kn_backoff": "on",
+    "sparse_nnz_over_C": 0.023946762084960938,
+    "max_observed_count": 663,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 0.0,
+     "deep_steep": 1.0
+    }
+   },
+   "python_code@65536": {
+    "mode": "apex",
+    "corpus": "python_code",
+    "L": 65536,
+    "V": 89,
+    "easy_bpc": 1.6545,
+    "fair_baseline_bpc": 2.3073,
+    "gain_over_fair": 0.6528,
+    "trigram_alpha_sweep": {
+     "0.01": 2.3073,
+     "0.05": 2.316,
+     "0.1": 2.3805,
+     "0.5": 2.746,
+     "1.0": 3.0082
+    },
+    "windows_8192": [
+     2.8889,
+     1.8281,
+     1.8042,
+     1.37,
+     1.7088,
+     1.1278,
+     0.9915,
+     1.5171
+    ],
+    "state_bytes": 179237282,
+    "deep_order": 7,
+    "deep_slots": [
+     524288,
+     1048576,
+     2097152,
+     4194304,
+     8388608
+    ],
+    "deep_ctx": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      8,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      10,
+      7,
+      5,
+      3,
+      1,
+      0
+     ],
+     [
+      16,
+      12,
+      9,
+      6,
+      4,
+      2,
+      0
+     ]
+    ],
+    "low_mult": 2.0,
+    "cap_mult": 1.0,
+    "kn_backoff": "on",
+    "sparse_nnz_over_C": 0.019735336303710938,
+    "max_observed_count": 10151,
+    "final_expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 0.0,
+     "deep": 1.0,
+     "deep_steep": 0.0
+    }
+   }
+  },
   "switch_drift": {
    "default": {
     "V": 87,
@@ -1776,6 +2124,23 @@
     "post_switch_first": 3.5384,
     "post_switch_last": 2.5656,
     "recovery": 0.9728
+   },
+   "apex": {
+    "V": 87,
+    "L": 16384,
+    "windows_2048": [
+     3.2651,
+     2.4355,
+     2.3623,
+     2.4632,
+     3.4129,
+     2.4269,
+     2.6992,
+     2.542
+    ],
+    "post_switch_first": 3.4129,
+    "post_switch_last": 2.542,
+    "recovery": 0.8709
    }
   },
   "concentration_scan": {
@@ -2629,6 +2994,28 @@
     "c6_16106420": 1.6888
    }
   },
+  "apex_ctx_scan_documented": {
+   "english_prose@16384": {
+    "c7_12975310": 2.4834,
+    "c7_141186420": 2.4814,
+    "c7_161296420": 2.4818,
+    "c7_131075310": 2.4822,
+    "c7_12864210": 2.4818,
+    "c7_contig": 2.4851,
+    "c7_2015107531": 2.4885,
+    "c7_16106420": 2.4823
+   },
+   "python_code@16384": {
+    "c7_12975310": 2.3635,
+    "c7_141186420": 2.3633,
+    "c7_161296420": 2.3589,
+    "c7_131075310": 2.3608,
+    "c7_12864210": 2.365,
+    "c7_contig": 2.3698,
+    "c7_2015107531": 2.3673,
+    "c7_16106420": 2.359
+   }
+  },
   "architecture_scan_reproduced": {
    "slot_split": {
     "english_prose@16384": [
@@ -3289,6 +3676,28 @@
     "c6_16106420": 1.6888
    }
   },
+  "apex_ctx_scan_reproduced": {
+   "english_prose@16384": {
+    "c7_12975310": 2.4834,
+    "c7_141186420": 2.4814,
+    "c7_161296420": 2.4818,
+    "c7_131075310": 2.4822,
+    "c7_12864210": 2.4818,
+    "c7_contig": 2.4851,
+    "c7_2015107531": 2.4885,
+    "c7_16106420": 2.4823
+   },
+   "python_code@16384": {
+    "c7_12975310": 2.3635,
+    "c7_141186420": 2.3633,
+    "c7_161296420": 2.3589,
+    "c7_131075310": 2.3608,
+    "c7_12864210": 2.365,
+    "c7_contig": 2.3698,
+    "c7_2015107531": 2.3673,
+    "c7_16106420": 2.359
+   }
+  },
   "history_abcea1a_drift_recovery": 1.0565,
   "history_drift_gap": 0.0888,
   "max_order_scan_means": {
@@ -3318,6 +3727,63 @@
    "mean_bpc_old_ctx": 2.201,
    "ultra_mean_bpc": 2.1988,
    "conclusion": "rejected; no gain for 2x state (slot scaling saturated)"
+  },
+  "apex_gain_over_ultra_mean": 0.0317,
+  "apex_drift_gap": 0.1019,
+  "apex_drift_note": "recovery amplitude 0.8709 < ultra 0.9728 and default 0.9008 because the post-switch start point is also lower (3.4129); final segment 2.5420 bpc is the best of all presets",
+  "apex_ctx_scan_means": {
+   "c7_12975310": 2.4234,
+   "c7_141186420": 2.4223,
+   "c7_161296420": 2.4204,
+   "c7_131075310": 2.4215,
+   "c7_12864210": 2.4234,
+   "c7_contig": 2.4275,
+   "c7_2015107531": 2.4279,
+   "c7_16106420": 2.4207
+  },
+  "apex_gain_over_fair_mean": 0.7199,
+  "apex_state_bytes_V85": 179209874,
+  "apex_frontier_scan": {
+   "ultra_cap1_KN": {
+    "mean_bpc": 2.1802,
+    "state_MB": 43.71
+   },
+   "slots_x2": {
+    "mean_bpc": 2.1768,
+    "state_MB": 86.96
+   },
+   "slots_x4": {
+    "mean_bpc": 2.1751,
+    "state_MB": 173.47
+   },
+   "order7_c7": {
+    "mean_bpc": 2.1711,
+    "state_MB": 89.85
+   },
+   "order7_c7_x2_apex": {
+    "mean_bpc": 2.1671,
+    "state_MB": 179.24
+   },
+   "order8_c8": {
+    "mean_bpc": 2.1684,
+    "state_MB": 182.12
+   },
+   "note": "old saturation verdict used non-optimal ctx; order8 rejected (slightly worse at similar state)"
+  },
+  "rejected_order8": {
+   "ctx_tail": [
+    20,
+    16,
+    12,
+    9,
+    6,
+    4,
+    2,
+    0
+   ],
+   "mean_bpc": 2.1684,
+   "state_bytes": 182120906,
+   "conclusion": "rejected; worse than order7 apex at similar state"
   },
   "max_assoc_count": 13142,
   "rejected_ridge_triu": {
