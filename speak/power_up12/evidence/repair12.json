@@ -1,0 +1,155 @@
+{
+ "mode": "repair12",
+ "cfg_rerank": {
+  "n_cands": 16,
+  "w_copy": 0.6,
+  "w_end": 0.08,
+  "w_unk": 0.25,
+  "w_bi": 0.2,
+  "w_4": 0.0,
+  "w_len": 0.0
+ },
+ "train_vocab": {
+  "n_distinct": 2127,
+  "state_bytes": 16600,
+  "note": "只读解析表；来自训练流原文切词；不引用任何评估集信息"
+ },
+ "setup": {
+  "boot_s": 14.17,
+  "pool_wall_s": 38.6,
+  "state_model": 5505544,
+  "long_hit3_ref": 0.4441,
+  "baselines_full": {
+   "uniform": 0.0,
+   "unigram": 0.14398692810457517
+  },
+  "baselines_pure": {
+   "uniform": 0.0,
+   "unigram": 0.04594771241830065
+  }
+ },
+ "rows": [
+  {
+   "mode": "none",
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6136,
+   "full_ci": [
+    0.5375,
+    0.688
+   ],
+   "pure_hit3": 0.0144,
+   "mean_distinct_ratio": 0.9836,
+   "union_distinct_3grams": 228,
+   "mean_unk_ratio": 0.1886,
+   "unk_zero_rate": 0.0938,
+   "U": 0.9065,
+   "boot_s": 14.2,
+   "state_bytes": 5505544,
+   "pool_wall_s": 38.6,
+   "repair_wall_s": 0.59
+  },
+  {
+   "mode": "lev",
+   "ALL": 0.938,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.938,
+   "full_hit3": 0.4241,
+   "full_ci": [
+    0.356,
+    0.4916
+   ],
+   "pure_hit3": 0.0163,
+   "mean_distinct_ratio": 0.9946,
+   "union_distinct_3grams": 267,
+   "mean_unk_ratio": 0.0,
+   "unk_zero_rate": 1.0,
+   "U": 0.8389,
+   "boot_s": 14.2,
+   "state_bytes": 5522144,
+   "pool_wall_s": 38.6,
+   "repair_wall_s": 1.55
+  },
+  {
+   "mode": "random",
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.969,
+   "full_hit3": 0.5632,
+   "full_ci": [
+    0.4843,
+    0.6403
+   ],
+   "pure_hit3": 0.0144,
+   "mean_distinct_ratio": 0.9889,
+   "union_distinct_3grams": 245,
+   "mean_unk_ratio": 0.0,
+   "unk_zero_rate": 1.0,
+   "U": 0.8836,
+   "boot_s": 14.2,
+   "state_bytes": 5522144,
+   "pool_wall_s": 38.6,
+   "repair_wall_s": 0.61
+  },
+  {
+   "mode": "freq",
+   "ALL": 0.906,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.906,
+   "full_hit3": 0.4411,
+   "full_ci": [
+    0.3652,
+    0.5173
+   ],
+   "pure_hit3": 0.0085,
+   "mean_distinct_ratio": 0.9972,
+   "union_distinct_3grams": 248,
+   "mean_unk_ratio": 0.0,
+   "unk_zero_rate": 1.0,
+   "U": 0.8259,
+   "boot_s": 14.2,
+   "state_bytes": 5522144,
+   "pool_wall_s": 38.6,
+   "repair_wall_s": 0.53
+  }
+ ],
+ "text_samples": [
+  {
+   "prompt": "the namespace for a ",
+   "before": "dictions are pressions. However, it is executable.",
+   "after": "actions are expressions . However , it is executable ."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "before": "da formal arguments and \"not\" nor \"els.",
+   "after": "a formal arguments and \" not \" nor \" else ."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "before": "commonly a sincludinherits definitions a difference first items of the \"collec ans.",
+   "after": "commonly a including definitions a difference first items of the \" called and ."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "before": "difference of this is sast as pthe nevide.",
+   "after": "difference of this is last as the decide ."
+  }
+ ],
+ "reference_round9": {
+  "ALL": 1.0,
+  "full": 0.6136,
+  "pure": 0.0144,
+  "U": 0.9077,
+  "unk_ratio_chat": 0.2021
+ },
+ "note": "修复只用训练流合法词表 + 编辑距离；不改模型/重排/解码采样；主判据一字未改；random/freq 为排除\"随便换词也行\"的对照"
+}

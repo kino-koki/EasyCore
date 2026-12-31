@@ -1,0 +1,7 @@
+{
+ "n_words_split": 329,
+ "n_words_tokenize": 329,
+ "n_content_words": 252,
+ "n_chars": 1357,
+ "note": "修复用 ' '.join(out) 把标点切成独立 token 并加空格，故 split 口径与第九轮 194 不可直接连线比较；实词数为可比量"
+}

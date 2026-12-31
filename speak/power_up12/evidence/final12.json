@@ -1,0 +1,326 @@
+{
+ "mode": "final12",
+ "cfg": {
+  "n_cands": 16,
+  "w_copy": 0.6,
+  "w_end": 0.08,
+  "w_unk": 0.25,
+  "w_bi": 0.2,
+  "w_4": 0.0,
+  "w_len": 0.0
+ },
+ "cold_start": {
+  "rows": [
+   {
+    "run": 0,
+    "boot_s": 14.71,
+    "first_ms": 712.2,
+    "total_s": 15.42,
+    "text": "actions are pressing . However , it is executable .",
+    "unk_ratio": 0.0,
+    "state_bytes": 5505544
+   },
+   {
+    "run": 1,
+    "boot_s": 14.76,
+    "first_ms": 761.8,
+    "total_s": 15.53,
+    "text": "modulo ) . 5 . 5 . If the identifier \" or \" _ _ rand object .",
+    "unk_ratio": 0.0,
+    "state_bytes": 5505544
+   },
+   {
+    "run": 2,
+    "boot_s": 14.13,
+    "first_ms": 803.4,
+    "total_s": 14.93,
+    "text": "difference * attributeref is writes . As a ) .",
+    "unk_ratio": 0.0,
+    "state_bytes": 5505544
+   }
+  ],
+  "mean_boot_s": 14.53,
+  "mean_first_ms": 759.1,
+  "mean_total_s": 15.29,
+  "mean_unk": 0.0
+ },
+ "chats": {
+  "original": {
+   "rows": [
+    {
+     "round": 0,
+     "text": "actions are pressing . However , it is executable .",
+     "latency_ms": 630.5,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.875,
+     "unk": 0.0,
+     "n_words": 10
+    },
+    {
+     "round": 1,
+     "text": "equivalent in the target , then hence .",
+     "latency_ms": 664.5,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.1667,
+     "unk": 0.0,
+     "n_words": 8
+    },
+    {
+     "round": 2,
+     "text": "to the same way formal * in - attributeerror \" .",
+     "latency_ms": 632.5,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.4444,
+     "unk": 0.0,
+     "n_words": 11
+    },
+    {
+     "round": 3,
+     "text": "of a * assign or treated to right - change \" alignment .",
+     "latency_ms": 728.3,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.6364,
+     "unk": 0.0,
+     "n_words": 13
+    },
+    {
+     "round": 4,
+     "text": "as they are again a sequence is a common type .",
+     "latency_ms": 683.0,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.2222,
+     "unk": 0.0,
+     "n_words": 11
+    },
+    {
+     "round": 5,
+     "text": "extend of assignment asked . If any of end to the same normal latter cls definitions parameters .",
+     "latency_ms": 658.5,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.4286,
+     "unk": 0.0,
+     "n_words": 18
+    },
+    {
+     "round": 6,
+     "text": "to the last for the combination ) .",
+     "latency_ms": 569.7,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.8333,
+     "unk": 0.0,
+     "n_words": 8
+    },
+    {
+     "round": 7,
+     "text": "occurs in the binary operation is present the formal * in - getattribute refers .",
+     "latency_ms": 745.5,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.4615,
+     "unk": 0.0,
+     "n_words": 15
+    }
+   ],
+   "n": 8,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "mean_hit3": 0.5085,
+   "mean_unk": 0.0,
+   "unk_zero_rate": 1.0,
+   "mean_latency_ms": 664.1,
+   "mean_words": 11.8,
+   "boot_s": 14.57
+  },
+  "repaired": {
+   "rows": [
+    {
+     "round": 0,
+     "text": "actions are pressing . However , it is executable .",
+     "latency_ms": 625.6,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.875,
+     "unk": 0.0,
+     "n_words": 10
+    },
+    {
+     "round": 1,
+     "text": "equivalent in the target , then hence .",
+     "latency_ms": 561.0,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.1667,
+     "unk": 0.0,
+     "n_words": 8
+    },
+    {
+     "round": 2,
+     "text": "to the same way formal * in - attributeerror \" .",
+     "latency_ms": 572.1,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.4444,
+     "unk": 0.0,
+     "n_words": 11
+    },
+    {
+     "round": 3,
+     "text": "of a * assign or treated to right - change \" alignment .",
+     "latency_ms": 626.7,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.6364,
+     "unk": 0.0,
+     "n_words": 13
+    },
+    {
+     "round": 4,
+     "text": "as they are again a sequence is a common type .",
+     "latency_ms": 620.7,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.2222,
+     "unk": 0.0,
+     "n_words": 11
+    },
+    {
+     "round": 5,
+     "text": "formal * in the resume * coroutine function .",
+     "latency_ms": 496.2,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.4286,
+     "unk": 0.0,
+     "n_words": 9
+    },
+    {
+     "round": 6,
+     "text": "to the last for the combination ) .",
+     "latency_ms": 510.9,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.8333,
+     "unk": 0.0,
+     "n_words": 8
+    },
+    {
+     "round": 7,
+     "text": "part of end * optional keyword arguments .",
+     "latency_ms": 589.3,
+     "ALL": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "hit3": 0.6667,
+     "unk": 0.0,
+     "n_words": 8
+    }
+   ],
+   "n": 8,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "mean_hit3": 0.5342,
+   "mean_unk": 0.0,
+   "unk_zero_rate": 1.0,
+   "mean_latency_ms": 575.3,
+   "mean_words": 9.8,
+   "boot_s": 13.69
+  }
+ },
+ "long": {
+  "n_sentences": 24,
+  "n_words": 329,
+  "wall_s": 6.2,
+  "hit3": 0.5352,
+  "hit4": 0.2454,
+  "unk_ratio": 0.0,
+  "text": "old returned . py the base class runcall inst . x assigned , enter with the returned . In the same assigning them may be assist . x as 4 lists on be a single target is a bit performed in versions . abc . speed can be signed , \" x ( a , built - in functions . This mapping \" . The multiple starting of Py to it . The \" passed thing to the integers . If the interpreter ; tep on module scope . If them . worst hand side . For case , \" a . _ _ dict _ _ \" augmented _ _ ( self , instance object . In the target , the case , there are integer . It is a \" header ( _ _ set _ _ ( funcname if \" delete _ _ ( define a single star _ _ he failed . In hand side * com since object . _ _ getattr _ _ ( self , in < module assert a \" iter alignment list , a \" appearing . For examples block m . _ _ getattribute whose name . A script through the slots _ _ * do . This is star or \" _ _ setattr _ _ \" atom an object . _ _ multiplication in the supports way to it . The \" descriptors is annotation in its * x * ; if th"
+ },
+ "peak_rss_kb": 68976,
+ "train_vocab_state_bytes": 16600,
+ "reference": {
+  "round9": {
+   "cold_total": 14.82,
+   "chat_ALL": 1.0,
+   "chat_hit3": 0.5085,
+   "chat_unk": 0.2021,
+   "long_words": 194,
+   "long_wall": 6.2,
+   "long_hit3": 0.4441,
+   "peak_rss_kb": 87600
+  },
+  "round12_32group": {
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk0": 1.0,
+   "U": 0.9029
+  },
+  "round12_long6": {
+   "hit3": 0.5101,
+   "hit4": 0.2206,
+   "words": 219.3,
+   "unk": 0.0
+  }
+ },
+ "note": "修复只作用于展示串；replay=original 时状态回放与第九轮逐位一致；主判据一字未改；chat/long 为补充口径"
+}
