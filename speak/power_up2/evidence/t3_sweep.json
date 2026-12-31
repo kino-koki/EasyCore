@@ -1,0 +1,32 @@
+[
+ {
+  "k": 50000,
+  "boot_s": 13.6,
+  "state_bytes": 5505544,
+  "ALL": 1.0,
+  "mean_hit3": 0.5667,
+  "mean_words": 14.4,
+  "english_held_bpc": 2.279,
+  "note": "16 组探索口径，非替代 32 组主判"
+ },
+ {
+  "k": 100000,
+  "boot_s": 27.5,
+  "state_bytes": 5505544,
+  "ALL": 1.0,
+  "mean_hit3": 0.5471,
+  "mean_words": 14.6,
+  "english_held_bpc": 2.2263,
+  "note": "16 组探索口径，非替代 32 组主判"
+ },
+ {
+  "k": 211203,
+  "boot_s": 61.1,
+  "state_bytes": 5505544,
+  "ALL": 0.938,
+  "mean_hit3": 0.5964,
+  "mean_words": 13.0,
+  "english_held_bpc": 2.0379,
+  "note": "16 组探索口径，非替代 32 组主判"
+ }
+]
