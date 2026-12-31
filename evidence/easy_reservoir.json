@@ -158,7 +158,7 @@
   },
   "apex_capability_frontier": {
    "PASS": true,
-   "detail": "order=7 ctx_tail=[16, 12, 9, 6, 4, 2, 0] cap=1.0 kn=on ledger=True gain_vs_ultra_8192={'english_prose': 0.0278, 'python_code': 0.0329} synth_delta=[2e-05, 0.0003, 0.00029] binding=24 ctx_best=c7_161296420 state=179209874 B"
+   "detail": "order=7 ctx_tail=[16, 12, 9, 6, 4, 2, 0] cap=1.0 kn=on kn_w=on idx=auto ledger=True gain_vs_ultra_8192={'english_prose': 0.031, 'python_code': 0.0356} synth_delta=[2e-05, 0.0003, 0.00029] binding=24 ctx_best=c7_161296420 state=179137624 B"
   }
  },
  "negative_results": {
@@ -515,7 +515,7 @@
       3.0303
      ],
      "state_bytes": 406304,
-     "elapsed_s": 3.2,
+     "elapsed_s": 3.4,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -842,9 +842,11 @@
    "ledger_ok": true,
    "cap_mult": 1.0,
    "kn_backoff": "on",
+   "kn_w": "on",
+   "idx_mode": "auto",
    "gain_vs_ultra_8192": {
-    "english_prose": 0.0278,
-    "python_code": 0.0329
+    "english_prose": 0.031,
+    "python_code": 0.0356
    },
    "synthetic_bigram_delta": [
     2.2e-05,
@@ -862,7 +864,7 @@
     "c7_2015107531": 2.4279,
     "c7_16106420": 2.4207
    },
-   "state_bytes_V85": 179209874,
+   "state_bytes_V85": 179137624,
    "rejected_order8": {
     "mean_bpc": 2.1684,
     "state_bytes": 182120906

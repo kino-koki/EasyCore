@@ -1212,6 +1212,7 @@ def run(verbose=True):
                                    512 * DEEP_S3]
                   and m.deep.low_mult == 2.0 and m.cap_mult == 1.0
                   and m.kn_backoff == 'on' and m.deep.kn == 'on'
+                  and m.deep.kn_w == 'on' and m.idx_mode == 'auto'
                   and m.deep.ctx[-1] == [16, 12, 9, 6, 4, 2, 0])
         # SparseCnt: C*(col1+val2+nxt4) + S*head4 + 8，cap_mult=1 → 11S+8
         analytic = sum(7 * m.cap_mult * ss + 4 * ss + 8
@@ -1241,11 +1242,12 @@ def run(verbose=True):
                 and max(np.abs(sd)) <= 0.002 and hc[0] == 24
                 and best == 'c7_161296420'
                 and 175_000_000 < m.state_bytes < 185_000_000)
-        detail = ('order={} ctx_tail={} cap={} kn={} ledger={} '
+        detail = ('order={} ctx_tail={} cap={} kn={} kn_w={} idx={} ledger={} '
                   'gain_vs_ultra_8192={} synth_delta={} binding={} '
                   'ctx_best={} state={} B'.format(
                       m.deep.order, m.deep.ctx[-1], m.cap_mult,
-                      m.kn_backoff, ledger, rows,
+                      m.kn_backoff, m.deep.kn_w, m.idx_mode,
+                      ledger, rows,
                       [round(x, 5) for x in sd], hc[0], best,
                       m.state_bytes))
         out['negative_results']['apex_capability_frontier'] = {
@@ -1255,6 +1257,7 @@ def run(verbose=True):
             'analytic_deep_state_bytes': int(analytic),
             'ledger_ok': bool(ledger),
             'cap_mult': float(m.cap_mult), 'kn_backoff': str(m.kn_backoff),
+            'kn_w': str(m.deep.kn_w), 'idx_mode': str(m.idx_mode),
             'gain_vs_ultra_8192': rows,
             'synthetic_bigram_delta': [round(x, 6) for x in sd],
             'induction_hits': int(hc[0]),

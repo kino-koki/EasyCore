@@ -865,6 +865,7 @@ def evaluate_deep():
             deep_ctx=[list(map(int, p)) for p in m.deep.ctx],
             low_mult=float(m.deep.low_mult),
             cap_mult=float(m.cap_mult), kn_backoff=str(m.kn_backoff),
+            kn_w=str(m.deep.kn_w), idx_mode=str(m.idx_mode),
             sparse_nnz_over_C=max(z.n / z.C for z in m.deep.Z),
             max_observed_count=max(int(z.max()) for z in m.deep.Z),
             final_expert_weights={k: round(float(v), 4)
@@ -1012,27 +1013,33 @@ def evaluate_deep():
         v['deep_order'] == 7 and len(v['deep_slots']) == 5
         and v['deep_ctx'][-1] == [16, 12, 9, 6, 4, 2, 0]
         and v['low_mult'] == 2.0 and v['cap_mult'] == 1.0
-        and v['kn_backoff'] == 'on' for v in ax.values())
+        and v['kn_backoff'] == 'on' and v['kn_w'] == 'on'
+        and v['idx_mode'] == 'auto' for v in ax.values())
     c['APEX_SPARSE_CAP'] = all(v['sparse_nnz_over_C'] < 0.1
                                and v['max_observed_count'] < 65535
                                for v in ax.values())
     c['APEX_EXPERT_SELECTED'] = all(
         sum(v['final_expert_weights'].get(k, 0.0)
             for k in ('deep', 'deep_steep')) >= 0.9 for v in ax.values())
-    # apex 切换瞬间起点也更低（3.4129），故「first→last 幅度」口径被
-    # 压缩到 0.8709（低于 ultra 0.9728 / 默认 0.9008）；但切换后末段
-    # 绝对 bpc 2.5420 是全档最低。按绝对末段 + 有界幅度守护，并登记
-    # 相对 ultra 的恢复幅度退化，不藏。
+    # apex 切换瞬间起点也更低，故「first→last 幅度」口径被压缩
+    # （低于 ultra / 默认档）；但切换后末段绝对 bpc 是全档最低。
+    # 按绝对末段 + 有界幅度守护，并登记相对 ultra 的恢复幅度退化，不藏。
     c['APEX_DRIFT_RECOVERY'] = (
         rec['apex']['post_switch_last']
         <= min(v['post_switch_last'] for k, v in rec.items() if k != 'apex')
         and rec['apex']['recovery'] >= 0.85)
     out['apex_drift_gap'] = round(rec['ultra']['recovery']
                                   - rec['apex']['recovery'], 4)
-    out['apex_drift_note'] = ('recovery amplitude 0.8709 < ultra 0.9728 '
-                              'and default 0.9008 because the post-switch '
-                              'start point is also lower (3.4129); final '
-                              'segment 2.5420 bpc is the best of all presets')
+    ap = rec['apex']
+    out['apex_drift_note'] = (
+        'recovery amplitude {:.4f} < ultra {:.4f} and default '
+        '{:.4f} because the post-switch start point is also '
+        'lower ({:.4f}); final segment {:.4f} bpc is the best '
+        'of all presets'.format(ap['recovery'],
+                              rec['ultra']['recovery'],
+                              rec['default']['recovery'],
+                              ap['post_switch_first'],
+                              ap['post_switch_last']))
     adoc = APEX_CTX_SCAN
     ameans = {k: float(np.mean([adoc[st][k] for st in adoc]))
               for k in APEX_CTX_CAND}

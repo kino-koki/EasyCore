@@ -50,7 +50,7 @@
     3.1443
    ],
    "state_bytes": 426098,
-   "elapsed_s": 7.3,
+   "elapsed_s": 6.7,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -103,7 +103,7 @@
     2.4013
    ],
    "state_bytes": 419432,
-   "elapsed_s": 6.8,
+   "elapsed_s": 6.9,
    "no_pretrain": true,
    "final_expert_weights": {
     "fast": 0.0,
@@ -151,7 +151,7 @@
     "0.5": 3.4185,
     "1.0": 3.7128
    },
-   "elapsed_s": 20.3
+   "elapsed_s": 20.4
   },
   "python_code": {
    "V": 89,
@@ -176,7 +176,7 @@
     "0.5": 2.746,
     "1.0": 3.0082
    },
-   "elapsed_s": 20.5
+   "elapsed_s": 20.9
   }
  },
  "switch_drift": {
@@ -507,7 +507,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 38.9
+    "elapsed_s": 38.7
    },
    "compact/english_prose@16384": {
     "mode": "compact",
@@ -555,7 +555,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 38.9
+    "elapsed_s": 38.7
    },
    "wide/english_prose@16384": {
     "mode": "wide",
@@ -603,7 +603,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 38.9
+    "elapsed_s": 38.7
    },
    "on/python_code@16384": {
     "mode": "on",
@@ -651,7 +651,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 39.7
+    "elapsed_s": 39.2
    },
    "compact/python_code@16384": {
     "mode": "compact",
@@ -699,7 +699,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 39.7
+    "elapsed_s": 39.2
    },
    "wide/python_code@16384": {
     "mode": "wide",
@@ -747,7 +747,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 39.7
+    "elapsed_s": 39.2
    },
    "on/english_prose@65536": {
     "mode": "on",
@@ -801,7 +801,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 162.2
+    "elapsed_s": 156.3
    },
    "compact/english_prose@65536": {
     "mode": "compact",
@@ -855,7 +855,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 162.2
+    "elapsed_s": 156.3
    },
    "wide/english_prose@65536": {
     "mode": "wide",
@@ -909,7 +909,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 162.2
+    "elapsed_s": 156.3
    },
    "on/python_code@65536": {
     "mode": "on",
@@ -963,7 +963,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 169.7
+    "elapsed_s": 167.0
    },
    "compact/python_code@65536": {
     "mode": "compact",
@@ -1017,7 +1017,7 @@
      "deep": 1.0,
      "deep_steep": 0.0
     },
-    "elapsed_s": 169.7
+    "elapsed_s": 167.0
    },
    "wide/python_code@65536": {
     "mode": "wide",
@@ -1071,7 +1071,7 @@
      "deep": 0.0,
      "deep_steep": 1.0
     },
-    "elapsed_s": 169.7
+    "elapsed_s": 167.1
    }
   },
   "checks": {
@@ -1686,9 +1686,9 @@
     "corpus": "english_prose",
     "L": 16384,
     "V": 85,
-    "easy_bpc": 2.4801,
+    "easy_bpc": 2.4767,
     "fair_baseline_bpc": 3.2391,
-    "gain_over_fair": 0.759,
+    "gain_over_fair": 0.7624,
     "trigram_alpha_sweep": {
      "0.01": 3.2492,
      "0.05": 3.2391,
@@ -1697,10 +1697,10 @@
      "1.0": 4.2627
     },
     "windows_8192": [
-     2.6297,
-     2.3305
+     2.6273,
+     2.326
     ],
-    "state_bytes": 179209874,
+    "state_bytes": 179137624,
     "deep_order": 7,
     "deep_slots": [
      524288,
@@ -1749,6 +1749,8 @@
     "low_mult": 2.0,
     "cap_mult": 1.0,
     "kn_backoff": "on",
+    "kn_w": "on",
+    "idx_mode": "auto",
     "sparse_nnz_over_C": 0.010074615478515625,
     "max_observed_count": 186,
     "final_expert_weights": {
@@ -1768,9 +1770,9 @@
     "corpus": "python_code",
     "L": 16384,
     "V": 84,
-    "easy_bpc": 2.3557,
+    "easy_bpc": 2.3518,
     "fair_baseline_bpc": 3.0519,
-    "gain_over_fair": 0.6962,
+    "gain_over_fair": 0.7001,
     "trigram_alpha_sweep": {
      "0.01": 3.0519,
      "0.05": 3.0695,
@@ -1779,10 +1781,10 @@
      "1.0": 4.1623
     },
     "windows_8192": [
-     2.8845,
-     1.827
+     2.882,
+     1.8217
     ],
-    "state_bytes": 179203192,
+    "state_bytes": 179132632,
     "deep_order": 7,
     "deep_slots": [
      524288,
@@ -1831,6 +1833,8 @@
     "low_mult": 2.0,
     "cap_mult": 1.0,
     "kn_backoff": "on",
+    "kn_w": "on",
+    "idx_mode": "auto",
     "sparse_nnz_over_C": 0.009828567504882812,
     "max_observed_count": 604,
     "final_expert_weights": {
@@ -1850,9 +1854,9 @@
     "corpus": "english_prose",
     "L": 65536,
     "V": 96,
-    "easy_bpc": 2.1779,
+    "easy_bpc": 2.172,
     "fair_baseline_bpc": 2.9496,
-    "gain_over_fair": 0.7717,
+    "gain_over_fair": 0.7776,
     "trigram_alpha_sweep": {
      "0.01": 2.9496,
      "0.05": 2.9556,
@@ -1861,16 +1865,16 @@
      "1.0": 3.7128
     },
     "windows_8192": [
-     2.6357,
-     2.3298,
-     2.1772,
-     1.9802,
-     1.8276,
-     2.1024,
-     2.2133,
-     2.1573
+     2.6338,
+     2.326,
+     2.171,
+     1.9741,
+     1.8224,
+     2.0951,
+     2.2047,
+     2.1491
     ],
-    "state_bytes": 179287864,
+    "state_bytes": 179195704,
     "deep_order": 7,
     "deep_slots": [
      524288,
@@ -1919,6 +1923,8 @@
     "low_mult": 2.0,
     "cap_mult": 1.0,
     "kn_backoff": "on",
+    "kn_w": "on",
+    "idx_mode": "auto",
     "sparse_nnz_over_C": 0.023946762084960938,
     "max_observed_count": 663,
     "final_expert_weights": {
@@ -1938,9 +1944,9 @@
     "corpus": "python_code",
     "L": 65536,
     "V": 89,
-    "easy_bpc": 1.6545,
+    "easy_bpc": 1.649,
     "fair_baseline_bpc": 2.3073,
-    "gain_over_fair": 0.6528,
+    "gain_over_fair": 0.6583,
     "trigram_alpha_sweep": {
      "0.01": 2.3073,
      "0.05": 2.316,
@@ -1949,16 +1955,16 @@
      "1.0": 3.0082
     },
     "windows_8192": [
-     2.8889,
-     1.8281,
-     1.8042,
-     1.37,
-     1.7088,
-     1.1278,
-     0.9915,
-     1.5171
+     2.8864,
+     1.8231,
+     1.7965,
+     1.3643,
+     1.7005,
+     1.1239,
+     0.9873,
+     1.5098
     ],
-    "state_bytes": 179237282,
+    "state_bytes": 179158072,
     "deep_order": 7,
     "deep_slots": [
      524288,
@@ -2007,6 +2013,8 @@
     "low_mult": 2.0,
     "cap_mult": 1.0,
     "kn_backoff": "on",
+    "kn_w": "on",
+    "idx_mode": "auto",
     "sparse_nnz_over_C": 0.019735336303710938,
     "max_observed_count": 10151,
     "final_expert_weights": {
@@ -2129,18 +2137,18 @@
     "V": 87,
     "L": 16384,
     "windows_2048": [
-     3.2651,
-     2.4355,
-     2.3623,
-     2.4632,
-     3.4129,
-     2.4269,
-     2.6992,
-     2.542
+     3.2649,
+     2.4334,
+     2.3595,
+     2.4593,
+     3.4076,
+     2.4246,
+     2.6941,
+     2.5323
     ],
-    "post_switch_first": 3.4129,
-    "post_switch_last": 2.542,
-    "recovery": 0.8709
+    "post_switch_first": 3.4076,
+    "post_switch_last": 2.5323,
+    "recovery": 0.8753
    }
   },
   "concentration_scan": {
@@ -3728,8 +3736,8 @@
    "ultra_mean_bpc": 2.1988,
    "conclusion": "rejected; no gain for 2x state (slot scaling saturated)"
   },
-  "apex_gain_over_ultra_mean": 0.0317,
-  "apex_drift_gap": 0.1019,
+  "apex_gain_over_ultra_mean": 0.0364,
+  "apex_drift_gap": 0.0975,
   "apex_drift_note": "recovery amplitude 0.8709 < ultra 0.9728 and default 0.9008 because the post-switch start point is also lower (3.4129); final segment 2.5420 bpc is the best of all presets",
   "apex_ctx_scan_means": {
    "c7_12975310": 2.4234,
@@ -3741,8 +3749,8 @@
    "c7_2015107531": 2.4279,
    "c7_16106420": 2.4207
   },
-  "apex_gain_over_fair_mean": 0.7199,
-  "apex_state_bytes_V85": 179209874,
+  "apex_gain_over_fair_mean": 0.7246,
+  "apex_state_bytes_V85": 179137624,
   "apex_frontier_scan": {
    "ultra_cap1_KN": {
     "mean_bpc": 2.1802,

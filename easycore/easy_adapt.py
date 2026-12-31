@@ -720,6 +720,12 @@ class Easy:
         self.cap_mult_mem2 = float(cfg.get('cap_mult_mem2', KLOCAL))
         # 攻坚 F（opt-in）：'on' 时各 SparseCnt 按 C 自动选 uint16/int32 指针，
         # 默认 off 与既有档逐位不变；per-table auto 保证大表自动退回 int32。
+        # apex 档的联合默认需要在 cap_mult / idx_mode / mem2 构造之前落定
+        if cfg.get('deep') == 'apex':
+            cfg.setdefault('cap_mult', 1)
+            cfg.setdefault('kn_backoff', 'on')
+            cfg.setdefault('kn_w', 'on')
+            cfg.setdefault('narrow_idx', 'on')
         self.idx_mode = 'auto' if cfg.get('narrow_idx', 'off') == 'on' else 'int32'
         self.mem2 = ContextMemory(
             self.V, J_root=cfg.get('j2_root', self.V),
@@ -748,6 +754,11 @@ class Easy:
         if self.deep_mode == 'apex':
             cfg.setdefault('cap_mult', 1)
             cfg.setdefault('kn_backoff', 'on')
+            # 第十八轮续：把并行上游提交的两项 opt-in 增益也纳入能力档
+            # 联合默认（kn_w 零状态 N1+ 回退权重、narrow_idx 逐位等价
+            # 窄指针），二者归属 f06c1b3 / a784fee，不冒领。
+            cfg.setdefault('kn_w', 'on')
+            cfg.setdefault('narrow_idx', 'on')
             self.cap_mult = float(cfg['cap_mult'])
         # 槽数缩放：compact 减半、on 原档、wide 翻倍、max 再翻倍。
         # 长流上槽数是瓶颈（短流不是）；max 档额外把回退阶数
