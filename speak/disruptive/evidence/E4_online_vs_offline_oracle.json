@@ -1,0 +1,33 @@
+{
+ "title": "E4 正面较量：在线免预训练 vs 离线全量拟合 oracle",
+ "claim": "同样的词表、同样的训练数据、同样的 held-out。离线 oracle 一次性看到全部训练流并拟合（等价于把\"离线预训练\"做到极致的同规模模型）；在线模型从未有离线阶段。两种公平口径下若在线都不劣，则\"学会说话必须离线预训练/批量拟合\"在同等数据与预算下被正面反证。",
+ "V": 256,
+ "n_train": 40000,
+ "n_eval": 3000,
+ "regime_A_frozen": {
+  "note": "双方都在 held-out 上冻结、只打分不更新（最严格公平）",
+  "online_bpc": 11.1618,
+  "offline_bpc": 4.8817,
+  "delta": 6.2801,
+  "online_wins": false
+ },
+ "regime_B_adaptive": {
+  "note": "双方都在 held-out 上继续在线适应（在线模型的本性口径）",
+  "online_bpc": 3.4251,
+  "offline_bpc": 4.5284,
+  "delta": -1.1033,
+  "online_wins": true
+ },
+ "online_state_bytes": 7616456,
+ "offline_oracle": {
+  "bpc": 4.8817,
+  "state_bytes": 147517440,
+  "n_tables": 72029,
+  "order": 5,
+  "alpha": 0.5,
+  "note": "离线插值回退 n-gram：用全量训练流一次性拟合后冻结，held-out 只打分不更新；等价于\"把离线预训练做到极致\"的同词表小模型"
+ },
+ "state_ratio": 0.0516,
+ "online_is_smaller": true,
+ "PASS": false
+}

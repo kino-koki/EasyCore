@@ -1,0 +1,147 @@
+{
+ "title": "E5 颠覆性能力：分布切换零样本适应（不重置/不重训/不调参）",
+ "claim": "离线预训练模型有\"训练终点\"，遇到新分布需重新训练或微调；本架构没有终点，切换到完全不同的语料分布后继续observe 即继续学习。同一状态、零调参、零重置。",
+ "switch_token": 40000,
+ "n_english_eval": 2000,
+ "n_code": 6000,
+ "before_switch_english_bpc": 2.7924,
+ "adaptation_curve": [
+  {
+   "t": 500,
+   "bpc": 4.2507
+  },
+  {
+   "t": 1000,
+   "bpc": 2.6016
+  },
+  {
+   "t": 1500,
+   "bpc": 3.6109
+  },
+  {
+   "t": 2000,
+   "bpc": 4.2808
+  },
+  {
+   "t": 2500,
+   "bpc": 4.3097
+  },
+  {
+   "t": 3000,
+   "bpc": 3.2525
+  },
+  {
+   "t": 3500,
+   "bpc": 3.6225
+  },
+  {
+   "t": 4000,
+   "bpc": 4.0261
+  },
+  {
+   "t": 4500,
+   "bpc": 3.51
+  },
+  {
+   "t": 5000,
+   "bpc": 4.5259
+  },
+  {
+   "t": 5500,
+   "bpc": 3.6237
+  },
+  {
+   "t": 6000,
+   "bpc": 3.4256
+  }
+ ],
+ "first_500_bpc": 4.2507,
+ "last_500_bpc": 3.4256,
+ "improvement": 0.8251,
+ "offline_oracle_state_bytes": 147517440,
+ "offline_oracle_on_code": {
+  "overall_bpc": 8.575,
+  "state_bytes": 147517440,
+  "segment_curve": [
+   {
+    "t": 500,
+    "bpc": 7.7232
+   },
+   {
+    "t": 1000,
+    "bpc": 6.5756
+   },
+   {
+    "t": 1500,
+    "bpc": 8.7507
+   },
+   {
+    "t": 2000,
+    "bpc": 8.2897
+   },
+   {
+    "t": 2500,
+    "bpc": 8.8631
+   },
+   {
+    "t": 3000,
+    "bpc": 8.0165
+   },
+   {
+    "t": 3500,
+    "bpc": 8.4441
+   },
+   {
+    "t": 4000,
+    "bpc": 9.3659
+   },
+   {
+    "t": 4500,
+    "bpc": 8.9583
+   },
+   {
+    "t": 5000,
+    "bpc": 8.536
+   },
+   {
+    "t": 5500,
+    "bpc": 9.7913
+   },
+   {
+    "t": 6000,
+    "bpc": 9.5851
+   }
+  ],
+  "first_500": 7.7232,
+  "last_500": 9.5851,
+  "improvement": -1.8619,
+  "note": "离线拟合后冻结，不重新训练/不微调；同一代码流上的适应曲线"
+ },
+ "post_switch_generation": [
+  {
+   "prompt": "# <unk> ( c",
+   "text": ". the , raises the result of the operation is the",
+   "hit3_code": 0.5833,
+   "n_words": 11
+  },
+  {
+   "prompt": ") + <unk> (",
+   "text": "should be an instance attribute current function is the same",
+   "hit3_code": 0.2222,
+   "n_words": 10
+  },
+  {
+   "prompt": "return _ <unk> <eos>",
+   "text": "class and instance attributes , the result of the operation is the",
+   "hit3_code": 0.5833,
+   "n_words": 12
+  },
+  {
+   "prompt": "' <unk> ' )",
+   "text": "if a name is a function definition may be raised .",
+   "hit3_code": 0.1818,
+   "n_words": 11
+  }
+ ],
+ "conclusion": "切换瞬间 bpc 4.2507 → 末段 3.4256，改善 0.8251 bit，全程同一状态、无重置、无重新拟合、无梯度。"
+}

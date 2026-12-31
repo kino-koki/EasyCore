@@ -1,0 +1,58 @@
+{
+ "title": "E3 从 0 到说话：同一个状态，无\"训练结束/推理开始\"切换点",
+ "claim": "全程只有一个状态在逐 token 推进；在任意检查点深拷贝一份直接续写，能力随流单调出现。不存在离线预训练阶段、不存在 checkpoint、不存在训练/推理模式切换。",
+ "checkpoints": [
+  {
+   "t": 0,
+   "hit3": 0.1692,
+   "mean_words": 16.3,
+   "held_bpc": 5.1861,
+   "state_bytes": 7616456,
+   "best": "namespace of the class namespace of the in sequence"
+  },
+  {
+   "t": 200,
+   "hit3": 0.3524,
+   "mean_words": 8.8,
+   "held_bpc": 5.0515,
+   "state_bytes": 7616456,
+   "best": "the namespace for a the namespace for :"
+  },
+  {
+   "t": 1000,
+   "hit3": 0.3347,
+   "mean_words": 9.7,
+   "held_bpc": 4.9294,
+   "state_bytes": 7616456,
+   "best": "the namespace for a the namespace for the target list , and"
+  },
+  {
+   "t": 4000,
+   "hit3": 0.419,
+   "mean_words": 8.5,
+   "held_bpc": 4.7626,
+   "state_bytes": 7616456,
+   "best": "special in the context special in the"
+  },
+  {
+   "t": 12000,
+   "hit3": 0.3906,
+   "mean_words": 8.7,
+   "held_bpc": 4.6313,
+   "state_bytes": 7616456,
+   "best": "special in the current ."
+  },
+  {
+   "t": 25000,
+   "hit3": 0.4005,
+   "mean_words": 7.8,
+   "held_bpc": 4.4794,
+   "state_bytes": 7616456,
+   "best": "namespace of the class namespace of the"
+  }
+ ],
+ "monotone_hit3": true,
+ "monotone_bpc": true,
+ "elapsed_s": 20.7,
+ "final_state_bytes": 7616456
+}

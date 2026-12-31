@@ -1,0 +1,377 @@
+{
+ "title": "E2 因果消融：能力来自在线更新，不是架构常数里预藏的知识",
+ "claim": "三组共享完全相同的架构常数、冻结谱态字典、专家池与解码策略；唯一差别是\"是否把流上的统计写进状态\"。若只有在线组说出连贯英文，则构成能力来源的因果证据。",
+ "V": 256,
+ "n_train": 40000,
+ "eval3_size": 4910,
+ "groups": {
+  "blank": {
+   "state_bytes": 7616456,
+   "mean_hit3": 0.148,
+   "mean_words": 18.6,
+   "readable_rate": 1.0,
+   "best": [
+    "namespace of the class namespace of the in sequence",
+    "the namespace for a the namespace for when is character a the namespace section is character a",
+    "special in the context special in the list the context special left default section list the context"
+   ],
+   "rows": [
+    {
+     "prompt": "the namespace for a",
+     "seed": 1,
+     "text": "the namespace for a the keys j on by a the namespace for y keys with",
+     "hit3_eval": 0.14285714285714285,
+     "n_words": 16,
+     "ended": true,
+     "score": 0.1985
+    },
+    {
+     "prompt": "the namespace for a",
+     "seed": 2,
+     "text": "the namespace for a the namespace for when is character a the namespace section is character a",
+     "hit3_eval": 0.15384615384615385,
+     "n_words": 17,
+     "ended": true,
+     "score": 0.21
+    },
+    {
+     "prompt": "the namespace for a",
+     "seed": 3,
+     "text": "the namespace for a the namespace for evaluated annotations namespace for a operations j annotations namespace for evaluated left",
+     "hit3_eval": 0.14285714285714285,
+     "n_words": 19,
+     "ended": true,
+     "score": 0.1985
+    },
+    {
+     "prompt": "special in the context",
+     "seed": 1,
+     "text": "implementation context special in the context implementation context implementation context special special in the raises b context special special special in match",
+     "hit3_eval": 0.125,
+     "n_words": 22,
+     "ended": true,
+     "score": 0.18
+    },
+    {
+     "prompt": "special in the context",
+     "seed": 2,
+     "text": "special in the context special in the list the context special left default section list the context",
+     "hit3_eval": 0.15384615384615385,
+     "n_words": 17,
+     "ended": true,
+     "score": 0.21
+    },
+    {
+     "prompt": "special in the context",
+     "seed": 3,
+     "text": "special annotations context special annotations context using annotations context special in the context using annotations by using annotations context using otherwise",
+     "hit3_eval": 0.13333333333333333,
+     "n_words": 21,
+     "ended": true,
+     "score": 0.1886
+    },
+    {
+     "prompt": "namespace of the class",
+     "seed": 1,
+     "text": "namespace of the class namespace of the in sequence",
+     "hit3_eval": 0.2857142857142857,
+     "n_words": 9,
+     "ended": true,
+     "score": 0.36
+    },
+    {
+     "prompt": "namespace of the class",
+     "seed": 2,
+     "text": "namespace of the class namespace of the when is context is context is section of the class",
+     "hit3_eval": 0.15384615384615385,
+     "n_words": 17,
+     "ended": true,
+     "score": 0.21
+    },
+    {
+     "prompt": "namespace of the class",
+     "seed": 3,
+     "text": "items namespace of the class namespace of the two also has of item namespace of the f item namespace of item namespace syntax",
+     "hit3_eval": 0.1111111111111111,
+     "n_words": 23,
+     "ended": true,
+     "score": 0.1659
+    },
+    {
+     "prompt": "the class . the",
+     "seed": 1,
+     "text": "n . the class . the class i bound numbers numbers current the class . when",
+     "hit3_eval": 0.15384615384615385,
+     "n_words": 16,
+     "ended": true,
+     "score": 0.21
+    },
+    {
+     "prompt": "the class . the",
+     "seed": 2,
+     "text": "the class as the class . the the class . does has created has created has keys does has created definition class as definition implement",
+     "hit3_eval": 0.09523809523809523,
+     "n_words": 25,
+     "ended": true,
+     "score": 0.15
+    },
+    {
+     "prompt": "the class . the",
+     "seed": 3,
+     "text": "class . the class else class else class . the the class . the d raise implement class . the by",
+     "hit3_eval": 0.125,
+     "n_words": 21,
+     "ended": true,
+     "score": 0.18
+    }
+   ]
+  },
+  "frozen": {
+   "state_bytes": 7616456,
+   "mean_hit3": 0.0556,
+   "mean_words": 7.3,
+   "readable_rate": 1.0,
+   "best": [
+    "in the is the the ,",
+    "in the is the the ,",
+    "in the is the the ,"
+   ],
+   "rows": [
+    {
+     "prompt": "the namespace for a",
+     "seed": 1,
+     "text": "in the is the the ,",
+     "hit3_eval": 0.16666666666666666,
+     "n_words": 6,
+     "ended": true,
+     "score": 0.06
+    },
+    {
+     "prompt": "the namespace for a",
+     "seed": 2,
+     "text": "the is the : in , a of . is .",
+     "hit3_eval": 0.0,
+     "n_words": 11,
+     "ended": true,
+     "score": 0.06
+    },
+    {
+     "prompt": "the namespace for a",
+     "seed": 3,
+     "text": "a the a . is",
+     "hit3_eval": 0.0,
+     "n_words": 5,
+     "ended": true,
+     "score": 0.06
+    },
+    {
+     "prompt": "special in the context",
+     "seed": 1,
+     "text": "in the is the the ,",
+     "hit3_eval": 0.16666666666666666,
+     "n_words": 6,
+     "ended": true,
+     "score": 0.06
+    },
+    {
+     "prompt": "special in the context",
+     "seed": 2,
+     "text": "the is the values a , a of . is .",
+     "hit3_eval": 0.0,
+     "n_words": 11,
+     "ended": true,
+     "score": 0.06
+    },
+    {
+     "prompt": "special in the context",
+     "seed": 3,
+     "text": "a the a . is",
+     "hit3_eval": 0.0,
+     "n_words": 5,
+     "ended": true,
+     "score": 0.06
+    },
+    {
+     "prompt": "namespace of the class",
+     "seed": 1,
+     "text": "in the is the the ,",
+     "hit3_eval": 0.16666666666666666,
+     "n_words": 6,
+     "ended": true,
+     "score": 0.06
+    },
+    {
+     "prompt": "namespace of the class",
+     "seed": 2,
+     "text": "the is the : in , a of . is .",
+     "hit3_eval": 0.0,
+     "n_words": 11,
+     "ended": true,
+     "score": 0.06
+    },
+    {
+     "prompt": "namespace of the class",
+     "seed": 3,
+     "text": "a the a . is",
+     "hit3_eval": 0.0,
+     "n_words": 5,
+     "ended": true,
+     "score": 0.06
+    },
+    {
+     "prompt": "the class . the",
+     "seed": 1,
+     "text": "in the is the the ,",
+     "hit3_eval": 0.16666666666666666,
+     "n_words": 6,
+     "ended": true,
+     "score": 0.06
+    },
+    {
+     "prompt": "the class . the",
+     "seed": 2,
+     "text": "the is the values a , a of . is .",
+     "hit3_eval": 0.0,
+     "n_words": 11,
+     "ended": true,
+     "score": 0.06
+    },
+    {
+     "prompt": "the class . the",
+     "seed": 3,
+     "text": "a the a . is",
+     "hit3_eval": 0.0,
+     "n_words": 5,
+     "ended": true,
+     "score": 0.06
+    }
+   ]
+  },
+  "online": {
+   "state_bytes": 7616456,
+   "mean_hit3": 0.4556,
+   "mean_words": 8.2,
+   "readable_rate": 1.0,
+   "best": [
+    "given name is used in a code",
+    "special in the context special in the",
+    "will raise an exception is raised . otherwise , the list of the module"
+   ],
+   "rows": [
+    {
+     "prompt": "the namespace for a",
+     "seed": 1,
+     "text": "the namespace for a the namespace for",
+     "hit3_eval": 0.4,
+     "n_words": 7,
+     "ended": true,
+     "score": 0.51
+    },
+    {
+     "prompt": "the namespace for a",
+     "seed": 2,
+     "text": "the namespace for a the namespace for instance of the",
+     "hit3_eval": 0.375,
+     "n_words": 10,
+     "ended": true,
+     "score": 0.3171
+    },
+    {
+     "prompt": "the namespace for a",
+     "seed": 3,
+     "text": "given name is used in a code",
+     "hit3_eval": 0.8333333333333334,
+     "n_words": 7,
+     "ended": true,
+     "score": 0.78
+    },
+    {
+     "prompt": "special in the context",
+     "seed": 1,
+     "text": "special in the context special methods python",
+     "hit3_eval": 0.3333333333333333,
+     "n_words": 7,
+     "ended": true,
+     "score": 0.42
+    },
+    {
+     "prompt": "special in the context",
+     "seed": 2,
+     "text": "of the module and number :",
+     "hit3_eval": 0.3333333333333333,
+     "n_words": 6,
+     "ended": true,
+     "score": 0.285
+    },
+    {
+     "prompt": "special in the context",
+     "seed": 3,
+     "text": "special in the context special in the",
+     "hit3_eval": 0.6,
+     "n_words": 7,
+     "ended": true,
+     "score": 0.51
+    },
+    {
+     "prompt": "namespace of the class",
+     "seed": 1,
+     "text": "namespace of the class namespace to be a class is created and",
+     "hit3_eval": 0.36363636363636365,
+     "n_words": 12,
+     "ended": true,
+     "score": 0.42
+    },
+    {
+     "prompt": "namespace of the class",
+     "seed": 2,
+     "text": "will raise an exception is raised . otherwise , the list of the module",
+     "hit3_eval": 0.5714285714285714,
+     "n_words": 14,
+     "ended": true,
+     "score": 0.585
+    },
+    {
+     "prompt": "namespace of the class",
+     "seed": 3,
+     "text": "namespace of the class name is",
+     "hit3_eval": 0.4,
+     "n_words": 6,
+     "ended": true,
+     "score": 0.51
+    },
+    {
+     "prompt": "the class . the",
+     "seed": 1,
+     "text": "context of the new exception in a class",
+     "hit3_eval": 0.2857142857142857,
+     "n_words": 8,
+     "ended": true,
+     "score": 0.36
+    },
+    {
+     "prompt": "the class . the",
+     "seed": 2,
+     "text": "the class . the the class . if the",
+     "hit3_eval": 0.5714285714285714,
+     "n_words": 9,
+     "ended": true,
+     "score": 0.51
+    },
+    {
+     "prompt": "the class . the",
+     "seed": 3,
+     "text": "the class . the attribute",
+     "hit3_eval": 0.4,
+     "n_words": 5,
+     "ended": true,
+     "score": 0.66
+    }
+   ]
+  }
+ },
+ "baselines": {
+  "uniform": 0.0,
+  "unigram": 0.14398692810457517
+ },
+ "conclusion": "online hit3 / (frozen hit3) = 8.19x, online hit3 / unigram = 3.16x"
+}
