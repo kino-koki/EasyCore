@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""EasyCore 稀疏节点池解析倍数（攻坚 E）独立验证：10 条可运行断言。
+"""EasyCore 稀疏节点池解析倍数（攻坚 E）独立验证：11 条可运行断言。
 
 与 verify_easy.py 互补：既有 36 条守护**基线档**（cap_mult=KLOCAL=4）的
 历史状态账本，开启 opt-in 后那些写死解析值的守护不适用；本脚本专验
 opt-in 自己的口径：逐位等价、未触顶、状态账本、零训练纯度、KN 联合增益、
 窄索引位宽与 per-table auto 账本、每阶 N1+ 回退权重的零状态增益、
-接续计数每步复用的逐位等价。
+接续计数每步复用的逐位等价、N1+ 回退权重低阶作用域的零状态增益。
 只依赖 NumPy、包内模块与 harness 的系统真实文本，不需 torch/GPU/checkpoint。
 """
 import os
@@ -282,6 +282,39 @@ def run(verbose=True):
         EA.DeepBackoff.read = _read
         check('p1_reuse_bitexact', False, 'unavailable: {}'.format(exc))
 
+    # 11. 攻坚 P5：N1+ 回退权重的低阶作用域（kn_w_low）零状态增益
+    try:
+        from harness.real_text_eval import corpus, encode
+        gains, states_ok, finite_ok, synth_ok = {}, True, True, True
+        for name in ('english_prose', 'python_code'):
+            for L in (8192, 16384):
+                seq, V = encode(corpus(name), L)
+                c = dict(deep='wide', cap_mult=1, narrow_idx='on',
+                         kn_back='on', kn_backoff='on', kn_w='on')
+                a, b = EA.Easy(V=V, **c), EA.Easy(V=V, kn_w_low='on', **c)
+                la, lb = _losses(a, seq), _losses(b, seq)
+                gains['{}@{}'.format(name, L)] = round(float(
+                    la.mean() - lb.mean()), 4)
+                states_ok &= (a.state_bytes == b.state_bytes
+                              and a.K == b.K
+                              and a.diagnostics()['trainable_params']
+                              == b.diagnostics()['trainable_params'] == 0)
+                finite_ok &= bool(np.isfinite(lb).all())
+        for nm, seq in synth.items():
+            c = dict(deep='wide', cap_mult=1, narrow_idx='on',
+                     kn_back='on', kn_backoff='on', kn_w='on')
+            a = _losses(EA.Easy(V=65, **c), seq).mean()
+            b = _losses(EA.Easy(V=65, kn_w_low='on', **c), seq).mean()
+            synth_ok &= bool(b - a <= 0.02)   # repeat +0.0013 登记在容差内
+        ok = (all(v > 0 for v in gains.values()) and states_ok
+              and finite_ok and synth_ok)
+        check('kn_w_low_zero_state_gain', ok,
+              'gains={} state_same={} finite={} synth_ok={}'.format(
+                  gains, states_ok, finite_ok, synth_ok))
+        out['negative_results']['kn_w_low_gains'] = gains
+    except Exception as exc:
+        check('kn_w_low_zero_state_gain', False, 'unavailable: {}'.format(exc))
+
     # 负结果登记：mem2 压缩在饱和合成语料上触顶（fail-loud，否决）
     hit = None
     try:
@@ -301,6 +334,20 @@ def run(verbose=True):
             'zero_floor': 'a*N1+/(N1+logV) etc: 0/0 NaN on empty slots'},
         'note': '首轮零地板候选在空槽产生 NaN（已定位为分母退化，非实现 bug）；'
                 '改为恒正解析因子后仅 boost 跨设定一致为正，其余否决、不落地'}
+    out['negative_results']['p5_cycle1_rejected'] = {
+        'scan': '6 candidates x 2 corpora x 3 presets (quick 8192, full opt-in base)',
+        'kept': "w12: N1+ weight applied to k=1 and k=2 (scope extension of kn_w)",
+        'rejected': {
+            'low2': 'second-order continuation distribution N2+(.,t) replacing p_low: '
+                    '-0.0020..-0.0164 bit on all 6 settings',
+            'prior': 'KN continuation distribution on prior arm: exactly 0 (arm weight 0)',
+            'prior2': 'second-order continuation on prior arm: exactly 0 (arm weight 0)',
+            'mix': 'analytic 0.5*(p_low+p_low2) blend on back p0: ~0, no gain',
+            'w1/w2': 'single-order scope extensions kept only as diagnostics; '
+                     'w12 dominates both (additive)'},
+        'note': '周期1 确认「二阶接续类型数」不是有效自由度、prior 臂不参与聚合；'
+                '唯一有效方向是把已验证的 N1+(slot) 统计量扩展到未使用的低阶槽。'
+                '候选读数登记，否决方案未落地'}
     out['negative_results']['cap_mult_mem2_rejected'] = {
         'overflow': hit,
         'note': 'mem2 的 V² 双射槽在饱和合成语料上 nnz 可达槽数，'
