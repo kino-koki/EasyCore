@@ -700,3 +700,21 @@ apex 档两轴 `state_bytes` 同为 179137624 B、四项配置完全相同，
 若要让开启态直接报 38/38，属改主实现的独立工作。
 六条自动判据全过，`--verify-easy` 38/38、`--verify-cap` 11/11 不变。
 **路线图 P0–P5 至此全部执行完毕。** 口径红线同前。
+
+## 收口：总账与全入口复核
+
+> 总账 `docs/攻坚总账.md`，收口证据 `evidence/final_check.json`，
+> 一键复现 `python -m harness.final_check`（约 10 分钟）。
+
+`python -m harness.final_check` 把全部验证入口与已落盘全量证据汇总为一份
+可复核账本，**10/10 判据全过**：`--verify-easy` 38/38、`--verify-cap` 11/11、
+`--verify-stat` quick、能力探针全量 + shielded、边界审计、参数化替代表达，
+以及 P0/P5 的 144 配对 18-seed 证据、P4 矩阵、P1 逐位等价与提速的一致性核对。
+
+18-seed 全量 stat / p5 与 38×2 全量 matrix 沿用本会话已提交证据、未重复消耗；
+P4 之后未改动 `easycore/easy_adapt.py` 数值路径。
+
+总账结论：真正的质量增益只有 KN 接续、`kn_w`、`kn_w_low` 三处，其余均为
+解析压缩的逐位等价白得；能力轴在解析白得路径上触顶，`uint16` 静默饱和是
+可达风险。口径红线不变：toy 机制层对照，不宣称规模化质量、
+不宣称超越任何预训练模型。
