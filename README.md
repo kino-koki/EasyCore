@@ -600,3 +600,48 @@ Easy(deep='max', cap_mult=1, narrow_idx='on',
 **与同期 `apex` 档（order=7）合并后复验**：rebase 无冲突，
 `--verify-cap` 11/11、`--verify-easy` 38/38（含 `apex_capability_frontier`）、
 `--verify-stat` quick 全过；实验版与落地版四组逐位一致。
+
+## P2：最小结构能力探针（能力轴的失败边界）
+
+> 报告 `docs/P2_CAPABILITY_PROBE.md`，判定数据 `evidence/capability_probe.json`；
+> 复现 `python -m harness.capability_probe` / `--shielded`，
+> 自检 `python -m easycore --verify-probe`。
+
+固定格式 `<payload> # <query> ? <ANSWER>`，8 个可精确判定任务
+（长距回忆、反转、奇偶、计数、回文、重排、嵌套括号、加法），
+每任务 320 样本 = 160 短 payload + 160 长 payload，一条连续流
+**严格 prequential 在线适应**（无任务训练/监督微调/提示工程），
+只测答案位置的 `acc_full` / `acc_choices` / `nll_choices`，
+Wilson CI + 单侧二项检验 + 8 任务 Holm 校正；
+对照 uniform、在线 trigram 回退、`easy_base`、`easy_full`。
+
+**先抓假象**：未屏障时 `count`/`palindrome`/`bracket`/`add` 四任务显著高于随机，
+但**全是格式捷径**——只看 `?` 前 c 字符的查表护栏给出
+`bracket` c3=**0.997**（easy 0.988）、`add` c4=**0.775**（easy_full 0.381）、
+`palindrome` c4=0.731（easy 0.588）。`bracket` 0.988 不是括号栈推理。
+
+**抗泄漏变体**（`?` 前插 3~6 随机符号）后局部上限全部回到随机地板，
+`easy_full` 也回到地板：
+
+| 任务 | 未屏障 | 屏障后 | 随机地板 |
+|---|---:|---:|---:|
+| bracket | 0.988 | **0.519** | 0.500 |
+| palindrome | 0.588 | 0.500 | 0.500 |
+| add | 0.381 | 0.100 | 0.100 |
+| anagram | 0.444 | 0.500 | 0.500 |
+| parity | 0.516 | 0.450 | 0.500 |
+
+Holm 校正后仅 `count` 仍显著（0.309），但 **ngram 基线同样显著**、
+局部 c1=0.388 高于它 → 弱统计线索，非计数能力。
+`copy_last` Holm 后不显著且 nll 5.156 ≈ 解析地板 5.170；
+`reverse_last`/`copy_last`/`add` 的 nll 均不低于均匀地板。
+
+**能力轴直接回答**：屏障版 `easy_full` vs `easy_base` 的 Δacc 在 **±0.019** 内，
+六轮质量 opt-in **没有转化为结构能力**。命中路线图两条预设失败信号
+（记忆表高分、指标受提示格式主导），属声明校准而非路线失败。
+
+如实登记：`leak_audit(shielded=True)` 首版未透传 shielded 导致局部上限显示
+未屏障值，已定位修正并重跑，前后读数都在证据里，未用错误值下结论。
+未做在线 SGD 小 LSTM/SSM 对照（违反无梯度红线）；与 from-scratch 监督训练
+口径不可直接比较。**能力轴在"解析白得"路径上已触顶**；若需结构推理能力，
+应转向预训练表示、可学习层次结构、外部记忆/检索或任务监督。口径红线同前。
