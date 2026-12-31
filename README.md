@@ -497,3 +497,23 @@ Easy(deep='max', cap_mult=1, narrow_idx='on',
 （任何压低解析浓度的方向都退化，与第十一轮、`kn_discount` 结论一致）；
 首轮"零地板"候选在空槽出 `0/0` NaN，定位为分母退化、改恒正因子后否决，
 读数未写进任何结论。口径红线同前。
+
+## P0：18-seed 全轴配对与 TOST 统计验证
+
+> 复现 `python -m easycore --verify-stat`（3 seed 自检）/
+> `python -m harness.stat_validation`（18 seed 全量，约 10 分钟/3 核）；
+> 报告 `docs/STAT_VALIDATION.md`，判定数据 `evidence/stat_validation.json`。
+
+预登记 18 个分块重排 seed × 4 类真实文本流（english_prose / python_code /
+switch / interleave）× 2 档（on / max），**144 个配对**：A = cap1+narrow 基线，
+B = A + `kn_back` + `kn_backoff` + `kn_w`，同步单循环、Δ = bpc_A − bpc_B。
+配对 bootstrap 10000 次、符号检验、8 组 Holm 校正、TOST 等效界 0.001 bit。
+
+**8/8 组全过**：平均 Δ `+0.03083 ~ +0.04576` bit，CI 下界全部 > 0.001 bit，
+`18/0/0` 正/负/零无 seed 反转，Holm 后最大 p = `6.10e-05`，
+TOST 全部拒绝"差异可忽略"，144 配对状态逐点相同。
+
+**口径限制**：seed 波动来自语料分块构成（本架构无随机初始化）；分块重排
+是新口径，Δ 明显大于原始连续四设定读数，两者**不可连线比较**，本轮只验证
+增益在语料构成波动下稳健，不更新原四设定 bpc。开启态历史账本 31/37 缺口属 P4，
+本轮未处理。toy 机制层对照，不宣称规模化质量、不宣称超越任何预训练模型。
