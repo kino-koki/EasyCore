@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""EasyCore 稀疏节点池解析倍数（攻坚 E）独立验证：9 条可运行断言。
+"""EasyCore 稀疏节点池解析倍数（攻坚 E）独立验证：10 条可运行断言。
 
 与 verify_easy.py 互补：既有 36 条守护**基线档**（cap_mult=KLOCAL=4）的
 历史状态账本，开启 opt-in 后那些写死解析值的守护不适用；本脚本专验
 opt-in 自己的口径：逐位等价、未触顶、状态账本、零训练纯度、KN 联合增益、
-窄索引位宽与 per-table auto 账本、每阶 N1+ 回退权重的零状态增益。
+窄索引位宽与 per-table auto 账本、每阶 N1+ 回退权重的零状态增益、
+接续计数每步复用的逐位等价。
 只依赖 NumPy、包内模块与 harness 的系统真实文本，不需 torch/GPU/checkpoint。
 """
 import os
@@ -245,6 +246,41 @@ def run(verbose=True):
         out['negative_results']['kn_w_gains'] = gains
     except Exception as exc:
         check('kn_w_zero_state_gain', False, 'unavailable: {}'.format(exc))
+
+    # 10. 攻坚 P1：接续计数每步复用与「每处独立扫描」逐位等价
+    try:
+        from harness.real_text_eval import corpus, encode
+        _read = EA.DeepBackoff.read
+
+        def _force_independent(self, *a, **kw):
+            # 模拟优化前的口径：丢弃 _components 传入的派生量，
+            # 让 back / base / steep 各自独立扫 (V,V) 列非零。
+            kw['ncont'] = None
+            kw['p_low'] = None
+            return _read(self, *a, **kw)
+
+        worst, state_ok, pairs = 0.0, True, 0
+        for name in ('english_prose', 'python_code'):
+            seq, V = encode(corpus(name), 8192)
+            for mode in ('on', 'wide', 'max'):
+                c = dict(deep=mode, cap_mult=1, narrow_idx='on',
+                         kn_back='on', kn_backoff='on', kn_w='on')
+                EA.DeepBackoff.read = _force_independent
+                a = EA.Easy(V=V, **c)
+                la = _losses(a, seq)
+                EA.DeepBackoff.read = _read
+                b = EA.Easy(V=V, **c)
+                lb = _losses(b, seq)
+                worst = max(worst, float(np.abs(la - lb).max()))
+                state_ok &= (a.state_bytes == b.state_bytes
+                             and a.K == b.K)
+                pairs += 1
+        check('p1_reuse_bitexact', worst == 0.0 and state_ok,
+              '{} pairs, max|dLoss|={:.2e}, state/K same={}'.format(
+                  pairs, worst, state_ok))
+    except Exception as exc:
+        EA.DeepBackoff.read = _read
+        check('p1_reuse_bitexact', False, 'unavailable: {}'.format(exc))
 
     # 负结果登记：mem2 压缩在饱和合成语料上触顶（fail-loud，否决）
     hit = None
