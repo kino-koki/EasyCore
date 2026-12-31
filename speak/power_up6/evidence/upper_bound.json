@@ -1,0 +1,37 @@
+{
+ "mode": "upper_bound",
+ "V": 104,
+ "boot_s": 62.9,
+ "pure": 2280,
+ "pure_clean": 1448,
+ "pure_with_unk": 832,
+ "pure_with_unk_ratio": 0.3649,
+ "eval3_with_unk_ratio": 0.41,
+ "baselines_pure": {
+  "uniform": 0.0,
+  "unigram": 0.04594771241830065
+ },
+ "baselines_pure_clean": {
+  "uniform": 0.0,
+  "unigram": 0.010065359477124183
+ },
+ "random_from_pool": {
+  "reps": 2000,
+  "mean_pure_hit3": 0.0093,
+  "ci95": [
+   0.0014,
+   0.0207
+  ],
+  "max_pure_hit3": 0.0307,
+  "mean_pure_clean_hit3": 0.0017,
+  "note": "完全不重排，随机取每组一个候选"
+ },
+ "oracle": {
+  "mean": 0.1014,
+  "max": 0.2222,
+  "note": "假设能看评估集挑最好候选（诊断上界，不落地）"
+ },
+ "best_wn1_pure_hit3": 0.0107,
+ "baseline_unigram": 0.04594771241830065,
+ "note": "随机/oracle 均为诊断对照；不参与生成、重排或默认配置；主判据一字未改"
+}
