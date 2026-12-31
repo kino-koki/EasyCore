@@ -1,8 +1,10 @@
 # main git 历史翻查报告：被埋没的重要模块与整合方案
 
-> 分支：`feat/sgc-revival`，基线 `origin/main @ 9bbd002`。
+> 分支：`feat/sgc-revival`。历史翻查基线 `9bbd002`；执行期间远端 main
+> 被并行推进到 `e79cc39`，本分支已**干净合并**（零冲突），
+> 6 个新增文件与 main 新内容无任何路径重叠。
 > 本轮**没有修改、删除或重命名 main 的任何既有文件**，只新增文件；
-> 16 个提交后的 main 保持 `9bbd0025088fe1e85b8b19e484ea5d7bd35c9475` 不变。
+> `main` 的推进来自并行上游，本分支未向 main 推送任何提交。
 > 全部结论可由 `python harness/revive_audit.py` 与
 > `python -m easycore.verify_registry` 复现。
 
@@ -10,7 +12,7 @@
 
 ## 一、怎么翻的
 
-对 `origin/main` 做了三层遍历：
+对 `9bbd002`（翻查时的 main HEAD）做了三层遍历：
 
 1. `git log origin/main --reverse --stat` —— 16 个提交逐个看说明与改动；
 2. `git ls-tree -r --name-only origin/main` —— 当前树 195 个文件；
@@ -40,9 +42,16 @@
 | `9bbd002` | 文档 | 修嵌套粗体 | 1 |
 
 **76 个文件在 `d5479e0` 一次性落盘，之后 15 个提交几乎全是 docs /
-evidence 追加**（仅许可证与 README 有 4 行级修改）。当前树分布：
+evidence 追加**（仅许可证与 README 有 4 行级修改）。当时的树分布：
 `evidence/` 135、`easycore/` 20、`contracts/` 16、`docs/` 13、
 `harness/` 6、根 4、`tools/` 1。
+
+**执行期间的并行变化**：推送前重新 fetch，远端 `main` 已从 `9bbd002`
+前进到 `e79cc39`（52 提交 / 234 文件 / 46 个 .py），即 P0–P5 系列
+（`easy_adapt.py`、`verify_easy.py`、`real_text_eval.py` 等）被合入主线。
+`git diff --name-status 9bbd002..origin/main` 显示 2 个修改 + 38 个新增，
+与本分支 6 个新增文件**无路径重叠**；`git merge origin/main` 干净完成，
+无冲突、无覆盖、我的 6 个文件全部完好。
 
 ## 二、"被埋没"的四个量化证据
 
@@ -119,11 +128,11 @@ clone 后既找不到也跑不了，`evidence/INDEX.md` 只把它们笼统称作
 
 | 新增文件 | 作用 |
 |---|---|
-| `easycore/registry.py` | **51 项统一登记表**（35 个 .py + 16 契约），9 个机制分类、`importance`、`symbols`、`external_deps`、`compat_required`、`import_error`；提供 `categories()` / `list_modules()` / `describe()` / `load()` / `doctor_all()` / `external_dependencies()` / `inventory()` |
+| `easycore/registry.py` | **66 项统一登记表**（50 个 .py + 16 契约），11 个机制分类、`importance`、`symbols`、`external_deps`、`compat_required`、`import_error`；提供 `categories()` / `list_modules()` / `describe()` / `load()` / `doctor_all()` / `external_dependencies()` / `inventory()` |
 | `easycore/compat.py` | 可移植兼容层：注册**合成替身** `run_psi2`（接口与 `harness/run_psi2.py` 一致）、向 `builtins` 注入漏掉的 `os`，使 **14/20 → 20/20** 可导入 |
-| `easycore/verify_registry.py` | 13 项可运行断言（清单覆盖、路径存在、导入缺口、compat 全通、关键符号、doctor 覆盖缺口、外部依赖如实标注、核心 9 项 --verify 未受影响、**main 既有文件零改动**） |
-| `harness/revive_audit.py` | 从 git 历史复现审计，产出 `evidence/revival_inventory.json` |
-| `evidence/revival_inventory.json` | 机器可读清单：16 提交、195 文件、目录分布、埋没证据、51 项登记、原始/兼容层导入实测 |
+| `easycore/verify_registry.py` | 14 项可运行断言（清单覆盖、路径存在、导入缺口、compat 全通、关键符号、doctor 覆盖缺口、外部依赖如实标注、核心 9 项 --verify 未受影响、**main 既有文件零改动**） |
+| `harness/revive_audit.py` | 从 git 历史复现审计（52 提交 / 234 文件），产出 `evidence/revival_inventory.json` |
+| `evidence/revival_inventory.json` | 机器可读清单：52 提交、234 文件、目录分布、埋没证据、66 项登记、原始/兼容层导入实测 |
 
 **入口**（不改动 `__main__.py`，全部是新增模块）：
 
@@ -131,7 +140,7 @@ clone 后既找不到也跑不了，`evidence/INDEX.md` 只把它们笼统称作
 python -m easycore.registry                 # 分类清单
 python -m easycore.registry --doctor        # 逐模块导入诊断
 python -m easycore.registry --json          # 机器可读清单
-python -m easycore.verify_registry          # 13 项断言
+python -m easycore.verify_registry          # 14 项断言
 python harness/revive_audit.py             # git 历史审计 + 证据生成
 ```
 
@@ -154,13 +163,15 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
 4. 本分支不改任何核心实现、不动 `verify.py` 的 9 项断言、不产出新的
    能力数字，也不宣称任何 SOTA 或规模化结论。`CORE_VERIFY_UNCHANGED`
    与 `MAIN_FILES_UNTOUCHED` 两条断言守护这一点。
-5. 与 `feat/easy-reservoir`（22 轮免预训练能力迭代）**完全独立**：
-   两条分支同源于 `9bbd002`，互不依赖、互不覆盖；本轮只在
-   `feat/sgc-revival` 上做历史整合，后续开发也在本分支进行。
+5. 与 `feat/easy-reservoir`（22 轮免预训练能力迭代）**互不覆盖**：
+   本分支从 `9bbd002` 独立开出，只新增 6 个文件；main 后来合入
+   P0–P5 系列后，本分支干净合并且零冲突。两条线各管各的：
+   对方改能力实现，本轮只做历史整合与导航，后续开发在本分支进行。
 
 ## 六、当前状态
 
-`python -m easycore.verify_registry` → `ALL_PASS = True (13/13)`：
-`35/35` py 文件与 `16/16` 契约登记齐全、51 项路径真实存在、
+`python -m easycore.verify_registry` → `ALL_PASS = True (14/14)`：
+`50/50` 分支 py 文件（含 `46/46` 最新 main py）与 `16/16` 契约登记齐全、
+66 项路径真实存在、
 原始导入 `14/20` → compat `20/20`、`__init__.doctor()` 覆盖缺口 `6/20`
 被量化、核心 9 项断言仍全过、`origin/main` 既有文件 **0 改动**。

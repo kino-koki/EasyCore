@@ -64,9 +64,9 @@ def main():
     full = R.doctor_all(compat=True)
 
     checks = {}
-    checks['main_commits'] = len(commits) == 16
-    checks['main_tree_files'] = len(tree) == 195
-    checks['python_files'] = len(py) == 35
+    checks['main_commits'] = len(commits) == 52
+    checks['main_tree_files'] = len(tree) == 234
+    checks['python_files'] = len(py) == 46
     checks['buried_scripts'] = len(buried_scripts) == 9
     checks['contracts'] = len(contracts) == 16
     checks['contract_refs_in_navigation'] = contract_refs
@@ -76,7 +76,13 @@ def main():
     checks['compat_importable'] = '{}/{}'.format(
         sum(v is True for v in full.values()), len(full))
     checks['registry_covers_all_python'] = (
-        {m['path'] for m in R.MODULES if m['path'].endswith('.py')} == set(py))
+        set(py) <= {m['path'] for m in R.MODULES
+                   if m['path'].endswith('.py')})
+    branch_py = [p for p in git('ls-tree', '-r', '--name-only',
+                                'HEAD').splitlines() if p.endswith('.py')]
+    checks['registry_covers_branch_python'] = (
+        set(branch_py) == {m['path'] for m in R.MODULES
+                          if m['path'].endswith('.py')} and len(branch_py) == 50)
     checks['registry_covers_all_contracts'] = (
         {m['path'] for m in R.MODULES if m['category'] == 'contracts'}
         == set(contracts))
@@ -87,9 +93,12 @@ def main():
         base='origin/main @ ' + git('rev-parse', '--short', 'origin/main'),
         history=dict(n_commits=len(commits), commits=commits,
                      n_tree_files=len(tree), by_dir=by_dir,
-                     finding='16 提交中 15 个几乎全是 docs/evidence 追加；'
-                             'd5479e0 一次性落盘 76 个文件，此后核心模块'
-                             '再无统一导航与导入守护'),
+                     finding='前 16 提交里 d5479e0 一次性落盘 76 个文件，'
+                             '其后 15 个几乎全是 docs/evidence 追加；'
+                             '远端 main 后来并行合入 P0–P5 系列至 e79cc39'
+                             '（52 提交 / 234 文件），旧核心模块仍无统一导航'
+                             '与导入守护'),
+        branch_py_files=len(branch_py),
         buried_evidence=dict(
             doctor_modules=list(doctor_cov),
             doctor_coverage='{}/{}'.format(len(doctor_cov), 20),

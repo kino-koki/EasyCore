@@ -42,13 +42,17 @@ def main():
     print('EasyCore 模块复兴断言  ({} 登记项)'.format(inv['n_modules']))
 
     # 1. 清单覆盖 main 树里的全部 Python 文件
-    py_files = set(_git('ls-tree', '-r', '--name-only', 'origin/main').splitlines())
-    py_files = {p for p in py_files if p.endswith('.py')}
+    py_files = {p for p in _git('ls-tree', '-r', '--name-only',
+                                'HEAD').splitlines() if p.endswith('.py')}
+    main_py = {p for p in _git('ls-tree', '-r', '--name-only',
+                               'origin/main').splitlines() if p.endswith('.py')}
     registered_py = {m['path'] for m in R.MODULES if m['path'].endswith('.py')}
     check('COVERS_ALL_PYTHON_FILES', py_files == registered_py,
-          'main tree {} py / registered {} py, missing={}'.format(
+          'branch tree {} py / registered {} py, missing={}'.format(
               len(py_files), len(registered_py),
               sorted(py_files - registered_py)[:5]))
+    check('COVERS_MAIN_PYTHON_FILES', main_py <= registered_py,
+          'origin/main {} py all registered'.format(len(main_py)))
 
     # 2. 契约 16 项
     contracts = {p for p in _git('ls-tree', '-r', '--name-only',

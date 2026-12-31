@@ -49,16 +49,18 @@ CATEGORIES = {
     'contracts': '历轮实验前预注册的判定契约（口径法定来源）',
     'harness': '会话内判定/校正/终判复现脚本（依赖外部数据底座）',
     'buried_executable': '埋在 evidence/ 下的真实 50M 训练与叠加实现',
+    'reservoir_series': '最新 main 合入的免预训练 Easy 系列实现与验证入口',
+    'revival_layer': '本复兴分支新增的登记/兼容/审计层（不改动任何既有文件）',
 }
 
 
 def _m(path, cat, importance, symbols=(), deps=(), runnable=True,
-       note='', compat_required=False, import_error=''):
+       note='', compat_required=False, import_error='', scope='core'):
     return dict(path=path, category=cat, importance=importance,
                 symbols=list(symbols), external_deps=list(deps),
                 runnable=bool(runnable), note=note,
                 compat_required=bool(compat_required),
-                import_error=import_error)
+                import_error=import_error, scope=scope)
 
 
 # ---------------------------------------------------------------------------
@@ -207,6 +209,42 @@ MODULES = [
        runnable=False, note='P25-A1/A2：16-op 契约与 csrc fp32 CPU 参考后端真跑证据'
             '（gcc 真编译 + ctypes 数值冒烟 + V1/V2/V3/V8 读数），'
             '把 README 的 NOT_VERIFIED 项变成真读数；A6 装 torch 失败亦如实登记。'),
+    # === 最新 main（e79cc39）合入的 EASY 系列；与本轮复兴互不覆盖 ===
+    _m('easycore/easy_adapt.py', 'reservoir_series', 'critical', ['Easy'],
+       scope='extended', note='免预训练 Easy 架构主体（22 轮能力迭代的成果）；'
+            '由 main 的 P0–P5 系列合入，非本轮复兴对象。'),
+    _m('easycore/icsp_free.py', 'reservoir_series', 'high', (),
+       scope='extended', note='冻结谱 mixer 上的零训练模式（feat/icsp-free-pretrain）。'),
+    _m('easycore/verify_easy.py', 'reservoir_series', 'high', (),
+       scope='extended', note='Easy 系列断言入口（--verify-easy）。'),
+    _m('easycore/verify_icsp.py', 'reservoir_series', 'high', (),
+       scope='extended', note='ICSP 零训练模式断言入口（--verify-icsp）。'),
+    _m('easycore/verify_cap.py', 'reservoir_series', 'high', (),
+       scope='extended', note='攻坚系列守护入口（--verify-cap）。'),
+    _m('harness/real_text_eval.py', 'reservoir_series', 'critical', (),
+       scope='extended', note='真实文本 prequential 评测与可复现扫描 harness。'),
+    _m('harness/stat_validation.py', 'reservoir_series', 'high', (),
+       scope='extended', note='18-seed TOST/Holm 统计验证。'),
+    _m('harness/capability_probe.py', 'reservoir_series', 'high', (),
+       scope='extended', note='P2 结构能力探针（含泄漏审计）。'),
+    _m('harness/boundary_audit.py', 'reservoir_series', 'high', (),
+       scope='extended', note='P3 V<=256 生产边界审计。'),
+    _m('harness/ledger_matrix.py', 'reservoir_series', 'high', (),
+       scope='extended', note='P4 参数化账本矩阵。'),
+    _m('harness/final_check.py', 'reservoir_series', 'high', (),
+       scope='extended', note='P5 全入口一次性总检查。'),
+    # === 本分支新增的复兴层自身（便于清单自洽） ===
+    _m('easycore/registry.py', 'revival_layer', 'critical',
+       ['MODULES', 'categories', 'list_modules', 'describe', 'load',
+        'doctor_all', 'external_dependencies', 'inventory'],
+       scope='extended', note='本轮统一登记表。'),
+    _m('easycore/compat.py', 'revival_layer', 'critical',
+       ['install', 'stub', 'SYNTHETIC'],
+       scope='extended', note='可移植兼容层（合成替身，非实验复现）。'),
+    _m('easycore/verify_registry.py', 'revival_layer', 'critical', (),
+       scope='extended', note='复兴登记 13 项断言入口。'),
+    _m('harness/revive_audit.py', 'revival_layer', 'high', (),
+       scope='extended', note='main git 历史审计 + 证据生成。'),
     _m('evidence/simplcore_sgc_crosscheck/run_p22.py',
        'buried_executable', 'high', ['run', 'main'],
        deps=['/data/workspace/cpu50m', 'p22_official_50m'],
@@ -269,7 +307,8 @@ def doctor_all(compat=False):
     if here not in sys.path:
         sys.path.insert(0, here)
     for m in MODULES:
-        if not (m['runnable'] and m['path'].startswith('easycore/')
+        if not (m['runnable'] and m['scope'] == 'core'
+                and m['path'].startswith('easycore/')
                 and m['path'].endswith('.py')):
             continue
         try:
