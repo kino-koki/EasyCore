@@ -1,0 +1,180 @@
+{
+ "mode": "usability9",
+ "cfg": {
+  "n_cands": 16,
+  "w_copy": 0.6,
+  "w_end": 0.08,
+  "w_unk": 0.25,
+  "w_bi": 0.2,
+  "w_4": 0.0,
+  "w_len": 0.0
+ },
+ "cold_start": {
+  "rows": [
+   {
+    "run": 0,
+    "boot_s": 14.0,
+    "first_ms": 605.2,
+    "total_s": 14.61,
+    "text": "dictions are pressions. However, it is executable.",
+    "state_bytes": 5505544
+   },
+   {
+    "run": 1,
+    "boot_s": 14.38,
+    "first_ms": 661.6,
+    "total_s": 15.05,
+    "text": "modulo).5.5. If the identifier\" or \"__ran object.",
+    "state_bytes": 5505544
+   },
+   {
+    "run": 2,
+    "boot_s": 14.12,
+    "first_ms": 686.4,
+    "total_s": 14.81,
+    "text": "difference *insttributesult is writances. As a).",
+    "state_bytes": 5505544
+   }
+  ],
+  "mean_boot_s": 14.17,
+  "mean_first_ms": 651.1,
+  "mean_total_s": 14.82,
+  "state_bytes": 5505544
+ },
+ "chat": {
+  "rows": [
+   {
+    "round": 0,
+    "prompt": "the namespace for a ",
+    "text": "dictions are pressions. However, it is executable.",
+    "latency_ms": 657.1,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "ALL": true,
+    "hit3": 0.875,
+    "n_words": 7
+   },
+   {
+    "round": 1,
+    "prompt": "the class name is ",
+    "text": "equivalent in the target, then thence.",
+    "latency_ms": 625.4,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "ALL": true,
+    "hit3": 0.1667,
+    "n_words": 6
+   },
+   {
+    "round": 2,
+    "prompt": "if an object ",
+    "text": "to the same ways oformal *in-plattributeError\".",
+    "latency_ms": 563.1,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "ALL": true,
+    "hit3": 0.4444,
+    "n_words": 6
+   },
+   {
+    "round": 3,
+    "prompt": "when the function ",
+    "text": "of a *ssion or twiate to right-hange\" ignment.",
+    "latency_ms": 655.2,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "ALL": true,
+    "hit3": 0.6364,
+    "n_words": 8
+   },
+   {
+    "round": 4,
+    "prompt": "a string literal ",
+    "text": "as they are avain a sequence is a common type.",
+    "latency_ms": 665.8,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "ALL": true,
+    "hit3": 0.2222,
+    "n_words": 10
+   },
+   {
+    "round": 5,
+    "prompt": "the return value ",
+    "text": "extent of assignment wsed. If any of und to the same normal patter cle definitional parameters.",
+    "latency_ms": 575.6,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "ALL": true,
+    "hit3": 0.4286,
+    "n_words": 16
+   },
+   {
+    "round": 6,
+    "prompt": "in the current ",
+    "text": "to the last for the combination).",
+    "latency_ms": 563.3,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "ALL": true,
+    "hit3": 0.8333,
+    "n_words": 6
+   },
+   {
+    "round": 7,
+    "prompt": "an exception is ",
+    "text": "recurs in the binary operation is present the formal *in-plattribute refers.",
+    "latency_ms": 703.0,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "ALL": true,
+    "hit3": 0.4615,
+    "n_words": 11
+   }
+  ],
+  "n": 8,
+  "ALL": 1.0,
+  "g1": 1.0,
+  "g2": 1.0,
+  "g3": 1.0,
+  "g4": 1.0,
+  "mean_hit3": 0.5085,
+  "mean_latency_ms": 626.1,
+  "mean_words": 8.8,
+  "note": "连续 8 轮、状态不重置、不重新 boot；新口径，不替代冻结主判据 32 组"
+ },
+ "long_mode": {
+  "n_sentences": 24,
+  "n_words": 194,
+  "wall_s": 6.2,
+  "text": "references, then an insert statements, and inst. x == (x//y, and awassignment exparameter* the sument is properties). Assertions for a mapping is describute is present, it is unnecribed to \"a. x\" do not hit_arget\" and binding statement. Code block written a targets, it is raised. Otht of the bindingnment is assigned as subclass. See the slot is a similarly, it wither a descriptor. This class that hn of \"a. x\" is precution an object (such as ans. abc.Sequest. That are expressing the name. stored.and contrast the \"__dict__\" is updescriptors formed by coddedle, \"not\". If the name don statement. maluterom left-h the combindin the functional oseMl: less that ca. The object is the same way asked to an attribute is list | a_expr \"iuttr__( This occurring, \"a.x\" is an executable name. A descript through the slots__* do. This is hatled when over occurrings and bind instanrror\". of ther.alue, the object.__dict__(self, aThe primas the function*. The for each of the able object. __dir__\" and contro"
+ },
+ "long_confirm": {
+  "mean_words": 201.2,
+  "mean_hit3": 0.4441,
+  "mean_hit4": 0.1969,
+  "head": 0.4954,
+  "tail": 0.5736,
+  "coherent_rate": 1.0,
+  "shape_rate": 0.0,
+  "state_constant": true
+ },
+ "peak_rss_kb": 87600,
+ "note": "ready.py 不构造/不持有评估集；评估在测试脚本里单向进行；主判据一字未改；长程与 chat 为补充口径"
+}
