@@ -1,0 +1,1239 @@
+{
+ "mode": "scale100m",
+ "cfg_model": {
+  "deep": "ultra",
+  "cap_mult": 3.0,
+  "narrow_idx": "on",
+  "kn_back": "on",
+  "kn_backoff": "on",
+  "kn_w": "on",
+  "kn_w_low": "on"
+ },
+ "cfg_rerank": {
+  "n_cands": 16,
+  "w_copy": 0.6,
+  "w_end": 0.08,
+  "w_unk": 0.25,
+  "w_bi": 0.2,
+  "w_4": 0.0,
+  "w_len": 0.0
+ },
+ "setup": {
+  "V": 104,
+  "k": 50000,
+  "baselines_full": {
+   "uniform": 0.0,
+   "unigram": 0.14398692810457517
+  },
+  "baselines_pure": {
+   "uniform": 0.0,
+   "unigram": 0.04594771241830065
+  }
+ },
+ "ctor_s": 0.05,
+ "boot_s": 14.57,
+ "ledger": {
+  "total": 98763328,
+  "parts": {
+   "res": 13888,
+   "ridge": 175560,
+   "mem": 21632,
+   "mem2": 238792,
+   "deep": 98304120,
+   "slot_acc": 7488,
+   "other": 1848
+  },
+  "dominant": "deep",
+  "dominant_pct": 0.9954,
+  "target": 100000000,
+  "target_diff": -1236672,
+  "target_ratio": 0.9876,
+  "K": 9,
+  "deep_order": 6,
+  "deep_scale": 0.0625,
+  "cap_mult": 3.0,
+  "idx_mode": "auto",
+  "n_experts": 9,
+  "v_limit": 256,
+  "v_ok": true,
+  "note": "无梯度/优化器/checkpoint/预训练语料；权重由 PRNG 展开后冻结"
+ },
+ "cap_headroom": [
+  {
+   "name": "mem2",
+   "nnz": 4762,
+   "C": 43264,
+   "nnz_per_C": 0.1101,
+   "overflow": false
+  },
+  {
+   "name": "deep_k3",
+   "nnz": 10512,
+   "C": 786432,
+   "nnz_per_C": 0.0134,
+   "overflow": false
+  },
+  {
+   "name": "deep_k4",
+   "nnz": 16457,
+   "C": 1572864,
+   "nnz_per_C": 0.0105,
+   "overflow": false
+  },
+  {
+   "name": "deep_k5",
+   "nnz": 33354,
+   "C": 3145728,
+   "nnz_per_C": 0.0106,
+   "overflow": false
+  },
+  {
+   "name": "deep_k6",
+   "nnz": 37850,
+   "C": 6291456,
+   "nnz_per_C": 0.006,
+   "overflow": false
+  }
+ ],
+ "rss_kb": 409648,
+ "held_bpc": 2.1918,
+ "pool_wall_s": 55.5,
+ "long": {
+  "mean_words": 200.2,
+  "mean_hit3": 0.4203,
+  "mean_hit4": 0.2003,
+  "head": 0.5177,
+  "tail": 0.4626,
+  "coherent_rate": 1.0,
+  "shape_rate": 0.0,
+  "state_constant": true,
+  "rows": [
+   {
+    "seed": 0,
+    "n_sentences": 24,
+    "n_words": 193,
+    "unk": 82,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.455,
+    "hit4": 0.2462,
+    "mean_sentence_hit3": 0.6132,
+    "head_hit3": 0.4965,
+    "tail_hit3": 0.6061,
+    "state_after": 98763328,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "mapping is descriptors hand side is raise, if the same define function.",
+      "hit3": 0.3333,
+      "n_grams": 12,
+      "n_words": 12
+     },
+     {
+      "text": "(Define groduc the function call.",
+      "hit3": 1.0,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "r the attrue. The object (such as a list).",
+      "hit3": 0.7273,
+      "n_grams": 11,
+      "n_words": 9
+     },
+     {
+      "text": "The assignment expression2\"operator yields the sequence’s length, built-in function.",
+      "hit3": 0.0625,
+      "n_grams": 16,
+      "n_words": 9
+     },
+     {
+      "text": "None of the last the result to the type of assignment.",
+      "hit3": 0.3,
+      "n_grams": 10,
+      "n_words": 11
+     },
+     {
+      "text": "This sh \"pression | yield_expref__'",
+      "hit3": 0.5556,
+      "n_grams": 9,
+      "n_words": 5
+     },
+     {
+      "text": "nts mad of st either both be nument, orts.",
+      "hit3": 1.0,
+      "n_grams": 9,
+      "n_words": 9
+     },
+     {
+      "text": "This commonly of the last three secontrast to a compatterns.",
+      "hit3": 0.7778,
+      "n_grams": 9,
+      "n_words": 10
+     },
+     {
+      "text": "abct (such as a list of found.",
+      "hit3": 0.8571,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "The combute is hand \"__get__( m thon may one.",
+      "hit3": 0.7143,
+      "n_grams": 14,
+      "n_words": 9
+     },
+     {
+      "text": "As the current statements is that donns.",
+      "hit3": 0.3333,
+      "n_grams": 6,
+      "n_words": 7
+     },
+     {
+      "text": "dule object to a commethod is raised.",
+      "hit3": 0.3333,
+      "n_grams": 6,
+      "n_words": 7
+     },
+     {
+      "text": "Othe are ranged in Che outined.",
+      "hit3": 1.0,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "In the call: the action of the preners.",
+      "hit3": 0.625,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "Primarious the rescommtance of \"supends on \"async\" function.",
+      "hit3": 0.5,
+      "n_grams": 10,
+      "n_words": 8
+     },
+     {
+      "text": "(Defined always override a statements is hand \"'__weak\" slot overt for delvaluate the class.",
+      "hit3": 0.6842,
+      "n_grams": 19,
+      "n_words": 14
+     },
+     {
+      "text": "If any of the abscriptor.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "Nor allowing the customized by thattribute__(self.",
+      "hit3": 0.7778,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "__get__( m an augtations, evel\"_ and methods.",
+      "hit3": 0.5,
+      "n_grams": 14,
+      "n_words": 7
+     },
+     {
+      "text": "The \"__getattr__\" and \"__dir__\" function.",
+      "hit3": 0.8182,
+      "n_grams": 11,
+      "n_words": 5
+     },
+     {
+      "text": "(Descriptors that stringlitem with \"or\" expressloble obin that.",
+      "hit3": 0.4,
+      "n_grams": 10,
+      "n_words": 8
+     },
+     {
+      "text": "The \"async_fore that rectlygument withis attribute value or raise an \"Attriby the argumen the stance.",
+      "hit3": 0.5294,
+      "n_grams": 17,
+      "n_words": 15
+     },
+     {
+      "text": "All argumembiname assigned to the slot).",
+      "hit3": 0.8333,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "When always the special \"__mul__(",
+      "hit3": 0.5556,
+      "n_grams": 9,
+      "n_words": 5
+     }
+    ],
+    "text": "mapping is descriptors hand side is raise, if the same define function. (Define groduc the function call. r the attrue. The object (such as a list). The assignment expression2\"operator yields the sequence’s length, built-in function. None of the last the result to the type of assignment. This sh \"pression | yield_expref__' nts mad of st either both be nument, orts. This commonly of the last three secontrast to a compatterns. abct (such as a list of found. The combute is hand \"__get__( m thon may one. As the current statements is that donns. dule object to a commethod is raised. Othe are ranged in Che outined. In the call: the action of the preners. Primarious the rescommtance of \"supends on \"async\" function. (Defined always override a statements is hand \"'__weak\" slot overt for delvaluate the class. If any of the abscriptor. Nor allowing the customized by thattribute__(self. __get__( m a"
+   },
+   {
+    "seed": 1,
+    "n_sentences": 24,
+    "n_words": 215,
+    "unk": 80,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.361,
+    "hit4": 0.1695,
+    "mean_sentence_hit3": 0.4201,
+    "head_hit3": 0.5361,
+    "tail_hit3": 0.3107,
+    "state_after": 98763328,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "manager* is rece. If the case, \"TypeError\" or method: \"Fat dict__\" and \"tup.",
+      "hit3": 0.3478,
+      "n_grams": 23,
+      "n_words": 13
+     },
+     {
+      "text": "Anments, it is performed *in-place* behavior each of the type.",
+      "hit3": 0.3571,
+      "n_grams": 14,
+      "n_words": 10
+     },
+     {
+      "text": "In the formal mechen a singnt.",
+      "hit3": 1.0,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "The basync for\" stance] return the (bute simplementation details.",
+      "hit3": 0.4545,
+      "n_grams": 11,
+      "n_words": 9
+     },
+     {
+      "text": "This in the flobals detattribute of the iteratione.",
+      "hit3": 0.8571,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": "If this moduce the attribute deletions.",
+      "hit3": 0.2,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "Whe function. H) [inheritabless form, \"a.",
+      "hit3": 0.1,
+      "n_grams": 10,
+      "n_words": 6
+     },
+     {
+      "text": "__class name, w is cannotatements, \"A.",
+      "hit3": 0.3,
+      "n_grams": 10,
+      "n_words": 6
+     },
+     {
+      "text": "__set__(obj, object must evaluate to a *__weakref__* unlike name is both be and leass.",
+      "hit3": 0.4231,
+      "n_grams": 26,
+      "n_words": 14
+     },
+     {
+      "text": ", inverted defineject.__setattr__\" with arguments *x1*, *x2*, *x4).",
+      "hit3": 0.3478,
+      "n_grams": 23,
+      "n_words": 8
+     },
+     {
+      "text": "In productly equal effect. In the first argument.",
+      "hit3": 0.375,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "This is describessed by the binary operation specific to the target (which, an *ith and \"__getattr__(self, i.",
+      "hit3": 0.5926,
+      "n_grams": 27,
+      "n_words": 17
+     },
+     {
+      "text": "to usive a *__slots__* are is evaluates \"f(x)\" method.",
+      "hit3": 0.3158,
+      "n_grams": 19,
+      "n_words": 9
+     },
+     {
+      "text": "Dator, the assigned object.__getattr__(a, a \"for\" statement evalue invoe rignments.",
+      "hit3": 0.7619,
+      "n_grams": 21,
+      "n_words": 10
+     },
+     {
+      "text": "If the inte to the target except for the object pression in e.",
+      "hit3": 0.3333,
+      "n_grams": 12,
+      "n_words": 13
+     },
+     {
+      "text": "g., \"3.14%ippeion of a literals: augment is the same as for type.",
+      "hit3": 0.5789,
+      "n_grams": 19,
+      "n_words": 12
+     },
+     {
+      "text": "Allable with \"and \"__aned; the slot, file  if __\" with\"__getattr__(",
+      "hit3": 0.5238,
+      "n_grams": 21,
+      "n_words": 10
+     },
+     {
+      "text": ") This object is raise of \"__dict__\" and *__dir__\" method.",
+      "hit3": 0.35,
+      "n_grams": 20,
+      "n_words": 10
+     },
+     {
+      "text": "Data descriptor”. See alsols accept Sted.",
+      "hit3": 0.2857,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": "PPythout a sequence *y1*, …, *yM*, *x3.",
+      "hit3": 0.1875,
+      "n_grams": 16,
+      "n_words": 7
+     },
+     {
+      "text": ".. performed *in-place*, meaning that to the returned sequence.",
+      "hit3": 0.1429,
+      "n_grams": 14,
+      "n_words": 9
+     },
+     {
+      "text": "If \"a.__set__(self, name, value) [2].",
+      "hit3": 0.2222,
+      "n_grams": 18,
+      "n_words": 5
+     },
+     {
+      "text": "xpression)\"replaced in the first argument by theect.",
+      "hit3": 0.3333,
+      "n_grams": 9,
+      "n_words": 7
+     },
+     {
+      "text": "__setattr__(self, name) If the primary \".",
+      "hit3": 0.6923,
+      "n_grams": 13,
+      "n_words": 6
+     }
+    ],
+    "text": "manager* is rece. If the case, \"TypeError\" or method: \"Fat dict__\" and \"tup. Anments, it is performed *in-place* behavior each of the type. In the formal mechen a singnt. The basync for\" stance] return the (bute simplementation details. This in the flobals detattribute of the iteratione. If this moduce the attribute deletions. Whe function. H) [inheritabless form, \"a. __class name, w is cannotatements, \"A. __set__(obj, object must evaluate to a *__weakref__* unlike name is both be and leass. , inverted defineject.__setattr__\" with arguments *x1*, *x2*, *x4). In productly equal effect. In the first argument. This is describessed by the binary operation specific to the target (which, an *ith and \"__getattr__(self, i. to usive a *__slots__* are is evaluates \"f(x)\" method. Dator, the assigned object.__getattr__(a, a \"for\" statement evalue invoe rignments. If the inte to the target except for"
+   },
+   {
+    "seed": 2,
+    "n_sentences": 24,
+    "n_words": 223,
+    "unk": 82,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.376,
+    "hit4": 0.1842,
+    "mean_sentence_hit3": 0.5245,
+    "head_hit3": 0.5363,
+    "tail_hit3": 0.4619,
+    "state_after": 98763328,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "named in the following \"B\" and the result back to \"a.",
+      "hit3": 0.2308,
+      "n_grams": 13,
+      "n_words": 11
+     },
+     {
+      "text": "x\" is transformed into the class.",
+      "hit3": 0.6667,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "If the contextions.abc.Mapping\" | \" | \"",
+      "hit3": 0.5556,
+      "n_grams": 9,
+      "n_words": 7
+     },
+     {
+      "text": "_\" and not be customized usinon-st \"or \"__get.",
+      "hit3": 0.7143,
+      "n_grams": 14,
+      "n_words": 8
+     },
+     {
+      "text": "Attribute access in the *__slots__* do.",
+      "hit3": 0.2727,
+      "n_grams": 11,
+      "n_words": 6
+     },
+     {
+      "text": "The class. If the codule’s *debject.",
+      "hit3": 0.7778,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "A sequence object is codifier exac*the obj.",
+      "hit3": 0.5,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "__class__) For in the customized using the special \"__aiterable attribute or a descriptor.",
+      "hit3": 0.2,
+      "n_grams": 20,
+      "n_words": 13
+     },
+     {
+      "text": "Notes one a \"SyntaxError\" to use an \"async with\" statement with the nce.",
+      "hit3": 0.3125,
+      "n_grams": 16,
+      "n_words": 13
+     },
+     {
+      "text": "assignments. Preturn to the same as the k.",
+      "hit3": 0.625,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "In the currenthen annot be an expression | yield erator, the requntax.",
+      "hit3": 0.5833,
+      "n_grams": 12,
+      "n_words": 12
+     },
+     {
+      "text": "Module object to a single target is recognised.",
+      "hit3": 0.1429,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": "If the subscript must be ine accur ings (ince.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 9
+     },
+     {
+      "text": "s subscriptors contain \"await\" and \"AttributeError\".",
+      "hit3": 0.875,
+      "n_grams": 8,
+      "n_words": 6
+     },
+     {
+      "text": "This method stance: Thisoment whose names.",
+      "hit3": 0.6667,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "In the *__slots__* or available, the excrror\" exception.",
+      "hit3": 0.4667,
+      "n_grams": 15,
+      "n_words": 8
+     },
+     {
+      "text": "This inted to the containing the excess kref__* ator.",
+      "hit3": 0.7273,
+      "n_grams": 11,
+      "n_words": 9
+     },
+     {
+      "text": "The name is bound to the old.",
+      "hit3": 0.8333,
+      "n_grams": 6,
+      "n_words": 7
+     },
+     {
+      "text": "ned. (This method bect.__getattr__( nons hand the cription definition of the positive attribute names.",
+      "hit3": 0.4091,
+      "n_grams": 22,
+      "n_words": 14
+     },
+     {
+      "text": "This attribute, if the remodule attr__\" and \"__dir__\" functions and must be a custom obj.",
+      "hit3": 0.6818,
+      "n_grams": 22,
+      "n_words": 15
+     },
+     {
+      "text": "__cally. Note: instances, and *ented dule attribute references,",
+      "hit3": 0.3077,
+      "n_grams": 13,
+      "n_words": 8
+     },
+     {
+      "text": "In a sequence object of the lossert ants.",
+      "hit3": 0.4286,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": "Python’s owned object. MA callable obje attribute or (if the exit is saise \"P.",
+      "hit3": 0.4444,
+      "n_grams": 18,
+      "n_words": 14
+     },
+     {
+      "text": "Python may of thase class) or yielding the \"__getattr__\" and \"__weakref__* for the call.",
+      "hit3": 0.5,
+      "n_grams": 22,
+      "n_words": 14
+     }
+    ],
+    "text": "named in the following \"B\" and the result back to \"a. x\" is transformed into the class. If the contextions.abc.Mapping\" | \" | \" _\" and not be customized usinon-st \"or \"__get. Attribute access in the *__slots__* do. The class. If the codule’s *debject. A sequence object is codifier exac*the obj. __class__) For in the customized using the special \"__aiterable attribute or a descriptor. Notes one a \"SyntaxError\" to use an \"async with\" statement with the nce. assignments. Preturn to the same as the k. In the currenthen annot be an expression | yield erator, the requntax. Module object to a single target is recognised. If the subscript must be ine accur ings (ince. s subscriptors contain \"await\" and \"AttributeError\". This method stance: Thisoment whose names. In the *__slots__* or available, the excrror\" exception. This inted to the containing the excess kref__* ator. The name is bound to the"
+   },
+   {
+    "seed": 3,
+    "n_sentences": 24,
+    "n_words": 198,
+    "unk": 78,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4059,
+    "hit4": 0.1927,
+    "mean_sentence_hit3": 0.4917,
+    "head_hit3": 0.4191,
+    "tail_hit3": 0.4949,
+    "state_after": 98763328,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "same as the dentifier that texect.",
+      "hit3": 0.4,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "Whe target is returned. Otherwised.",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "The attribute from an object.",
+      "hit3": 0.0,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "__getattr__( would an is not ocriptor.",
+      "hit3": 0.6,
+      "n_grams": 10,
+      "n_words": 6
+     },
+     {
+      "text": "Now dict__\" is ttribute assing.",
+      "hit3": 0.7143,
+      "n_grams": 7,
+      "n_words": 5
+     },
+     {
+      "text": "If the targets arguments are first converted to a common type.",
+      "hit3": 0.2,
+      "n_grams": 10,
+      "n_words": 11
+     },
+     {
+      "text": "If the same caveat aboutside meaningferences.",
+      "hit3": 0.8,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "Hont locar as added to it.",
+      "hit3": 1.0,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "The resulting object (such as a dictionary.",
+      "hit3": 0.4286,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "Instarget is returned. \"ass__\" with the same clist of annotated.",
+      "hit3": 0.6429,
+      "n_grams": 14,
+      "n_words": 10
+     },
+     {
+      "text": "If iter).__aen \"AttributeError\". If the target list is and the right-hand side.",
+      "hit3": 0.6667,
+      "n_grams": 21,
+      "n_words": 12
+     },
+     {
+      "text": "For example, the identifier is used.",
+      "hit3": 0.3333,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "Otherwised. The assignment evaluates \"f(x)\" and performs folf underted assing.",
+      "hit3": 0.5714,
+      "n_grams": 14,
+      "n_words": 10
+     },
+     {
+      "text": "It should yield an object.",
+      "hit3": 0.0,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "__getattr__( would an atter the starred target (which, unlike \"x += 1\" can be as a bitem).",
+      "hit3": 0.2593,
+      "n_grams": 27,
+      "n_words": 17
+     },
+     {
+      "text": "It supports no eade converty.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "The \"__dir__(self, instance, valuates the targets.",
+      "hit3": 0.7143,
+      "n_grams": 14,
+      "n_words": 6
+     },
+     {
+      "text": "For certain sensitive aother an integer.",
+      "hit3": 0.4,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "In propositions arguments, instances of the targets below).",
+      "hit3": 0.4444,
+      "n_grams": 9,
+      "n_words": 8
+     },
+     {
+      "text": "The name nored a new object to be assigned syntax ff filled.",
+      "hit3": 0.3636,
+      "n_grams": 11,
+      "n_words": 12
+     },
+     {
+      "text": "\"a.x\" has the outs). If ther is pers that overs yieldscriptors.",
+      "hit3": 0.4375,
+      "n_grams": 16,
+      "n_words": 11
+     },
+     {
+      "text": "Alumented in the combination, in a subced ined.",
+      "hit3": 0.75,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "The that donning slots__*, the \"__dictions of them must be a custom object pe.",
+      "hit3": 0.45,
+      "n_grams": 20,
+      "n_words": 14
+     },
+     {
+      "text": "g of a the syntax \"expression\", \"__delattr__\" and \"\"ment of flookets.",
+      "hit3": 0.5238,
+      "n_grams": 21,
+      "n_words": 11
+     }
+    ],
+    "text": "same as the dentifier that texect. Whe target is returned. Otherwised. The attribute from an object. __getattr__( would an is not ocriptor. Now dict__\" is ttribute assing. If the targets arguments are first converted to a common type. If the same caveat aboutside meaningferences. Hont locar as added to it. The resulting object (such as a dictionary. Instarget is returned. \"ass__\" with the same clist of annotated. If iter).__aen \"AttributeError\". If the target list is and the right-hand side. For example, the identifier is used. Otherwised. The assignment evaluates \"f(x)\" and performs folf underted assing. It should yield an object. __getattr__( would an atter the starred target (which, unlike \"x += 1\" can be as a bitem). It supports no eade converty. The \"__dir__(self, instance, valuates the targets. For certain sensitive aother an integer. In propositions arguments, instances of the tar"
+   },
+   {
+    "seed": 4,
+    "n_sentences": 24,
+    "n_words": 182,
+    "unk": 76,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4597,
+    "hit4": 0.2041,
+    "mean_sentence_hit3": 0.5056,
+    "head_hit3": 0.4911,
+    "tail_hit3": 0.4054,
+    "state_after": 98763328,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "in the right hand side is regulation \"A.",
+      "hit3": 0.75,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "ks definition of the custom ot not_ts.",
+      "hit3": 0.5,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "If the owrode object is the same obj.",
+      "hit3": 0.4286,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": "name, that do. Thide of the poword mpon of a connotatements, callaby the name.",
+      "hit3": 0.625,
+      "n_grams": 16,
+      "n_words": 14
+     },
+     {
+      "text": "For iterators arguments. If a proposalookup.",
+      "hit3": 0.5,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "This evalues in the descriptor is an object.",
+      "hit3": 0.1429,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": "This a properattributes into the same is ttribes the \"__getattr__(",
+      "hit3": 0.6429,
+      "n_grams": 14,
+      "n_words": 10
+     },
+     {
+      "text": ") This is aboverridded. (Dether both be sections.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 8
+     },
+     {
+      "text": "The \"__getion cannotations__\" and meaning that ratherwise \"__set__( and to the starred or inst.",
+      "hit3": 0.7083,
+      "n_grams": 24,
+      "n_words": 14
+     },
+     {
+      "text": "x = type(ates the type. Als.",
+      "hit3": 0.375,
+      "n_grams": 8,
+      "n_words": 6
+     },
+     {
+      "text": ")\" and side. For example, \"a.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "x\" instandard libtriable, and the object.",
+      "hit3": 0.5714,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": "Attribute or an inted assignment is the combinated once.",
+      "hit3": 0.25,
+      "n_grams": 8,
+      "n_words": 9
+     },
+     {
+      "text": "Also, when possible formative obj.",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "name is th the function’s vely do.",
+      "hit3": 0.375,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "statement, of a versiother evalue.",
+      "hit3": 0.4,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "Ulots__* valuates the numbersion, in the right hand side.",
+      "hit3": 0.8333,
+      "n_grams": 12,
+      "n_words": 9
+     },
+     {
+      "text": "For eachies the first formal parameters do a cormalle function.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 10
+     },
+     {
+      "text": "An augmented assignment word args.",
+      "hit3": 0.25,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "Pythods. Sion of the error.",
+      "hit3": 0.8,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "the computed attribute deletion is approperation performal arguments.",
+      "hit3": 0.2857,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": "Python’s own built-in name). \"type.",
+      "hit3": 0.3636,
+      "n_grams": 11,
+      "n_words": 5
+     },
+     {
+      "text": "Nor yield arguments are first totions.",
+      "hit3": 0.0,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "The \"__getattr__(self, name, value of the rescriptors.",
+      "hit3": 0.7333,
+      "n_grams": 15,
+      "n_words": 7
+     }
+    ],
+    "text": "in the right hand side is regulation \"A. ks definition of the custom ot not_ts. If the owrode object is the same obj. name, that do. Thide of the poword mpon of a connotatements, callaby the name. For iterators arguments. If a proposalookup. This evalues in the descriptor is an object. This a properattributes into the same is ttribes the \"__getattr__( ) This is aboverridded. (Dether both be sections. The \"__getion cannotations__\" and meaning that ratherwise \"__set__( and to the starred or inst. x = type(ates the type. Als. )\" and side. For example, \"a. x\" instandard libtriable, and the object. Attribute or an inted assignment is the combinated once. Also, when possible formative obj. name is th the function’s vely do. statement, of a versiother evalue. Ulots__* valuates the numbersion, in the right hand side. For eachies the first formal parameters do a cormalle function. An augmented as"
+   },
+   {
+    "seed": 5,
+    "n_sentences": 24,
+    "n_words": 190,
+    "unk": 72,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4643,
+    "hit4": 0.2049,
+    "mean_sentence_hit3": 0.5407,
+    "head_hit3": 0.6273,
+    "tail_hit3": 0.4968,
+    "state_after": 98763328,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "the \"__setattr__\" function is defined, \"x(ary is class trans.",
+      "hit3": 0.5,
+      "n_grams": 18,
+      "n_words": 9
+     },
+     {
+      "text": "Ayield and the \"__dict__\" can be a data descriptor.",
+      "hit3": 0.3571,
+      "n_grams": 14,
+      "n_words": 9
+     },
+     {
+      "text": "Notesule attribute access (computed, attr__\" with the give.",
+      "hit3": 0.5,
+      "n_grams": 12,
+      "n_words": 8
+     },
+     {
+      "text": "A assignif thod libutes the owner classs inst.",
+      "hit3": 1.0,
+      "n_grams": 6,
+      "n_words": 8
+     },
+     {
+      "text": "x\" do not neced overriding \"__xor__( or \"",
+      "hit3": 0.6923,
+      "n_grams": 13,
+      "n_words": 8
+     },
+     {
+      "text": ") of the last evaluate to a callable.",
+      "hit3": 0.7143,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": "ModuleType\". For examplet is come for mes.",
+      "hit3": 0.75,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "If blass value of the former case, the nume to ust yielding the meturned.",
+      "hit3": 0.8571,
+      "n_grams": 14,
+      "n_words": 14
+     },
+     {
+      "text": "The normal parameter the standard \"divmod(x)\" or \".",
+      "hit3": 0.4167,
+      "n_grams": 12,
+      "n_words": 8
+     },
+     {
+      "text": ". If the desuence’s length is added to it.",
+      "hit3": 0.7,
+      "n_grams": 10,
+      "n_words": 9
+     },
+     {
+      "text": "The result back to \"a[i]",
+      "hit3": 0.2857,
+      "n_grams": 7,
+      "n_words": 5
+     },
+     {
+      "text": "\" keyword_item)* slots__*. Error\" and \"nonnecess.",
+      "hit3": 0.4,
+      "n_grams": 15,
+      "n_words": 6
+     },
+     {
+      "text": "Pled in the oesuer class.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "Signs thue by arith the target, the object to a sing.",
+      "hit3": 0.3636,
+      "n_grams": 11,
+      "n_words": 11
+     },
+     {
+      "text": "A define of the possible *__slots__* defixed attribute references, the \"",
+      "hit3": 0.4375,
+      "n_grams": 16,
+      "n_words": 11
+     },
+     {
+      "text": "nction, a \"for\" expresslots__* a Python class.",
+      "hit3": 0.6667,
+      "n_grams": 12,
+      "n_words": 7
+     },
+     {
+      "text": "The object.__dictions al the target is an identifier.",
+      "hit3": 0.4545,
+      "n_grams": 11,
+      "n_words": 8
+     },
+     {
+      "text": "The sequired object is assigns the reference is a primary contifier.",
+      "hit3": 0.4,
+      "n_grams": 10,
+      "n_words": 11
+     },
+     {
+      "text": "In oriables and performal mecon inter*.",
+      "hit3": 0.8333,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": ")\" ror\" expression] \"async\" are defined.",
+      "hit3": 0.4444,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "The \"@ero)\" or \"assino a coroutine function.",
+      "hit3": 0.6364,
+      "n_grams": 11,
+      "n_words": 7
+     },
+     {
+      "text": "* of the lossible *in-place*, the \"",
+      "hit3": 0.4,
+      "n_grams": 10,
+      "n_words": 7
+     },
+     {
+      "text": "nction, a \"TypeError\" exception is instance dictionary.",
+      "hit3": 0.3333,
+      "n_grams": 9,
+      "n_words": 7
+     },
+     {
+      "text": "If the same detailt-in functions.",
+      "hit3": 0.3333,
+      "n_grams": 6,
+      "n_words": 5
+     }
+    ],
+    "text": "the \"__setattr__\" function is defined, \"x(ary is class trans. Ayield and the \"__dict__\" can be a data descriptor. Notesule attribute access (computed, attr__\" with the give. A assignif thod libutes the owner classs inst. x\" do not neced overriding \"__xor__( or \" ) of the last evaluate to a callable. ModuleType\". For examplet is come for mes. If blass value of the former case, the nume to ust yielding the meturned. The normal parameter the standard \"divmod(x)\" or \". . If the desuence’s length is added to it. The result back to \"a[i] \" keyword_item)* slots__*. Error\" and \"nonnecess. Pled in the oesuer class. Signs thue by arith the target, the object to a sing. A define of the possible *__slots__* defixed attribute references, the \" nction, a \"for\" expresslots__* a Python class. The object.__dictions al the target is an identifier. The sequired object is assigns the reference is a primary "
+   }
+  ]
+ },
+ "main_row": {
+  "cfg": {
+   "n_cands": 16,
+   "w_copy": 0.6,
+   "w_end": 0.08,
+   "w_unk": 0.25,
+   "w_bi": 0.2,
+   "w_4": 0.0,
+   "w_len": 0.0
+  },
+  "ALL": 1.0,
+  "g1": 1.0,
+  "g2": 1.0,
+  "g3": 1.0,
+  "g4": 1.0,
+  "full_hit3": 0.5958,
+  "full_ci": [
+   0.529,
+   0.6625
+  ],
+  "pure_hit3": 0.002,
+  "pure_pos": 1,
+  "mean_distinct_ratio": 0.9958,
+  "union_distinct_3grams": 270,
+  "U": 0.7854,
+  "boot_s": 14.56982970237732,
+  "state_bytes": 98763328,
+  "pool_wall_s": 55.54532480239868,
+  "held_bpc": 2.1918
+ },
+ "ref_5m": {
+  "opt9_baseline": {
+   "cfg": {
+    "n_cands": 16,
+    "w_copy": 0.6,
+    "w_end": 0.08,
+    "w_unk": 0.25,
+    "w_bi": 0.0,
+    "w_4": 0.0,
+    "w_len": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6123,
+   "full_ci": [
+    0.5355,
+    0.6874
+   ],
+   "pure_hit3": 0.011,
+   "pure_pos": 3,
+   "mean_distinct_ratio": 0.9836,
+   "union_distinct_3grams": 244,
+   "U": 0.9036,
+   "boot_s": 13.65391230583191,
+   "state_bytes": 5505544,
+   "pool_wall_s": 37.93261957168579
+  },
+  "usability": {
+   "cold_boot": 14.17,
+   "first_ms": 651.1,
+   "chat_ALL": 1.0,
+   "chat_hit3": 0.5085,
+   "long_wall": 6.2,
+   "long_words": 194,
+   "peak_rss_kb": 87600,
+   "long_confirm": {
+    "mean_words": 201.2,
+    "mean_hit3": 0.4441,
+    "mean_hit4": 0.1969,
+    "head": 0.4954,
+    "tail": 0.5736,
+    "coherent_rate": 1.0,
+    "shape_rate": 0.0,
+    "state_constant": true
+   }
+  }
+ },
+ "comparison": [
+  {
+   "axis": "state_bytes",
+   "v5": 5505544,
+   "v100": 98763328
+  },
+  {
+   "axis": "boot_s",
+   "v5": 13.65391230583191,
+   "v100": 14.56982970237732
+  },
+  {
+   "axis": "pool_wall_s",
+   "v5": 37.93261957168579,
+   "v100": 55.54532480239868
+  },
+  {
+   "axis": "ALL",
+   "v5": 1.0,
+   "v100": 1.0
+  },
+  {
+   "axis": "full_hit3",
+   "v5": 0.6123,
+   "v100": 0.5958
+  },
+  {
+   "axis": "pure_hit3",
+   "v5": 0.011,
+   "v100": 0.002
+  },
+  {
+   "axis": "mean_distinct_ratio",
+   "v5": 0.9836,
+   "v100": 0.9958
+  },
+  {
+   "axis": "union_distinct_3grams",
+   "v5": 244,
+   "v100": 270
+  },
+  {
+   "axis": "held_bpc",
+   "v5": 2.279,
+   "v100": 2.1918
+  },
+  {
+   "axis": "long_hit3",
+   "v5": 0.4441,
+   "v100": 0.4203
+  },
+  {
+   "axis": "long_hit4",
+   "v5": 0.1969,
+   "v100": 0.2003
+  },
+  {
+   "axis": "long_words",
+   "v5": 201.2,
+   "v100": 200.2
+  },
+  {
+   "axis": "U",
+   "v5": 0.9036,
+   "v100": 0.7854
+  }
+ ],
+ "note": "同一池构造器/重排配置/判据/语料；唯一变量是模型状态档位（5.5MB max 档 -> 98.76MB ultra 档）；U 权重沿用 FREEZE8"
+}
