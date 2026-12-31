@@ -469,3 +469,31 @@ Easy(deep='on',  cap_mult=1, narrow_idx='on',
 **否决登记**：攻坚 G 把 `back` 的 `a0=V` 换成按槽 `N1+(slot)` 的解析回退浓度，
 quick 扫描跨设定不一致（Python 单独 +0.0323，但与 KN 联合英文退化 0.0084 bit），
 否决、不落地。口径红线同前。
+
+## 每阶 N1+ 解析回退权重（opt-in，KN-W）
+
+> 增量模式，默认 `kn_w='off'` 与既有档逐位不变。详见 `docs/KN_W.md`，
+> 判定数据 `evidence/kn_w.json`，复现 `python -m easycore --verify-cap`（9 条断言）。
+
+第十一轮曾否决 26 个「按槽**总计数** `n_k=z.sum()` 自适应浓度」候选；
+本轮换用经典 KN 的自变量——**不同后继种类数** `N1+(slot)=count_nonzero(z)`，
+从既有 O(V) 读出缓冲即时统计、零新增常驻状态。7 个纯解析候选中只有
+恒正因子 `a <- a·(1+N1+(slot)/V)`（仅 k>=3 阶）跨设定一致为正：
+
+- **12/12 全赢**（3 档 × 4 设定），Δ = `+0.0041 ~ +0.0076` bit，状态逐点相同
+- 不依赖 KN（关掉 KN 仍 +0.0042/+0.0034）；合成轴 bigram/trigram/random 逐位相同，
+  `repeat` 微幅 +0.0032 bit 在容差内
+- `--verify-cap` **9/9**（新增 `kn_w_zero_state_gain`）；`--verify-easy` 默认 off **37/37**
+
+**五轮叠加**：`max` 全开以 **5.40MB** 四设定全面优于原 15.11MB `max`；
+`on` 全开仅 **0.70MB（省 95%）**，65k 长流仍 `2.3341/1.8167`。
+
+```python
+Easy(deep='max', cap_mult=1, narrow_idx='on',
+     kn_back='on', kn_backoff='on', kn_w='on')
+```
+
+**否决登记**：`sat`/`sat2`/`sqrt`/`ratio`/`inv` 五式全部退化
+（任何压低解析浓度的方向都退化，与第十一轮、`kn_discount` 结论一致）；
+首轮"零地板"候选在空槽出 `0/0` NaN，定位为分母退化、改恒正因子后否决，
+读数未写进任何结论。口径红线同前。

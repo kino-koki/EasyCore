@@ -223,11 +223,12 @@ class DeepBackoff:
     """
 
     def __init__(self, V, mem, mem2, scale=1, order=4, low_mult=1.0,
-                 ctx=None, cap_mult=KLOCAL, idx='int32'):
+                 ctx=None, cap_mult=KLOCAL, idx='int32', kn_w='off'):
         self.V = int(V)
         self.mem, self.mem2 = mem, mem2
         self.kn = 'off'            # opt-in 接续计数读出口径（由 Easy 注入）
         self.kn_discount = 'off'   # opt-in KN 绝对折扣（由 Easy 注入）
+        self.kn_w = kn_w            # opt-in 每阶 N1+ 回退权重（由 Easy 注入）
         self.order = int(order)
         self.low_mult = float(low_mult)
         # 每阶的上下文相对延迟（0=最近），从旧到新；
@@ -317,6 +318,19 @@ class DeepBackoff:
             # 与 'base' 共用同一组表，零新增存储；由聚合器按真实损失选。
             if fam == 'steep' and k == self.order:
                 a = a / 2.0
+            # 攻坚 H（opt-in，默认 off）：k>=3 阶的回退浓度按该槽
+            # 「不同后继种类数」N1+(slot) = count_nonzero(z) 解析放大：
+            #     a <- a * (1 + N1+(slot)/V)
+            # 经典 KN 的回退权重 ∝ D·N1+(ctx)：上下文见过越多不同后继，
+            # 越该信任低阶回退分布。与第十一轮否决的「按槽总计数
+            # n_k=z.sum() 自适应浓度」是不同自由度；因子恒 >=1 且 <=2，
+            # 保证空槽时分母 z.sum()+a>0（首轮零地板候选的 0/0 NaN 已登记）。
+            # N1+ 只从既有 O(V) 读出缓冲即时统计：零新增常驻状态、
+            # 零梯度、零 checkpoint、零拟合超参，K 与遗憾界不变。
+            # 7 个解析候选 × 2 语料扫描只有此式跨设定一致为正，
+            # 其余 6 式（sat/sat2/sqrt/ratio/inv/零地板系）均否决、不落地。
+            if self.kn_w == 'on' and k >= 3:
+                a = a * (1.0 + float(np.count_nonzero(z)) / self.V)
             p = (z + a * p) / (z.sum() + a)
         return np.log(p + 1e-12), slots
 
@@ -759,7 +773,8 @@ class Easy:
                             low_mult=self.deep_low_mult,
                             ctx=self.deep_ctx,
                             cap_mult=self.cap_mult,
-                            idx=self.idx_mode)
+                            idx=self.idx_mode,
+                            kn_w=cfg.get('kn_w', 'off'))
                      if self.deep_on else None)
         # 攻坚开关：'on' 时把分层回退的最低阶分布换成接续计数，
         # 不改专家数 K、不改状态账本、不改浓度/阶数/槽数，默认 off。

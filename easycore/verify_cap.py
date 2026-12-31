@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""EasyCore 稀疏节点池解析倍数（攻坚 E）独立验证：8 条可运行断言。
+"""EasyCore 稀疏节点池解析倍数（攻坚 E）独立验证：9 条可运行断言。
 
 与 verify_easy.py 互补：既有 36 条守护**基线档**（cap_mult=KLOCAL=4）的
 历史状态账本，开启 opt-in 后那些写死解析值的守护不适用；本脚本专验
 opt-in 自己的口径：逐位等价、未触顶、状态账本、零训练纯度、KN 联合增益、
-窄索引位宽与 per-table auto 账本。
+窄索引位宽与 per-table auto 账本、每阶 N1+ 回退权重的零状态增益。
 只依赖 NumPy、包内模块与 harness 的系统真实文本，不需 torch/GPU/checkpoint。
 """
 import os
@@ -211,6 +211,41 @@ def run(verbose=True):
                       in ledgers2.items()}, ensure_ascii=False))
     out['negative_results']['narrow_idx_ledgers'] = ledgers2
 
+    # 9. 攻坚 H：每阶 N1+ 回退权重（kn_w）零状态增益与口径守护
+    try:
+        from harness.real_text_eval import corpus, encode
+        gains, states_ok, finite_ok, synth_ok = {}, True, True, True
+        for name in ('english_prose', 'python_code'):
+            for L in (8192, 16384):
+                seq, V = encode(corpus(name), L)
+                c = dict(deep='wide', cap_mult=1, narrow_idx='on',
+                         kn_back='on', kn_backoff='on')
+                a = EA.Easy(V=V, **c)
+                b = EA.Easy(V=V, kn_w='on', **c)
+                ls_a = _losses(a, seq)
+                ls_b = _losses(b, seq)
+                gains['{}@{}'.format(name, L)] = round(float(
+                    ls_a.mean() - ls_b.mean()), 4)
+                states_ok &= (a.state_bytes == b.state_bytes
+                              and a.K == b.K
+                              and a.diagnostics()['trainable_params']
+                              == b.diagnostics()['trainable_params'] == 0)
+                finite_ok &= bool(np.isfinite(ls_b).all())
+        for nm, seq in synth.items():
+            c = dict(deep='wide', cap_mult=1, narrow_idx='on',
+                     kn_back='on', kn_backoff='on')
+            a = _losses(EA.Easy(V=65, **c), seq).mean()
+            b = _losses(EA.Easy(V=65, kn_w='on', **c), seq).mean()
+            synth_ok &= bool(b - a <= 0.02)   # 合成轴容差（repeat +0.0032 登记）
+        ok = (all(v > 0 for v in gains.values()) and states_ok
+              and finite_ok and synth_ok)
+        check('kn_w_zero_state_gain', ok,
+              'gains={} state_same={} finite={} synth_ok={}'.format(
+                  gains, states_ok, finite_ok, synth_ok))
+        out['negative_results']['kn_w_gains'] = gains
+    except Exception as exc:
+        check('kn_w_zero_state_gain', False, 'unavailable: {}'.format(exc))
+
     # 负结果登记：mem2 压缩在饱和合成语料上触顶（fail-loud，否决）
     hit = None
     try:
@@ -218,6 +253,18 @@ def run(verbose=True):
         _losses(m, synth['random'])
     except OverflowError as exc:
         hit = str(exc)
+    out['negative_results']['kn_w_candidates_rejected'] = {
+        'scan': '7 analytic candidates x 2 corpora (quick 8192, wide+KN+cap1+narrow)',
+        'kept': 'boost: a <- a*(1+N1+(slot)/V), 12/12 real-text settings win',
+        'rejected': {
+            'sat': 'a*(logV+N1+)/(logV+V), -0.3030/-0.2559 bit',
+            'sat2': 'a*(4logV+N1+)/(4logV+V), -0.0903/-0.0651 bit',
+            'sqrt': 'a*sqrt((logV+N1+)/(logV+V)), -0.0458/-0.0208 bit',
+            'ratio': 'a*(logV+N1+)/(4logV+V), -0.3088/-0.2559 bit',
+            'inv': 'a*(logV+V-N1+)/(logV+V), -0.0047/-0.0039 bit',
+            'zero_floor': 'a*N1+/(N1+logV) etc: 0/0 NaN on empty slots'},
+        'note': '首轮零地板候选在空槽产生 NaN（已定位为分母退化，非实现 bug）；'
+                '改为恒正解析因子后仅 boost 跨设定一致为正，其余否决、不落地'}
     out['negative_results']['cap_mult_mem2_rejected'] = {
         'overflow': hit,
         'note': 'mem2 的 V² 双射槽在饱和合成语料上 nnz 可达槽数，'
