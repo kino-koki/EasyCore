@@ -271,7 +271,8 @@ class DeepBackoff:
             out.append(h)
         return out
 
-    def read(self, counts, prev_tok, slot2, fam='base'):
+    def read(self, counts, prev_tok, slot2, fam='base', ncont=None,
+             p_low=None):
         # 按阶解析浓度 a_k = KLOCAL·log V / 2^min(k-2, 2)：
         # 低阶样本稠密→大浓度更信任回退；高阶样本稀疏→小浓度更信任
         # 已观测的高阶计数，但 4 阶以上不再继续减半（高阶表本身已很稀疏，
@@ -284,11 +285,19 @@ class DeepBackoff:
         # 多少种），直接从既有精确一阶表即时扫描列非零数得到：
         # 零新增常驻状态、零梯度、零拟合超参，只换读出口径。
         if self.kn == 'on':
-            ncont = (self.mem.ncont.astype(np.float64)
-                     if self.mem.ncont is not None else
-                     np.count_nonzero(self.mem.Zval,
-                                      axis=0).astype(np.float64))
-            p = (ncont + 0.5) / (ncont.sum() + 0.5 * self.V)   # Jeffreys
+            # 攻坚 P1（opt-in 等价优化）：ncont 由 _components 每步算一次后
+            # 在 back / base / steep 三处复用；同一 predict 内 Zval 不变
+            # （严格 prequential，observe 在 predict 之后），故逐位等价。
+            # 未传时（含外部直接调用 read 的断言）走原独立扫描口径。
+            if p_low is not None:
+                p = p_low                      # 由 _components 一次算出后复用
+            else:
+                if ncont is None:
+                    ncont = (self.mem.ncont.astype(np.float64)
+                             if self.mem.ncont is not None else
+                             np.count_nonzero(self.mem.Zval,
+                                              axis=0).astype(np.float64))
+                p = (ncont + 0.5) / (ncont.sum() + 0.5 * self.V)   # Jeffreys
         else:
             p = (counts + 1.0) / (counts.sum() + self.V)       # unigram
         slots = self.slots()
@@ -870,6 +879,19 @@ class Easy:
                    + (self.deep.state_bytes if self.deep_on else 0))
 
     def _components(self):
+        # 攻坚 P1：接续计数在本 predict 内不变（Zval 只在 observe 的 write
+        # 阶段变更），故只扫一次 (V,V) 列非零，供 back / deep.base / deep.steep
+        # 复用。局部变量、零新增常驻状态、零近似、零拟合；
+        # 质量型 opt-in 全关时 _nc=None，既有数值路径逐位不变。
+        _nc = None
+        _p_low = None
+        if self.kn_back == 'on' or (self.deep_on
+                                    and self.deep.kn == 'on'):
+            _nc = (self.mem.ncont.astype(np.float64)
+                   if self.mem.ncont is not None else
+                   np.count_nonzero(self.mem.Zval,
+                                    axis=0).astype(np.float64))
+            _p_low = (_nc + 0.5) / (_nc.sum() + 0.5 * self.V)
         fast = _lognorm(math.log(self.V) * self.ridge.read(self.phi))
         mem, self._whop, self._ev = self.mem.read(
             self.phi[D + H:2 * D + H], slot=self.prev_tok, return_w=True)
@@ -894,11 +916,7 @@ class Easy:
         # 攻坚 C（opt-in）：便宜档 back 专家也用接续计数回退分布。
         # 同样从既有精确一阶表即时扫列非零数，零新增常驻状态、K 不变。
         if self.kn_back == 'on':
-            _nc = (self.mem.ncont.astype(np.float64)
-                   if self.mem.ncont is not None else
-                   np.count_nonzero(self.mem.Zval,
-                                    axis=0).astype(np.float64))
-            p0 = (_nc + 0.5) / (_nc.sum() + 0.5 * self.V)
+            p0 = _p_low
         else:
             p0 = (counts + 1.0) / (counts.sum() + a0)
         z1 = self.mem.Zval[self.prev_tok]
@@ -911,9 +929,11 @@ class Easy:
                                           self.prev2_tok,
                                           self.mem2.J_root)
             deep, self._deep_slots = self.deep.read(
-                counts, self.prev_tok, slot2_d, fam='base')
+                counts, self.prev_tok, slot2_d, fam='base',
+                ncont=_nc, p_low=_p_low)
             steep, _ = self.deep.read(
-                counts, self.prev_tok, slot2_d, fam='steep')
+                counts, self.prev_tok, slot2_d, fam='steep',
+                ncont=_nc, p_low=_p_low)
             return (fast, mem, mem2, spec, prior, uniform,
                     back, deep, steep)
         return fast, mem, mem2, spec, prior, uniform, back
