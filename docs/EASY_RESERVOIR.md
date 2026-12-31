@@ -3,12 +3,13 @@
 > 2026-12-28，纯 NumPy / 无 torch / 无 GPU，零离线预训练、零 checkpoint。
 > 合成判定数据：`evidence/easy_reservoir.json`；复现：`python -m easycore --verify-easy`。
 > **真实文本判定**：`evidence/real_text_eval.json`；复现：`python -m easycore --real-eval`。
-> 实现：`easycore/easy_adapt.py`；验证：`easycore/verify_easy.py`（38 条断言，
+> 实现：`easycore/easy_adapt.py`；验证：`easycore/verify_easy.py`（39 条断言，
 > 含 `real_text_learning`、`state_bitexact_frontier`、`sparse_cap_guard`、
 > `no_dead_key_state`、`mem2_count_dtype`、`assoc_count_dtype`
 > 与 `max_capability_frontier`、`ultra_capability_frontier`、
-> `apex_capability_frontier`）；评测 harness：`harness/real_text_eval.py`。
-> 本文件为第十八轮迭代后的最终形态；前几轮的对照读数在「负结果与权衡」节如实登记。
+> `apex_capability_frontier`、`apex_eff_frontier`）；
+> 评测 harness：`harness/real_text_eval.py`。
+> 本文件为第十九轮迭代后的最终形态；前几轮的对照读数在「负结果与权衡」节如实登记。
 
 ## 一、为什么选这套架构
 
@@ -176,6 +177,13 @@ EasyCore 恰好已经具备这套栈的骨架：SGC 的阻尼振荡基字典 + �
    两项上游成果不冒领归属。既有六档与默认 7 专家路径
    `max|Δlogp| = 0.0`。
 
+11. **能力-状态前沿档 `deep='apex_eff'`（第十九轮）**：
+    `DeepBackoff` 新增 `slot_growth`（默认 2.0 逐位不变），
+    apex_eff 取 1.75，其余配置与 apex 全同。四设定均值 `2.1628`
+    仅差 `0.0004 bit`，状态 `134.98 MB`（−24.6%）。
+    同轮新增 `hi_mult` / `decay_cap` 解析扫描自由度（默认不变），
+    并否决第三浓度族专家（零增益、+472 B、K 变大）。
+
 效果：短演示精确绑定 **24/24**（纯 AA 与无证据门都是 `9/24`），噪声上下文的
 代价降到 `6.0473`（差 0.025，K=7 后 AA 瞬态略增）。`sleep_scale='startup'`
 （独立累积损失直接参与聚合、不经折算）保留作对照：同样 24/24，但学费
@@ -243,7 +251,7 @@ share=..., evidence=..., sleep_scale=..., n_sleep=..., j2_root=..., order2=...)`
 提供状态重置与架构诊断。
 
 ```bash
-python -m easycore --verify-easy          # 38 条断言（含真实文本评测）
+python -m easycore --verify-easy          # 39 条断言（含真实文本评测）
 python -m easycore --verify-easy --json   # 纯 JSON
 python -m easycore --real-eval            # 真实文本 L=16384 评测
 python -m easycore --easy-demo            # 一行看 bpc / acc / 状态
@@ -502,6 +510,35 @@ uint16、再省 72 KB 且逐位等价），是 ultra `126.26 MB` 的 1.42 倍；
 按绝对末段 + 有界幅度守护。
 
 
+## 六·补三、第十九轮：apex_eff 前沿与短流筛选的系统性泛化失败
+
+`Easy(deep='apex_eff')`：`slot_growth=1.75`、槽
+`[524288, 1048576, 1835008, 3211264, 5619712]`，其余与 apex 全同。
+
+| growth | 四设定均值 | 状态 |
+|---:|---:|---:|
+| 1.25 | 2.1662 | 72.65 MB |
+| 1.50 | 2.1645 | 99.86 MB |
+| **1.75** | **2.1628** | **134.98 MB** |
+| 2.00 (apex) | 2.1624 | 179.16 MB |
+| 2.50 | 2.1613 | 298.83 MB（否决） |
+
+apex_eff 仅差 `0.0004 bit`（8192 两设定各 `+0.0005`）、
+合成 bigram 与 `24/24` 绑定逐位不变，状态 **−24.6%**；
+`2.5` 多花 +67% 状态只换 `0.0011 bit`，否决。
+
+**三个经 4 设定确认的否决**：浓度调优（8192 白得 `0.0103`、
+四设定 `2.1689` vs `2.1624`）、5/6/7 阶 ctx 在 apex 口径重扫
+（短流最优组合四设定 `2.1729`、−`0.0105`，且改进不叠加）、
+第三浓度族专家（权重全 0、bpc 逐位相同、+472 B 且 `logK` 变松）。
+`round19_scan()` 在 `--deep-arch-scan` 下逐位复现 34 个代表候选读数，
+`round19_longstream` 登记全部确认读数。
+
+**元结论**：8192 短流筛选出的解析"改进"在 65k 长流上系统性退化；
+apex 的阶数、ctx、浓度、专家数在 170+17+24+5 项解析扫描读数下是
+稳健的局部最优。口径红线不变。
+
+
 ## 七、它真正强在哪（合成实测，不是宣称）
 
 本节为合成 token 流、零离线训练、纯 NumPy，V=65，均匀基线 `log2(65)=6.0224`。
@@ -529,7 +566,7 @@ uint16、再省 72 KB 且逐位等价），是 ultra `126.26 MB` 的 1.42 倍；
 实质增益（L=16384）与 65k 长流、语料切换上的稳健性。
 **微幅波动不藏，净收益口径如实登记。**
 
-## 八、38 条可运行断言
+## 八、39 条可运行断言
 
 | 断言 | 读数 |
 |---|---|
@@ -571,8 +608,9 @@ uint16、再省 72 KB 且逐位等价），是 ultra `126.26 MB` 的 1.42 倍；
 | `max_capability_frontier` | 第十六轮能力最优档：order=5、低阶浓度 ×2、三张稀疏表解析账本一致；L=8192 相对 wide 增益 `0.0272/0.0129`，合成 bigram 差 `≤0.0001`、绑定 `24/24` |
 | `ultra_capability_frontier` | 第十七轮：order=6 长跨度上下文、四张稀疏表解析账本一致、24 项 ctx 扫描最优候选核对；L=8192 相对 max 增益 `0.0262/0.0160`，合成 bigram 差 `≤0.0001`、绑定 `24/24` |
 | `apex_capability_frontier` | 第十八轮：order=7、`cap_mult=1`、KN on、五张稀疏表解析账本（C=S 口径）一致、16 项 7 阶 ctx 扫描核对；L=8192 相对 ultra 增益 `0.0278/0.0329`，合成 bigram 差 `≤0.0003`、绑定 `24/24` |
+| `apex_eff_frontier` | 第十九轮：`slot_growth=1.75`、C=S 解析账本一致、growth 前沿与短流筛选泛化失败登记核对；状态 75.4% of apex、8192 差 `0.0005/0.0005`、合成逐位等价、绑定 `24/24` |
 
-`ALL_PASS = True (38/38)`，全程约 123 秒（含真实文本 harness 的 L=8192 评测
+`ALL_PASS = True (39/39)`，全程约 128 秒（含真实文本 harness 的 L=8192 评测
 与 deep/compact/wide 三档短流对照、浓度族因果对照）。
 扩展评测 `--real-eval --full` 另加 65536 长流、语料切换、
 deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分钟；
@@ -585,7 +623,8 @@ deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分�
 `DEEP_ALL_PASS` / `deep.concentration_scan` / `MAX_BEATS_WIDE` /
 `MAX_ORDER_SCAN` / `max_corpora` / `ULTRA_BEATS_MAX` /
 `ULTRA_CTX_SCAN` / `ultra_corpora` / `APEX_BEATS_ULTRA` /
-`APEX_CTX_SCAN` / `apex_corpora`）。
+`APEX_CTX_SCAN` / `apex_corpora` / `APEX_EFF_FRONTIER` /
+`ROUND19_SCAN` / `apex_eff_corpora`）。
 
 ## 九、负结果与权衡（如实登记，不删不藏）
 
@@ -866,6 +905,18 @@ deep/compact/wide 三档对照与 80 个解析浓度组合扫描，约 8.5 分�
     长跨度 ctx 扫描、两开关的联合默认配置、能力前沿推进与旧
     结论复核，不冒领。`ultra+cap1+KN` 43.71 MB / 2.1802 是
     最优能力-状态前沿；apex 179.21 MB 是纯能力优先的付费档。
+
+26. **第十九轮前沿与否决**：`apex_eff`（slot_growth=1.75）
+    以 75.4% 状态达四设定均值 `2.1628`，仅差 `0.0004 bit`，
+    是本轮唯一正向落地。三个方向经 4 设定确认后否决：
+    浓度 `(1.5,0.75)` 在 8192 白得 `0.0103 bit` 却在 65k 退化
+    （四设定 `2.1689`）；apex 口径的 24 项 ctx 重扫中短流最优
+    `p5d` / `p6g` 组合四设定 `2.1729`（−`0.0105`，改进不叠加）；
+    第三浓度族 `wide` 专家四设定权重全 0、bpc 逐位相同、
+    状态 +472 B、K 9→10 使 `logK` 界变松。
+    growth 前沿 5 点单调，2.5 以 +67% 状态换 `0.0011 bit` 否决。
+    **短流筛选在长流上系统性过拟合**是本轮元结论；
+    `ROUND19_SCAN` 复现 34/34 候选读数 `max|diff| = 0`。
 
 ## 十、口径红线（与 README「实验阶段定位」一致）
 

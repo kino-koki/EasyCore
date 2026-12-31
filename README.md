@@ -88,9 +88,9 @@ r = m.score(seq)              # prequential bpc / 准确率 / 状态账本
 绑定 **24/24**、重复语料 verbatim 复现 **0.8487 bpc / top-1 0.9045**、
 二阶语料 16384 长流分窗单调收敛 **5.3199 → 2.6068**（理论熵 1.3525）、
 2048-token 最佳 256 窗 **1.5077 bpc**。常驻状态恒 **305,698 B** 与 L 无关。
-38 条断言 `ALL_PASS=True`，含 `no_capability_loss`、`real_text_learning`、
+39 条断言 `ALL_PASS=True`，含 `no_capability_loss`、`real_text_learning`、
 `deep_backoff_option`、`deep_compact_frontier`、`deep_concentration_families`、`deep_wide_frontier`、`state_bitexact_frontier`、`sparse_cap_guard`、`no_dead_key_state`、`mem2_count_dtype`、`assoc_count_dtype`、`max_capability_frontier`、`ultra_capability_frontier`、
-`apex_capability_frontier`，以及扩展评测的 `LONG_STREAM_GAIN` 与
+`apex_capability_frontier`、`apex_eff_frontier`，以及扩展评测的 `LONG_STREAM_GAIN` 与
 `DRIFT_RECOVERY`；纯 AA 组件满足常数遗憾界 `log7=1.945910`
 （实测取等）；既有 9 项 `--verify` 与 10 项 `--verify-icsp` 仍全过。
 
@@ -180,10 +180,48 @@ apex 是"只聚焦能力"的显式付费档，默认不开，便宜档全部保�
 
 **口径红线**：所谓"能力最佳"仅指本仓库登记的**字符级 prequential
 bpc、两类真实文本、四个设定**内相对已登记的免预训练对照（最优平滑
-trigram、默认档与各 deep 档、110+20+24+16 个架构扫描候选）最优；
+trigram、默认档与各 deep 档、110+20+24+16+34 个架构扫描候选）最优；
 不宣称全局 SOTA、不宣称超越任何预训练模型、不外推规模化质量。
 
-### 可选 deep 档：变长上下文（第十八轮前的迭代链）
+### 第十九轮：能力-状态前沿与"短流筛选会过拟合"的元结论
+
+前十八轮把能力推到 `apex`（179.14 MB、四设定均值 `2.1624`）。
+本轮先做了一件更值钱的事：**同等能力下把状态砍掉四分之一**。
+给按阶槽数增长引入解析自由度 `slot_growth`（默认 2.0 逐位不变），
+`Easy(deep='apex_eff')` 取 `1.75`：槽
+`[524288, 1048576, 1835008, 3211264, 5619712]`，
+其余配置与 apex 全同。
+
+| growth | 四设定均值 bpc | 状态 |
+|---:|---:|---:|
+| 1.25 | 2.1662 | 72.65 MB |
+| 1.50 | 2.1645 | 99.86 MB |
+| **1.75** | **2.1628** | **134.98 MB** |
+| 2.00 (apex) | 2.1624 | 179.16 MB |
+| 2.50 | 2.1613 | 298.83 MB（否决） |
+
+apex_eff 只差 **0.0004 bit**（8192 两设定各 `+0.0005`）、
+合成 bigram 与 `24/24` 绑定逐位不变，状态 **−24.6%**；
+`2.5` 再多花 +67% 状态仅换 `0.0011 bit`，否决。
+
+**本轮更重要的三个否决**（都做了 4 设定确认，不是嘴上说试过）：
+
+1. **浓度调优**：8192 两设定上 `(low_mult,hi_mult)=(1.5,0.75)`
+   白得 `0.0103 bit`，65k 长流上却退化，四设定 `2.1689` vs `2.1624`。
+2. **5/6/7 阶 ctx 在 apex 口径重扫**：24 个解析候选里短流最优的
+   `p5d`/`p6g` 组合在四设定 `2.1729`，反而差 `0.0105 bit`；
+   两个改进也不叠加。
+3. **第三浓度族专家**：最高阶浓度 ×2 作为第 10 个专家，
+   聚合器在四设定上权重全 0、bpc 逐位相同，只多 `472 B`
+   且让 `logK` 遗憾界变松 → 回退、登记。
+
+元结论：**8192 短流筛选出的解析"改进"在 65k 长流上系统性退化**；
+`apex` 的阶数、ctx、浓度、专家数在 170 + 17 + 24 + 5 项解析扫描读数下
+是稳健的局部最优。新增 `--deep-arch-scan` 下的 `round19_scan()`
+逐位复现 34 个代表候选读数，`round19_longstream` 登记全部四设定确认读
+数；39 条断言 `ALL_PASS=True`（新增 `apex_eff_frontier`）。
+
+### 可选 deep 档：变长上下文（第十九轮前的迭代链）
 
 `Easy(deep='on')` 追加第 8 个专家 `deep`——1..4 阶上下文的**变长分层回退**。
 第九轮让它**复用默认档已有的精确 V / V² 表**（低两阶零新增存储），

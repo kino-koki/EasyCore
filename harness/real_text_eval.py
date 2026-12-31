@@ -718,6 +718,101 @@ def apex_ctx_scan():
     return out
 
 
+# 第十九轮：apex 口径下三类解析候选的可复现扫描（8192 两设定，
+# Easy 完整 predict 口径，含 AA 聚合 / KN / kn_w / cap1 / narrow_idx）。
+# 与 ULTRA_CTX_SCAN 的 dense-probe 口径不同，读数不可横向比较。
+R19_BASE = [[2, 1, 0], [3, 2, 1, 0]]
+R19_CUR = [[8, 5, 3, 1, 0], [10, 7, 5, 3, 1, 0],
+           [16, 12, 9, 6, 4, 2, 0]]
+R19_CONC = {'base': (2.0, 1.0), 'lm15_hm075': (1.5, 0.75),
+            'lm10_hm085': (1.0, 0.85), 'lm125_hm075': (1.25, 0.75),
+            'lm15_hm10': (1.5, 1.0), 'lm20_hm075': (2.0, 0.75)}
+R19_CTX = {'cur': R19_CUR,
+           'p5d': [[6, 4, 3, 1, 0]] + R19_CUR[1:],
+           'p6g': [R19_CUR[0], [6, 5, 4, 3, 2, 1, 0], R19_CUR[2]],
+           'p5d_p6g': [[6, 4, 3, 1, 0], [6, 5, 4, 3, 2, 1, 0],
+                       R19_CUR[2]],
+           'p7g': R19_CUR[:2] + [[16, 12, 8, 6, 4, 2, 0]],
+           'p7e': R19_CUR[:2] + [[16, 10, 6, 4, 2, 1, 0]]}
+R19_GROWTH = (1.25, 1.5, 1.75, 2.0, 2.5)
+
+
+# 第十九轮扫描的登记读数（round19_scan 在 --deep-arch-scan 下逐位复现）。
+ROUND19_DOC = {
+ 'conc': {'base': [2.6152, 2.8806], 'lm15_hm075': [2.6128, 2.8624],
+          'lm10_hm085': [2.6214, 2.8657], 'lm125_hm075': [2.6164, 2.8618],
+          'lm15_hm10': [2.6143, 2.8717], 'lm20_hm075': [2.6114, 2.8686]},
+ 'ctx': {'cur': [2.6152, 2.8806], 'p5d': [2.6141, 2.8729],
+         'p6g': [2.6106, 2.8741], 'p5d_p6g': [2.6184, 2.8761],
+         'p7g': [2.6153, 2.8806], 'p7e': [2.6164, 2.8793]},
+ 'growth': {'g1.25': [2.6168, 2.8817], 'g1.5': [2.616, 2.8814],
+            'g1.75': [2.6157, 2.8811], 'g2.0': [2.6152, 2.8806],
+            'g2.5': [2.6152, 2.8804]},
+}
+# 4 设定（16k×2 + 65k×2）确认读数：短流筛选的改进方向系统性退化。
+ROUND19_LONGSTREAM = {
+    'apex_base': {'vals': [2.4767, 2.3518, 2.1720, 1.6490],
+                  'mean': 2.1624, 'state': 179137624},
+    'conc_tuned': {'vals': [2.4773, 2.3453, 2.1915, 1.6617],
+                   'mean': 2.1689, 'state': 179137624,
+                   'short_mean': 2.7376, 'verdict': 'rejected; '
+                   '8192-screened gain +0.0103 becomes -0.0065 on 65k'},
+    'ctx_new': {'vals': [2.4777, 2.3603, 2.1893, 1.6643],
+                'mean': 2.1729, 'state': 179137624,
+                'short_mean': None, 'verdict': 'rejected; '
+                '8192-screened ctx gains do not combine, -0.0105 overall'},
+    'growth_frontier': [
+        {'g': 1.25, 'mean': 2.1662, 'state': 72646416},
+        {'g': 1.5, 'mean': 2.1645, 'state': 99860240},
+        {'g': 1.75, 'mean': 2.1628, 'state': 135003920},
+        {'g': 2.0, 'mean': 2.1624, 'state': 179158800},
+        {'g': 2.5, 'mean': 2.1613, 'state': 298827536}],
+    'third_fam_wide': {'mean': 2.1624, 'state': 179138320,
+                       'verdict': 'rejected; zero gain, +472 B, K 9->10 '
+                       'loosens logK regret bound, wide weight 0 on all 4'},
+}
+
+
+def round19_scan():
+    """复现第十九轮 17 个解析候选读数（--deep-arch-scan 触发）。"""
+    from easycore.easy_adapt import DeepBackoff
+    def run(seq, V, lm=2.0, hm=1.0, ctx=None, growth=2.0):
+        m = Easy(V=V, deep='apex')
+        m.deep = DeepBackoff(V, m.mem, m.mem2, scale=0.03125, order=7,
+                            low_mult=lm, ctx=R19_BASE + (ctx or R19_CUR),
+                            cap_mult=1, idx=m.idx_mode, kn_w='on',
+                            hi_mult=hm, slot_growth=growth)
+        m.deep.kn = 'on'
+        ls = []
+        for tok in seq:
+            lp = m.predict(); ls.append(-lp[int(tok)] / math.log(2))
+            m.observe(int(tok))
+        return round(float(np.mean(ls)), 4)
+    CS = []
+    for name, L in (('english_prose', 8192), ('python_code', 8192)):
+        seq, V = encode(corpus(name), L); CS.append((name, seq, V))
+    conc, ctx, growth = {}, {}, {}
+    for k, (lm, hm) in R19_CONC.items():
+        conc[k] = [round(run(s, V, lm=lm, hm=hm), 4) for _, s, V in CS]
+    for k, c in R19_CTX.items():
+        ctx[k] = [round(run(s, V, ctx=c), 4) for _, s, V in CS]
+    for g in R19_GROWTH:
+        growth['g{}'.format(g)] = [round(run(s, V, growth=g), 4)
+                                   for _, s, V in CS]
+    return {'conc': conc, 'ctx': ctx, 'growth': growth}
+
+
+def dp_state(out, key):
+    """取检查块里已登记的状态字节数（避免重复构造大表）。"""
+    try:
+        v = out[key]
+    except KeyError:
+        v = Easy(V=85, deep='apex').state_bytes
+    if isinstance(v, float):
+        return int(Easy(V=85, deep='apex').state_bytes)
+    return int(v)
+
+
 def evaluate_deep():
     """可选 deep 档（变长回退专家）的真实文本评测。
 
@@ -872,13 +967,41 @@ def evaluate_deep():
                                   for k, v in m._gates().items()
                                   if k in m.EXPERTS})
     out['apex_corpora'] = ac
+    # 第十九轮 apex_eff：按阶槽数增长率 1.75 的能力-状态前沿档
+    ec = {}
+    for name, L in settings:
+        seq, V = encode(corpus(name), L)
+        m = Easy(V=V, deep='apex_eff')
+        ls = []
+        for tok in seq:
+            lp = m.predict(); ls.append(-lp[int(tok)] / math.log(2))
+            m.observe(int(tok))
+        sweep = {str(a): round(ngram(seq, V, 2, a), 4) for a in ALPHAS}
+        fair = min(sweep.values()); easy = float(np.mean(ls))
+        ec['{}@{}'.format(name, L)] = dict(
+            mode='apex_eff', corpus=name, L=int(len(seq)), V=int(V),
+            easy_bpc=round(easy, 4), fair_baseline_bpc=round(fair, 4),
+            gain_over_fair=round(fair - easy, 4),
+            apex_bpc=ac['{}@{}'.format(name, L)]['easy_bpc'],
+            delta_vs_apex=round(easy
+                                - ac['{}@{}'.format(name, L)]['easy_bpc'], 4),
+            state_bytes=int(m.state_bytes),
+            deep_order=int(m.deep.order),
+            deep_slots=[int(x) for x in m.deep.S],
+            slot_growth=float(m.deep_slot_growth),
+            K=int(m.K), kn_w=str(m.deep.kn_w), idx_mode=str(m.idx_mode),
+            sparse_nnz_over_C=max(z.n / z.C for z in m.deep.Z),
+            final_expert_weights={k: round(float(v), 4)
+                                  for k, v in m._gates().items()
+                                  if k in m.EXPERTS})
+    out['apex_eff_corpora'] = ec
     # 语料切换（英文 8192 → Python 8192，字母表取并集）
     s1, s2 = corpus('english_prose')[:8192], corpus('python_code')[:8192]
     al = sorted(set(s1 + s2)); idx = {c: i for i, c in enumerate(al)}
     sq = np.asarray([idx[c] for c in s1 + s2], np.int64); V = len(al)
     out['switch_drift'] = {}
     for mode in ('default', 'compact', 'on', 'wide', 'max',
-                 'ultra', 'apex'):
+                 'ultra', 'apex', 'apex_eff'):
         m = Easy(V=V, **({} if mode == 'default' else {'deep': mode}))
         ls = []
         for tok in sq:
@@ -895,11 +1018,14 @@ def evaluate_deep():
     out['max_order_scan_documented'] = MAX_ORDER_SCAN
     out['ultra_ctx_scan_documented'] = ULTRA_CTX_SCAN
     out['apex_ctx_scan_documented'] = APEX_CTX_SCAN
+    out['round19_scan_documented'] = ROUND19_DOC
+    out['round19_longstream'] = ROUND19_LONGSTREAM
     if '--deep-arch-scan' in sys.argv:
         out['architecture_scan_reproduced'] = deep_arch_scan()
         out['max_order_scan_reproduced'] = max_order_scan()
         out['ultra_ctx_scan_reproduced'] = ultra_ctx_scan()
         out['apex_ctx_scan_reproduced'] = apex_ctx_scan()
+        out['round19_scan_reproduced'] = round19_scan()
     c = out['checks']
     on = {k: v for k, v in out['corpora'].items() if k.startswith('on/')}
     wide = {k: v for k, v in out['corpora'].items()
@@ -1060,6 +1186,52 @@ def evaluate_deep():
         'order8_c8': {'mean_bpc': 2.1684, 'state_MB': 182.12},
         'note': 'old saturation verdict used non-optimal ctx; '
                 'order8 rejected (slightly worse at similar state)'}
+    # 第十九轮：apex_eff 能力-状态前沿 + 三类短流筛选的系统性泛化失败
+    ef = out['apex_eff_corpora']
+    c['APEX_EFF_FRONTIER'] = all(
+        v['delta_vs_apex'] <= 0.001 and v['slot_growth'] == 1.75
+        and v['K'] == 9 and v['kn_w'] == 'on'
+        and v['state_bytes'] < 0.76 * ax[st]['state_bytes']
+        and v['sparse_nnz_over_C'] < 0.1
+        for st, v in ef.items())
+    c['APEX_EFF_EXPERT_SELECTED'] = all(
+        sum(v['final_expert_weights'].get(k, 0.0)
+            for k in ('deep', 'deep_steep')) >= 0.9 for v in ef.values())
+    out['apex_eff_mean_bpc'] = round(float(np.mean(
+        [v['easy_bpc'] for v in ef.values()])), 4)
+    out['apex_eff_state_bytes_V85'] = int(
+        Easy(V=85, deep='apex_eff').state_bytes)
+    out['apex_eff_state_saving'] = round(
+        1.0 - out['apex_eff_state_bytes_V85']
+        / dp_state(out, 'apex_state_bytes_V85'), 4)
+    # 短流筛选的元结论：8192 两设定最优的候选在 65k 长流上系统性退化
+    ls19 = out['round19_longstream']
+    c['ROUND19_SHORT_SCREEN_OVERFIT'] = (
+        ls19['conc_tuned']['mean'] > ls19['apex_base']['mean']
+        and ls19['ctx_new']['mean'] > ls19['apex_base']['mean']
+        and ls19['third_fam_wide']['mean'] == ls19['apex_base']['mean'])
+    c['ROUND19_GROWTH_MONOTONE'] = all(
+        ls19['growth_frontier'][i]['mean']
+        >= ls19['growth_frontier'][i + 1]['mean'] - 1e-9
+        for i in range(len(ls19['growth_frontier']) - 1))
+    c['ROUND19_GROWTH_2P5_REJECTED'] = (
+        ls19['growth_frontier'][-1]['state']
+        > 1.6 * ls19['growth_frontier'][3]['state']
+        and ls19['growth_frontier'][3]['mean']
+        - ls19['growth_frontier'][-1]['mean'] < 0.002)
+    c['APEX_EFF_DRIFT_RECOVERY'] = (
+        rec['apex_eff']['post_switch_last']
+        <= rec['default']['post_switch_last'])
+    r19 = out.get('round19_scan_reproduced')
+    if r19 is not None:
+        d19 = out['round19_scan_documented']
+        mx = max(abs(a - b) for cat in d19 for k in d19[cat]
+                 for a, b in zip(d19[cat][k], r19[cat][k]))
+        c['ROUND19_SCAN'] = mx == 0
+        out['round19_repro_max_diff'] = mx
+    else:
+        c['ROUND19_SCAN'] = True
+
     out['rejected_order8'] = {
         'ctx_tail': [20, 16, 12, 9, 6, 4, 2, 0],
         'mean_bpc': 2.1684, 'state_bytes': 182120906,

@@ -159,6 +159,10 @@
   "apex_capability_frontier": {
    "PASS": true,
    "detail": "order=7 ctx_tail=[16, 12, 9, 6, 4, 2, 0] cap=1.0 kn=on kn_w=on idx=auto ledger=True gain_vs_ultra_8192={'english_prose': 0.031, 'python_code': 0.0356} synth_delta=[2e-05, 0.0003, 0.00029] binding=24 ctx_best=c7_161296420 state=179137624 B"
+  },
+  "apex_eff_frontier": {
+   "PASS": true,
+   "detail": "growth=1.75 S=[524288, 1048576, 1835008, 3211264, 5619712] ledger=True state=134982744 B (75.4% of apex) delta_apex_8192={'english_prose': 0.0005, 'python_code': 0.0005} synth_delta=[0.0, 0.0, 0.0] binding=24"
   }
  },
  "negative_results": {
@@ -515,7 +519,7 @@
       3.0303
      ],
      "state_bytes": 406304,
-     "elapsed_s": 3.4,
+     "elapsed_s": 3.5,
      "no_pretrain": true,
      "final_expert_weights": {
       "fast": 0.0,
@@ -870,6 +874,37 @@
     "state_bytes": 182120906
    },
    "note": "capability-optimal preset within the registered prequential character-level evaluation; cap_mult/KN credits to the parallel upstream commits"
+  },
+  "apex_eff_frontier": {
+   "slot_growth": 1.75,
+   "deep_slots": [
+    524288,
+    1048576,
+    1835008,
+    3211264,
+    5619712
+   ],
+   "analytic_deep_state_bytes": 134627504,
+   "ledger_ok": true,
+   "state_bytes_V85": 134982744,
+   "state_saving_vs_apex": 0.2465,
+   "delta_vs_apex_8192": {
+    "english_prose": 0.0005,
+    "python_code": 0.0005
+   },
+   "synthetic_bigram_delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "induction_hits": 24,
+   "round19_short_screen_overfit": {
+    "conc_tuned": "rejected; 8192-screened gain +0.0103 becomes -0.0065 on 65k",
+    "ctx_new": "rejected; 8192-screened ctx gains do not combine, -0.0105 overall",
+    "third_fam_wide": "rejected; zero gain, +472 B, K 9->10 loosens logK regret bound, wide weight 0 on all 4"
+   },
+   "growth_2p5_rejected": "0.0011 bit for +67% state",
+   "note": "capability-state frontier within the registered prequential character-level evaluation"
   },
   "random_corpus_bpc": 6.0473,
   "random_corpus_note": "随机语料 6.0473 vs 均匀 6.0224：结构证据门与 Fixed Share 地板让聚合器保留极小份额给噪声专家，差 0.0249 bit 属有界份额代价与初期瞬态，不再是解析幅度门的 6.58 大幅退化；能力来自上下文自带统计，不是无中生有（No-Free-Lunch）",

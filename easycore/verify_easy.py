@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EasyCore / Easy 独立验证：38 条可运行断言 + 负结果登记。
+"""EasyCore / Easy 独立验证：39 条可运行断言 + 负结果登记。
 
 与 easycore/verify.py、verify_icsp.py 同风格：生成合成 token 流，不依赖仓库外
 任何路径、语料、历史判定文件或 checkpoint；只依赖 NumPy 与 easycore 包内模块。
@@ -42,6 +42,7 @@
   [PASS] max_capability_frontier order=5 能力档、跨设定优于 wide 且合成不失
   [PASS] ultra_capability_frontier order=6 长跨度上下文、跨设定优于 max
   [PASS] apex_capability_frontier order=7、cap_mult=1、KN on，能力档再推进
+  [PASS] apex_eff_frontier slot_growth=1.75，−24.6% 状态仅差 0.0004 bit
 
   负结果（如实登记）：噪声试错学费、记忆饱和拖累、surprise 未复现、
   状态权衡、真实文本上多数读出臂不贡献、deep 档状态开销。
@@ -1271,6 +1272,82 @@ def run(verbose=True):
     except Exception as exc:
         ok38, detail = False, 'apex frontier harness unavailable: {}'.format(exc)
     check("apex_capability_frontier", ok38, detail)
+
+    # 39. 第十九轮 apex_eff 能力-状态前沿 + 短流筛选泛化失败登记
+    try:
+        from harness.real_text_eval import corpus as _corpus
+        from harness.real_text_eval import encode as _encode
+        from harness.real_text_eval import ROUND19_LONGSTREAM as _LS
+        from easycore.easy_adapt import DEEP_S3
+        m = Easy(V=85, deep='apex_eff')
+        a = Easy(V=85, deep='apex')
+        struct = (m.K == 9 and m.deep.order == 7
+                  and m.deep_slot_growth == 1.75
+                  and m.deep.S == [32 * DEEP_S3, 64 * DEEP_S3,
+                                   int(128 * DEEP_S3 * 1.75 / 2.0),
+                                   int(256 * DEEP_S3 * 1.75 ** 2 / 4.0),
+                                   int(512 * DEEP_S3 * 1.75 ** 3 / 8.0)]
+                  and m.deep.low_mult == 2.0 and m.cap_mult == 1.0
+                  and m.kn_backoff == 'on' and m.deep.kn_w == 'on'
+                  and m.idx_mode == 'auto'
+                  and m.deep.ctx == a.deep.ctx)
+        # cap_mult=1 的解析账本：C*(col1+val2+nxt4)+S*head4+8 = 11S+8
+        analytic = (sum(11 * ss + 8 for ss in m.deep.S)
+                    + m.deep.hist_len * 8)
+        ledger = (m.deep.state_bytes == analytic)
+        gains, rows = [], {}
+        for nm in ('english_prose', 'python_code'):
+            sq, VV = _encode(_corpus(nm), 8192)
+            ms = {k: Easy(V=VV, deep=k) for k in ('apex', 'apex_eff')}
+            ls = {k: [] for k in ms}
+            for tt in sq:
+                for k, mm in ms.items():
+                    lp = mm.predict(); ls[k].append(-lp[int(tt)] / math.log(2))
+                    mm.observe(int(tt))
+            g = float(np.mean(ls['apex_eff'])) - float(np.mean(ls['apex']))
+            gains.append(g); rows[nm] = round(g, 4)
+        sd = []
+        for sd_ in (1, 2, 3):
+            bg = EA.bigram_seq(np.random.default_rng(sd_), 1024)[0]
+            sd.append(Easy(V=65, deep='apex_eff').score(bg)['bpc']
+                      - Easy(V=65, deep='apex').score(bg)['bpc'])
+        hc = recall_hits(**dict(deep='apex_eff'))
+        gf = _LS['growth_frontier']
+        ok39 = (struct and ledger and max(gains) <= 0.001
+                and m.state_bytes <= 0.76 * a.state_bytes
+                and max(np.abs(sd)) <= 0.002 and hc[0] == 24
+                and gf[2]['mean'] - gf[3]['mean'] <= 0.001
+                and _LS['conc_tuned']['mean'] > _LS['apex_base']['mean']
+                and _LS['ctx_new']['mean'] > _LS['apex_base']['mean']
+                and _LS['third_fam_wide']['state']
+                > _LS['apex_base']['state'])
+        detail = ('growth={} S={} ledger={} state={} B ({:.1f}% of apex) '
+                  'delta_apex_8192={} synth_delta={} binding={}'.format(
+                      m.deep_slot_growth, m.deep.S, ledger,
+                      m.state_bytes,
+                      100.0 * m.state_bytes / a.state_bytes, rows,
+                      [round(x, 5) for x in sd], hc[0]))
+        out['negative_results']['apex_eff_frontier'] = {
+            'slot_growth': float(m.deep_slot_growth),
+            'deep_slots': [int(x) for x in m.deep.S],
+            'analytic_deep_state_bytes': int(analytic),
+            'ledger_ok': bool(ledger),
+            'state_bytes_V85': int(m.state_bytes),
+            'state_saving_vs_apex': round(1.0 - m.state_bytes
+                                          / a.state_bytes, 4),
+            'delta_vs_apex_8192': rows,
+            'synthetic_bigram_delta': [round(x, 6) for x in sd],
+            'induction_hits': int(hc[0]),
+            'round19_short_screen_overfit': {
+                'conc_tuned': _LS['conc_tuned']['verdict'],
+                'ctx_new': _LS['ctx_new']['verdict'],
+                'third_fam_wide': _LS['third_fam_wide']['verdict']},
+            'growth_2p5_rejected': '0.0011 bit for +67% state',
+            'note': 'capability-state frontier within the registered '
+                    'prequential character-level evaluation'}
+    except Exception as exc:
+        ok39, detail = False, 'apex_eff harness unavailable: {}'.format(exc)
+    check("apex_eff_frontier", ok39, detail)
 
     # 负结果登记（不删不藏）
     rb = on['random']
