@@ -1,0 +1,54 @@
+{
+ "mode": "leak_audit",
+ "rows": [
+  {
+   "py_ratio": 0.3333333333333333,
+   "held_head_in_train_text": false,
+   "n_held_lines": 1247,
+   "n_duplicated_lines": 295,
+   "duplicated_line_ratio": 0.2366,
+   "note": "旧版用 split 全集导致空字符串重合误报 True；非空行重合来自语料自身的重复行，属同分布共享文本，不是切分泄漏；英文 held-out 整体文本未进入训练流",
+   "train3": 14374,
+   "eval3": 4910,
+   "shared3": 2630,
+   "shared3_ratio": 0.5356
+  },
+  {
+   "py_ratio": 1.0,
+   "held_head_in_train_text": false,
+   "n_held_lines": 1247,
+   "n_duplicated_lines": 295,
+   "duplicated_line_ratio": 0.2366,
+   "note": "旧版用 split 全集导致空字符串重合误报 True；非空行重合来自语料自身的重复行，属同分布共享文本，不是切分泄漏；英文 held-out 整体文本未进入训练流",
+   "train3": 14374,
+   "eval3": 4910,
+   "shared3": 2630,
+   "shared3_ratio": 0.5356
+  },
+  {
+   "py_ratio": 2.0,
+   "held_head_in_train_text": false,
+   "n_held_lines": 1247,
+   "n_duplicated_lines": 295,
+   "duplicated_line_ratio": 0.2366,
+   "note": "旧版用 split 全集导致空字符串重合误报 True；非空行重合来自语料自身的重复行，属同分布共享文本，不是切分泄漏；英文 held-out 整体文本未进入训练流",
+   "train3": 14374,
+   "eval3": 4910,
+   "shared3": 2630,
+   "shared3_ratio": 0.5356
+  },
+  {
+   "py_ratio": 4.0,
+   "held_head_in_train_text": false,
+   "n_held_lines": 1247,
+   "n_duplicated_lines": 295,
+   "duplicated_line_ratio": 0.2366,
+   "note": "旧版用 split 全集导致空字符串重合误报 True；非空行重合来自语料自身的重复行，属同分布共享文本，不是切分泄漏；英文 held-out 整体文本未进入训练流",
+   "train3": 14374,
+   "eval3": 4910,
+   "shared3": 2630,
+   "shared3_ratio": 0.5356
+  }
+ ],
+ "verdict": "整体文本隔离成立；行级重复与 3-gram 共享属同分布现象，旧\"零泄漏\"声明过强，精确化为\"无整体文本泄漏，但存在 53.56% 评估 3-gram 在训练流中出现过\""
+}
