@@ -1,0 +1,166 @@
+# main git 历史翻查报告：被埋没的重要模块与整合方案
+
+> 分支：`feat/sgc-revival`，基线 `origin/main @ 9bbd002`。
+> 本轮**没有修改、删除或重命名 main 的任何既有文件**，只新增文件；
+> 16 个提交后的 main 保持 `9bbd0025088fe1e85b8b19e484ea5d7bd35c9475` 不变。
+> 全部结论可由 `python harness/revive_audit.py` 与
+> `python -m easycore.verify_registry` 复现。
+
+---
+
+## 一、怎么翻的
+
+对 `origin/main` 做了三层遍历：
+
+1. `git log origin/main --reverse --stat` —— 16 个提交逐个看说明与改动；
+2. `git ls-tree -r --name-only origin/main` —— 当前树 195 个文件；
+3. `git log origin/main --name-only --diff-filter=A` —— 历史新增文件集合，
+   与当前树取差集：**结果为 0**，即 main 从未删除过文件。
+
+第三条是关键。历史里没有"被删掉的重要文件"，所谓"被埋没"不是丢失，
+而是**一次性落盘后再没被整理、导航、导入守护过**：
+
+| 提交 | 日期 | 说明 | 改动文件数 |
+|---|---|---|---:|
+| `1aefd73` | 初始 | LICENSE | 1 |
+| `d5479e0` | 首个大提交 | EasyCore 0.1.0 全量骨架 | **76** |
+| `e2eac24` | 许可 | MITNC-1.0 | 1 |
+| `3049d35` | 许可 | 元数据对齐 | 2 |
+| `32e6ef0` | 文档 | README 许可声明 | 1 |
+| `6e388a4` | 文档 | P15–P20 跨仓实测证据 | 15 |
+| `316f839` | 文档 | P21 叠加原型 | 4 |
+| `cea6d7b` | 文档 | 口径对齐 + P22 预注册 | 10 |
+| `89bef41` | 文档 | P22 50M 端到端 | 20 |
+| `e7a95e4` | 文档 | P23 预注册 | 2 |
+| `341166b` | 文档 | P23 选型 | 17 |
+| `b09166c` | 文档 | P24 预注册 | 3 |
+| `e773ecd` | 文档 | P24 统计强度 | ~30 |
+| `44ebb3e` | 文档 | P25 预注册 | ~2 |
+| `315bc9f` | 文档 | P25 实测 | ~20 |
+| `9bbd002` | 文档 | 修嵌套粗体 | 1 |
+
+**76 个文件在 `d5479e0` 一次性落盘，之后 15 个提交几乎全是 docs /
+evidence 追加**（仅许可证与 README 有 4 行级修改）。当前树分布：
+`evidence/` 135、`easycore/` 20、`contracts/` 16、`docs/` 13、
+`harness/` 6、根 4、`tools/` 1。
+
+## 二、"被埋没"的四个量化证据
+
+| 现象 | 实测 |
+|---|---|
+| `__init__.doctor()` 只探 6 个模块 | **6/20** 包内模块被覆盖 |
+| clone 环境直接导入包内模块 | **14/20** 成功，6 个失败 |
+| 可执行脚本藏在 `evidence/` 下 | **9 个**（35 个 .py 的四分之一） |
+| 16 个预注册契约在 README + docs/INDEX 中的引用数 | **0** |
+
+6 个导入失败的模块与原因（`doctor_all()` 原始读数）：
+
+| 模块 | 原始异常 |
+|---|---|
+| `sgc_fft_dual.py` | `ModuleNotFoundError: run_psi2` |
+| `sgc_stream_dual.py` | `NameError: name 'os' is not defined`（漏 `import os`） |
+| `sgcv6_verify.py` | `ModuleNotFoundError: run_psi2` |
+| `sgc_property_audit.py` | `ModuleNotFoundError: run_psi2` |
+| `sgcv6_property_audit.py` | `ModuleNotFoundError: run_psi2` |
+| `sgcv6_real_cost.py` | `NameError: name 'os' is not defined`（漏 `import os`） |
+
+`run_psi2` 是会话数据底座：仓库里虽有 `harness/run_psi2.py`，但它又依赖
+`live_test`、`core_forever14..22`、`core_sgc_lm4/5`、`vocab.json`、
+`corpus.txt` 等**仓库内根本不存在的模块与语料**。所以这 6 个模块不是
+"路径没配"，而是长期无人运行、连漏 import 的 bug 都没被发现。
+
+## 三、找出的极其重要的文件与模块
+
+### A. 架构核心，却不在 doctor 覆盖内
+
+| 文件 | 为什么极其重要 |
+|---|---|
+| `easycore/core_forever13.py` | `DirectReadBlock`：**零额外参数/零额外状态**的门控直达 logits 检索通路 `HF@O + dbeta·u_t·(orr_t@E[:,:8]^T)`，复用输出码本前 8 行，解决 V 从 65 涨到 1024 时检索 EM 从 0.9062 掉到 0.2031 的词表稀释问题。README 未提、doctor 未探。 |
+| `easycore/sgc_stream_dual.py` | **O(1) 常驻状态真流式递推**：`y1/y2 (M,D)` 二阶 IIR 状态 + `Z(J,H)` 按地址硬覆盖 + `(K-1,D)` 局部卷积缓冲 + `prev_j`，覆盖 L=128..1024 与整段 forward 逐位比对。这是整个架构"状态与 L 无关"的源头实现。 |
+| `easycore/sgc_fft_dual.py` | FFT 训练形式 `O(L log L)` 与二阶 IIR 递推的等价性实测，含 `impulse_response`、`fft_yn`、`fft_forward`，产出 `sgc_FFT双形式等价.json`。 |
+| `easycore/sgc_numpy_test.py` | `SGCLayerNumpy`：阻尼振荡基字典 / `psi_matrix` / `build_kernel` / `fft_causal_conv` 的唯一完整实现，字典满秩与因果断言依赖它。 |
+| `easycore/core_sgc_lm3.py` / `core_sgc_lm6.py` | 分别是双形式脚本的 `S3` 主干与 `verify.py` 的 `S6` 主干，9 项断言、gradcheck、FFT/流式对偶全基于它们。均不在 doctor 的 6 项里。 |
+| `easycore/sgcv6_verify.py` | v6 最终便宜配置的 FFT / 流式对偶独立复核入口。 |
+
+### B. 真正跑过 50M 的实现，被埋在 evidence/ 目录
+
+`evidence/simplcore_sgc_crosscheck/` 下 **9 个可执行脚本**，全都依赖
+`/data/workspace/cpu50m`、`/data/workspace/lm_lab` 等仓库外会话工作区，
+clone 后既找不到也跑不了，`evidence/INDEX.md` 只把它们笼统称作
+"叠加原型 + 口径总纲 + 工程档案"：
+
+| 脚本 | 内容 |
+|---|---|
+| `sgc_superpose.py` | **最关键**：P21 三路叠加原型。路 A 谱主干 `SGC50M`、路 B `J=64` 定容表 sidecar、路 C 0 参数/0 状态闭式触发门，融合 `logits = lg_A + gate⊙direct_B`；严格 LTI、无 Q/K/V、无 `(L,L)` 分数矩阵、无 softmax 路由。 |
+| `p22_official_50m.py` | P22 正式 50M 端到端训练，三臂 × 3 seeds，G1–G6 预注册判据 |
+| `p23_official.py` | P23 定义内 kwarg 选型 + 独立 seeds 确认 |
+| `p24_official.py` | P24 补统计强度（seeds 7/8/9，6-seed 配对） |
+| `p25_official.py` | P25-A4 补到 12-seed 配对 |
+| `p25_cheap_guards.py` | P25-A5 把"主干本身便宜仍是开放工程项"做成 50M 真跑守护 |
+| `p25_backend_evidence.py` | P25-A1/A2：16-op 契约 + `gcc` 真编译 C 参考后端 + ctypes 冒烟，**把 README 的 NOT_VERIFIED 项变成真读数**；装 torch 失败也如实登记 |
+| `p25_placebo.py` | P25-A3 真安慰剂臂（主臂换 TF/rope），6-seed + Holm |
+| `run_p22.py` | P22 串行调度（4.4GB 下避免双 50M 进程 OOM，断点自动跳过） |
+
+### C. 判定口径的法定来源，导航零引用
+
+`contracts/` 16 个文件（`INDEX.md` + `CONTRACT.md` + `CONTRACT_OMEGA`
++ `CONTRACT_PSI/PSI2/PSI3` + `CONTRACT_Q..Z`）是历轮实验**前**预注册的
+判据，README 与 `docs/INDEX.md` 中引用数为 **0**。它们才是判断某轮
+结果是"赢"还是"平"的依据，却比 `docs/` 里的报告更难被发现。
+
+### D. 会话内判定 harness（外部依赖，如实标注）
+
+`harness/` 5 个脚本：`judge_cheap.py`（72 实质轴 + Holm/Bonferroni）、
+`sgcv6_final_judge.py`（18 seeds 84 配对终判 + 安慰剂）、
+`analyze_sgc18.py`、`run_psi2.py`、`run_sgc_neg.py`（3072 样本泄漏负控）。
+`harness/README.md` 已诚实声明依赖原始数据底座、不承诺 clone 即跑。
+
+## 四、整合方案（本分支新增，零改动 main）
+
+| 新增文件 | 作用 |
+|---|---|
+| `easycore/registry.py` | **51 项统一登记表**（35 个 .py + 16 契约），9 个机制分类、`importance`、`symbols`、`external_deps`、`compat_required`、`import_error`；提供 `categories()` / `list_modules()` / `describe()` / `load()` / `doctor_all()` / `external_dependencies()` / `inventory()` |
+| `easycore/compat.py` | 可移植兼容层：注册**合成替身** `run_psi2`（接口与 `harness/run_psi2.py` 一致）、向 `builtins` 注入漏掉的 `os`，使 **14/20 → 20/20** 可导入 |
+| `easycore/verify_registry.py` | 13 项可运行断言（清单覆盖、路径存在、导入缺口、compat 全通、关键符号、doctor 覆盖缺口、外部依赖如实标注、核心 9 项 --verify 未受影响、**main 既有文件零改动**） |
+| `harness/revive_audit.py` | 从 git 历史复现审计，产出 `evidence/revival_inventory.json` |
+| `evidence/revival_inventory.json` | 机器可读清单：16 提交、195 文件、目录分布、埋没证据、51 项登记、原始/兼容层导入实测 |
+
+**入口**（不改动 `__main__.py`，全部是新增模块）：
+
+```bash
+python -m easycore.registry                 # 分类清单
+python -m easycore.registry --doctor        # 逐模块导入诊断
+python -m easycore.registry --json          # 机器可读清单
+python -m easycore.verify_registry          # 13 项断言
+python harness/revive_audit.py             # git 历史审计 + 证据生成
+```
+
+整合后 `from easycore import registry as R; R.load('easycore/sgc_stream_dual.py')`
+即可拿到那个 O(1) 流式对偶模块；`R.describe(path)` 给出它的机制定位与外部
+依赖；`R.list_modules(category='buried_executable')` 一次列出 9 个 50M 脚本。
+
+## 五、必须说清的边界
+
+1. **`compat.py` 不是实验复现**。替身语料来自 `numpy.default_rng` 合成
+   token 流，与 Tiny Shakespeare / bigram 真词表无关；用它跑出的任何
+   bpc、判定或账本数字**一律不得**写进 evidence 或当作结论。它只保证
+   "模块结构可加载、符号可查询、机制代码可被检视"，并显式标记
+   `SYNTHETIC = True`。
+2. 9 个 50M 脚本与 5 个会话 harness 统一登记为 `runnable=False`，
+   `load()` 会**明确抛 RuntimeError** 并列出缺失依赖，不制造可跑假象。
+3. 6 个 `compat_required` 模块的两个漏 `import os` 属于既有文件里的
+   真实缺陷；本分支**不修改**这些文件（避免与 main 冲突），只在兼容层
+   补齐，并在登记表 `import_error` 里如实记录原始异常。
+4. 本分支不改任何核心实现、不动 `verify.py` 的 9 项断言、不产出新的
+   能力数字，也不宣称任何 SOTA 或规模化结论。`CORE_VERIFY_UNCHANGED`
+   与 `MAIN_FILES_UNTOUCHED` 两条断言守护这一点。
+5. 与 `feat/easy-reservoir`（22 轮免预训练能力迭代）**完全独立**：
+   两条分支同源于 `9bbd002`，互不依赖、互不覆盖；本轮只在
+   `feat/sgc-revival` 上做历史整合，后续开发也在本分支进行。
+
+## 六、当前状态
+
+`python -m easycore.verify_registry` → `ALL_PASS = True (13/13)`：
+`35/35` py 文件与 `16/16` 契约登记齐全、51 项路径真实存在、
+原始导入 `14/20` → compat `20/20`、`__init__.doctor()` 覆盖缺口 `6/20`
+被量化、核心 9 项断言仍全过、`origin/main` 既有文件 **0 改动**。

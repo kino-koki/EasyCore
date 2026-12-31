@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""模块复兴登记表的可运行断言（独立分支 feat/sgc-revival）。
+
+    python -m easycore.verify_registry
+    python -m easycore.verify_registry --json
+
+守护三件事：
+  * 清单完整（main 树里的 Python 文件与契约一个不漏，路径都真实存在）；
+  * "被埋没"是真实现象且已被整合（原始导入 14/20 → compat 后 20/20）；
+  * **不与 main 冲突**（既有文件零改动，核心 9 项 --verify 仍全过）。
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+
+from easycore import registry as R
+
+ROOT = R.ROOT
+CHECKS = {}
+DETAILS = {}
+
+
+def check(name, ok, detail=''):
+    CHECKS[name] = bool(ok)
+    DETAILS[name] = detail
+    print('  [{}] {} {}'.format('PASS' if ok else 'FAIL', name, detail), flush=True)
+
+
+def _git(*args):
+    return subprocess.check_output(['git'] + list(args), cwd=ROOT,
+                                   text=True).strip()
+
+
+def main():
+    inv = R.inventory()
+    print('EasyCore 模块复兴断言  ({} 登记项)'.format(inv['n_modules']))
+
+    # 1. 清单覆盖 main 树里的全部 Python 文件
+    py_files = set(_git('ls-tree', '-r', '--name-only', 'origin/main').splitlines())
+    py_files = {p for p in py_files if p.endswith('.py')}
+    registered_py = {m['path'] for m in R.MODULES if m['path'].endswith('.py')}
+    check('COVERS_ALL_PYTHON_FILES', py_files == registered_py,
+          'main tree {} py / registered {} py, missing={}'.format(
+              len(py_files), len(registered_py),
+              sorted(py_files - registered_py)[:5]))
+
+    # 2. 契约 16 项
+    contracts = {p for p in _git('ls-tree', '-r', '--name-only',
+                                 'origin/main', 'contracts/').splitlines()}
+    reg_c = {m['path'] for m in R.MODULES if m['category'] == 'contracts'}
+    check('COVERS_ALL_CONTRACTS', contracts == reg_c and len(reg_c) == 16,
+          '{} contracts registered'.format(len(reg_c)))
+
+    # 3. 路径真实存在 / 无重复
+    paths = [m['path'] for m in R.MODULES]
+    missing = [p for p in paths if not os.path.isfile(os.path.join(ROOT, p))]
+    check('ALL_PATHS_EXIST', not missing, 'missing={}'.format(missing[:5]))
+    check('NO_DUPLICATE_PATHS', len(paths) == len(set(paths)))
+
+    # 4. 原始导入缺口（独立子进程，避免被 compat 污染）
+    code = ("import json,sys;sys.path.insert(0,'.');"
+            "from easycore import registry as r;"
+            "d=r.doctor_all();print(json.dumps(d))")
+    raw = json.loads(subprocess.check_output(
+        [sys.executable, '-c', code], cwd=ROOT, text=True))
+    raw_ok = sum(v is True for v in raw.values())
+    raw_fail = sorted(k for k, v in raw.items() if v is not True)
+    check('RAW_IMPORT_GAP_REAL', len(raw) == 20 and raw_ok == 14
+          and len(raw_fail) == 6,
+          'raw {}/20 importable; 6 buried modules: {}'.format(
+              raw_ok, [p.split('/')[-1] for p in raw_fail]))
+    DETAILS['raw_failures'] = {k: raw[k] for k in raw_fail}
+
+    # 5. compat 整合后全通
+    from easycore import compat
+    check('COMPAT_SYNTHETIC_HONEST', compat.SYNTHETIC is True
+          and compat.stub().SYNTHETIC is True,
+          'compat explicitly marked synthetic, no corpus reproduction')
+    compat.install()
+    full = R.doctor_all(compat=True)
+    full_ok = sum(v is True for v in full.values())
+    check('COMPAT_FULL_IMPORT', len(full) == 20 and full_ok == 20,
+          'compat {}/20 importable'.format(full_ok))
+
+    # 6. 关键符号确实在复兴后可用
+    sym = {}
+    for mod, names in {
+        'core_forever13': ['DirectReadBlock'],
+        'sgc_numpy_test': ['SGCLayerNumpy', 'build_kernel'],
+        'sgc_fft_dual': ['impulse_response', 'fft_yn', 'fft_forward'],
+        'sgc_stream_dual': ['stream'],
+        'sgcv6_verify': ['fft_forward', 'stream'],
+        'verify': ['run', 'synth', 'fft_yn'],
+    }.items():
+        try:
+            m = sys.modules[mod] if mod in sys.modules else __import__(mod)
+            sym[mod] = all(hasattr(m, n) for n in names)
+        except Exception as exc:
+            sym[mod] = '{}: {}'.format(type(exc).__name__, exc)
+    check('CRITICAL_SYMBOLS_PRESENT', all(v is True for v in sym.values()),
+          str(sym))
+
+    # 7. doctor() 覆盖率缺口，即"被埋没"的直接证据
+    import easycore
+    d = easycore.doctor()['modules']
+    check('DOCTOR_COVERAGE_GAP', len(d) == 6 and all(v is True for v in d.values()),
+          '__init__.doctor() covers only {}/20 package modules'.format(len(d)))
+
+    # 8. 外部依赖条目如实标注，且 load() 明确拒绝
+    ext = [m for m in R.MODULES if not m['runnable']]
+    refused = 0
+    for m in ext:
+        try:
+            R.load(m['path'])
+        except RuntimeError:
+            refused += 1
+    compat_req = [m for m in R.MODULES if m['compat_required']]
+    check('EXTERNAL_HONEST',
+          len(ext) == 14 and refused == len(ext)
+          and len(compat_req) == 6
+          and len(R.external_dependencies()) == 20
+          and all(m['external_deps'] for m in ext + compat_req),
+          '{} external entries refused by load(), {} compat_required, '
+          '{} total dependency records'.format(
+              refused, len(compat_req), len(R.external_dependencies())))
+
+    # 9. 替身接口形状合法（只验结构，不产数字）
+    T = sys.modules['run_psi2']
+    COR = T.make_corpus(65)
+    pr = T.probe_set(COR, 20261208, n_probe=4)
+    shape_ok = (COR['V'] == 65 and len(COR['kp']) == 32
+                and pr[0][0].shape == (1, T.L)
+                and pr[0][1].shape == (1, T.L)
+                and isinstance(pr[0][2], np.ndarray))
+    check('COMPAT_STUB_INTERFACE', shape_ok,
+          'make_corpus/probe_set shapes match harness/run_psi2.py')
+
+    # 10. 核心 9 项断言未受整合影响
+    from easycore import verify
+    v = verify.run(verbose=False)
+    check('CORE_VERIFY_UNCHANGED', v['ALL_PASS'],
+          '9/9 checks: {}'.format(','.join(k for k, x in v['checks'].items() if x)))
+
+    # 11. 零改动 main 既有文件（只新增），即不与 main 冲突
+    diff = _git('diff', '--name-status', 'origin/main').splitlines()
+    bad = [x for x in diff if not x.startswith('A\t')]
+    untracked = _git('ls-files', '-o', '--exclude-standard').splitlines()
+    check('MAIN_FILES_UNTOUCHED', len(bad) == 0,
+          '{} tracked changes ({} modified/deleted) + {} new files '
+          'vs origin/main'.format(len(diff), len(bad), len(untracked)))
+
+    out = dict(branch='feat/sgc-revival',
+               base=_git('rev-parse', '--short', 'origin/main'),
+               checks=CHECKS, details=DETAILS,
+               ALL_PASS=all(CHECKS.values()),
+               n_checks=len(CHECKS),
+               inventory_summary=dict(
+                   n_modules=inv['n_modules'], n_critical=inv['n_critical'],
+                   categories=inv['category_counts'],
+                   raw_importable=raw_ok, compat_importable=full_ok))
+    if '--json' in sys.argv:
+        print(json.dumps(out, indent=1, ensure_ascii=False))
+    else:
+        print('ALL_PASS = {} ({}/{})'.format(out['ALL_PASS'],
+                                            sum(CHECKS.values()), len(CHECKS)))
+    return 0 if out['ALL_PASS'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

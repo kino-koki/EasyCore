@@ -1,0 +1,1101 @@
+{
+ "title": "EasyCore main git 历史审计与模块复兴清单",
+ "branch": "feat/sgc-revival",
+ "base": "origin/main @ 9bbd002",
+ "history": {
+  "n_commits": 16,
+  "commits": [
+   {
+    "sha": "1aefd73",
+    "date": "2026-12-13",
+    "subject": "Initial commit",
+    "files_changed": 1
+   },
+   {
+    "sha": "d5479e0",
+    "date": "2026-12-13",
+    "subject": "EasyCore 0.1.0: attention-free spectral mixer with O(1) state and selective addressing",
+    "files_changed": 76
+   },
+   {
+    "sha": "e2eac24",
+    "date": "2026-12-21",
+    "subject": "chore(license): adopt MITNC-1.0 (MIT + NO CLAUDE License)",
+    "files_changed": 1
+   },
+   {
+    "sha": "3049d35",
+    "date": "2026-12-21",
+    "subject": "chore(license): align metadata & docs to MITNC-1.0 (LICENSE body unchanged)",
+    "files_changed": 2
+   },
+   {
+    "sha": "32e6ef0",
+    "date": "2026-12-23",
+    "subject": "docs: align README license/status claims with MITNC-1.0 LICENSE",
+    "files_changed": 1
+   },
+   {
+    "sha": "6e388a4",
+    "date": "2026-12-26",
+    "subject": "docs: add SimplCore SGC native-training crosscheck evidence (P15-P20)",
+    "files_changed": 15
+   },
+   {
+    "sha": "316f839",
+    "date": "2026-12-26",
+    "subject": "docs: add P21 multi-lane SGC superposition prototype and family convergence record",
+    "files_changed": 4
+   },
+   {
+    "sha": "cea6d7b",
+    "date": "2026-12-26",
+    "subject": "docs: align all delivery docs to latest position (P21 superposition, 9 guards, family convergence, P22 prereg)",
+    "files_changed": 10
+   },
+   {
+    "sha": "89bef41",
+    "date": "2026-12-26",
+    "subject": "docs: add P22 official 50M end-to-end training vs Mamba-spectrum baseline",
+    "files_changed": 20
+   },
+   {
+    "sha": "e7a95e4",
+    "date": "2026-12-26",
+    "subject": "docs: preregister P23 50M in-framework selection before any training output",
+    "files_changed": 2
+   },
+   {
+    "sha": "341166b",
+    "date": "2026-12-26",
+    "subject": "docs: add P23 official 50M in-framework selection and independent-seed confirmation",
+    "files_changed": 17
+   },
+   {
+    "sha": "b09166c",
+    "date": "2026-12-26",
+    "subject": "docs: sync latest position to SimplCore 2a90288 crosscheck and preregister P24 statistical-power extension",
+    "files_changed": 3
+   },
+   {
+    "sha": "e773ecd",
+    "date": "2026-12-26",
+    "subject": "docs: add P24 6-seed statistical-power confirmation and cloud 2a90288 evidence snapshot",
+    "files_changed": 26
+   },
+   {
+    "sha": "44ebb3e",
+    "date": "2026-12-26",
+    "subject": "docs: preregister P25 to turn remaining verifiable items into real measurements",
+    "files_changed": 2
+   },
+   {
+    "sha": "315bc9f",
+    "date": "2026-12-26",
+    "subject": "docs: add P25 real measurements for remaining verifiable items",
+    "files_changed": 31
+   },
+   {
+    "sha": "9bbd002",
+    "date": "2026-12-26",
+    "subject": "docs: fix nested bold in P25 report",
+    "files_changed": 1
+   }
+  ],
+  "n_tree_files": 195,
+  "by_dir": {
+   "(root)": 4,
+   "contracts": 16,
+   "docs": 2,
+   "\"docs": 11,
+   "easycore": 20,
+   "evidence": 106,
+   "\"evidence": 29,
+   "harness": 6,
+   "tools": 1
+  },
+  "finding": "16 提交中 15 个几乎全是 docs/evidence 追加；d5479e0 一次性落盘 76 个文件，此后核心模块再无统一导航与导入守护"
+ },
+ "buried_evidence": {
+  "doctor_modules": [
+   "core_forever12",
+   "core_sgc_lm",
+   "core_sgc_lm2",
+   "core_sgc_lm3",
+   "core_sgc_lm6",
+   "easycore.verify"
+  ],
+  "doctor_coverage": "6/20",
+  "raw_import_failures": {
+   "easycore/sgc_fft_dual.py": "ModuleNotFoundError: No module named 'live_test'",
+   "easycore/sgc_stream_dual.py": "NameError: name 'os' is not defined",
+   "easycore/sgcv6_verify.py": "ModuleNotFoundError: No module named 'live_test'",
+   "easycore/sgc_property_audit.py": "ModuleNotFoundError: No module named 'live_test'",
+   "easycore/sgcv6_property_audit.py": "ModuleNotFoundError: No module named 'live_test'",
+   "easycore/sgcv6_real_cost.py": "NameError: name 'os' is not defined"
+  },
+  "buried_executables": [
+   "evidence/simplcore_sgc_crosscheck/p22_official_50m.py",
+   "evidence/simplcore_sgc_crosscheck/p23_official.py",
+   "evidence/simplcore_sgc_crosscheck/p24_official.py",
+   "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py",
+   "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py",
+   "evidence/simplcore_sgc_crosscheck/p25_official.py",
+   "evidence/simplcore_sgc_crosscheck/p25_placebo.py",
+   "evidence/simplcore_sgc_crosscheck/run_p22.py",
+   "evidence/simplcore_sgc_crosscheck/sgc_superpose.py"
+  ],
+  "contracts": [
+   "contracts/CONTRACT.md",
+   "contracts/CONTRACT_OMEGA.md",
+   "contracts/CONTRACT_PSI.md",
+   "contracts/CONTRACT_PSI2.md",
+   "contracts/CONTRACT_PSI3.md",
+   "contracts/CONTRACT_Q.md",
+   "contracts/CONTRACT_R.md",
+   "contracts/CONTRACT_S.md",
+   "contracts/CONTRACT_T.md",
+   "contracts/CONTRACT_U.md",
+   "contracts/CONTRACT_V.md",
+   "contracts/CONTRACT_W.md",
+   "contracts/CONTRACT_X.md",
+   "contracts/CONTRACT_Y.md",
+   "contracts/CONTRACT_Z.md",
+   "contracts/INDEX.md"
+  ],
+  "contract_names_in_readme_or_docs_index": 0,
+  "note": "16 个预注册契约是判定口径法定来源，但导航几乎不引用；9 个真实 50M 训练/证据脚本被埋在 evidence/ 下且依赖仓库外工作区"
+ },
+ "registry": {
+  "branch": "feat/sgc-revival",
+  "base": "origin/main @ 9bbd002",
+  "categories": {
+   "spectral_core": "谱主干历代实现（阻尼振荡基 / LTI 递推 / 参数化块）",
+   "dual_form": "FFT 训练形式与 O(1) 流式 IIR 对偶（架构最核心机制）",
+   "selective_addressing": "定容表 Z(J,H) 选择性寻址与直达 logits 通路",
+   "audit_cost": "性质审计、静态权重与常驻状态便宜性账本",
+   "verify_entry": "自包含验证入口与包元数据",
+   "build_tool": "仓库骨架与品牌改造规则存档",
+   "contracts": "历轮实验前预注册的判定契约（口径法定来源）",
+   "harness": "会话内判定/校正/终判复现脚本（依赖外部数据底座）",
+   "buried_executable": "埋在 evidence/ 下的真实 50M 训练与叠加实现"
+  },
+  "category_counts": {
+   "spectral_core": 9,
+   "selective_addressing": 1,
+   "dual_form": 3,
+   "audit_cost": 4,
+   "verify_entry": 3,
+   "build_tool": 1,
+   "contracts": 16,
+   "harness": 5,
+   "buried_executable": 9
+  },
+  "n_modules": 51,
+  "n_critical": 33,
+  "n_runnable": 37,
+  "n_compat_required": 6,
+  "modules": [
+   {
+    "path": "easycore/sgc_numpy_test.py",
+    "category": "spectral_core",
+    "importance": "critical",
+    "symbols": [
+     "SGCLayerNumpy",
+     "init_grid",
+     "psi_matrix",
+     "build_kernel",
+     "fft_causal_conv"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "阻尼振荡基字典与谱核构造的唯一完整实现；verify.py 的字典满秩/因果断言依赖它。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/core_sgc_lm.py",
+    "category": "spectral_core",
+    "importance": "critical",
+    "symbols": [
+     "SGCLMBlock",
+     "init_grid",
+     "psi_constants",
+     "init_params",
+     "proj"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "SGC LM 初代参数化块；__init__.doctor() 已覆盖。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/core_sgc_lm2.py",
+    "category": "spectral_core",
+    "importance": "high",
+    "symbols": [
+     "SGCLMBlock",
+     "init_params"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "第二代谱块；doctor() 已覆盖。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/core_sgc_lm3.py",
+    "category": "spectral_core",
+    "importance": "critical",
+    "symbols": [
+     "SGCLMBlock",
+     "init_params"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "FFT 双形式等价与流式对偶脚本所 import 的 S3 主干，doctor() 未覆盖。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/core_sgc_lm6.py",
+    "category": "spectral_core",
+    "importance": "critical",
+    "symbols": [
+     "SGCLMBlock",
+     "init_params"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "verify.py 的 S6 主干：9 项断言、gradcheck、FFT/流式对偶全部基于它。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/core_sgc_lm7.py",
+    "category": "spectral_core",
+    "importance": "high",
+    "symbols": [
+     "SGCLMBlock",
+     "init_params",
+     "proj",
+     "gradfix"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "谱块演进后期形态，doctor() 未覆盖。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/core_sgc_lm8.py",
+    "category": "spectral_core",
+    "importance": "high",
+    "symbols": [
+     "SGCLMBlock",
+     "init_params",
+     "proj",
+     "gradfix"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "谱块最新演进版（49 行最小形态），doctor() 未覆盖。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/core_forever7.py",
+    "category": "spectral_core",
+    "importance": "high",
+    "symbols": [
+     "SplitWriteBlock",
+     "init_params"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "选择性分槽写入初代，含完整反向算子。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/core_forever12.py",
+    "category": "spectral_core",
+    "importance": "critical",
+    "symbols": [
+     "SplitWriteBlock"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "词表版 fc8_l05 主干；core_forever13 与 sgc_stream_dual 的基类。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/core_forever13.py",
+    "category": "selective_addressing",
+    "importance": "critical",
+    "symbols": [
+     "DirectReadBlock"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "**最被埋没的核心之一**：零额外参数/状态的「门控直达 logits」检索通路，logits = HF@O + dbeta·u_t·(orr_t@E[:,:8]^T)，复用输出码本前 8 行，解决 V 变大时正确 value 被 V 个 logits 稀释（EM 0.9062→0.2031）。doctor() 未覆盖，README 未提。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/sgc_fft_dual.py",
+    "category": "dual_form",
+    "importance": "critical",
+    "symbols": [
+     "impulse_response",
+     "fft_yn",
+     "fft_forward",
+     "run"
+    ],
+    "external_deps": [
+     "run_psi2 (session data harness)"
+    ],
+    "runnable": true,
+    "note": "FFT 训练形式 O(L log L) 与 IIR 递推等价性的独立实测，产出 sgc_FFT双形式等价.json。",
+    "compat_required": true,
+    "import_error": "ModuleNotFoundError: No module named 'run_psi2'"
+   },
+   {
+    "path": "easycore/sgc_stream_dual.py",
+    "category": "dual_form",
+    "importance": "critical",
+    "symbols": [
+     "stream",
+     "run"
+    ],
+    "external_deps": [
+     "run_psi2 (session data harness)",
+     "missing import os"
+    ],
+    "runnable": true,
+    "note": "**架构最核心机制之一**：O(1) 常驻状态真流式递推，含 Z 定容表按上一步地址硬覆盖；产出 sgc_流式对偶.json。doctor() 未覆盖。",
+    "compat_required": true,
+    "import_error": "NameError: name 'os' is not defined"
+   },
+   {
+    "path": "easycore/sgcv6_verify.py",
+    "category": "dual_form",
+    "importance": "high",
+    "symbols": [
+     "fft_forward",
+     "stream",
+     "main"
+    ],
+    "external_deps": [
+     "run_psi2 (session data harness)",
+     "sgc_fft_dual"
+    ],
+    "runnable": true,
+    "note": "v6 谱块的 FFT / 流式对偶独立复核入口。",
+    "compat_required": true,
+    "import_error": "ModuleNotFoundError: No module named 'run_psi2'"
+   },
+   {
+    "path": "easycore/sgc_property_audit.py",
+    "category": "audit_cost",
+    "importance": "high",
+    "symbols": [
+     "check",
+     "run"
+    ],
+    "external_deps": [
+     "run_psi2 (session data harness)",
+     "sgc_fft_dual",
+     "sgc_stream_dual"
+    ],
+    "runnable": true,
+    "note": "SGC 特性核验（因果、LTI、字典、纯度等）。",
+    "compat_required": true,
+    "import_error": "ModuleNotFoundError: No module named 'run_psi2'"
+   },
+   {
+    "path": "easycore/sgcv6_property_audit.py",
+    "category": "audit_cost",
+    "importance": "high",
+    "symbols": [
+     "check",
+     "main"
+    ],
+    "external_deps": [
+     "run_psi2 (session data harness)",
+     "sgcv6_verify"
+    ],
+    "runnable": true,
+    "note": "v6 谱块特性核验。",
+    "compat_required": true,
+    "import_error": "ModuleNotFoundError: No module named 'run_psi2'"
+   },
+   {
+    "path": "easycore/sgc_real_cost.py",
+    "category": "audit_cost",
+    "importance": "high",
+    "symbols": [
+     "baseline_kb",
+     "make",
+     "main"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "静态权重与常驻状态真实字节账本。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/sgcv6_real_cost.py",
+    "category": "audit_cost",
+    "importance": "high",
+    "symbols": [
+     "make",
+     "main"
+    ],
+    "external_deps": [
+     "run_psi2 (session data harness)",
+     "missing import os"
+    ],
+    "runnable": true,
+    "note": "v6 谱块真实成本账本。",
+    "compat_required": true,
+    "import_error": "NameError: name 'os' is not defined"
+   },
+   {
+    "path": "easycore/verify.py",
+    "category": "verify_entry",
+    "importance": "critical",
+    "symbols": [
+     "synth",
+     "impulse",
+     "fft_yn",
+     "fft_forward",
+     "stream",
+     "run"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "9 项自包含断言（iir_identity / dictionary_full_rank / causal / gradcheck / fft_dual_1e4 / fft_dual_4e5 / stream_dual / cheaper_static / state_constant），唯一承诺 clone 即跑的入口。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/__init__.py",
+    "category": "verify_entry",
+    "importance": "high",
+    "symbols": [
+     "doctor"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "包元数据与 doctor()；只探 6 个模块，是\"被埋没\"的直接证据。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "easycore/__main__.py",
+    "category": "verify_entry",
+    "importance": "high",
+    "symbols": [
+     "main"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "--version / --doctor / --verify CLI。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "tools/build_easycore.py",
+    "category": "build_tool",
+    "importance": "high",
+    "symbols": [
+     "rebrand"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "仓库骨架与品牌改造规则存档；明确声明\"clone 环境不要直接运行\"，依赖会话工作区 /data/workspace 的原始文件。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/INDEX.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_OMEGA.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_PSI.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_PSI2.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_PSI3.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_Q.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_R.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_S.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_T.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_U.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_V.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_W.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_X.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_Y.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "contracts/CONTRACT_Z.md",
+    "category": "contracts",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [],
+    "runnable": true,
+    "note": "历轮实验前预注册的判定契约，口径的法定来源；README 与 docs/INDEX 基本不引用。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "harness/run_psi2.py",
+    "category": "harness",
+    "importance": "high",
+    "symbols": [
+     "main"
+    ],
+    "external_deps": [
+     "live_test.py",
+     "src/ 语料",
+     "历轮 JSON"
+    ],
+    "runnable": false,
+    "note": "真扩词表统一 harness（build / probe / metrics / 训练）。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "harness/run_sgc_neg.py",
+    "category": "harness",
+    "importance": "high",
+    "symbols": [],
+    "external_deps": [
+     "原始会话数据底座"
+    ],
+    "runnable": false,
+    "note": "3072 样本泄漏负控。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "harness/judge_cheap.py",
+    "category": "harness",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [
+     "历轮 JSON 判定文件"
+    ],
+    "runnable": false,
+    "note": "参数化 72 实质轴判定 + Holm/Bonferroni 校正。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "harness/sgcv6_final_judge.py",
+    "category": "harness",
+    "importance": "critical",
+    "symbols": [],
+    "external_deps": [
+     "历轮 JSON 判定文件"
+    ],
+    "runnable": false,
+    "note": "18 seeds 84 配对终判 + 安慰剂检验。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "harness/analyze_sgc18.py",
+    "category": "harness",
+    "importance": "high",
+    "symbols": [],
+    "external_deps": [
+     "历轮 JSON 判定文件"
+    ],
+    "runnable": false,
+    "note": "18 seeds 判定数据组装。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "evidence/simplcore_sgc_crosscheck/sgc_superpose.py",
+    "category": "buried_executable",
+    "importance": "critical",
+    "symbols": [
+     "SuperposedSGC"
+    ],
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "/data/workspace/lm_lab",
+     "simplcore50m",
+     "sgc30m",
+     "easy_borrow",
+     "train80"
+    ],
+    "runnable": false,
+    "note": "**最被埋没的核心**：P21 三路叠加原型（谱主干 SGC50M + J=64 定容表 sidecar + 0 参数/0 状态闭式触发门），logits = lg_A + gate⊙direct_B，严格 LTI、无 Q/K/V、无 (L,L) 分数矩阵；藏在 evidence/ 目录，依赖四个仓库外模块。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "evidence/simplcore_sgc_crosscheck/p22_official_50m.py",
+    "category": "buried_executable",
+    "importance": "critical",
+    "symbols": [
+     "make",
+     "train"
+    ],
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "simplcore50m",
+     "sgc30m",
+     "sgc_superpose",
+     "train80"
+    ],
+    "runnable": false,
+    "note": "P22 正式 50M 端到端训练（三臂 × 3 seeds，G1–G6 预注册判据）。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "evidence/simplcore_sgc_crosscheck/p23_official.py",
+    "category": "buried_executable",
+    "importance": "high",
+    "symbols": [
+     "make",
+     "train"
+    ],
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "sgc_superpose",
+     "p22_official_50m"
+    ],
+    "runnable": false,
+    "note": "P23 定义内 kwarg 选型 + 独立 seeds 确认。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "evidence/simplcore_sgc_crosscheck/p24_official.py",
+    "category": "buried_executable",
+    "importance": "critical",
+    "symbols": [
+     "main"
+    ],
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "p23_official",
+     "p22_official_50m",
+     "train80"
+    ],
+    "runnable": false,
+    "note": "P24 补统计强度：独立 seeds 7/8/9，6-seed 配对主判定；与 P23 逐位同配置、不加机制。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "evidence/simplcore_sgc_crosscheck/p25_official.py",
+    "category": "buried_executable",
+    "importance": "critical",
+    "symbols": [
+     "main"
+    ],
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "p23_official",
+     "p24_official",
+     "p22_official_50m"
+    ],
+    "runnable": false,
+    "note": "P25-A4：50M 正式档补到 12-seed（10/11/12）配对判定。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "evidence/simplcore_sgc_crosscheck/p25_placebo.py",
+    "category": "buried_executable",
+    "importance": "high",
+    "symbols": [
+     "main"
+    ],
+    "external_deps": [
+     "/data/workspace/native_final",
+     "/data/workspace/lm_lab",
+     "placebo_lab",
+     "lm_lab"
+    ],
+    "runnable": false,
+    "note": "P25-A3：真安慰剂臂（主臂换 TF/rope），6-seed 配对 + Holm。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py",
+    "category": "buried_executable",
+    "importance": "critical",
+    "symbols": [
+     "main"
+    ],
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "simplcore50m",
+     "sgc30m",
+     "sgc_superpose",
+     "p23_official"
+    ],
+    "runnable": false,
+    "note": "P25-A5：把\"主干本身便宜仍是开放工程项\"做成 50M 正式档真跑守护（零训练成本，前向/状态/内存）。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py",
+    "category": "buried_executable",
+    "importance": "critical",
+    "symbols": [
+     "main"
+    ],
+    "external_deps": [
+     "/data/workspace/simplcore_cloud_latest",
+     "/data/workspace/cpu50m",
+     "gcc",
+     "ctypes",
+     "backend_contract.py",
+     "sc_ref_backend.c",
+     "validate_backend.py"
+    ],
+    "runnable": false,
+    "note": "P25-A1/A2：16-op 契约与 csrc fp32 CPU 参考后端真跑证据（gcc 真编译 + ctypes 数值冒烟 + V1/V2/V3/V8 读数），把 README 的 NOT_VERIFIED 项变成真读数；A6 装 torch 失败亦如实登记。",
+    "compat_required": false,
+    "import_error": ""
+   },
+   {
+    "path": "evidence/simplcore_sgc_crosscheck/run_p22.py",
+    "category": "buried_executable",
+    "importance": "high",
+    "symbols": [
+     "run",
+     "main"
+    ],
+    "external_deps": [
+     "/data/workspace/cpu50m",
+     "p22_official_50m"
+    ],
+    "runnable": false,
+    "note": "P22 全自动串行调度（4.4GB 下避免双 50M 进程 OOM）。",
+    "compat_required": false,
+    "import_error": ""
+   }
+  ],
+  "external_dependencies": {
+   "easycore/sgc_fft_dual.py": [
+    "run_psi2 (session data harness)"
+   ],
+   "easycore/sgc_stream_dual.py": [
+    "run_psi2 (session data harness)",
+    "missing import os"
+   ],
+   "easycore/sgcv6_verify.py": [
+    "run_psi2 (session data harness)",
+    "sgc_fft_dual"
+   ],
+   "easycore/sgc_property_audit.py": [
+    "run_psi2 (session data harness)",
+    "sgc_fft_dual",
+    "sgc_stream_dual"
+   ],
+   "easycore/sgcv6_property_audit.py": [
+    "run_psi2 (session data harness)",
+    "sgcv6_verify"
+   ],
+   "easycore/sgcv6_real_cost.py": [
+    "run_psi2 (session data harness)",
+    "missing import os"
+   ],
+   "harness/run_psi2.py": [
+    "live_test.py",
+    "src/ 语料",
+    "历轮 JSON"
+   ],
+   "harness/run_sgc_neg.py": [
+    "原始会话数据底座"
+   ],
+   "harness/judge_cheap.py": [
+    "历轮 JSON 判定文件"
+   ],
+   "harness/sgcv6_final_judge.py": [
+    "历轮 JSON 判定文件"
+   ],
+   "harness/analyze_sgc18.py": [
+    "历轮 JSON 判定文件"
+   ],
+   "evidence/simplcore_sgc_crosscheck/sgc_superpose.py": [
+    "/data/workspace/cpu50m",
+    "/data/workspace/lm_lab",
+    "simplcore50m",
+    "sgc30m",
+    "easy_borrow",
+    "train80"
+   ],
+   "evidence/simplcore_sgc_crosscheck/p22_official_50m.py": [
+    "/data/workspace/cpu50m",
+    "simplcore50m",
+    "sgc30m",
+    "sgc_superpose",
+    "train80"
+   ],
+   "evidence/simplcore_sgc_crosscheck/p23_official.py": [
+    "/data/workspace/cpu50m",
+    "sgc_superpose",
+    "p22_official_50m"
+   ],
+   "evidence/simplcore_sgc_crosscheck/p24_official.py": [
+    "/data/workspace/cpu50m",
+    "p23_official",
+    "p22_official_50m",
+    "train80"
+   ],
+   "evidence/simplcore_sgc_crosscheck/p25_official.py": [
+    "/data/workspace/cpu50m",
+    "p23_official",
+    "p24_official",
+    "p22_official_50m"
+   ],
+   "evidence/simplcore_sgc_crosscheck/p25_placebo.py": [
+    "/data/workspace/native_final",
+    "/data/workspace/lm_lab",
+    "placebo_lab",
+    "lm_lab"
+   ],
+   "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py": [
+    "/data/workspace/cpu50m",
+    "simplcore50m",
+    "sgc30m",
+    "sgc_superpose",
+    "p23_official"
+   ],
+   "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py": [
+    "/data/workspace/simplcore_cloud_latest",
+    "/data/workspace/cpu50m",
+    "gcc",
+    "ctypes",
+    "backend_contract.py",
+    "sc_ref_backend.c",
+    "validate_backend.py"
+   ],
+   "evidence/simplcore_sgc_crosscheck/run_p22.py": [
+    "/data/workspace/cpu50m",
+    "p22_official_50m"
+   ]
+  }
+ },
+ "import_status": {
+  "raw": {
+   "easycore/sgc_numpy_test.py": true,
+   "easycore/core_sgc_lm.py": true,
+   "easycore/core_sgc_lm2.py": true,
+   "easycore/core_sgc_lm3.py": true,
+   "easycore/core_sgc_lm6.py": true,
+   "easycore/core_sgc_lm7.py": true,
+   "easycore/core_sgc_lm8.py": true,
+   "easycore/core_forever7.py": true,
+   "easycore/core_forever12.py": true,
+   "easycore/core_forever13.py": true,
+   "easycore/sgc_fft_dual.py": "ModuleNotFoundError: No module named 'live_test'",
+   "easycore/sgc_stream_dual.py": "NameError: name 'os' is not defined",
+   "easycore/sgcv6_verify.py": "ModuleNotFoundError: No module named 'live_test'",
+   "easycore/sgc_property_audit.py": "ModuleNotFoundError: No module named 'live_test'",
+   "easycore/sgcv6_property_audit.py": "ModuleNotFoundError: No module named 'live_test'",
+   "easycore/sgc_real_cost.py": true,
+   "easycore/sgcv6_real_cost.py": "NameError: name 'os' is not defined",
+   "easycore/verify.py": true,
+   "easycore/__init__.py": true,
+   "easycore/__main__.py": true
+  },
+  "compat": {
+   "easycore/sgc_numpy_test.py": true,
+   "easycore/core_sgc_lm.py": true,
+   "easycore/core_sgc_lm2.py": true,
+   "easycore/core_sgc_lm3.py": true,
+   "easycore/core_sgc_lm6.py": true,
+   "easycore/core_sgc_lm7.py": true,
+   "easycore/core_sgc_lm8.py": true,
+   "easycore/core_forever7.py": true,
+   "easycore/core_forever12.py": true,
+   "easycore/core_forever13.py": true,
+   "easycore/sgc_fft_dual.py": true,
+   "easycore/sgc_stream_dual.py": true,
+   "easycore/sgcv6_verify.py": true,
+   "easycore/sgc_property_audit.py": true,
+   "easycore/sgcv6_property_audit.py": true,
+   "easycore/sgc_real_cost.py": true,
+   "easycore/sgcv6_real_cost.py": true,
+   "easycore/verify.py": true,
+   "easycore/__init__.py": true,
+   "easycore/__main__.py": true
+  }
+ },
+ "checks": {
+  "main_commits": true,
+  "main_tree_files": true,
+  "python_files": true,
+  "buried_scripts": true,
+  "contracts": true,
+  "contract_refs_in_navigation": 0,
+  "doctor_coverage": "6/20",
+  "raw_importable": "14/20",
+  "compat_importable": "20/20",
+  "registry_covers_all_python": true,
+  "registry_covers_all_contracts": true
+ },
+ "ALL_PASS": true
+}
