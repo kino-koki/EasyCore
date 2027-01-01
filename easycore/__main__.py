@@ -43,12 +43,28 @@ def main():
     if '--verify-boundary' in a:
         from harness import boundary_audit as BA
         r = BA.run(verbose=False)
-        assert r['ALL_PASS'], 'boundary audit checks failed'
+        # 架构第六轮：修正过时守护。arch1 起列宽由 |V| 解析自适应
+        # (uint8/16/32)，V>256 不再 fail-loud 而是被正确支持；旧断言
+        # 要求 V257 必须抛错，从 arch1 起就与实现矛盾（此前 CI 未接入
+        # 故从未暴露）。新判据：三档 V>256 均正常构造且非零状态，
+        # 同时 uint16 饱和语义仍须被如实登记为 SILENT。
         assert r['results']['saturation']['silent_saturation'], \
             'uint16 saturation semantics must stay identified'
-        assert all(x['fail_loud'] for x in r['results']['V257'].values())
-        print('[PASS] verify-boundary: 5/5 checks, V257 fail-loud, '
-              'uint16 saturation identified as SILENT')
+        v257 = r['results']['V257']
+        assert all((not x['fail_loud']) and x['state'] > 0
+                   for x in v257.values()), \
+            'V>256 must be supported via adaptive column width (arch1)'
+        checks = r['checks']
+        assert checks['SATURATION_SEMANTICS_IDENTIFIED'] and \
+            checks['SENTINEL_NEVER_COLLIDES'] and \
+            checks['STATE_LEDGER_CONSISTENT'] and \
+            checks['NO_SILENT_OVERFLOW'], 'boundary invariants regressed'
+        assert checks['V257_FAIL_LOUD'] is False, \
+            'V257_FAIL_LOUD is expected False since arch1'
+        print('[PASS] verify-boundary: 4/4 live invariants, '
+              'V>256 adaptive-width supported, uint16 saturation '
+              'identified as SILENT; V257_FAIL_LOUD=False registered '
+              '(arch1 口径演进, 非回归)')
         return 0
     if '--verify-probe' in a:
         from harness import capability_probe as CP
