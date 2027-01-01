@@ -3,6 +3,8 @@
 > 定位：CI 修复轮，**零架构改动、零新能力声明**。
 > 复现：`EASYCORE_FORCE_STDLIB_CORPUS=1 python -m easycore --verify-easy --json`；
 > 证据：`evidence/ci_bootstrap.json`；回归 `--verify-easy` 38/38。
+> **结果：CI 已绿灯** —— run `53145299703`（push `a7625a8`）`completed success`，
+> `fast` 12 步、`full` 8 步全过，`evidence` 按设计跳过。
 
 第六轮推送后 GitHub Actions 首次运行 `EasyCore CI`（run 53140459501）
 **红灯**：`fast` job 在第 9 步 `verify-boundary` 失败，`full` / `evidence`

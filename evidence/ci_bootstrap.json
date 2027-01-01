@@ -2,7 +2,7 @@
  "round": "arch7: CI bootstrap / corpus portability",
  "ci_run": "53140459501",
  "ci_conclusion_before": "failure @ fast/verify-boundary",
- "ci_conclusion_after": "to be verified by GitHub Actions",
+ "ci_conclusion_after": "completed success (run 53145299703, push a7625a8)",
  "root_cause": "harness/real_text_eval.py hardcodes /usr/lib/python3.10 system corpus paths (session data底座); missing on runner",
  "fix": "three-tier corpus resolution: L1 absolute (bitexact), L2 stdlib parallel system texts via sysconfig/numpy, L3 repo texts",
  "corpus_source_registration": "CORPUS_SOURCE dict + real_text_eval.run() JSON field + CI print step",
@@ -35,5 +35,11 @@
  "boundary": {
   "architecture_change": false,
   "claims": "no scale-quality or SOTA claim; L2 guards invariants only, not new official evidence"
- }
+ },
+ "ci_jobs": {
+  "fast": "success (12 steps incl corpus source print)",
+  "full": "success (verify-easy, verify-cap, real-eval light, upload)",
+  "evidence": "skipped (weekly/manual only)"
+ },
+ "verified_at": "2027-01-01 Asia/Shanghai"
 }
