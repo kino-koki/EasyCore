@@ -116,7 +116,9 @@ def main():
                   readout=readout,
                   cap_policy=opt('--cap-policy', 'decay' if n > 100000 else 'raise'),
                   feature_mode=opt('--feature-mode', 'off'),
-                  supervise=opt('--supervise', 'all'))
+                  supervise=opt('--supervise', 'all'),
+                  gate_mode=opt('--gate-mode', 'global'),
+                  deep=opt('--deep', 'off'))
         if kw['vocab_mode'] == 'budget':
             kw['slot_budget'] = int(opt('--slot-budget', 256))
         if readout == 'chunk':
@@ -130,6 +132,32 @@ def main():
         print(json.dumps(dict(summary={k: v for k, v in out.items() if k != 'windows'},
                              guard=r.saturation_guard(),
                              windows=out['windows']),
+                        indent=1, ensure_ascii=False))
+        return 0
+    if '--adapt-shards' in a:
+        from easycore.shards import run_shards
+
+        def so(name, default=None):
+            return (a[a.index(name) + 1]
+                    if name in a and a.index(name) + 1 < len(a) else default)
+
+        sV = int(so('--V', 256))
+        cfg = dict(V=sV, vocab_mode=so('--vocab-mode', 'budget'),
+                   slot_budget=int(so('--slot-budget', 256)),
+                   readout=so('--readout', 'rls'),
+                   cap_policy=so('--cap-policy', 'decay'),
+                   gate_mode=so('--gate-mode', 'slot'),
+                   deep=so('--deep', 'on'))
+        agg = run_shards(
+            cfg, shard_tokens=int(so('--shard-tokens', 20000)),
+            n_shards=int(so('--shards', 18)), window=int(so('--window', 5000)),
+            workers=int(so('--workers', 14)), corpus=so('--input'),
+            out_dir=so('--out-dir'), resume='--resume' in a)
+        out = so('--out')
+        if out:
+            json.dump(agg, open(out, 'w', encoding='utf-8'),
+                      indent=1, ensure_ascii=False)
+        print(json.dumps({k: v for k, v in agg.items() if k != 'shards'},
                         indent=1, ensure_ascii=False))
         return 0
     if '--easy-demo' in a:

@@ -1,0 +1,2072 @@
+{
+ "round": "arch4: slot-conditional AA + expert supply",
+ "quick": false,
+ "p0_default_bitexact": {
+  "ALL_PASS": true,
+  "bpc": 1.818290541560713,
+  "state_bytes": 305698
+ },
+ "state_and_resume": {
+  "global_off": {
+   "state_bytes": 2565992,
+   "K": 7,
+   "gate_mode": "global",
+   "slot_shrink": 7.0,
+   "resume_exact": true,
+   "resume_bpc": 4.8323,
+   "full_bpc": 4.8323
+  },
+  "slot_off": {
+   "state_bytes": 2565992,
+   "K": 7,
+   "gate_mode": "slot",
+   "slot_shrink": 7.0,
+   "resume_exact": true,
+   "resume_bpc": 4.7795,
+   "full_bpc": 4.7795
+  },
+  "global_on": {
+   "state_bytes": 4143032,
+   "K": 9,
+   "gate_mode": "global",
+   "slot_shrink": 9.0,
+   "resume_exact": true,
+   "resume_bpc": 4.6088,
+   "full_bpc": 4.6088
+  },
+  "slot_on": {
+   "state_bytes": 4143032,
+   "K": 9,
+   "gate_mode": "slot",
+   "slot_shrink": 9.0,
+   "resume_exact": true,
+   "resume_bpc": 4.5757,
+   "full_bpc": 4.5757
+  }
+ },
+ "pareto": {
+  "rows": {
+   "global_off_bigram": [
+    {
+     "bpc": 2.6102698717536614,
+     "accuracy": 0.45725,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6145793559540054,
+     "accuracy": 0.43725,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.637573037086539,
+     "accuracy": 0.44925,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.579073634180235,
+     "accuracy": 0.4765,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.661472013481989,
+     "accuracy": 0.435,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6411391925911447,
+     "accuracy": 0.453,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5880165429020296,
+     "accuracy": 0.44,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.579530207932062,
+     "accuracy": 0.45475,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.59424872861489,
+     "accuracy": 0.44875,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.652215972908287,
+     "accuracy": 0.451,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5452067176724213,
+     "accuracy": 0.468,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6208896564128152,
+     "accuracy": 0.4335,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5654432700185765,
+     "accuracy": 0.45925,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5515869267752316,
+     "accuracy": 0.4575,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.4770362085951736,
+     "accuracy": 0.478,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6403521850336342,
+     "accuracy": 0.4425,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.552195761858556,
+     "accuracy": 0.45825,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6036942824816935,
+     "accuracy": 0.43125,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    }
+   ],
+   "global_off_text": [
+    {
+     "bpc": 4.925023478229222,
+     "accuracy": 0.31625,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 5.0732601104294,
+     "accuracy": 0.29925,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.881435319950905,
+     "accuracy": 0.3155,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.796822895798442,
+     "accuracy": 0.33775,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.792267777953212,
+     "accuracy": 0.34275,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.630804110006545,
+     "accuracy": 0.3605,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.64235825847294,
+     "accuracy": 0.35275,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.90659813730672,
+     "accuracy": 0.32825,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.829537248447324,
+     "accuracy": 0.3345,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.8216788125007035,
+     "accuracy": 0.33275,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.716099900416578,
+     "accuracy": 0.3415,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 5.158789950932346,
+     "accuracy": 0.28375,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.668469050385819,
+     "accuracy": 0.3445,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.79814095717897,
+     "accuracy": 0.339,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.97116526953556,
+     "accuracy": 0.31725,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 5.084034545267778,
+     "accuracy": 0.30825,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.738720632761223,
+     "accuracy": 0.34875,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.740800839973992,
+     "accuracy": 0.33725,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    }
+   ],
+   "global_off_repeat": [
+    {
+     "bpc": 0.21947652367939216,
+     "accuracy": 0.9585,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.2559717231421527,
+     "accuracy": 0.90275,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.15065476448856188,
+     "accuracy": 0.98525,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.2564698362573263,
+     "accuracy": 0.902,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1482417023053213,
+     "accuracy": 0.9865,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.19993474799912928,
+     "accuracy": 0.958,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.20181215584317153,
+     "accuracy": 0.9595,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.20224533204168857,
+     "accuracy": 0.95825,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.3083448322024161,
+     "accuracy": 0.85,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.20093675868128263,
+     "accuracy": 0.933,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.20097669951396133,
+     "accuracy": 0.932,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.20232679992968683,
+     "accuracy": 0.95825,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.15026220407072727,
+     "accuracy": 0.98575,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.32515900198739855,
+     "accuracy": 0.898,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.25667164736094233,
+     "accuracy": 0.88025,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.20276326297453176,
+     "accuracy": 0.9575,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.14861620653486732,
+     "accuracy": 0.98625,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.14977504014551302,
+     "accuracy": 0.98525,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    }
+   ],
+   "slot_off_bigram": [
+    {
+     "bpc": 2.610256634584229,
+     "accuracy": 0.4575,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6145769235936465,
+     "accuracy": 0.437,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6375550562821743,
+     "accuracy": 0.44925,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5791753587458834,
+     "accuracy": 0.4765,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.661474925128507,
+     "accuracy": 0.435,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6411365606977,
+     "accuracy": 0.453,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.588016369580132,
+     "accuracy": 0.44,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5795287922371366,
+     "accuracy": 0.45475,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.594249275779692,
+     "accuracy": 0.44875,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.652209111508903,
+     "accuracy": 0.451,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5454903587262367,
+     "accuracy": 0.468,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.620891444655677,
+     "accuracy": 0.43375,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5654806271897383,
+     "accuracy": 0.45925,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5515923696554004,
+     "accuracy": 0.4575,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.4770428439070113,
+     "accuracy": 0.47825,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.640385147194375,
+     "accuracy": 0.44275,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5521961219051135,
+     "accuracy": 0.45825,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6037010259746256,
+     "accuracy": 0.4315,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    }
+   ],
+   "slot_off_text": [
+    {
+     "bpc": 4.845547690716877,
+     "accuracy": 0.32,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.968514738795149,
+     "accuracy": 0.3035,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.811697273239456,
+     "accuracy": 0.31625,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.729313862149755,
+     "accuracy": 0.33675,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.70801410766549,
+     "accuracy": 0.34425,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.549068996007106,
+     "accuracy": 0.36275,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.5569089549972235,
+     "accuracy": 0.3555,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.832442835097015,
+     "accuracy": 0.32525,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.7495341311480805,
+     "accuracy": 0.33325,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.733162034719738,
+     "accuracy": 0.33525,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.6366895035503415,
+     "accuracy": 0.3365,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 5.056196530160212,
+     "accuracy": 0.28125,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.5851684263935315,
+     "accuracy": 0.34325,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.690356970501095,
+     "accuracy": 0.3405,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.876787028590376,
+     "accuracy": 0.31525,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 5.001760245324331,
+     "accuracy": 0.31075,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.65801131646285,
+     "accuracy": 0.346,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.655323935208855,
+     "accuracy": 0.3345,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "back",
+     "top_weight": 1.0
+    }
+   ],
+   "slot_off_repeat": [
+    {
+     "bpc": 0.21948707902078235,
+     "accuracy": 0.9585,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.254873071903655,
+     "accuracy": 0.90375,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.15055808893011932,
+     "accuracy": 0.98525,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.25454760023200806,
+     "accuracy": 0.90275,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1482433929516114,
+     "accuracy": 0.9865,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.19975538834488016,
+     "accuracy": 0.95775,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.20180612007682014,
+     "accuracy": 0.9595,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.2021410428368747,
+     "accuracy": 0.958,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.3117201483173312,
+     "accuracy": 0.8465,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.19956517354928863,
+     "accuracy": 0.933,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.2009787006483371,
+     "accuracy": 0.932,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.2011442994095516,
+     "accuracy": 0.95825,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.15014401440741645,
+     "accuracy": 0.98575,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.3260619033703044,
+     "accuracy": 0.8985,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.25552002746248886,
+     "accuracy": 0.88025,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.20276396092568105,
+     "accuracy": 0.957,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.14850923675665764,
+     "accuracy": 0.98625,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1497707314091969,
+     "accuracy": 0.98525,
+     "state_bytes": 2565992,
+     "K": 7,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    }
+   ],
+   "global_on_bigram": [
+    {
+     "bpc": 2.6102324005866318,
+     "accuracy": 0.4575,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.614572088530834,
+     "accuracy": 0.43775,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6376804861728784,
+     "accuracy": 0.44775,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5790649090213456,
+     "accuracy": 0.4765,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6615623728840756,
+     "accuracy": 0.43575,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.64123106495373,
+     "accuracy": 0.45325,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5880455170576604,
+     "accuracy": 0.439,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.579560895130739,
+     "accuracy": 0.455,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5943132810137643,
+     "accuracy": 0.4485,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6523766330795056,
+     "accuracy": 0.4505,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5452866531910576,
+     "accuracy": 0.468,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6209271515002848,
+     "accuracy": 0.4335,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5654871887832478,
+     "accuracy": 0.46025,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.55161260707974,
+     "accuracy": 0.45925,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.477324971604216,
+     "accuracy": 0.47875,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6404541635979357,
+     "accuracy": 0.44275,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5522580343084846,
+     "accuracy": 0.458,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6037540207911056,
+     "accuracy": 0.4315,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    }
+   ],
+   "global_on_text": [
+    {
+     "bpc": 4.6724072412013795,
+     "accuracy": 0.351,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.815555721748344,
+     "accuracy": 0.315,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.63040735074505,
+     "accuracy": 0.346,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.5765187349887135,
+     "accuracy": 0.3515,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.562702003824599,
+     "accuracy": 0.359,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.397692281291828,
+     "accuracy": 0.37325,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.345837937384303,
+     "accuracy": 0.38625,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.654437016647955,
+     "accuracy": 0.346,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.588930667413439,
+     "accuracy": 0.3565,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.580361775589255,
+     "accuracy": 0.35475,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.455809963280468,
+     "accuracy": 0.37075,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.927648256214195,
+     "accuracy": 0.2905,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.421276744696452,
+     "accuracy": 0.36575,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.539164977395862,
+     "accuracy": 0.36575,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.749860887922436,
+     "accuracy": 0.33875,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.846861948176272,
+     "accuracy": 0.331,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.5129119022879145,
+     "accuracy": 0.36875,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.511424972939801,
+     "accuracy": 0.35725,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    }
+   ],
+   "global_on_repeat": [
+    {
+     "bpc": 0.12686482938037857,
+     "accuracy": 0.98375,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12769527199861463,
+     "accuracy": 0.982,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12876068635567067,
+     "accuracy": 0.98525,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1784421077811821,
+     "accuracy": 0.98,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12540117521377547,
+     "accuracy": 0.9865,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12780759340136338,
+     "accuracy": 0.983,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12487299605733336,
+     "accuracy": 0.986,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1262686770781397,
+     "accuracy": 0.98375,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12589502674586772,
+     "accuracy": 0.98175,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12449450367192759,
+     "accuracy": 0.98525,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.17510616486553218,
+     "accuracy": 0.98325,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1261051047173404,
+     "accuracy": 0.984,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12844241336033652,
+     "accuracy": 0.98575,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12700539376571351,
+     "accuracy": 0.9825,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12804658230392194,
+     "accuracy": 0.98325,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1271552973806325,
+     "accuracy": 0.98275,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12654009897249294,
+     "accuracy": 0.98625,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12730040195931183,
+     "accuracy": 0.98525,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    }
+   ],
+   "slot_on_bigram": [
+    {
+     "bpc": 2.6102230906341166,
+     "accuracy": 0.4575,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6145711198790704,
+     "accuracy": 0.43775,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6376690290572657,
+     "accuracy": 0.448,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.579125358675006,
+     "accuracy": 0.4765,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.661564830368907,
+     "accuracy": 0.43575,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6412291183706995,
+     "accuracy": 0.453,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5880454127518253,
+     "accuracy": 0.439,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.579560278430426,
+     "accuracy": 0.455,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.594312690583164,
+     "accuracy": 0.4485,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.652371347958935,
+     "accuracy": 0.4505,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5454470636028748,
+     "accuracy": 0.46775,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.620928323301101,
+     "accuracy": 0.434,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5655081199517364,
+     "accuracy": 0.46025,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.551616026494587,
+     "accuracy": 0.45925,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.4773292000809883,
+     "accuracy": 0.47875,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6404774028142324,
+     "accuracy": 0.443,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.5522583008326207,
+     "accuracy": 0.458,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 2.6037601834539665,
+     "accuracy": 0.43175,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem",
+     "top_weight": 1.0
+    }
+   ],
+   "slot_on_text": [
+    {
+     "bpc": 4.634963624043569,
+     "accuracy": 0.347,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.761080984811463,
+     "accuracy": 0.317,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.591076476769766,
+     "accuracy": 0.34625,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.537265873091219,
+     "accuracy": 0.35225,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.5186469525277735,
+     "accuracy": 0.35375,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep",
+     "top_weight": 0.9768
+    },
+    {
+     "bpc": 4.342654931252228,
+     "accuracy": 0.3755,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.317185580640821,
+     "accuracy": 0.38775,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.618572916036708,
+     "accuracy": 0.343,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.5449577091138025,
+     "accuracy": 0.35,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep",
+     "top_weight": 0.9697
+    },
+    {
+     "bpc": 4.536836434941739,
+     "accuracy": 0.35325,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.4145396375447925,
+     "accuracy": 0.3645,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.8650472500060316,
+     "accuracy": 0.2935,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.374493160963768,
+     "accuracy": 0.36775,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.495757616529968,
+     "accuracy": 0.36575,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.6949792100275225,
+     "accuracy": 0.3355,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.808358574900551,
+     "accuracy": 0.333,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "back",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 4.464719718070401,
+     "accuracy": 0.3715,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep",
+     "top_weight": 0.8398
+    },
+    {
+     "bpc": 4.461101741197138,
+     "accuracy": 0.354,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    }
+   ],
+   "slot_on_repeat": [
+    {
+     "bpc": 0.1277735896684117,
+     "accuracy": 0.9845,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.13009376915052975,
+     "accuracy": 0.98225,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 0.9978
+    },
+    {
+     "bpc": 0.13004553834426907,
+     "accuracy": 0.98525,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.13614115578068084,
+     "accuracy": 0.98,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12748701115331745,
+     "accuracy": 0.9865,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1291595059042369,
+     "accuracy": 0.984,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1261715075228673,
+     "accuracy": 0.98575,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1275753835996421,
+     "accuracy": 0.9845,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1260443171674181,
+     "accuracy": 0.9815,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1261549431072975,
+     "accuracy": 0.98575,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.13059375909871554,
+     "accuracy": 0.98475,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "mem2",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12786027828098637,
+     "accuracy": 0.9845,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12958550470894462,
+     "accuracy": 0.98575,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12811981499845318,
+     "accuracy": 0.9825,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12933980871533585,
+     "accuracy": 0.98325,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.1282090669457806,
+     "accuracy": 0.98375,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12825917137468548,
+     "accuracy": 0.98625,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    },
+    {
+     "bpc": 0.12886383124710843,
+     "accuracy": 0.98525,
+     "state_bytes": 4143032,
+     "K": 9,
+     "top_expert": "deep_steep",
+     "top_weight": 1.0
+    }
+   ]
+  },
+  "paired_diffs": {
+   "slot_off_bigram": {
+    "mean": 0.0,
+    "ci": [
+     0.0,
+     0.0001
+    ],
+    "p": 0.042,
+    "gain": false,
+    "n": 18,
+    "holm_sig": false
+   },
+   "slot_off_text": {
+    "mean": -0.0851,
+    "ci": [
+     -0.0903,
+     -0.0803
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "slot_off_repeat": {
+    "mean": -0.0002,
+    "ci": [
+     -0.0006,
+     0.0004
+    ],
+    "p": 0.48195,
+    "gain": false,
+    "n": 18,
+    "holm_sig": false
+   },
+   "global_on_bigram": {
+    "mean": 0.0001,
+    "ci": [
+     0.0,
+     0.0001
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   },
+   "global_on_text": {
+    "mean": -0.2437,
+    "ci": [
+     -0.2527,
+     -0.2361
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "global_on_repeat": {
+    "mean": -0.0777,
+    "ci": [
+     -0.1024,
+     -0.0552
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "slot_on_bigram": {
+    "mean": 0.0001,
+    "ci": [
+     0.0,
+     0.0001
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   },
+   "slot_on_text": {
+    "mean": -0.2885,
+    "ci": [
+     -0.2956,
+     -0.282
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "slot_on_repeat": {
+    "mean": -0.0813,
+    "ci": [
+     -0.1058,
+     -0.0585
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   }
+  },
+  "frontier": [
+   {
+    "arm": "global_off",
+    "state_bytes": 2565992,
+    "K": 7,
+    "mean_bpc": 2.5495,
+    "top": "mem"
+   },
+   {
+    "arm": "slot_off",
+    "state_bytes": 2565992,
+    "K": 7,
+    "mean_bpc": 2.5211,
+    "top": "mem"
+   },
+   {
+    "arm": "global_on",
+    "state_bytes": 4143032,
+    "K": 9,
+    "mean_bpc": 2.4424,
+    "top": "mem"
+   },
+   {
+    "arm": "slot_on",
+    "state_bytes": 4143032,
+    "K": 9,
+    "mean_bpc": 2.4262,
+    "top": "mem"
+   }
+  ],
+  "elapsed_s": 363.6,
+  "preregistered": {
+   "seeds": 18,
+   "settings": [
+    "bigram",
+    "text",
+    "repeat"
+   ],
+   "arms": [
+    "global_off",
+    "slot_off",
+    "global_on",
+    "slot_on"
+   ],
+   "base": "global_off",
+   "L": 4000,
+   "V": 256,
+   "boot": 10000,
+   "ci_seed": 1234
+  }
+ },
+ "boundary": {
+  "gate_note": "gate_mode='slot' reuses slot_acc/slot_n which were already allocated but never read (dead state); zero new resident state",
+  "claims": "toy mechanism-level; no scale-quality or SOTA claim"
+ },
+ "long_stream": {
+  "global_off": {
+   "n": 200000,
+   "bpc": 2.9282,
+   "accuracy": 0.4357,
+   "state_bytes": 2565992,
+   "tok_per_s": 2794.1,
+   "elapsed_s": 71.6,
+   "mem2_decays": 0,
+   "guard": {
+    "verdict": "still_improving",
+    "bpc_tail": [
+     2.9041,
+     2.7433,
+     2.9412,
+     2.6093,
+     2.4705,
+     2.4338
+    ],
+    "bpc_spread": 0.5074,
+    "expert_locked": true,
+    "top_expert": "back",
+    "uint16_saturated": false,
+    "windows": 6,
+    "note": "plateau is a ledger fact, not a capability claim"
+   },
+   "windows": [
+    3.9411,
+    3.1758,
+    3.128,
+    2.935,
+    2.9041,
+    2.7433,
+    2.9412,
+    2.6093,
+    2.4705,
+    2.4338
+   ],
+   "top_experts": [
+    "back",
+    "back",
+    "back",
+    "back",
+    "back",
+    "back",
+    "back",
+    "back",
+    "back",
+    "back"
+   ]
+  },
+  "slot_on": {
+   "n": 200000,
+   "bpc": 2.6427,
+   "accuracy": 0.5114,
+   "state_bytes": 4143032,
+   "tok_per_s": 2090.4,
+   "elapsed_s": 95.7,
+   "mem2_decays": 0,
+   "guard": {
+    "verdict": "still_improving",
+    "bpc_tail": [
+     2.7818,
+     2.5779,
+     2.8214,
+     2.1059,
+     1.8689,
+     1.833
+    ],
+    "bpc_spread": 0.9884,
+    "expert_locked": false,
+    "top_expert": "deep",
+    "uint16_saturated": false,
+    "windows": 6,
+    "note": "plateau is a ledger fact, not a capability claim"
+   },
+   "windows": [
+    3.6853,
+    2.9701,
+    2.9874,
+    2.7954,
+    2.7818,
+    2.5779,
+    2.8214,
+    2.1059,
+    1.8689,
+    1.833
+   ],
+   "top_experts": [
+    "deep_steep",
+    "deep",
+    "back",
+    "deep",
+    "back",
+    "deep",
+    "deep",
+    "back",
+    "deep",
+    "deep"
+   ]
+  }
+ },
+ "shards": {
+  "n_shards": 6,
+  "total_tokens": 36000,
+  "workers": 3,
+  "wall_s": 9.0,
+  "aggregate_tok_per_s": 4000.4,
+  "bpc_mean": 4.1956,
+  "bpc_std": 0.1373,
+  "accuracy_mean": 0.3825,
+  "speedup_vs_single": 2.93,
+  "note": "sandbox has 3 logical cores; 14-core extrapolation is a linear bound, not a measurement"
+ }
+}

@@ -950,6 +950,15 @@ class Easy:
         self.gate = cfg.get('gate', 'experts')
         if self.gate not in ('experts', 'analytic'):
             raise ValueError("gate must be 'experts' or 'analytic'")
+        # 架构第四轮：slot_acc / slot_n 自 reset 起每步都在累加，却从未被
+        # _weights 读取 —— 注释宣称的「上下文条件化专家聚合」实际是死状态。
+        # gate_mode='slot' 用当前地址槽的局部累积损失（经验贝叶斯收缩到
+        # 全局均值，收缩强度 = K，由专家数解析给出）参与 η=1 聚合，
+        # 使不同上下文可选不同专家，且零新增常驻状态、不动任何账本。
+        # 'global'（默认）= 既有全局 AA，逐位不变。
+        self.gate_mode = cfg.get('gate_mode', 'global')
+        if self.gate_mode not in ('global', 'slot'):
+            raise ValueError("gate_mode must be 'global' or 'slot'")
         # 两个显式可关的解析组件（默认开启以换取短任务能力）：
         # share=0 且 evidence='off' 时严格退化为 η=1 的 1-mixable AA，
         # 可用作「常数遗憾界 log K」的组件级守护参照。
@@ -991,6 +1000,9 @@ class Easy:
                          if self.deep_mode in ('ultra', 'apex')
                          else None)
         self.K = 9 if self.deep_on else 7
+        # 收缩强度由专家数 K 解析给出（默认），不是拟合超参；可显式覆盖
+        # 作对照。slot_n=0 时局部账本直接退回全局均值，逐位等价。
+        self.slot_shrink = float(cfg.get('slot_shrink', self.K))
         self.DEEP_FAMS = ('base', 'steep') if self.deep_on else ()
         self.EXPERTS = (('fast', 'mem', 'mem2', 'spec', 'prior',
                          'uniform', 'back', 'deep',
@@ -1166,6 +1178,30 @@ class Easy:
              c, 1.0 - alpha, 0.0, 0.0]
         return np.array(w + [0.0] * (self.K - 7))
 
+    def _loss_ledger(self):
+        """参与 η=1 聚合的专家累积损失账本（arch4）。
+
+        'global' 返回既有 ``self.acc``，逐位不变；'slot' 返回当前地址槽
+        的条件累积损失，经验贝叶斯收缩到全局均值后再乘 t 搬回累积尺度：
+
+            eff = (slot_acc[s] + K·(acc/t)) / (slot_n[s] + K)
+
+        收缩强度 K 由专家数解析给出（``slot_shrink`` 可覆盖作对照），
+        slot_n=0 时退回全局均值。仍是 AA / Hedge 形式，只是把 loss 向量
+        换成上下文条件版本；局部遗憾界与全局同阶，不改 K、不改状态账本、
+        不动 observe 的任何账本（checkpoint/resume 天然兼容）。
+        """
+        if self.gate_mode == 'global':
+            return self.acc
+        t = max(self.t, 1)
+        gm = self.acc / t
+        s = self.addr_of(self.prev_tok)
+        n = float(self.slot_n[s])
+        if n <= 0.0:
+            return gm * t
+        eff = (self.slot_acc[s] + self.slot_shrink * gm) / (n + self.slot_shrink)
+        return eff * t
+
     def _weights(self, comps=None):
         """各读出臂的归一权重，和为 1；零梯度、零拟合超参、严格因果。
 
@@ -1192,6 +1228,7 @@ class Easy:
             return self._analytic_weights(
                 comps if comps is not None else self._components())
         K, ui = self.K, 5   # uniform 恒在索引 5
+        L = self._loss_ledger()   # arch4：全局或槽条件账本
         # 先判定哪些 sleeping 专家醒着：只有「结构证据 > 阈值」且
         # 「曾醒过（有独立累积损失）」的才参与本步聚合。
         evs = (float(getattr(self, '_ev', 0.0)),
@@ -1205,13 +1242,13 @@ class Easy:
             # 搬到全局尺度后为 acc.min() + delta − log V（log V 是解析的
             # 启动信任额度，须靠真实预测表现挣回，预测错即被因果否决）。
             delta = self.sacc[awake] - self.awake_acc.min()
-            scaled = self.acc.min() + delta - self.sleep_bonus
+            scaled = L.min() + delta - self.sleep_bonus
         else:
             # 默认 startup 口径：独立累积损失直接参与 η=1 聚合。
             # 只在醒着位置累计 ⇒ 等效损失天然低于 t 步常醒专家 ⇒ 启动优势；
             # 预测错则独立累积损失上升、被因果否决，不需要任何折算常数。
             scaled = self.sacc[awake]
-        z = np.concatenate([-self.acc, -scaled])
+        z = np.concatenate([-L, -scaled])
         w_all = np.exp(_lognorm(z))
         w = w_all[:K].copy()
         # 醒着的 sleeping 专家与对应记忆臂同预测，份额并入该臂；
@@ -1221,7 +1258,7 @@ class Easy:
         w /= w.sum()
         # 安全兜底份额（只给均匀专家）
         n = max(self.t, 1)
-        D = float(self.acc[ui] - self.acc.min())
+        D = float(L[ui] - L.min())
         q = max(0.0, min(1.0,
                          D / (n * math.log(self.V))
                          - math.sqrt(math.log(K) / (2.0 * n))))
@@ -1369,7 +1406,8 @@ class Easy:
                     vocab_mode=self.vocab_mode, addr_slots=self.addr_slots,
                     readout=self.readout, cap_policy=self.cap_policy,
                     feature_mode=self.feature_mode, P_eff=self.P_eff,
-                    slot_budget=self.addr_slots,
+                    slot_budget=self.addr_slots, gate_mode=self.gate_mode,
+                    slot_shrink=self.slot_shrink,
                     gate=self.gate, K=self.K, share=self.share_rate, deep=self.deep_mode,
                     evidence_gate=self.evidence, sleep_scale=self.sleep_scale,
                     n_sleep=self.n_sleep,
