@@ -6,8 +6,8 @@
  "docs": [
   {
    "path": "docs/REVIVED_MODULES.md",
-   "n_lines": 312,
-   "n_bytes": 18943,
+   "n_lines": 332,
+   "n_bytes": 20092,
    "n_current_section_lines": 21
   },
   {
@@ -44,7 +44,13 @@
    "path": "docs/REVIVAL_DEV_ROUND7.md",
    "n_lines": 133,
    "n_bytes": 6562,
-   "n_current_section_lines": 7
+   "n_current_section_lines": 0
+  },
+  {
+   "path": "docs/REVIVAL_DEV_ROUND8.md",
+   "n_lines": 88,
+   "n_bytes": 4161,
+   "n_current_section_lines": 0
   }
  ],
  "truth": {
@@ -225,22 +231,14 @@
    "truth": 9,
    "scope": "CURRENT_EXACT",
    "ok": true
-  },
-  {
-   "key": "cli_entries",
-   "doc": "docs/REVIVAL_DEV_ROUND7.md",
-   "value": 35,
-   "truth": 35,
-   "scope": "CURRENT_EXACT",
-   "ok": true
   }
  ],
- "n_current_claims": 13,
+ "n_current_claims": 12,
  "current_docs": [
-  "docs/REVIVAL_DEV_ROUND7.md",
+  "docs/REVIVAL_DEV_ROUND8.md",
   "docs/REVIVED_MODULES.md"
  ],
- "latest_round_doc": "docs/REVIVAL_DEV_ROUND7.md",
+ "latest_round_doc": "docs/REVIVAL_DEV_ROUND8.md",
  "stale_current_claims": [],
  "historical_snapshots": [
   {
@@ -860,15 +858,39 @@
    "matches_current": true
   },
   {
+   "key": "cli_entries",
+   "doc": "docs/REVIVAL_DEV_ROUND7.md",
+   "value": 35,
+   "truth": 35,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
+  },
+  {
    "key": "core_checks",
    "doc": "docs/REVIVAL_DEV_ROUND7.md",
    "value": 9,
    "truth": 9,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": true
+  },
+  {
+   "key": "cli_entries",
+   "doc": "docs/REVIVAL_DEV_ROUND8.md",
+   "value": 35,
+   "truth": 35,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
+  },
+  {
+   "key": "core_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND8.md",
+   "value": 9,
+   "truth": 9,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
   }
  ],
- "n_historical_snapshots": 78,
+ "n_historical_snapshots": 81,
  "point_in_time_snapshots": [
   {
    "doc": "docs/REVIVAL_DEV_ROUND3.md",
@@ -937,6 +959,12 @@
    "不产",
    "0 修改",
    "只读"
+  ],
+  "docs/REVIVAL_DEV_ROUND8.md": [
+   "不判定契约",
+   "不产",
+   "0 修改",
+   "只读"
   ]
  },
  "claim_key_coverage": {
@@ -944,33 +972,33 @@
   "raw_importable": 1,
   "compat_importable": 1,
   "missing_names": 1,
-  "cli_entries": 2,
+  "cli_entries": 1,
   "revived_modules": 1,
   "acceptance_checks": 2,
   "registry_checks": 1,
   "core_checks": 3
  },
  "claim_scope_counts": {
-  "CURRENT_EXACT": 11,
+  "CURRENT_EXACT": 10,
   "STRUCTURAL_CONSTANT": 2
  },
- "head": "0e93c63",
+ "head": "10850a6",
  "summary": {
-  "n_docs": 7,
+  "n_docs": 8,
   "n_claim_specs": 12,
-  "n_current_claims": 13,
-  "n_exact": 11,
+  "n_current_claims": 12,
+  "n_exact": 10,
   "n_structural": 2,
   "n_stale": 0,
-  "n_historical": 78,
+  "n_historical": 81,
   "n_point_in_time": 2,
-  "n_docs_with_disclaimer": 7,
+  "n_docs_with_disclaimer": 8,
   "claim_key_coverage": {
    "contracts": 1,
    "raw_importable": 1,
    "compat_importable": 1,
    "missing_names": 1,
-   "cli_entries": 2,
+   "cli_entries": 1,
    "revived_modules": 1,
    "acceptance_checks": 2,
    "registry_checks": 1,

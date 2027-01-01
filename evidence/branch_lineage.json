@@ -5,19 +5,19 @@
  "disclaimer": "Path-level conflict surface only; empty overlap does NOT prove semantic compatibility.",
  "common_base": "b6f03ded",
  "main_tip": {
-  "sha": "b6f03de",
+  "sha": "2bee433",
   "date": "2027-01-01",
-  "subject": "chore(power23): force-add trained weights as reproducible evidence",
-  "n_commits": 78,
-  "n_files": 485
+  "subject": "power24(speak): paid-for capability - H1 established for the first time, the lever is readout capacity not addressing",
+  "n_commits": 79,
+  "n_files": 495
  },
  "tips": {
   "origin/main": {
-   "sha": "b6f03de",
+   "sha": "2bee433",
    "date": "2027-01-01",
-   "subject": "chore(power23): force-add trained weights as reproducible evidence",
-   "n_commits": 78,
-   "n_files": 485
+   "subject": "power24(speak): paid-for capability - H1 established for the first time, the lever is readout capacity not addressing",
+   "n_commits": 79,
+   "n_files": 495
   },
   "origin/feat/easy-reservoir": {
    "sha": "59f6617",
@@ -27,10 +27,10 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "0e93c63",
+   "sha": "530f91c",
    "date": "2027-01-01",
-   "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
-   "n_commits": 89,
+   "subject": "feat(revival): reconcile merge-exposed assertions, finalize speak lineage evidence",
+   "n_commits": 90,
    "n_files": 527
   }
  },
@@ -39,7 +39,7 @@
    "base": "e79cc398",
    "common_base": "b6f03ded",
    "n_ahead": 6,
-   "n_behind": 26,
+   "n_behind": 27,
    "n_unique_commits": 6,
    "n_merge_commits": 2,
    "commits": [
@@ -118,9 +118,9 @@
   "origin/feat/sgc-revival": {
    "base": "b6f03ded",
    "common_base": "b6f03ded",
-   "n_ahead": 11,
-   "n_behind": 0,
-   "n_unique_commits": 11,
+   "n_ahead": 12,
+   "n_behind": 1,
+   "n_unique_commits": 12,
    "n_merge_commits": 3,
    "commits": [
     {
@@ -188,6 +188,12 @@
      "date": "2027-01-01",
      "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
      "is_merge": true
+    },
+    {
+     "sha": "530f91c",
+     "date": "2027-01-01",
+     "subject": "feat(revival): reconcile merge-exposed assertions, finalize speak lineage evidence",
+     "is_merge": false
     }
    ],
    "diff": {
@@ -315,12 +321,12 @@
  "n_rev_changed": 42,
  "summary": {
   "common_base": "b6f03ded",
-  "main_tip": "b6f03de",
+  "main_tip": "2bee433",
   "caps": {
    "origin/main": {
-    "sha": "b6f03de",
-    "n_files": 485,
-    "n_commits": 78
+    "sha": "2bee433",
+    "n_files": 495,
+    "n_commits": 79
    },
    "origin/feat/easy-reservoir": {
     "sha": "59f6617",
@@ -328,9 +334,9 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "0e93c63",
+    "sha": "530f91c",
     "n_files": 527,
-    "n_commits": 89
+    "n_commits": 90
    }
   },
   "n_cap_added": 0,
@@ -339,8 +345,8 @@
   "n_modified_overlap": 0,
   "n_cross": 0,
   "merge_compatible": true,
-  "cap_behind": 26,
-  "rev_behind": 0,
+  "cap_behind": 27,
+  "rev_behind": 1,
   "cap_base": "e79cc398",
   "rev_base": "b6f03ded",
   "n_cap_changed": 7,
@@ -361,14 +367,14 @@
  },
  "checks": {
   "DIVERGENCE_ACCOUNTED": true,
-  "REV_SYNCED_AHEAD": true,
+  "REV_SYNCED_AHEAD": false,
   "NO_PATH_OVERLAP": true,
   "MERGE_COMPATIBLE": true,
   "COMPLEMENTARY_FOOTPRINTS": true,
   "TIMELINE_COMPLETE": true,
   "MAIN_FILES_DISJOINT": true,
-  "MAIN_UNTOUCHED_BY_THIS_BRANCH": true,
+  "MAIN_UNTOUCHED_BY_THIS_BRANCH": false,
   "READ_ONLY": true
  },
- "ALL_PASS": true
+ "ALL_PASS": false
 }

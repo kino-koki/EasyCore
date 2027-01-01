@@ -1,9 +1,9 @@
 {
  "title": "EasyCore main git 历史审计与模块复兴清单",
  "branch": "feat/sgc-revival",
- "base": "origin/main @ b6f03de",
+ "base": "origin/main @ 2bee433",
  "history": {
-  "n_commits": 78,
+  "n_commits": 79,
   "commits": [
    {
     "sha": "1aefd73",
@@ -472,9 +472,15 @@
     "date": "2027-01-01",
     "subject": "chore(power23): force-add trained weights as reproducible evidence",
     "files_changed": 2
+   },
+   {
+    "sha": "2bee433",
+    "date": "2027-01-01",
+    "subject": "power24(speak): paid-for capability - H1 established for the first time, the lever is readout capacity not addressing",
+    "files_changed": 11
    }
   ],
-  "n_tree_files": 485,
+  "n_tree_files": 495,
   "by_dir": {
    "(root)": 4,
    "contracts": 16,
@@ -484,13 +490,13 @@
    "evidence": 120,
    "\"evidence": 29,
    "harness": 12,
-   "speak": 227,
-   "\"speak": 24,
+   "speak": 236,
+   "\"speak": 25,
    "tools": 1
   },
   "finding": "前 16 提交里 d5479e0 一次性落盘 76 个文件，其后 15 个几乎全是 docs/evidence 追加；远端 main 后来并行合入 P0–P5 系列至 e79cc39（52 提交 / 234 文件），旧核心模块仍无统一导航与导入守护"
  },
- "branch_py_files": 153,
+ "branch_py_files": 155,
  "historic_baseline": "e79cc39",
  "historic_counts": {
   "commits": 52,
@@ -498,13 +504,13 @@
   "py": 46
  },
  "live_main_counts": {
-  "commits": 78,
-  "tree_files": 485,
-  "py": 135,
-  "speak_py": 89
+  "commits": 79,
+  "tree_files": 495,
+  "py": 137,
+  "speak_py": 91
  },
  "core_py_files": 64,
- "speak_py_files": 89,
+ "speak_py_files": 91,
  "buried_evidence": {
   "doctor_modules": [
    "core_forever12",

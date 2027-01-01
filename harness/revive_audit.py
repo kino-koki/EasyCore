@@ -99,7 +99,10 @@ def main():
         set(core_py) == {m['path'] for m in R.MODULES
                           if m['path'].endswith('.py')}
         and len(core_py) == 64)
-    checks['speak_line_separate'] = len(speak_py) == 89
+    # 与 origin/main 的 speak py 集合逐位一致（自适应，不写死轮次数）
+    main_speak_py = {p for p in py if p.startswith('speak/')}
+    checks['speak_line_separate'] = (
+        set(speak_py) == main_speak_py and len(speak_py) >= 89)
     checks['registry_covers_all_contracts'] = (
         {m['path'] for m in R.MODULES if m['category'] == 'contracts'}
         == set(contracts))

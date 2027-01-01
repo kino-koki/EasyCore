@@ -289,6 +289,26 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
 可复现契约 **17 个**、统一验收 ALL_PASS。
 `main` 既有文件依旧 **0 修改/删除**，口径红线不变。
 
+## 六·补七、r24 转折与跨主线边界连接点（第三十轮，同分支）
+
+详见 [REVIVAL_DEV_ROUND8.md](REVIVAL_DEV_ROUND8.md)。同步
+`origin/main: b6f03de → 2bee433c`（`power24(speak)`），零冲突合并。
+
+r24 **撤销了 r23 的放宽红线**（回到不预训练），允许付费：
+花 1,148,000 B 买到 3 个 shielded 结构能力，**H1 首次成立**；
+查明杠杆是**读出容量而非可寻址性**；G3 长屏障 108 个 aborted 里
+**54 个被归因于上游 `Easy` 架构 `SparseCnt` 固有触顶**——
+这正是本分支第十三轮状态优化对能力主线的可观测连接点。
+
+据此更新 `speak_lineage.py`：结论链增加第 7 个关键转折、
+speak 链 ceiling 并列登记 r21/r23/r24（不以后者覆盖前者）、
+新增 `cross_line_link = OBSERVED_BOUNDARY_LINK` 并纳入
+`CROSS_CHAIN_HONEST` 守护。合并后 `speak/` **236 文件 / 27 提交 /
+24 FREEZE / 25 配置哈希 / 93 evidence json / 91 py / 26 条共享边**。
+
+⚠️ 只读登记已落盘结论与连接点，不证明能力突破、不判定因果、
+不重算实验；`main` 既有文件依旧 **0 修改/删除**。
+
 ## 八、当前状态
 
 `python -m easycore.verify_registry` → `ALL_PASS = True (14/14)`；
@@ -300,13 +320,13 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
 原始导入 `14/20` → compat `20/20`、`__init__.doctor()` 覆盖缺口 `6/20`
 被量化、核心 9 项断言仍全过、`origin/main` 既有文件 **0 改动**。
 
-当前轮（第二十九轮）口径：**核心区 `64/64` py + `16/16` 契约 =
+当前轮（第三十轮）口径：**核心区 `64/64` py + `16/16` 契约 =
 80 项**登记（`speak/` 89 py 由 `speak_lineage` 单独审计）；
 16 份契约 / 646 行、**35 个 CLI 入口**、
 **20 个仓库内缺失模块名**、**8 个沉睡模块机制真复活**、
 **39 个孤儿（38 个有理由 / 1 个待复核）**、24 个跨分支可见模块、
 **12 个可重生成证据契约 / 5 个归档 / 35 个仓库外**、
-`speak/` 227 文件 / 26 提交 / 23 FREEZE / 26 条共享底座 import 边、
+`speak/` 236 文件 / 27 提交 / 24 FREEZE / 26 条共享底座 import 边、
 合并后仓库 524 文件 / 88 提交、两分支 `MERGE_COMPATIBLE=True`、
 `9/9 core checks`、统一验收 `ALL_PASS = True`（140 项断言）；
 文档声明过期 0 条，依赖登记漂移 0 条。

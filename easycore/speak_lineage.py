@@ -160,6 +160,8 @@ def verdict_chain():
         '1ff63f9': 'r21: 边界最终闭环（六路径 passing=[]）',
         'f484f2d': 'r22: 总收口、回归保护、主干同步',
         '01d5190': 'r23: 用户拍板放宽红线；梯度训练同样失败，瓶颈定位语料规模',
+        '2bee433': 'r24: 撤销 r23 放宽（回到不预训练）；付费买能力，H1 首次成立，'
+                   '杠杆是读出容量不是寻址；并定位上游 Easy/SparseCnt 固有触顶',
     }
     rows = []
     for c in L['commits']:
@@ -232,9 +234,11 @@ def cross_lineage():
                  metric='G1-G6 成句 / 32 组 prompt×seed / held-out 连贯性',
                  driver='Easy.predict() 分布 + 提议-验收链路',
                  ceiling=('r21 六条换范式路径 passing=[] 边界闭环；'
-                          'r23 用户拍板放宽红线做梯度训练，'
-                          '仍失败，瓶颈定位到语料规模（40000 token 训练流）'),
-                 evidence='speak/power_up23/FREEZE23.md'),
+                          'r23 放宽梯度仍失败、瓶颈归语料规模；'
+                          'r24 撤销放宽、付费买能力后 H1 首次成立，'
+                          '瓶颈重新定位为「读出容量而非寻址」，'
+                          '且暴露上游 Easy/SparseCnt 固有触顶'),
+                 evidence='speak/power_up24/FREEZE24.md'),
             dict(name='feat/sgc-revival（本分支）',
                  metric='只读审计断言数 / 登记覆盖 / 证据可复现性',
                  driver='AST + 元数据 + 证据对账',
@@ -244,13 +248,30 @@ def cross_lineage():
                  evidence='evidence/revival_dev_round6.json'),
         ],
         shared_mechanism=('easycore/easy_adapt.py 的 Easy 类同时被 '
-                          'feat/easy-reservoir 与 speak 主线引用'),
-        convergent_reading=('两条能力线在「同一份小规模训练流上，免预训练'
-                            '解析/计数类机制的收益有明确天花板」上方向一致；'
-                            '一条指出计数基线追上，一条指出语料规模瓶颈'),
+                          'feat/easy-reservoir 与 speak 主线引用；'
+                          'r24 的长屏障 aborted 里有 54 个被归因于上游 '
+                          'Easy 架构 SparseCnt 固有触顶，'
+                          '即本分支第十三轮的状态优化对能力主线'
+                          '产生了可观测边界（登记连接点，不判因果）'),
+        convergent_reading=('两条能力线在「小规模训练流上免预训练的'
+                            '解析/计数类机制收益有明确天花板」上方向一致；'
+                            '而 r24 表明在允许付费状态时天花板可被局部'
+                            '突破（H1 首次成立），且杠杆落在读出容量'),
         divergent_reading=('本分支是审计线，口径不同，不参与能力印证；'
-                          'easy-reservoir 后续用变长上下文继续压低 bpc，'
-                          '而 speak 主线在换范式路径全部失败后收口'))
+                          'easy-reservoir 用变长上下文继续压低 bpc，'
+                          'speak 主线在 r21 六路径全失败后并未收口，'
+                          'r23 放宽梯度失败、r24 撤回放宽并付费突破 H1；'
+                          'r23 的「语料规模瓶颈」结论在 r24 被精化，'
+                          '前后结论并列登记、不以后者覆盖前者'),
+        cross_line_link=dict(
+            kind='OBSERVED_BOUNDARY_LINK',
+            from_chain='feat/sgc-revival / 第十三轮 SparseCnt 定容链表',
+            to_chain='main::speak / r24 长屏障 G3 aborted',
+            reading='108 个 aborted 中 54 个为上游 SparseCnt 固有触顶，'
+                    '另 54 个为 T3 超 4MB 预算；非触顶 90 组里'
+                    ' T3 0.5169 > C0 0.4623，能力增益仍在',
+            disclaimer='只读登记上游边界连接点；不改写 r24 结论、'
+                       '不判定因果、不重算实验'))
 
 
 def audit():
@@ -300,13 +321,15 @@ def checks():
     c['FREEZE_ALL_READABLE'] = all(
         r['n_lines'] >= 10 and r['title'] for r in L['freeze_rows'])
     c['STAGE_DIRS_ACCOUNTED'] = s['n_stage_dirs'] >= 20
-    c['VERDICT_TURNS_REGISTERED'] = V['n_key_turns'] >= 5
+    c['VERDICT_TURNS_REGISTERED'] = V['n_key_turns'] >= 7
     c['SHARED_BASE_FOUND'] = (
         B['n_parsed'] == B['n_speak_py']
         and s['n_shared_edges'] >= 20
         and any(r['module'] == 'easy_adapt' for r in B['top_targets']))
     c['CROSS_CHAIN_HONEST'] = (
-        len(X['chains']) == 3
+        X.get('cross_line_link', {}).get('kind')
+        == 'OBSERVED_BOUNDARY_LINK'
+        and len(X['chains']) == 3
         and 'do NOT prove' in X['disclaimer']
         and 'NO cross-proof' in X['method'])
     c['READ_ONLY_SCOPE'] = ('NO execution of speak code' in a['method']

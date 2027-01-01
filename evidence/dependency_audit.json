@@ -2343,7 +2343,7 @@
   },
   {
    "path": "easycore/verify_registry.py",
-   "n_lines": 183,
+   "n_lines": 190,
    "top_imports": [
     "__future__",
     "easycore",
@@ -2583,7 +2583,7 @@
   },
   {
    "path": "easycore/speak_lineage.py",
-   "n_lines": 363,
+   "n_lines": 386,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2849,7 +2849,7 @@
   },
   {
    "path": "easycore/claim_audit.py",
-   "n_lines": 336,
+   "n_lines": 337,
    "top_imports": [
     "__future__",
     "argparse",
