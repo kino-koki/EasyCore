@@ -3,13 +3,13 @@
  "branch": "feat/sgc-revival",
  "method": "read-only contract/topology audit; replay writes to memory only",
  "disclaimer": "REPRODUCIBLE != ARCHIVE: regenerating archived round verdicts would silently rewrite history; EXTERNAL evidence requires the absent session data substrate.",
- "n_contracts": 17,
- "n_evidence_json": 52,
- "n_reproducible": 12,
+ "n_contracts": 18,
+ "n_evidence_json": 53,
+ "n_reproducible": 13,
  "n_archive": 5,
  "n_external_evidence": 35,
  "by_category": {
-  "REPRODUCIBLE": 10,
+  "REPRODUCIBLE": 11,
   "REPRODUCIBLE_WRITES_SELF": 1,
   "REPRODUCIBLE_SELF": 1,
   "ARCHIVE": 5
@@ -71,7 +71,8 @@
     "revival_inventory.json",
     "reproducibility.json",
     "orphan_ledger.json",
-    "speak_lineage.json"
+    "speak_lineage.json",
+    "crossref.json"
    ],
    "category": "REPRODUCIBLE",
    "note": "最新一轮统一验收（读全部证据做对账）"
@@ -100,6 +101,15 @@
    ],
    "category": "REPRODUCIBLE",
    "note": "孤儿模块分类账本（读反向图证据）"
+  },
+  {
+   "evidence": "crossref.json",
+   "command": "python -m easycore.crossref --json",
+   "depends_on": [
+    "reverse_deps.json"
+   ],
+   "category": "REPRODUCIBLE",
+   "note": "跨文档引用图与悬空引用审计"
   },
   {
    "evidence": "speak_lineage.json",
@@ -230,6 +240,16 @@
   },
   {
    "kind": "GENERATE",
+   "evidence": "crossref.json",
+   "command": "python -m easycore.crossref --json",
+   "category": "REPRODUCIBLE",
+   "depends_on": [
+    "reverse_deps.json"
+   ],
+   "note": "跨文档引用图与悬空引用审计"
+  },
+  {
+   "kind": "GENERATE",
    "evidence": "revival_dev_round7.json",
    "command": "python -m easycore.verify_revival --json",
    "category": "REPRODUCIBLE",
@@ -242,7 +262,8 @@
     "revival_inventory.json",
     "reproducibility.json",
     "orphan_ledger.json",
-    "speak_lineage.json"
+    "speak_lineage.json",
+    "crossref.json"
    ],
    "note": "最新一轮统一验收（读全部证据做对账）"
   },
@@ -295,19 +316,19 @@
   "branch": "feat/sgc-revival",
   "method": "regenerate into memory, structural diff ignoring volatile fields; NO evidence file overwritten",
   "disclaimer": "Stock-counting evidence naturally changes as new evidence files land; such diffs are labelled STOCK_SENSITIVE, not STALE. Heavy bootstrap entries are skipped, not counted as passing.",
-  "n_steps": 12,
+  "n_steps": 13,
   "self_referential_notes": [
    "revival_inventory.json",
    "reproducibility.json"
   ],
-  "n_match": 6,
+  "n_match": 7,
   "n_stale": 0,
   "n_stock_sensitive": 2,
   "n_heavy_bootstrap": 2,
   "n_failed": 0,
   "n_side_effecting": 2,
   "statuses": {
-   "MATCH": 6,
+   "MATCH": 7,
    "STOCK_SENSITIVE": 2,
    "SIDE_EFFECTING_SKIPPED": 2,
    "HEAVY_BOOTSTRAP_SKIPPED": 2
@@ -326,9 +347,10 @@
     "command": "python -m easycore.contract_audit --json",
     "category": "REPRODUCIBLE",
     "status": "STOCK_SENSITIVE",
-    "n_diff": 1,
+    "n_diff": 2,
     "diff_keys": [
-     "evidence_stock"
+     "evidence_stock",
+     "summary"
     ],
     "unexpected_diff_keys": [],
     "stock_sensitive_fields": [
@@ -396,6 +418,14 @@
     "n_keys": 13
    },
    {
+    "evidence": "crossref.json",
+    "command": "python -m easycore.crossref --json",
+    "category": "REPRODUCIBLE",
+    "status": "MATCH",
+    "n_diff": 0,
+    "n_keys": 21
+   },
+   {
     "evidence": "revival_dev_round7.json",
     "command": "python -m easycore.verify_revival --json",
     "category": "REPRODUCIBLE",
@@ -451,12 +481,12 @@
   }
  },
  "summary": {
-  "n_contracts": 17,
-  "n_reproducible": 12,
+  "n_contracts": 18,
+  "n_reproducible": 13,
   "n_archive": 5,
   "n_external": 35,
-  "n_evidence_json": 52,
-  "n_topology_steps": 12,
+  "n_evidence_json": 53,
+  "n_topology_steps": 13,
   "n_cycles": 0
  },
  "checks": {

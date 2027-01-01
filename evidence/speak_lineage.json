@@ -4,18 +4,18 @@
  "method": "read-only git/text/AST; NO execution of speak code, NO training, NO contract verdict, NO capability numbers",
  "disclaimer": "Independent chains do NOT prove each other: different metrics (prequential bpc vs G1-G6 speech vs read-only audits), different corpora, different frozen criteria.",
  "base": "e79cc39",
- "main_tip": "2bee433",
+ "main_tip": "82ba929",
  "summary": {
-  "n_speak_files": 236,
-  "n_commits": 27,
-  "n_py": 91,
-  "n_evidence_json": 93,
-  "n_md": 26,
-  "n_freeze": 24,
-  "n_config_sha256": 25,
-  "n_stage_dirs": 27,
-  "n_freeze_with_sha256": 24,
-  "n_key_turns": 7,
+  "n_speak_files": 249,
+  "n_commits": 28,
+  "n_py": 94,
+  "n_evidence_json": 101,
+  "n_md": 27,
+  "n_freeze": 25,
+  "n_config_sha256": 26,
+  "n_stage_dirs": 28,
+  "n_freeze_with_sha256": 25,
+  "n_key_turns": 8,
   "n_shared_targets": 1,
   "n_shared_edges": 26,
   "top_shared": [
@@ -25,10 +25,10 @@
    }
   ],
   "by_ext": {
-   "md": 26,
-   "json": 93,
-   "txt": 25,
-   "py": 91,
+   "md": 27,
+   "json": 101,
+   "txt": 26,
+   "py": 94,
    "npz": 1
   }
  },
@@ -37,15 +37,15 @@
   "branch": "feat/sgc-revival",
   "method": "read-only git + text/AST scan; NO import/execute of speak modules",
   "main_base": "e79cc39",
-  "main_tip": "2bee433",
-  "n_speak_files": 236,
-  "n_commits": 27,
-  "n_py": 91,
-  "n_evidence_json": 93,
-  "n_md": 26,
-  "n_freeze": 24,
-  "n_config_sha256": 25,
-  "n_stage_dirs": 27,
+  "main_tip": "82ba929",
+  "n_speak_files": 249,
+  "n_commits": 28,
+  "n_py": 94,
+  "n_evidence_json": 101,
+  "n_md": 27,
+  "n_freeze": 25,
+  "n_config_sha256": 26,
+  "n_stage_dirs": 28,
   "commits": [
    {
     "sha": "ef40a16",
@@ -181,6 +181,11 @@
     "sha": "2bee433",
     "date": "2027-01-01",
     "subject": "power24(speak): paid-for capability - H1 established for the first time, the lever is readout capacity not addressing"
+   },
+   {
+    "sha": "82ba929",
+    "date": "2027-01-01",
+    "subject": "power25(speak): capacity ladder - paying buys structural DEPTH, not general capability; parity 6-seed signal falsified at 18 seeds"
    }
   ],
   "freeze_docs": [
@@ -201,6 +206,7 @@
    "speak/power_up22/FREEZE22.md",
    "speak/power_up23/FREEZE23.md",
    "speak/power_up24/FREEZE24.md",
+   "speak/power_up25/FREEZE25.md",
    "speak/power_up3/FREEZE3.md",
    "speak/power_up4/FREEZE4.md",
    "speak/power_up5/FREEZE5.md",
@@ -364,6 +370,15 @@
     "has_freeze_metric": false
    },
    {
+    "path": "speak/power_up25/FREEZE25.md",
+    "title": "第二十五轮：容量阶梯——边际收益、第 4 任务与 copy_last 攻坚",
+    "n_lines": 60,
+    "has_criteria": true,
+    "has_redline": false,
+    "has_passing_empty": false,
+    "has_freeze_metric": false
+   },
+   {
     "path": "speak/power_up3/FREEZE3.md",
     "title": "第三轮变强：验收口径（开工前冻结）",
     "n_lines": 30,
@@ -446,6 +461,7 @@
    "speak/power_up22/evidence/config_sha256.txt",
    "speak/power_up23/evidence/config_sha256.txt",
    "speak/power_up24/evidence/config_sha256.txt",
+   "speak/power_up25/evidence/config_sha256.txt",
    "speak/power_up3/evidence/config_sha256.txt",
    "speak/power_up4/evidence/config_sha256.txt",
    "speak/power_up5/evidence/config_sha256.txt",
@@ -595,6 +611,13 @@
     "freeze": "speak/power_up24/FREEZE24.md",
     "sha256": "speak/power_up24/evidence/config_sha256.txt"
    },
+   "power_up25": {
+    "py": 3,
+    "json": 8,
+    "md": 1,
+    "freeze": "speak/power_up25/FREEZE25.md",
+    "sha256": "speak/power_up25/evidence/config_sha256.txt"
+   },
    "power_up3": {
     "py": 6,
     "json": 4,
@@ -645,20 +668,20 @@
     "sha256": "speak/power_up9/evidence/config_sha256.txt"
    }
   },
-  "n_freeze_with_sha256": 24,
+  "n_freeze_with_sha256": 25,
   "by_ext": {
-   "md": 26,
-   "json": 93,
-   "txt": 25,
-   "py": 91,
+   "md": 27,
+   "json": 101,
+   "txt": 26,
+   "py": 94,
    "npz": 1
   }
  },
  "verdict_chain": {
   "title": "speak 主线 23 轮结论链",
   "method": "read-only commit subjects + FREEZE titles; annotations are text registrations, NOT capability judgements",
-  "n_commits": 27,
-  "n_key_turns": 7,
+  "n_commits": 28,
+  "n_key_turns": 8,
   "key_turns": {
    "68f9205": "r1: 零 unk 字节表示",
    "a26b1d4": "r10: 100M 态免预训练实例，明确「容量买不到什么」",
@@ -666,7 +689,8 @@
    "1ff63f9": "r21: 边界最终闭环（六路径 passing=[]）",
    "f484f2d": "r22: 总收口、回归保护、主干同步",
    "01d5190": "r23: 用户拍板放宽红线；梯度训练同样失败，瓶颈定位语料规模",
-   "2bee433": "r24: 撤销 r23 放宽（回到不预训练）；付费买能力，H1 首次成立，杠杆是读出容量不是寻址；并定位上游 Easy/SparseCnt 固有触顶"
+   "2bee433": "r24: 撤销 r23 放宽（回到不预训练）；付费买能力，H1 首次成立，杠杆是读出容量不是寻址；并定位上游 Easy/SparseCnt 固有触顶",
+   "82ba929": "r25: 沿 r24 杠杆做容量阶梯；付费买的是结构深度而非通用能力，6-seed parity 信号在 18 seeds 被证伪"
   },
   "rows": [
    {
@@ -857,14 +881,21 @@
     "subject": "power24(speak): paid-for capability - H1 established for the first time, the lever is readout capacity not addressing",
     "is_key_turn": true,
     "annotation": "r24: 撤销 r23 放宽（回到不预训练）；付费买能力，H1 首次成立，杠杆是读出容量不是寻址；并定位上游 Easy/SparseCnt 固有触顶"
+   },
+   {
+    "sha": "82ba929",
+    "date": "2027-01-01",
+    "subject": "power25(speak): capacity ladder - paying buys structural DEPTH, not general capability; parity 6-seed signal falsified at 18 seeds",
+    "is_key_turn": true,
+    "annotation": "r25: 沿 r24 杠杆做容量阶梯；付费买的是结构深度而非通用能力，6-seed parity 信号在 18 seeds 被证伪"
    }
   ]
  },
  "shared_base": {
   "title": "speak 主线共享底座",
   "method": "AST import edges only; NO module import/execution",
-  "n_speak_py": 91,
-  "n_parsed": 91,
+  "n_speak_py": 94,
+  "n_parsed": 94,
   "n_registered_targets": 1,
   "n_edges": 26,
   "top_targets": [
@@ -925,8 +956,8 @@
     "name": "main :: speak/power_up1..23",
     "metric": "G1-G6 成句 / 32 组 prompt×seed / held-out 连贯性",
     "driver": "Easy.predict() 分布 + 提议-验收链路",
-    "ceiling": "r21 六条换范式路径 passing=[] 边界闭环；r23 放宽梯度仍失败、瓶颈归语料规模；r24 撤销放宽、付费买能力后 H1 首次成立，瓶颈重新定位为「读出容量而非寻址」，且暴露上游 Easy/SparseCnt 固有触顶",
-    "evidence": "speak/power_up24/FREEZE24.md"
+    "ceiling": "r21 六条换范式路径 passing=[] 边界闭环；r23 放宽梯度仍失败、瓶颈归语料规模；r24 撤销放宽、付费买能力后 H1 首次成立，瓶颈重新定位为「读出容量而非寻址」，且暴露上游 Easy/SparseCnt 固有触顶；r25 容量阶梯表明付费买的是结构深度而非通用能力，6-seed parity 信号在 18 seeds 被证伪",
+    "evidence": "speak/power_up25/FREEZE25.md"
    },
    {
     "name": "feat/sgc-revival（本分支）",
@@ -938,7 +969,7 @@
   ],
   "shared_mechanism": "easycore/easy_adapt.py 的 Easy 类同时被 feat/easy-reservoir 与 speak 主线引用；r24 的长屏障 aborted 里有 54 个被归因于上游 Easy 架构 SparseCnt 固有触顶，即本分支第十三轮的状态优化对能力主线产生了可观测边界（登记连接点，不判因果）",
   "convergent_reading": "两条能力线在「小规模训练流上免预训练的解析/计数类机制收益有明确天花板」上方向一致；而 r24 表明在允许付费状态时天花板可被局部突破（H1 首次成立），且杠杆落在读出容量",
-  "divergent_reading": "本分支是审计线，口径不同，不参与能力印证；easy-reservoir 用变长上下文继续压低 bpc，speak 主线在 r21 六路径全失败后并未收口，r23 放宽梯度失败、r24 撤回放宽并付费突破 H1；r23 的「语料规模瓶颈」结论在 r24 被精化，前后结论并列登记、不以后者覆盖前者",
+  "divergent_reading": "本分支是审计线，口径不同，不参与能力印证；easy-reservoir 用变长上下文继续压低 bpc，speak 主线在 r21 六路径全失败后并未收口，r23 放宽梯度失败、r24 撤回放宽并付费突破 H1；r23 的「语料规模瓶颈」结论在 r24 被精化、再在 r25 被约束为「结构深度而非通用能力」，前后结论并列登记、不以后者覆盖前者；parity 信号随 seeds 从 6 到 18 被证伪，如实登记不作挽救",
   "cross_line_link": {
    "kind": "OBSERVED_BOUNDARY_LINK",
    "from_chain": "feat/sgc-revival / 第十三轮 SparseCnt 定容链表",

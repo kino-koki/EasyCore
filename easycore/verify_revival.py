@@ -46,7 +46,7 @@ def _git(*a):
 
 def main():
     if '--json' not in sys.argv:
-        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 29)')
+        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 31)')
 
     # --- 1. 机制真复活 ---------------------------------------------------
     rv = revive.run(verbose=False)
@@ -108,7 +108,7 @@ def main():
           sum(v is True for v in full.values()) == 20 and len(full) == 20,
           '20/20 core modules importable')
     check('REGISTRY_EXTENDED',
-          len(R.MODULES) == 80 and inv['n_compat_required'] == 6,
+          len(R.MODULES) == 81 and inv['n_compat_required'] == 6,
           '{} entries / {} compat_required'.format(
               len(R.MODULES), inv['n_compat_required']))
 
@@ -143,6 +143,7 @@ def main():
         'RP': 'reproducibility.json',
         'OL': 'orphan_ledger.json',
         'SL': 'speak_lineage.json',
+        'CR': 'crossref.json',
     }
     for prefix, fn in AUDIT_EVIDENCE.items():
         p = os.path.join(ROOT, 'evidence', fn)
@@ -173,6 +174,18 @@ def main():
     rp = DETAILS.get('rp_audit', {})
     ol = DETAILS.get('ol_audit', {})
     sl = DETAILS.get('sl_audit', {})
+    cr = DETAILS.get('cr_audit', {})
+    check('CROSSREF_SUBSTANCE',
+          cr.get('n_md', 0) >= 120
+          and cr.get('n_refs', 0) >= 350
+          and cr.get('n_relative_resolved', 0) >= 50
+          and cr.get('n_cross_zone', 0) >= 200
+          and cr.get('n_dangling_targets', 0) <= 10,
+          '{} md / {} refs / {} relative / {} cross-zone / {} dangling'.format(
+              cr.get('n_md'), cr.get('n_refs'),
+              cr.get('n_relative_resolved'), cr.get('n_cross_zone'),
+              cr.get('n_dangling_targets')))
+
     check('SPEAK_LINEAGE_SUBSTANCE',
           sl.get('n_speak_files', 0) >= 200
           and sl.get('n_freeze', 0) >= 23
@@ -243,7 +256,7 @@ def main():
                                      len(v['checks'])))
 
     out = dict(
-        title='feat/sgc-revival 分支开发统一验收（第二十九轮）',
+        title='feat/sgc-revival 分支开发统一验收（第三十一轮）',
         branch='feat/sgc-revival',
         base=_git('rev-parse', '--short', 'origin/main'),
         synthetic=True,

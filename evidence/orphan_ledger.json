@@ -3,9 +3,9 @@
  "branch": "feat/sgc-revival",
  "method": "read-only evidence reconciliation of reverse_deps.json against live registry/overview; NO graph re-run",
  "disclaimer": "No-consumer is NOT dead code: CLI/subprocess/audit modules do not appear in import graphs. NEEDS_REVIEW entries are reported honestly, never whitened or deleted.",
- "n_orphans": 40,
- "n_registered": 80,
- "n_cli_entries": 35,
+ "n_orphans": 41,
+ "n_registered": 81,
+ "n_cli_entries": 38,
  "by_reason": {
   "AUDIT_MODULE": {
    "n": 1,
@@ -30,7 +30,7 @@
    ]
   },
   "CLI_ENTRY": {
-   "n": 21,
+   "n": 22,
    "samples": [
     "easycore/__init__.py",
     "easycore/__main__.py",
@@ -69,7 +69,7 @@
   }
  },
  "reason_counts": {
-  "CLI_ENTRY": 21,
+  "CLI_ENTRY": 22,
   "AUDIT_MODULE": 1,
   "NEEDS_REVIEW": 1,
   "EXTERNAL_SUBSTRATE": 5,
@@ -170,6 +170,16 @@
    "reason": "NEEDS_REVIEW",
    "explanation": "无以上任一理由，如实登记待复核，不洗白不删除",
    "in_cli_entries": false
+  },
+  {
+   "path": "easycore/crossref.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
   },
   {
    "path": "easycore/dep_audit.py",
@@ -493,10 +503,10 @@
   }
  ],
  "summary": {
-  "n_orphans": 40,
+  "n_orphans": 41,
   "n_needs_review": 1,
   "reason_counts": {
-   "CLI_ENTRY": 21,
+   "CLI_ENTRY": 22,
    "AUDIT_MODULE": 1,
    "NEEDS_REVIEW": 1,
    "EXTERNAL_SUBSTRATE": 5,

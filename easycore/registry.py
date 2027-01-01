@@ -269,6 +269,11 @@ MODULES = [
        scope='extended', note='第二十五轮：契约可核验性地图，把判据分为结构型/'
             '统计型/统一口径型，明确统计判据 NOT_VERIFIABLE_HERE；'
             '只读，不判定契约。'),
+    _m('easycore/crossref.py', 'revival_layer', 'critical',
+       ['graph', 'summary', 'checks'],
+       scope='extended', note='第三十一轮：124 份 md 的 370 条路径引用图，'
+            '双口径解析（仓库根/文档相对）+ 真悬空登记 + 文本边与代码边并列；'
+            '修了 core.quotePath 导致中文报告隐身的 bug。'),
     _m('easycore/speak_lineage.py', 'revival_layer', 'critical',
        ['lineage', 'verdict_chain', 'shared_base', 'cross_lineage', 'checks'],
        scope='extended', note='第二十九轮：speak 主线（origin/main 合入的 '

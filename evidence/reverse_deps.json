@@ -3,12 +3,12 @@
  "branch": "feat/sgc-revival",
  "method": "AST import edges only; read-only git show, NO execution, NO branch switch",
  "disclaimer": "An import edge is usage-lineage, not proof of correctness or capability.",
- "n_worktree_py": 155,
- "n_registered_modules": 64,
- "n_edges": 155,
+ "n_worktree_py": 159,
+ "n_registered_modules": 65,
+ "n_edges": 159,
  "n_modules_with_consumers": 20,
  "n_modules_with_lazy_consumers": 12,
- "n_orphans": 40,
+ "n_orphans": 41,
  "n_cross_branch": 24,
  "n_capability_lineage": 5,
  "capability_files": [
@@ -72,13 +72,13 @@
  ],
  "branch_py": {
   "origin/main": {
-   "n_files": 137
+   "n_files": 140
   },
   "origin/feat/easy-reservoir": {
    "n_files": 46
   },
   "origin/feat/sgc-revival": {
-   "n_files": 155
+   "n_files": 158
   }
  },
  "by_category": {
@@ -119,9 +119,9 @@
    "consumer_edges": 30
   },
   "revival_layer": {
-   "n": 18,
+   "n": 19,
    "consumed": 0,
-   "orphan": 18,
+   "orphan": 19,
    "consumer_edges": 0
   },
   "selective_addressing": {
@@ -218,6 +218,7 @@
   "easycore/contract_audit.py",
   "easycore/contract_index.py",
   "easycore/core_forever7.py",
+  "easycore/crossref.py",
   "easycore/dep_audit.py",
   "easycore/entry_health.py",
   "easycore/evidence_map.py",
@@ -1155,6 +1156,18 @@
    "is_orphan": true
   },
   {
+   "module": "crossref",
+   "path": "easycore/crossref.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
    "module": "dep_audit",
    "path": "easycore/dep_audit.py",
    "category": "revival_layer",
@@ -1560,11 +1573,11 @@
   }
  ],
  "summary": {
-  "n_worktree_py": 155,
-  "n_registered": 64,
+  "n_worktree_py": 159,
+  "n_registered": 65,
   "n_consumed": 20,
   "n_lazy": 12,
-  "n_orphans": 40,
+  "n_orphans": 41,
   "n_cross_branch": 24,
   "n_capability_lineage": 5,
   "capability_lineage": [
@@ -1674,9 +1687,9 @@
     "consumer_edges": 30
    },
    "revival_layer": {
-    "n": 18,
+    "n": 19,
     "consumed": 0,
-    "orphan": 18,
+    "orphan": 19,
     "consumer_edges": 0
    },
    "selective_addressing": {

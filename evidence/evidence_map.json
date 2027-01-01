@@ -3,11 +3,11 @@
  "branch": "feat/sgc-revival",
  "method": "filename/path rules only; NO file content read, NO conclusion parsed, NO contract verdict",
  "disclaimer": "Grouping and links are naming-lineage, not proof: a file in a group does NOT certify the linked contract.",
- "n_files": 166,
- "n_bytes": 1757987,
+ "n_files": 167,
+ "n_bytes": 1861534,
  "by_ext": {
   "md": 18,
-  "json": 139,
+  "json": 140,
   "py": 9
  },
  "n_groups": 18,
@@ -60,17 +60,17 @@
   },
   {
    "group": "revival_layer",
-   "n_files": 17,
-   "n_bytes": 459108,
+   "n_files": 18,
+   "n_bytes": 562655,
    "exts": {
-    "json": 17
+    "json": 18
    },
    "samples": [
     "evidence/branch_lineage.json",
     "evidence/claim_audit.json",
     "evidence/contract_verifiability.json",
-    "evidence/dependency_audit.json",
-    "evidence/entry_health.json"
+    "evidence/crossref.json",
+    "evidence/dependency_audit.json"
    ],
    "contract_links": [],
    "registry_links": [
@@ -407,7 +407,7 @@
   {
    "path": "evidence/branch_lineage.json",
    "rel": "branch_lineage.json",
-   "bytes": 10737,
+   "bytes": 11237,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -421,7 +421,7 @@
   {
    "path": "evidence/claim_audit.json",
    "rel": "claim_audit.json",
-   "bytes": 21272,
+   "bytes": 21833,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -433,9 +433,16 @@
    "group": "revival_layer"
   },
   {
+   "path": "evidence/crossref.json",
+   "rel": "crossref.json",
+   "bytes": 95491,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
    "path": "evidence/dependency_audit.json",
    "rel": "dependency_audit.json",
-   "bytes": 68127,
+   "bytes": 69105,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -449,14 +456,14 @@
   {
    "path": "evidence/entry_health.json",
    "rel": "entry_health.json",
-   "bytes": 14123,
+   "bytes": 14714,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/evidence_map.json",
    "rel": "evidence_map.json",
-   "bytes": 41406,
+   "bytes": 41540,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -512,7 +519,7 @@
   {
    "path": "evidence/orphan_ledger.json",
    "rel": "orphan_ledger.json",
-   "bytes": 15386,
+   "bytes": 15668,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -540,14 +547,14 @@
   {
    "path": "evidence/reproducibility.json",
    "rel": "reproducibility.json",
-   "bytes": 12918,
+   "bytes": 13637,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/reverse_deps.json",
    "rel": "reverse_deps.json",
-   "bytes": 38099,
+   "bytes": 38378,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -589,14 +596,14 @@
   {
    "path": "evidence/revival_dev_round7.json",
    "rel": "revival_dev_round7.json",
-   "bytes": 31345,
+   "bytes": 33043,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/revival_inventory.json",
    "rel": "revival_inventory.json",
-   "bytes": 59235,
+   "bytes": 60014,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -1534,7 +1541,7 @@
   {
    "path": "evidence/speak_lineage.json",
    "rel": "speak_lineage.json",
-   "bytes": 31407,
+   "bytes": 32942,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -1554,8 +1561,8 @@
   }
  ],
  "summary": {
-  "n_files": 166,
-  "n_bytes": 1757987,
+  "n_files": 167,
+  "n_bytes": 1861534,
   "n_groups": 18,
   "n_unclassified": 0,
   "n_contract_links": 16,
@@ -1563,7 +1570,7 @@
   "n_registry_links": 19,
   "by_ext": {
    "md": 18,
-   "json": 139,
+   "json": 140,
    "py": 9
   },
   "largest_groups": [
@@ -1577,7 +1584,7 @@
    ],
    [
     "revival_layer",
-    17
+    18
    ],
    [
     "crosscheck_data",

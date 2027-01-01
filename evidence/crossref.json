@@ -1,0 +1,3465 @@
+{
+ "title": "EasyCore 跨文档引用图与悬空引用审计",
+ "branch": "feat/sgc-revival",
+ "method": "read-only text scan of HEAD .md files; two-resolution (repo-root then document-relative); NO import/execution",
+ "disclaimer": "Text mentions != code import edges; the two are registered side by side, never conflated. Dangling references are reported honestly, NOT repaired.",
+ "n_md": 124,
+ "n_refs": 371,
+ "status_counts": {
+  "ROOT_RESOLVED": 272,
+  "DANGLING": 13,
+  "RELATIVE_RESOLVED": 86
+ },
+ "by_src_zone": {
+  "(root)": 76,
+  "docs": 201,
+  "evidence": 4,
+  "speak": 90
+ },
+ "by_target_zone": {
+  "docs": 47,
+  "evidence": 75,
+  "harness": 18,
+  "easycore": 105,
+  "tools": 3,
+  "speak": 123
+ },
+ "n_cross_zone": 250,
+ "matrix": [
+  {
+   "src": "docs",
+   "target": "easycore",
+   "n": 99
+  },
+  {
+   "src": "speak",
+   "target": "speak",
+   "n": 89
+  },
+  {
+   "src": "docs",
+   "target": "evidence",
+   "n": 58
+  },
+  {
+   "src": "(root)",
+   "target": "speak",
+   "n": 33
+  },
+  {
+   "src": "docs",
+   "target": "docs",
+   "n": 19
+  },
+  {
+   "src": "(root)",
+   "target": "docs",
+   "n": 18
+  },
+  {
+   "src": "docs",
+   "target": "harness",
+   "n": 16
+  },
+  {
+   "src": "(root)",
+   "target": "evidence",
+   "n": 15
+  },
+  {
+   "src": "(root)",
+   "target": "easycore",
+   "n": 4
+  },
+  {
+   "src": "(root)",
+   "target": "harness",
+   "n": 2
+  },
+  {
+   "src": "docs",
+   "target": "tools",
+   "n": 2
+  },
+  {
+   "src": "(root)",
+   "target": "tools",
+   "n": 1
+  },
+  {
+   "src": "docs",
+   "target": "speak",
+   "n": 1
+  },
+  {
+   "src": "speak",
+   "target": "easycore",
+   "n": 1
+  }
+ ],
+ "dangling": {
+  "README.md": [
+   "docs/SGC_CORE.md",
+   "evidence/long_bitexact.json",
+   "evidence/word_count.json"
+  ],
+  "docs/REVIVED_MODULES.md": [
+   "easycore/crossref.py"
+  ],
+  "docs/SGC_P25预注册.md": [
+   "docs/cloud_train/CLOUD_FAST_REPORT.md"
+  ],
+  "docs/SGC本体复刻实测报告.md": [
+   "docs/MULTISCALE_MEMORY.md",
+   "docs/SGC_CORE.md"
+  ],
+  "docs/STAT_VALIDATION.md": [
+   "docs/../免预训练攻坚_深度研究与决策路线图.md"
+  ],
+  "evidence/simplcore_sgc_crosscheck/P25_剩余项实证报告.md": [
+   "docs/cloud_train/CLOUD_FAST_REPORT.md"
+  ],
+  "evidence/simplcore_sgc_crosscheck/SGC_P25预注册.md": [
+   "docs/cloud_train/CLOUD_FAST_REPORT.md"
+  ],
+  "evidence/simplcore_sgc_crosscheck/SGC_多路叠加_家族收口_工程档案.md": [
+   "docs/SGC_FAMILY.md"
+  ]
+ },
+ "n_dangling_docs": 8,
+ "n_dangling_targets": 8,
+ "n_text_mention_modules": 61,
+ "n_text_with_code_edges": 16,
+ "text_edges": [
+  {
+   "module": "verify",
+   "path": "easycore/verify.py",
+   "n_docs": 30,
+   "docs": [
+    "README.md",
+    "docs/EASY_RESERVOIR.md",
+    "docs/ICSP_FREE_PRETRAIN.md",
+    "docs/KN_CAP_MULT.md",
+    "docs/KN_CONTINUATION.md",
+    "docs/KN_NARROW_IDX.md",
+    "docs/KN_W.md",
+    "docs/P1_REUSE.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "registry",
+   "path": "easycore/registry.py",
+   "n_docs": 11,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND2.md",
+    "docs/REVIVAL_DEV_ROUND3.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVED_MODULES.md",
+    "docs/SGC_最新口径总纲.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "__init__",
+   "path": "easycore/__init__.py",
+   "n_docs": 9,
+   "docs": [
+    "docs/EASY_RESERVOIR.md",
+    "docs/KN_CAP_MULT.md",
+    "docs/REVIVAL_DEV_ROUND2.md",
+    "docs/REVIVED_MODULES.md",
+    "docs/SIMPLCORE_SGC_NATIVE_TRAINING_CROSSCHECK.md",
+    "evidence/simplcore_sgc_crosscheck/SGC_多路叠加_家族收口_工程档案.md",
+    "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_DIAG_REPORT.md",
+    "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_FAST_REPORT.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "easy_adapt",
+   "path": "easycore/easy_adapt.py",
+   "n_docs": 9,
+   "docs": [
+    "README.md",
+    "docs/EASY_RESERVOIR.md",
+    "docs/KN_CONTINUATION.md",
+    "docs/P1_REUSE.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND8.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 24,
+   "has_code_edges": true
+  },
+  {
+   "module": "verify_revival",
+   "path": "easycore/verify_revival.py",
+   "n_docs": 8,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND2.md",
+    "docs/REVIVAL_DEV_ROUND3.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND8.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "capability_probe",
+   "path": "harness/capability_probe.py",
+   "n_docs": 7,
+   "docs": [
+    "README.md",
+    "docs/P2_CAPABILITY_PROBE.md",
+    "docs/攻坚总账.md",
+    "speak/power_up24/FREEZE24.md",
+    "speak/power_up24/第二十四轮报告_付费买能力与H1首次成立.md",
+    "speak/power_up25/FREEZE25.md",
+    "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "revive_audit",
+   "path": "harness/revive_audit.py",
+   "n_docs": 7,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND2.md",
+    "docs/REVIVAL_DEV_ROUND3.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "claim_audit",
+   "path": "easycore/claim_audit.py",
+   "n_docs": 6,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND8.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "compat",
+   "path": "easycore/compat.py",
+   "n_docs": 6,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND2.md",
+    "docs/REVIVAL_DEV_ROUND3.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "core_sgc_lm",
+   "path": "easycore/core_sgc_lm.py",
+   "n_docs": 6,
+   "docs": [
+    "README.md",
+    "docs/EASY_RESERVOIR.md",
+    "docs/ICSP_FREE_PRETRAIN.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVED_MODULES.md",
+    "docs/SGC路径达成成果报告.md"
+   ],
+   "n_import_consumers": 9,
+   "has_code_edges": true
+  },
+  {
+   "module": "overview",
+   "path": "easycore/overview.py",
+   "n_docs": 6,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND3.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "verify_registry",
+   "path": "easycore/verify_registry.py",
+   "n_docs": 6,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND2.md",
+    "docs/REVIVAL_DEV_ROUND3.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "__main__",
+   "path": "easycore/__main__.py",
+   "n_docs": 5,
+   "docs": [
+    "README.md",
+    "docs/EASY_RESERVOIR.md",
+    "docs/ICSP_FREE_PRETRAIN.md",
+    "docs/REVIVED_MODULES.md",
+    "speak/power_up3/第三轮变强报告.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "evidence_map",
+   "path": "easycore/evidence_map.py",
+   "n_docs": 5,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "icsp_free",
+   "path": "easycore/icsp_free.py",
+   "n_docs": 5,
+   "docs": [
+    "README.md",
+    "docs/EASY_RESERVOIR.md",
+    "docs/ICSP_FREE_PRETRAIN.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 3,
+   "has_code_edges": true
+  },
+  {
+   "module": "reverse_deps",
+   "path": "easycore/reverse_deps.py",
+   "n_docs": 5,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND8.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "revive",
+   "path": "easycore/revive.py",
+   "n_docs": 5,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND2.md",
+    "docs/REVIVAL_DEV_ROUND3.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "verify_easy",
+   "path": "easycore/verify_easy.py",
+   "n_docs": 5,
+   "docs": [
+    "README.md",
+    "docs/EASY_RESERVOIR.md",
+    "docs/P4_LEDGER_MATRIX.md",
+    "docs/REVIVED_MODULES.md",
+    "speak/power_up22/第二十二轮报告_总收口与统一账本.md"
+   ],
+   "n_import_consumers": 2,
+   "has_code_edges": true
+  },
+  {
+   "module": "core_forever12",
+   "path": "easycore/core_forever12.py",
+   "n_docs": 4,
+   "docs": [
+    "docs/EASY_RESERVOIR.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 10,
+   "has_code_edges": true
+  },
+  {
+   "module": "core_sgc_lm6",
+   "path": "easycore/core_sgc_lm6.py",
+   "n_docs": 4,
+   "docs": [
+    "docs/EASY_RESERVOIR.md",
+    "docs/ICSP_FREE_PRETRAIN.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 7,
+   "has_code_edges": true
+  }
+ ],
+ "rows": [
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/EASY_RESERVOIR.md",
+   "target": "docs/EASY_RESERVOIR.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/easy_reservoir.json",
+   "target": "evidence/easy_reservoir.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/real_text_eval.json",
+   "target": "evidence/real_text_eval.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/EASY_RESERVOIR.md",
+   "target": "docs/EASY_RESERVOIR.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "harness/real_text_eval.py",
+   "target": "harness/real_text_eval.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/real_text_eval.json",
+   "target": "evidence/real_text_eval.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/EASY_RESERVOIR.md",
+   "target": "docs/EASY_RESERVOIR.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/EASY_RESERVOIR.md",
+   "target": "docs/EASY_RESERVOIR.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "easycore/icsp_free.py",
+   "target": "easycore/icsp_free.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "easycore/verify_icsp.py",
+   "target": "easycore/verify_icsp.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/ICSP_FREE_PRETRAIN.md",
+   "target": "docs/ICSP_FREE_PRETRAIN.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/icsp_free_pretrain.json",
+   "target": "evidence/icsp_free_pretrain.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "easycore/__main__.py",
+   "target": "easycore/__main__.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/ICSP_FREE_PRETRAIN.md",
+   "target": "docs/ICSP_FREE_PRETRAIN.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "harness/README.md",
+   "target": "harness/README.md",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/SGC_CORE.md",
+   "target": "docs/SGC_CORE.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "tools/build_easycore.py",
+   "target": "tools/build_easycore.py",
+   "target_zone": "tools",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/KN_CONTINUATION.md",
+   "target": "docs/KN_CONTINUATION.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/KN_CONTINUATION_FRONTIER.md",
+   "target": "docs/KN_CONTINUATION_FRONTIER.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/kn_continuation.json",
+   "target": "evidence/kn_continuation.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/KN_CAP_MULT.md",
+   "target": "docs/KN_CAP_MULT.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/kn_cap_mult.json",
+   "target": "evidence/kn_cap_mult.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/KN_NARROW_IDX.md",
+   "target": "docs/KN_NARROW_IDX.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/kn_narrow_idx.json",
+   "target": "evidence/kn_narrow_idx.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/KN_W.md",
+   "target": "docs/KN_W.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/kn_w.json",
+   "target": "evidence/kn_w.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/STAT_VALIDATION.md",
+   "target": "docs/STAT_VALIDATION.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/stat_validation.json",
+   "target": "evidence/stat_validation.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/P1_REUSE.md",
+   "target": "docs/P1_REUSE.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/p1_reuse.json",
+   "target": "evidence/p1_reuse.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/P5_LOW_ORDER.md",
+   "target": "docs/P5_LOW_ORDER.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/p5_low_order.json",
+   "target": "evidence/p5_low_order.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/P2_CAPABILITY_PROBE.md",
+   "target": "docs/P2_CAPABILITY_PROBE.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/capability_probe.json",
+   "target": "evidence/capability_probe.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/P3_BOUNDARY_AUDIT.md",
+   "target": "docs/P3_BOUNDARY_AUDIT.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/boundary_audit.json",
+   "target": "evidence/boundary_audit.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/P4_LEDGER_MATRIX.md",
+   "target": "docs/P4_LEDGER_MATRIX.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/ledger_matrix.json",
+   "target": "evidence/ledger_matrix.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "docs/攻坚总账.md",
+   "target": "docs/攻坚总账.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/final_check.json",
+   "target": "evidence/final_check.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "easycore/easy_adapt.py",
+   "target": "easycore/easy_adapt.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/README.md",
+   "target": "speak/README.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/disruptive/颠覆性证据_免预训练学会说话.md",
+   "target": "speak/disruptive/颠覆性证据_免预训练学会说话.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up/变强报告.md",
+   "target": "speak/power_up/变强报告.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up2/第二轮变强报告.md",
+   "target": "speak/power_up2/第二轮变强报告.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up3/第三轮变强报告.md",
+   "target": "speak/power_up3/第三轮变强报告.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up4/第四轮变强报告.md",
+   "target": "speak/power_up4/第四轮变强报告.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up5/第五轮变强报告.md",
+   "target": "speak/power_up5/第五轮变强报告.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up6/第六轮报告_组合泛化的决定性判决.md",
+   "target": "speak/power_up6/第六轮报告_组合泛化的决定性判决.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up7/第七轮报告_换范式第一步的失败方式.md",
+   "target": "speak/power_up7/第七轮报告_换范式第一步的失败方式.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up8/第八轮报告_降纯度换全面性能.md",
+   "target": "speak/power_up8/第八轮报告_降纯度换全面性能.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up9/第九轮报告_全面档再优化与端到端可用化.md",
+   "target": "speak/power_up9/第九轮报告_全面档再优化与端到端可用化.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up9/ready.py",
+   "target": "speak/power_up9/ready.py",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up10/第十轮报告_100M级免预训练实例.md",
+   "target": "speak/power_up10/第十轮报告_100M级免预训练实例.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up10/ready100m.py",
+   "target": "speak/power_up10/ready100m.py",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up11/第十一轮报告_似然桥接的判决.md",
+   "target": "speak/power_up11/第十一轮报告_似然桥接的判决.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up12/第十二轮报告_使其可用.md",
+   "target": "speak/power_up12/第十二轮报告_使其可用.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up12/ready_final.py",
+   "target": "speak/power_up12/ready_final.py",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/word_count.json",
+   "target": "evidence/word_count.json",
+   "target_zone": "evidence",
+   "status": "DANGLING"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up13/第十三轮报告_排印规范化与replay裁决.md",
+   "target": "speak/power_up13/第十三轮报告_排印规范化与replay裁决.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up13/ready_final2.py",
+   "target": "speak/power_up13/ready_final2.py",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "evidence/long_bitexact.json",
+   "target": "evidence/long_bitexact.json",
+   "target_zone": "evidence",
+   "status": "DANGLING"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up14/第十四轮报告_分级贴附与高阶命中的边界.md",
+   "target": "speak/power_up14/第十四轮报告_分级贴附与高阶命中的边界.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up14/ready_final3.py",
+   "target": "speak/power_up14/ready_final3.py",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up15/第十五轮报告_配对纠正与长会话终检.md",
+   "target": "speak/power_up15/第十五轮报告_配对纠正与长会话终检.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up16/第十六轮报告_换范式第一步的判定.md",
+   "target": "speak/power_up16/第十六轮报告_换范式第一步的判定.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up17/第十七轮报告_连续相容性与判别重排断点.md",
+   "target": "speak/power_up17/第十七轮报告_连续相容性与判别重排断点.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up18/第十八轮报告_改采样路径与内部准则反转.md",
+   "target": "speak/power_up18/第十八轮报告_改采样路径与内部准则反转.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up19/第十九轮报告_显式构造未见合法组合与边界闭环.md",
+   "target": "speak/power_up19/第十九轮报告_显式构造未见合法组合与边界闭环.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up20/第二十轮报告_统一门控与零和前沿.md",
+   "target": "speak/power_up20/第二十轮报告_统一门控与零和前沿.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up21/第二十一轮报告_闭式可学习表示与边界最终闭环.md",
+   "target": "speak/power_up21/第二十一轮报告_闭式可学习表示与边界最终闭环.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up22/第二十二轮报告_总收口与统一账本.md",
+   "target": "speak/power_up22/第二十二轮报告_总收口与统一账本.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up14/ready_final3.py",
+   "target": "speak/power_up14/ready_final3.py",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up23/第二十三轮报告_放宽红线后的梯度训练与边界精确化.md",
+   "target": "speak/power_up23/第二十三轮报告_放宽红线后的梯度训练与边界精确化.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up24/第二十四轮报告_付费买能力与H1首次成立.md",
+   "target": "speak/power_up24/第二十四轮报告_付费买能力与H1首次成立.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+   "target": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/easy_reservoir.json",
+   "target": "evidence/easy_reservoir.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/real_text_eval.json",
+   "target": "evidence/real_text_eval.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "easycore/easy_adapt.py",
+   "target": "easycore/easy_adapt.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_easy.py",
+   "target": "easycore/verify_easy.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "harness/real_text_eval.py",
+   "target": "harness/real_text_eval.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/real_text_eval.json",
+   "target": "evidence/real_text_eval.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "harness/real_text_eval.py",
+   "target": "harness/real_text_eval.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/real_text_eval.json",
+   "target": "evidence/real_text_eval.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/real_text_eval.json",
+   "target": "evidence/real_text_eval.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/real_text_eval.json",
+   "target": "evidence/real_text_eval.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/real_text_eval.json",
+   "target": "evidence/real_text_eval.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/real_text_eval.json",
+   "target": "evidence/real_text_eval.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/real_text_eval.json",
+   "target": "evidence/real_text_eval.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/easy_reservoir.json",
+   "target": "evidence/easy_reservoir.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "easycore/easy_adapt.py",
+   "target": "easycore/easy_adapt.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_easy.py",
+   "target": "easycore/verify_easy.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/easy_reservoir.json",
+   "target": "evidence/easy_reservoir.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "harness/real_text_eval.py",
+   "target": "harness/real_text_eval.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "evidence/real_text_eval.json",
+   "target": "evidence/real_text_eval.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "easycore/__main__.py",
+   "target": "easycore/__main__.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "easycore/__init__.py",
+   "target": "easycore/__init__.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_RESERVOIR.md",
+   "src_zone": "docs",
+   "raw": "tools/build_easycore.py",
+   "target": "tools/build_easycore.py",
+   "target_zone": "tools",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/ICSP_FREE_PRETRAIN.md",
+   "src_zone": "docs",
+   "raw": "evidence/icsp_free_pretrain.json",
+   "target": "evidence/icsp_free_pretrain.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/ICSP_FREE_PRETRAIN.md",
+   "src_zone": "docs",
+   "raw": "easycore/icsp_free.py",
+   "target": "easycore/icsp_free.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/ICSP_FREE_PRETRAIN.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_icsp.py",
+   "target": "easycore/verify_icsp.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/ICSP_FREE_PRETRAIN.md",
+   "src_zone": "docs",
+   "raw": "easycore/__main__.py",
+   "target": "easycore/__main__.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/ICSP_FREE_PRETRAIN.md",
+   "src_zone": "docs",
+   "raw": "evidence/icsp_free_pretrain.json",
+   "target": "evidence/icsp_free_pretrain.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/ICSP_FREE_PRETRAIN.md",
+   "src_zone": "docs",
+   "raw": "tools/build_easycore.py",
+   "target": "tools/build_easycore.py",
+   "target_zone": "tools",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/KN_CAP_MULT.md",
+   "src_zone": "docs",
+   "raw": "docs/KN_CONTINUATION.md",
+   "target": "docs/KN_CONTINUATION.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/KN_CAP_MULT.md",
+   "src_zone": "docs",
+   "raw": "docs/KN_CONTINUATION_FRONTIER.md",
+   "target": "docs/KN_CONTINUATION_FRONTIER.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/KN_CAP_MULT.md",
+   "src_zone": "docs",
+   "raw": "evidence/kn_cap_mult.json",
+   "target": "evidence/kn_cap_mult.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/KN_NARROW_IDX.md",
+   "src_zone": "docs",
+   "raw": "docs/KN_CAP_MULT.md",
+   "target": "docs/KN_CAP_MULT.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/KN_NARROW_IDX.md",
+   "src_zone": "docs",
+   "raw": "evidence/kn_narrow_idx.json",
+   "target": "evidence/kn_narrow_idx.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/KN_W.md",
+   "src_zone": "docs",
+   "raw": "docs/KN_NARROW_IDX.md",
+   "target": "docs/KN_NARROW_IDX.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/KN_W.md",
+   "src_zone": "docs",
+   "raw": "evidence/kn_w.json",
+   "target": "evidence/kn_w.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/P1_REUSE.md",
+   "src_zone": "docs",
+   "raw": "evidence/p1_reuse.json",
+   "target": "evidence/p1_reuse.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/P1_REUSE.md",
+   "src_zone": "docs",
+   "raw": "easycore/easy_adapt.py",
+   "target": "easycore/easy_adapt.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/P2_CAPABILITY_PROBE.md",
+   "src_zone": "docs",
+   "raw": "evidence/capability_probe.json",
+   "target": "evidence/capability_probe.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/P3_BOUNDARY_AUDIT.md",
+   "src_zone": "docs",
+   "raw": "evidence/boundary_audit.json",
+   "target": "evidence/boundary_audit.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/P4_LEDGER_MATRIX.md",
+   "src_zone": "docs",
+   "raw": "evidence/ledger_matrix.json",
+   "target": "evidence/ledger_matrix.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/P5_LOW_ORDER.md",
+   "src_zone": "docs",
+   "raw": "evidence/p5_low_order.json",
+   "target": "evidence/p5_low_order.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "easycore/revive.py",
+   "target": "easycore/revive.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "easycore/contract_index.py",
+   "target": "easycore/contract_index.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_dev_round2.json",
+   "target": "evidence/revival_dev_round2.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "easycore/revive.py",
+   "target": "easycore/revive.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "easycore/contract_index.py",
+   "target": "easycore/contract_index.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVAL_DEV_ROUND2.md",
+   "target": "docs/REVIVAL_DEV_ROUND2.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_dev_round2.json",
+   "target": "evidence/revival_dev_round2.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "easycore/registry.py",
+   "target": "easycore/registry.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_registry.py",
+   "target": "easycore/verify_registry.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND2.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVED_MODULES.md",
+   "target": "docs/REVIVED_MODULES.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "easycore/dep_audit.py",
+   "target": "easycore/dep_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "easycore/sgc_real_cost.py",
+   "target": "easycore/sgc_real_cost.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "evidence/dependency_audit.json",
+   "target": "evidence/dependency_audit.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "easycore/contract_audit.py",
+   "target": "easycore/contract_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "evidence/contract_verifiability.json",
+   "target": "evidence/contract_verifiability.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "easycore/overview.py",
+   "target": "easycore/overview.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_dev_round3.json",
+   "target": "evidence/revival_dev_round3.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "easycore/dep_audit.py",
+   "target": "easycore/dep_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "easycore/contract_audit.py",
+   "target": "easycore/contract_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "easycore/overview.py",
+   "target": "easycore/overview.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVAL_DEV_ROUND3.md",
+   "target": "docs/REVIVAL_DEV_ROUND3.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "evidence/dependency_audit.json",
+   "target": "evidence/dependency_audit.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "evidence/contract_verifiability.json",
+   "target": "evidence/contract_verifiability.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_dev_round3.json",
+   "target": "evidence/revival_dev_round3.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "easycore/registry.py",
+   "target": "easycore/registry.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVED_MODULES.md",
+   "target": "docs/REVIVED_MODULES.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND3.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_inventory.json",
+   "target": "evidence/revival_inventory.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "easycore/claim_audit.py",
+   "target": "easycore/claim_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "evidence/claim_audit.json",
+   "target": "evidence/claim_audit.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "evidence/evidence_map.json",
+   "target": "evidence/evidence_map.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_dev_round4.json",
+   "target": "evidence/revival_dev_round4.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "easycore/claim_audit.py",
+   "target": "easycore/claim_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "easycore/evidence_map.py",
+   "target": "easycore/evidence_map.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVAL_DEV_ROUND4.md",
+   "target": "docs/REVIVAL_DEV_ROUND4.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "evidence/claim_audit.json",
+   "target": "evidence/claim_audit.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "evidence/evidence_map.json",
+   "target": "evidence/evidence_map.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_dev_round4.json",
+   "target": "evidence/revival_dev_round4.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "easycore/registry.py",
+   "target": "easycore/registry.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "easycore/overview.py",
+   "target": "easycore/overview.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVED_MODULES.md",
+   "target": "docs/REVIVED_MODULES.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND4.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_inventory.json",
+   "target": "evidence/revival_inventory.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/reverse_deps.py",
+   "target": "easycore/reverse_deps.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/easy_adapt.py",
+   "target": "easycore/easy_adapt.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/branch_lineage.py",
+   "target": "easycore/branch_lineage.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/entry_health.py",
+   "target": "easycore/entry_health.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/reverse_deps.py",
+   "target": "easycore/reverse_deps.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/branch_lineage.py",
+   "target": "easycore/branch_lineage.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/entry_health.py",
+   "target": "easycore/entry_health.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVAL_DEV_ROUND5.md",
+   "target": "docs/REVIVAL_DEV_ROUND5.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "evidence/reverse_deps.json",
+   "target": "evidence/reverse_deps.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "evidence/branch_lineage.json",
+   "target": "evidence/branch_lineage.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "evidence/entry_health.json",
+   "target": "evidence/entry_health.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_dev_round5.json",
+   "target": "evidence/revival_dev_round5.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/registry.py",
+   "target": "easycore/registry.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/overview.py",
+   "target": "easycore/overview.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/claim_audit.py",
+   "target": "easycore/claim_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "easycore/evidence_map.py",
+   "target": "easycore/evidence_map.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVED_MODULES.md",
+   "target": "docs/REVIVED_MODULES.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND5.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_inventory.json",
+   "target": "evidence/revival_inventory.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "easycore/reproduce.py",
+   "target": "easycore/reproduce.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "easycore/orphan_ledger.py",
+   "target": "easycore/orphan_ledger.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "easycore/core_forever7.py",
+   "target": "easycore/core_forever7.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "easycore/reproduce.py",
+   "target": "easycore/reproduce.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "easycore/orphan_ledger.py",
+   "target": "easycore/orphan_ledger.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVAL_DEV_ROUND6.md",
+   "target": "docs/REVIVAL_DEV_ROUND6.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "evidence/reproducibility.json",
+   "target": "evidence/reproducibility.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "evidence/orphan_ledger.json",
+   "target": "evidence/orphan_ledger.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_dev_round6.json",
+   "target": "evidence/revival_dev_round6.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "easycore/registry.py",
+   "target": "easycore/registry.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "easycore/overview.py",
+   "target": "easycore/overview.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "easycore/claim_audit.py",
+   "target": "easycore/claim_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "easycore/evidence_map.py",
+   "target": "easycore/evidence_map.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "easycore/entry_health.py",
+   "target": "easycore/entry_health.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND6.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVED_MODULES.md",
+   "target": "docs/REVIVED_MODULES.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "easycore/speak_lineage.py",
+   "target": "easycore/speak_lineage.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "easycore/easy_adapt.py",
+   "target": "easycore/easy_adapt.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "easycore/speak_lineage.py",
+   "target": "easycore/speak_lineage.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVAL_DEV_ROUND7.md",
+   "target": "docs/REVIVAL_DEV_ROUND7.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "evidence/speak_lineage.json",
+   "target": "evidence/speak_lineage.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_dev_round7.json",
+   "target": "evidence/revival_dev_round7.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "easycore/registry.py",
+   "target": "easycore/registry.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "easycore/overview.py",
+   "target": "easycore/overview.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "easycore/reproduce.py",
+   "target": "easycore/reproduce.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "easycore/entry_health.py",
+   "target": "easycore/entry_health.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "easycore/claim_audit.py",
+   "target": "easycore/claim_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "easycore/evidence_map.py",
+   "target": "easycore/evidence_map.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVED_MODULES.md",
+   "target": "docs/REVIVED_MODULES.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND8.md",
+   "src_zone": "docs",
+   "raw": "easycore/speak_lineage.py",
+   "target": "easycore/speak_lineage.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND8.md",
+   "src_zone": "docs",
+   "raw": "speak/power_up25/FREEZE25.md",
+   "target": "speak/power_up25/FREEZE25.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND8.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVAL_DEV_ROUND8.md",
+   "target": "docs/REVIVAL_DEV_ROUND8.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND8.md",
+   "src_zone": "docs",
+   "raw": "easycore/speak_lineage.py",
+   "target": "easycore/speak_lineage.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND8.md",
+   "src_zone": "docs",
+   "raw": "easycore/claim_audit.py",
+   "target": "easycore/claim_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND8.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVED_MODULES.md",
+   "target": "docs/REVIVED_MODULES.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "harness/run_psi2.py",
+   "target": "harness/run_psi2.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/core_forever13.py",
+   "target": "easycore/core_forever13.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/sgc_stream_dual.py",
+   "target": "easycore/sgc_stream_dual.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/sgc_fft_dual.py",
+   "target": "easycore/sgc_fft_dual.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/sgc_numpy_test.py",
+   "target": "easycore/sgc_numpy_test.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/core_sgc_lm3.py",
+   "target": "easycore/core_sgc_lm3.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/sgcv6_verify.py",
+   "target": "easycore/sgcv6_verify.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "evidence/INDEX.md",
+   "target": "evidence/INDEX.md",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "docs/INDEX.md",
+   "target": "docs/INDEX.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "harness/README.md",
+   "target": "harness/README.md",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/registry.py",
+   "target": "easycore/registry.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/compat.py",
+   "target": "easycore/compat.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "harness/run_psi2.py",
+   "target": "harness/run_psi2.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_registry.py",
+   "target": "easycore/verify_registry.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_inventory.json",
+   "target": "evidence/revival_inventory.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_inventory.json",
+   "target": "evidence/revival_inventory.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/sgc_stream_dual.py",
+   "target": "easycore/sgc_stream_dual.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/revive.py",
+   "target": "easycore/revive.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/contract_index.py",
+   "target": "easycore/contract_index.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "evidence/revival_dev_round2.json",
+   "target": "evidence/revival_dev_round2.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/dep_audit.py",
+   "target": "easycore/dep_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/contract_audit.py",
+   "target": "easycore/contract_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/overview.py",
+   "target": "easycore/overview.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/claim_audit.py",
+   "target": "easycore/claim_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/evidence_map.py",
+   "target": "easycore/evidence_map.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/overview.py",
+   "target": "easycore/overview.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/reverse_deps.py",
+   "target": "easycore/reverse_deps.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/branch_lineage.py",
+   "target": "easycore/branch_lineage.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/entry_health.py",
+   "target": "easycore/entry_health.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/reproduce.py",
+   "target": "easycore/reproduce.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/orphan_ledger.py",
+   "target": "easycore/orphan_ledger.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/speak_lineage.py",
+   "target": "easycore/speak_lineage.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/easy_adapt.py",
+   "target": "easycore/easy_adapt.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/crossref.py",
+   "target": "easycore/crossref.py",
+   "target_zone": "easycore",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/SGC_P25预注册.md",
+   "src_zone": "docs",
+   "raw": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/SGC_P25预注册.md",
+   "src_zone": "docs",
+   "raw": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/SGC_最新口径总纲.md",
+   "src_zone": "docs",
+   "raw": "evidence/simplcore_sgc_crosscheck/P22_正式50M端到端对照报告.md",
+   "target": "evidence/simplcore_sgc_crosscheck/P22_正式50M端到端对照报告.md",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/SGC_最新口径总纲.md",
+   "src_zone": "docs",
+   "raw": "evidence/simplcore_sgc_crosscheck/P23_正式50M定义内选型报告.md",
+   "target": "evidence/simplcore_sgc_crosscheck/P23_正式50M定义内选型报告.md",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/SGC_最新口径总纲.md",
+   "src_zone": "docs",
+   "raw": "evidence/simplcore_sgc_crosscheck/P24_正式50M统计强度报告.md",
+   "target": "evidence/simplcore_sgc_crosscheck/P24_正式50M统计强度报告.md",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/SGC_最新口径总纲.md",
+   "src_zone": "docs",
+   "raw": "evidence/simplcore_sgc_crosscheck/P25_剩余项实证报告.md",
+   "target": "evidence/simplcore_sgc_crosscheck/P25_剩余项实证报告.md",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/SGC本体复刻实测报告.md",
+   "src_zone": "docs",
+   "raw": "docs/SGC_CORE.md",
+   "target": "docs/SGC_CORE.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/SGC本体复刻实测报告.md",
+   "src_zone": "docs",
+   "raw": "docs/MULTISCALE_MEMORY.md",
+   "target": "docs/MULTISCALE_MEMORY.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/STAT_VALIDATION.md",
+   "src_zone": "docs",
+   "raw": "docs/../免预训练攻坚_深度研究与决策路线图.md",
+   "target": "docs/../免预训练攻坚_深度研究与决策路线图.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/STAT_VALIDATION.md",
+   "src_zone": "docs",
+   "raw": "evidence/stat_validation.json",
+   "target": "evidence/stat_validation.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/攻坚总账.md",
+   "src_zone": "docs",
+   "raw": "evidence/final_check.json",
+   "target": "evidence/final_check.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "evidence/simplcore_sgc_crosscheck/P25_剩余项实证报告.md",
+   "src_zone": "evidence",
+   "raw": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "evidence/simplcore_sgc_crosscheck/SGC_P25预注册.md",
+   "src_zone": "evidence",
+   "raw": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "evidence/simplcore_sgc_crosscheck/SGC_P25预注册.md",
+   "src_zone": "evidence",
+   "raw": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "evidence/simplcore_sgc_crosscheck/SGC_多路叠加_家族收口_工程档案.md",
+   "src_zone": "evidence",
+   "raw": "docs/SGC_FAMILY.md",
+   "target": "docs/SGC_FAMILY.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "speak/README.md",
+   "src_zone": "speak",
+   "raw": "easycore/easy_adapt.py",
+   "target": "easycore/easy_adapt.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "speak/README.md",
+   "src_zone": "speak",
+   "raw": "evidence/judge.json",
+   "target": "speak/evidence/judge.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/README.md",
+   "src_zone": "speak",
+   "raw": "evidence/explore.json",
+   "target": "speak/evidence/explore.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/disruptive/颠覆性证据_免预训练学会说话.md",
+   "src_zone": "speak",
+   "raw": "evidence/E1_learning_is_inference.json",
+   "target": "speak/disruptive/evidence/E1_learning_is_inference.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/disruptive/颠覆性证据_免预训练学会说话.md",
+   "src_zone": "speak",
+   "raw": "evidence/E2_causal_ablation.json",
+   "target": "speak/disruptive/evidence/E2_causal_ablation.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/disruptive/颠覆性证据_免预训练学会说话.md",
+   "src_zone": "speak",
+   "raw": "evidence/E3_zero_to_speech.json",
+   "target": "speak/disruptive/evidence/E3_zero_to_speech.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/disruptive/颠覆性证据_免预训练学会说话.md",
+   "src_zone": "speak",
+   "raw": "evidence/E4_online_vs_offline_oracle.json",
+   "target": "speak/disruptive/evidence/E4_online_vs_offline_oracle.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/disruptive/颠覆性证据_免预训练学会说话.md",
+   "src_zone": "speak",
+   "raw": "evidence/E5_zero_shot_adaptation.json",
+   "target": "speak/disruptive/evidence/E5_zero_shot_adaptation.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up/变强报告.md",
+   "src_zone": "speak",
+   "raw": "evidence/compare.json",
+   "target": "speak/power_up/evidence/compare.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up/变强报告.md",
+   "src_zone": "speak",
+   "raw": "evidence/axes.json",
+   "target": "speak/power_up/evidence/axes.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up10/第十轮报告_100M级免预训练实例.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up10/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up10/第十轮报告_100M级免预训练实例.md",
+   "src_zone": "speak",
+   "raw": "evidence/scale100m.json",
+   "target": "speak/power_up10/evidence/scale100m.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up10/第十轮报告_100M级免预训练实例.md",
+   "src_zone": "speak",
+   "raw": "evidence/usability100m.json",
+   "target": "speak/power_up10/evidence/usability100m.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up11/第十一轮报告_似然桥接的判决.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up11/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up11/第十一轮报告_似然桥接的判决.md",
+   "src_zone": "speak",
+   "raw": "evidence/bridge11.json",
+   "target": "speak/power_up11/evidence/bridge11.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up11/第十一轮报告_似然桥接的判决.md",
+   "src_zone": "speak",
+   "raw": "evidence/corr11.json",
+   "target": "speak/power_up11/evidence/corr11.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up12/第十二轮报告_使其可用.md",
+   "src_zone": "speak",
+   "raw": "evidence/word_count.json",
+   "target": "speak/power_up12/evidence/word_count.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up12/第十二轮报告_使其可用.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up12/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up13/第十三轮报告_排印规范化与replay裁决.md",
+   "src_zone": "speak",
+   "raw": "evidence/long_bitexact.json",
+   "target": "speak/power_up13/evidence/long_bitexact.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up13/第十三轮报告_排印规范化与replay裁决.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up13/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up13/第十三轮报告_排印规范化与replay裁决.md",
+   "src_zone": "speak",
+   "raw": "evidence/detok13.json",
+   "target": "speak/power_up13/evidence/detok13.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up14/第十四轮报告_分级贴附与高阶命中的边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up14/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up15/第十五轮报告_配对纠正与长会话终检.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up15/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up15/第十五轮报告_配对纠正与长会话终检.md",
+   "src_zone": "speak",
+   "raw": "evidence/pair15.json",
+   "target": "speak/power_up15/evidence/pair15.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up15/第十五轮报告_配对纠正与长会话终检.md",
+   "src_zone": "speak",
+   "raw": "evidence/stress15.json",
+   "target": "speak/power_up15/evidence/stress15.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up16/第十六轮报告_换范式第一步的判定.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up16/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up16/第十六轮报告_换范式第一步的判定.md",
+   "src_zone": "speak",
+   "raw": "evidence/class16.json",
+   "target": "speak/power_up16/evidence/class16.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up16/第十六轮报告_换范式第一步的判定.md",
+   "src_zone": "speak",
+   "raw": "evidence/rerank16.json",
+   "target": "speak/power_up16/evidence/rerank16.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up16/第十六轮报告_换范式第一步的判定.md",
+   "src_zone": "speak",
+   "raw": "evidence/boundary16.json",
+   "target": "speak/power_up16/evidence/boundary16.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up17/FREEZE17.md",
+   "src_zone": "speak",
+   "raw": "evidence/internal_probe17.json",
+   "target": "speak/power_up17/evidence/internal_probe17.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up17/第十七轮报告_连续相容性与判别重排断点.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up17/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up17/第十七轮报告_连续相容性与判别重排断点.md",
+   "src_zone": "speak",
+   "raw": "evidence/internal_probe17.json",
+   "target": "speak/power_up17/evidence/internal_probe17.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up17/第十七轮报告_连续相容性与判别重排断点.md",
+   "src_zone": "speak",
+   "raw": "evidence/bridge17.json",
+   "target": "speak/power_up17/evidence/bridge17.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up17/第十七轮报告_连续相容性与判别重排断点.md",
+   "src_zone": "speak",
+   "raw": "evidence/rerank17.json",
+   "target": "speak/power_up17/evidence/rerank17.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up17/第十七轮报告_连续相容性与判别重排断点.md",
+   "src_zone": "speak",
+   "raw": "evidence/verdict17.json",
+   "target": "speak/power_up17/evidence/verdict17.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up18/第十八轮报告_改采样路径与内部准则反转.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up18/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up18/第十八轮报告_改采样路径与内部准则反转.md",
+   "src_zone": "speak",
+   "raw": "evidence/select18.json",
+   "target": "speak/power_up18/evidence/select18.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up18/第十八轮报告_改采样路径与内部准则反转.md",
+   "src_zone": "speak",
+   "raw": "evidence/gate18.json",
+   "target": "speak/power_up18/evidence/gate18.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up18/第十八轮报告_改采样路径与内部准则反转.md",
+   "src_zone": "speak",
+   "raw": "evidence/power18.json",
+   "target": "speak/power_up18/evidence/power18.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up18/第十八轮报告_改采样路径与内部准则反转.md",
+   "src_zone": "speak",
+   "raw": "evidence/verdict18.json",
+   "target": "speak/power_up18/evidence/verdict18.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up19/第十九轮报告_显式构造未见合法组合与边界闭环.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up19/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up19/第十九轮报告_显式构造未见合法组合与边界闭环.md",
+   "src_zone": "speak",
+   "raw": "evidence/gate19.json",
+   "target": "speak/power_up19/evidence/gate19.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up19/第十九轮报告_显式构造未见合法组合与边界闭环.md",
+   "src_zone": "speak",
+   "raw": "evidence/power19.json",
+   "target": "speak/power_up19/evidence/power19.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up19/第十九轮报告_显式构造未见合法组合与边界闭环.md",
+   "src_zone": "speak",
+   "raw": "evidence/verdict19.json",
+   "target": "speak/power_up19/evidence/verdict19.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up2/第二轮变强报告.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up2/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up20/第二十轮报告_统一门控与零和前沿.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up20/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up20/第二十轮报告_统一门控与零和前沿.md",
+   "src_zone": "speak",
+   "raw": "evidence/gate20.json",
+   "target": "speak/power_up20/evidence/gate20.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up20/第二十轮报告_统一门控与零和前沿.md",
+   "src_zone": "speak",
+   "raw": "evidence/power20.json",
+   "target": "speak/power_up20/evidence/power20.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up20/第二十轮报告_统一门控与零和前沿.md",
+   "src_zone": "speak",
+   "raw": "evidence/verdict20.json",
+   "target": "speak/power_up20/evidence/verdict20.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up21/第二十一轮报告_闭式可学习表示与边界最终闭环.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up21/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up21/第二十一轮报告_闭式可学习表示与边界最终闭环.md",
+   "src_zone": "speak",
+   "raw": "evidence/select21.json",
+   "target": "speak/power_up21/evidence/select21.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up21/第二十一轮报告_闭式可学习表示与边界最终闭环.md",
+   "src_zone": "speak",
+   "raw": "evidence/discriminate21.json",
+   "target": "speak/power_up21/evidence/discriminate21.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up21/第二十一轮报告_闭式可学习表示与边界最终闭环.md",
+   "src_zone": "speak",
+   "raw": "evidence/gate21.json",
+   "target": "speak/power_up21/evidence/gate21.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up21/第二十一轮报告_闭式可学习表示与边界最终闭环.md",
+   "src_zone": "speak",
+   "raw": "evidence/power21.json",
+   "target": "speak/power_up21/evidence/power21.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up21/第二十一轮报告_闭式可学习表示与边界最终闭环.md",
+   "src_zone": "speak",
+   "raw": "evidence/verdict21.json",
+   "target": "speak/power_up21/evidence/verdict21.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up22/FREEZE22.md",
+   "src_zone": "speak",
+   "raw": "speak/power_up14/ready_final3.py",
+   "target": "speak/power_up14/ready_final3.py",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "speak/power_up22/第二十二轮报告_总收口与统一账本.md",
+   "src_zone": "speak",
+   "raw": "speak/power_up14/ready_final3.py",
+   "target": "speak/power_up14/ready_final3.py",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "speak/power_up22/第二十二轮报告_总收口与统一账本.md",
+   "src_zone": "speak",
+   "raw": "speak/power_up14/ready_final3.py",
+   "target": "speak/power_up14/ready_final3.py",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "speak/power_up22/第二十二轮报告_总收口与统一账本.md",
+   "src_zone": "speak",
+   "raw": "evidence/integrity22.json",
+   "target": "speak/power_up22/evidence/integrity22.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up22/第二十二轮报告_总收口与统一账本.md",
+   "src_zone": "speak",
+   "raw": "evidence/regress22.json",
+   "target": "speak/power_up22/evidence/regress22.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up22/第二十二轮报告_总收口与统一账本.md",
+   "src_zone": "speak",
+   "raw": "evidence/ledger22.json",
+   "target": "speak/power_up22/evidence/ledger22.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up23/第二十三轮报告_放宽红线后的梯度训练与边界精确化.md",
+   "src_zone": "speak",
+   "raw": "evidence/select23.json",
+   "target": "speak/power_up23/evidence/select23.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up23/第二十三轮报告_放宽红线后的梯度训练与边界精确化.md",
+   "src_zone": "speak",
+   "raw": "evidence/select_beta23.json",
+   "target": "speak/power_up23/evidence/select_beta23.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up23/第二十三轮报告_放宽红线后的梯度训练与边界精确化.md",
+   "src_zone": "speak",
+   "raw": "evidence/discriminate23.json",
+   "target": "speak/power_up23/evidence/discriminate23.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up23/第二十三轮报告_放宽红线后的梯度训练与边界精确化.md",
+   "src_zone": "speak",
+   "raw": "evidence/gate23.json",
+   "target": "speak/power_up23/evidence/gate23.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up23/第二十三轮报告_放宽红线后的梯度训练与边界精确化.md",
+   "src_zone": "speak",
+   "raw": "evidence/power23.json",
+   "target": "speak/power_up23/evidence/power23.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up23/第二十三轮报告_放宽红线后的梯度训练与边界精确化.md",
+   "src_zone": "speak",
+   "raw": "evidence/verdict23.json",
+   "target": "speak/power_up23/evidence/verdict23.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up24/第二十四轮报告_付费买能力与H1首次成立.md",
+   "src_zone": "speak",
+   "raw": "evidence/quick24.json",
+   "target": "speak/power_up24/evidence/quick24.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up24/第二十四轮报告_付费买能力与H1首次成立.md",
+   "src_zone": "speak",
+   "raw": "evidence/full24.json",
+   "target": "speak/power_up24/evidence/full24.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up24/第二十四轮报告_付费买能力与H1首次成立.md",
+   "src_zone": "speak",
+   "raw": "evidence/long24.json",
+   "target": "speak/power_up24/evidence/long24.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up24/第二十四轮报告_付费买能力与H1首次成立.md",
+   "src_zone": "speak",
+   "raw": "evidence/long2_24.json",
+   "target": "speak/power_up24/evidence/long2_24.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up24/第二十四轮报告_付费买能力与H1首次成立.md",
+   "src_zone": "speak",
+   "raw": "evidence/gates24.json",
+   "target": "speak/power_up24/evidence/gates24.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/align25.json",
+   "target": "speak/power_up25/evidence/align25.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/scan25.json",
+   "target": "speak/power_up25/evidence/scan25.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/edge25.json",
+   "target": "speak/power_up25/evidence/edge25.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/uncap25.json",
+   "target": "speak/power_up25/evidence/uncap25.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/confirm25.json",
+   "target": "speak/power_up25/evidence/confirm25.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/edge1825.json",
+   "target": "speak/power_up25/evidence/edge1825.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/confirm_analysis25.json",
+   "target": "speak/power_up25/evidence/confirm_analysis25.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/verdict25.json",
+   "target": "speak/power_up25/evidence/verdict25.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up4/第四轮变强报告.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up4/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up6/第六轮报告_组合泛化的决定性判决.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up6/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up6/第六轮报告_组合泛化的决定性判决.md",
+   "src_zone": "speak",
+   "raw": "evidence/generalize.json",
+   "target": "speak/power_up6/evidence/generalize.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up6/第六轮报告_组合泛化的决定性判决.md",
+   "src_zone": "speak",
+   "raw": "evidence/upper_bound.json",
+   "target": "speak/power_up6/evidence/upper_bound.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up8/第八轮报告_降纯度换全面性能.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up8/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up8/第八轮报告_降纯度换全面性能.md",
+   "src_zone": "speak",
+   "raw": "evidence/balance8.json",
+   "target": "speak/power_up8/evidence/balance8.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up8/第八轮报告_降纯度换全面性能.md",
+   "src_zone": "speak",
+   "raw": "evidence/verdict8.json",
+   "target": "speak/power_up8/evidence/verdict8.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up9/第九轮报告_全面档再优化与端到端可用化.md",
+   "src_zone": "speak",
+   "raw": "evidence/config_sha256.txt",
+   "target": "speak/power_up9/evidence/config_sha256.txt",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up9/第九轮报告_全面档再优化与端到端可用化.md",
+   "src_zone": "speak",
+   "raw": "evidence/opt9.json",
+   "target": "speak/power_up9/evidence/opt9.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up9/第九轮报告_全面档再优化与端到端可用化.md",
+   "src_zone": "speak",
+   "raw": "evidence/usability9.json",
+   "target": "speak/power_up9/evidence/usability9.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  }
+ ],
+ "summary": {
+  "n_md": 124,
+  "n_refs": 371,
+  "status_counts": {
+   "ROOT_RESOLVED": 272,
+   "DANGLING": 13,
+   "RELATIVE_RESOLVED": 86
+  },
+  "n_cross_zone": 250,
+  "n_dangling_docs": 8,
+  "n_dangling_targets": 8,
+  "n_relative_resolved": 86,
+  "n_text_mention_modules": 61,
+  "n_text_with_code_edges": 16,
+  "top_text_edges": [
+   [
+    "verify",
+    30,
+    0
+   ],
+   [
+    "registry",
+    11,
+    0
+   ],
+   [
+    "__init__",
+    9,
+    0
+   ],
+   [
+    "easy_adapt",
+    9,
+    24
+   ],
+   [
+    "verify_revival",
+    8,
+    0
+   ],
+   [
+    "capability_probe",
+    7,
+    0
+   ]
+  ]
+ },
+ "checks": {
+  "TREE_SCANNED": true,
+  "NO_UNRESOLVED_STATUS": true,
+  "RELATIVE_RESOLUTION_MATTERS": true,
+  "CROSS_ZONE_REFS_FOUND": true,
+  "DANGLING_BOUNDED_AND_HONEST": true,
+  "TEXT_VS_CODE_SEPARATED": true,
+  "READ_ONLY_SCOPE": true,
+  "ACCOUNTS_COMPLETE": true
+ },
+ "ALL_PASS": true
+}

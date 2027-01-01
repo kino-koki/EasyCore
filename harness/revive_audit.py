@@ -98,7 +98,7 @@ def main():
     checks['registry_covers_core_python'] = (
         set(core_py) == {m['path'] for m in R.MODULES
                           if m['path'].endswith('.py')}
-        and len(core_py) == 64)
+        and len(core_py) == 65)
     # 与 origin/main 的 speak py 集合逐位一致（自适应，不写死轮次数）
     main_speak_py = {p for p in py if p.startswith('speak/')}
     checks['speak_line_separate'] = (
