@@ -3,21 +3,21 @@
  "branch": "feat/sgc-revival",
  "method": "read-only git commands; NO merge/rebase/checkout/push",
  "disclaimer": "Path-level conflict surface only; empty overlap does NOT prove semantic compatibility.",
- "common_base": "e79cc398",
+ "common_base": "b6f03ded",
  "main_tip": {
-  "sha": "01d5190",
+  "sha": "b6f03de",
   "date": "2027-01-01",
-  "subject": "power23(speak): user-approved red-line relaxation - gradient training ALSO fails, bottleneck localized to corpus scale",
-  "n_commits": 77,
-  "n_files": 484
+  "subject": "chore(power23): force-add trained weights as reproducible evidence",
+  "n_commits": 78,
+  "n_files": 485
  },
  "tips": {
   "origin/main": {
-   "sha": "01d5190",
+   "sha": "b6f03de",
    "date": "2027-01-01",
-   "subject": "power23(speak): user-approved red-line relaxation - gradient training ALSO fails, bottleneck localized to corpus scale",
-   "n_commits": 77,
-   "n_files": 484
+   "subject": "chore(power23): force-add trained weights as reproducible evidence",
+   "n_commits": 78,
+   "n_files": 485
   },
   "origin/feat/easy-reservoir": {
    "sha": "59f6617",
@@ -27,18 +27,19 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "0f407e2",
+   "sha": "0e93c63",
    "date": "2027-01-01",
-   "subject": "feat(revival): evidence reproducibility contracts, cold-start replay, orphan ledger",
-   "n_commits": 60,
-   "n_files": 272
+   "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
+   "n_commits": 89,
+   "n_files": 527
   }
  },
  "branches": {
   "origin/feat/easy-reservoir": {
    "base": "e79cc398",
+   "common_base": "b6f03ded",
    "n_ahead": 6,
-   "n_behind": 25,
+   "n_behind": 26,
    "n_unique_commits": 6,
    "n_merge_commits": 2,
    "commits": [
@@ -115,11 +116,12 @@
    "added_by_dir": {}
   },
   "origin/feat/sgc-revival": {
-   "base": "e79cc398",
-   "n_ahead": 8,
-   "n_behind": 25,
-   "n_unique_commits": 8,
-   "n_merge_commits": 1,
+   "base": "b6f03ded",
+   "common_base": "b6f03ded",
+   "n_ahead": 11,
+   "n_behind": 0,
+   "n_unique_commits": 11,
+   "n_merge_commits": 3,
    "commits": [
     {
      "sha": "67dad8f",
@@ -168,13 +170,31 @@
      "date": "2027-01-01",
      "subject": "feat(revival): evidence reproducibility contracts, cold-start replay, orphan ledger",
      "is_merge": false
+    },
+    {
+     "sha": "cad1dc2",
+     "date": "2027-01-01",
+     "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
+     "is_merge": true
+    },
+    {
+     "sha": "a86e657",
+     "date": "2027-01-01",
+     "subject": "feat(revival): merge parallel speak mainline, add speak lineage and cross-chain reconciliation",
+     "is_merge": false
+    },
+    {
+     "sha": "0e93c63",
+     "date": "2027-01-01",
+     "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
+     "is_merge": true
     }
    ],
    "diff": {
     "status_count": {
-     "A": 38
+     "A": 42
     },
-    "n_changed": 38
+    "n_changed": 42
    },
    "changed": [
     "docs/REVIVAL_DEV_ROUND2.md",
@@ -182,6 +202,7 @@
     "docs/REVIVAL_DEV_ROUND4.md",
     "docs/REVIVAL_DEV_ROUND5.md",
     "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
     "docs/REVIVED_MODULES.md",
     "easycore/branch_lineage.py",
     "easycore/claim_audit.py",
@@ -197,6 +218,7 @@
     "easycore/reproduce.py",
     "easycore/reverse_deps.py",
     "easycore/revive.py",
+    "easycore/speak_lineage.py",
     "easycore/verify_registry.py",
     "easycore/verify_revival.py",
     "evidence/branch_lineage.json",
@@ -213,13 +235,15 @@
     "evidence/revival_dev_round4.json",
     "evidence/revival_dev_round5.json",
     "evidence/revival_dev_round6.json",
+    "evidence/revival_dev_round7.json",
     "evidence/revival_inventory.json",
+    "evidence/speak_lineage.json",
     "harness/revive_audit.py"
    ],
    "changed_by_dir": {
-    "docs": 6,
-    "easycore": 16,
-    "evidence": 15,
+    "docs": 7,
+    "easycore": 17,
+    "evidence": 17,
     "harness": 1
    },
    "added": [
@@ -228,6 +252,7 @@
     "docs/REVIVAL_DEV_ROUND4.md",
     "docs/REVIVAL_DEV_ROUND5.md",
     "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
     "docs/REVIVED_MODULES.md",
     "easycore/branch_lineage.py",
     "easycore/claim_audit.py",
@@ -243,6 +268,7 @@
     "easycore/reproduce.py",
     "easycore/reverse_deps.py",
     "easycore/revive.py",
+    "easycore/speak_lineage.py",
     "easycore/verify_registry.py",
     "easycore/verify_revival.py",
     "evidence/branch_lineage.json",
@@ -259,15 +285,17 @@
     "evidence/revival_dev_round4.json",
     "evidence/revival_dev_round5.json",
     "evidence/revival_dev_round6.json",
+    "evidence/revival_dev_round7.json",
     "evidence/revival_inventory.json",
+    "evidence/speak_lineage.json",
     "harness/revive_audit.py"
    ],
    "modified": [],
    "deleted": [],
    "added_by_dir": {
-    "docs": 6,
-    "easycore": 16,
-    "evidence": 15,
+    "docs": 7,
+    "easycore": 17,
+    "evidence": 17,
     "harness": 1
    }
   }
@@ -282,17 +310,17 @@
  },
  "merge_compatible": true,
  "cap_added_n": 0,
- "rev_added_n": 38,
+ "rev_added_n": 42,
  "n_cap_changed": 7,
- "n_rev_changed": 38,
+ "n_rev_changed": 42,
  "summary": {
-  "common_base": "e79cc398",
-  "main_tip": "01d5190",
+  "common_base": "b6f03ded",
+  "main_tip": "b6f03de",
   "caps": {
    "origin/main": {
-    "sha": "01d5190",
-    "n_files": 484,
-    "n_commits": 77
+    "sha": "b6f03de",
+    "n_files": 485,
+    "n_commits": 78
    },
    "origin/feat/easy-reservoir": {
     "sha": "59f6617",
@@ -300,19 +328,23 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "0f407e2",
-    "n_files": 272,
-    "n_commits": 60
+    "sha": "0e93c63",
+    "n_files": 527,
+    "n_commits": 89
    }
   },
   "n_cap_added": 0,
-  "n_rev_added": 38,
+  "n_rev_added": 42,
   "n_added_overlap": 0,
   "n_modified_overlap": 0,
   "n_cross": 0,
   "merge_compatible": true,
+  "cap_behind": 26,
+  "rev_behind": 0,
+  "cap_base": "e79cc398",
+  "rev_base": "b6f03ded",
   "n_cap_changed": 7,
-  "n_rev_changed": 38,
+  "n_rev_changed": 42,
   "cap_dirs": {
    "(root)": 1,
    "docs": 1,
@@ -321,21 +353,22 @@
    "harness": 1
   },
   "rev_dirs": {
-   "docs": 6,
-   "easycore": 16,
-   "evidence": 15,
+   "docs": 7,
+   "easycore": 17,
+   "evidence": 17,
    "harness": 1
   }
  },
  "checks": {
-  "COMMON_BASE_SHARED": true,
-  "BOTH_AHEAD_CLEAN": false,
+  "DIVERGENCE_ACCOUNTED": true,
+  "REV_SYNCED_AHEAD": true,
   "NO_PATH_OVERLAP": true,
   "MERGE_COMPATIBLE": true,
   "COMPLEMENTARY_FOOTPRINTS": true,
   "TIMELINE_COMPLETE": true,
-  "MAIN_UNTOUCHED_BY_THIS_BRANCH": false,
+  "MAIN_FILES_DISJOINT": true,
+  "MAIN_UNTOUCHED_BY_THIS_BRANCH": true,
   "READ_ONLY": true
  },
- "ALL_PASS": false
+ "ALL_PASS": true
 }

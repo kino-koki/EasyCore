@@ -24,7 +24,7 @@ origin/main: e79cc39 → 01d5190   (+25 提交 / +251 文件)
 
 `git merge origin/main --no-edit` **零冲突**（`cad1dc2`）：
 main 的 251 个变更全在 `speak/` 下（另 `README.md` 修改），
-与本分支 38 个新增文件**路径重叠 0**。合并后仓库 522 文件 / 86 提交。
+与本分支 38 个新增文件**路径重叠 0**。合并后仓库 524 文件 / 88 提交。
 
 ## 二、merge 之后浮现的真问题
 
@@ -49,14 +49,14 @@ main 的 251 个变更全在 `speak/` 下（另 `README.md` 修改），
 
 | 项 | 实测 |
 |---|---:|
-| `speak/` 文件 | **226** |
-| 分叉后提交 | **25** |
+| `speak/` 文件 | **227** |
+| 分叉后提交 | **26** |
 | `FREEZE*.md` / `config_sha256.txt` | **23 / 24** |
 | evidence json / py / md | 88 / 89 / 25 |
 | 阶段目录 | 27 |
 | FREEZE 与配置哈希成对 | 23 |
 
-25 个提交里 23 个是 power_up 轮次，另有 `feat(speak)` 首句与
+26 个提交里 23 个是 power_up 轮次，另有 `feat(speak)` 首句与
 `evidence(disruptive)` 两份起点证据。每份 FREEZE 都可解析、有标题与判据段。
 
 ### 共享底座：这条主线不是外来的
@@ -102,7 +102,8 @@ bpc，而 speak 主线在换范式全失败后收口。
 `verify_revival` 采用证据对账纳入 `speak_lineage.json`，
 新增 `SPEAK_TREE_SEPARATE`、`SPEAK_LINEAGE_SUBSTANCE`；
 登记层 **80 项（64 py + 16 契约）**、导航 **35 个入口**、
-可复现契约 **17 个（12 可重生成 / 5 归档 / 35 仓库外）**、12 步拓扑。
+可复现契约 **17 个（12 可重生成 / 5 归档 / 35 仓库外）**、12 步拓扑；
+冷启动重演 **12 步 / 5 MATCH / 3 库存敏感 / 2 重型跳过 / 2 副作用 / 0 STALE / 0 失败**。
 
 `origin/main` 既有文件 **0 修改/删除**，两分支 `MERGE_COMPATIBLE=True`、
 路径重叠 0。核心 9 项 `--verify` 未动。
@@ -112,11 +113,11 @@ bpc，而 speak 主线在换范式全失败后收口。
 
 ## 六、当前状态
 
-合并后仓库 **522 文件 / 86 提交**；`speak/` 226 文件 / 25 提交 /
+合并后仓库 **524 文件 / 88 提交**；`speak/` 227 文件 / 26 提交 /
 23 FREEZE / 24 配置哈希 / 88 evidence json / 89 py；
 共享底座 26 条 import 边全指向 `easy_adapt`；
 核心区登记 64 py + 16 契约 = **80 项**、35 个 CLI 入口、
-统一验收 `ALL_PASS = True`。
+统一验收 `ALL_PASS = True`（140 项断言）。
 
 ## 七、本轮新增/更新文件
 

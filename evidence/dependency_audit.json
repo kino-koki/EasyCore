@@ -2761,7 +2761,7 @@
   },
   {
    "path": "easycore/branch_lineage.py",
-   "n_lines": 251,
+   "n_lines": 267,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3025,7 +3025,7 @@
   },
   {
    "path": "harness/revive_audit.py",
-   "n_lines": 137,
+   "n_lines": 153,
    "top_imports": [
     "__future__",
     "easycore",

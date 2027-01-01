@@ -265,10 +265,10 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
 详见 [REVIVAL_DEV_ROUND7.md](REVIVAL_DEV_ROUND7.md)。上一轮遗留的
 `git fetch` pack 损坏，定位为沙盒对新建 pack 的读取限制，改用
 `fetch.unpackLimit=1000000` 强制 loose objects 后同步成功：
-`origin/main` 从 `e79cc39` 推进到 `01d5190`（+25 提交 / +251 文件），
-`git merge origin/main` 零冲突（路径重叠 0），合并后 522 文件 / 86 提交。
+`origin/main` 从 `e79cc39` 推进到 `b6f03de`（+26 提交 / +252 文件），
+`git merge origin/main` 零冲突（路径重叠 0），合并后 524 文件 / 88 提交。
 
-新 main 带来一整条平行主线 **`speak/`（power_up1..23，226 文件）**，
+新 main 带来一整条平行主线 **`speak/`（power_up1..23，227 文件）**，
 由 `feat/easy-speaks` fast-forward 进 main。本轮新增
 `easycore/speak_lineage.py` 只读审计其谱系、23 轮结论链与共享底座：
 23 FREEZE / 24 配置哈希 / 88 evidence json / 89 py；
@@ -306,7 +306,7 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
 **20 个仓库内缺失模块名**、**8 个沉睡模块机制真复活**、
 **39 个孤儿（38 个有理由 / 1 个待复核）**、24 个跨分支可见模块、
 **12 个可重生成证据契约 / 5 个归档 / 35 个仓库外**、
-`speak/` 226 文件 / 25 提交 / 23 FREEZE / 26 条共享底座 import 边、
-合并后仓库 522 文件 / 86 提交、两分支 `MERGE_COMPATIBLE=True`、
-`9/9 core checks`、统一验收 `ALL_PASS = True`；
+`speak/` 227 文件 / 26 提交 / 23 FREEZE / 26 条共享底座 import 边、
+合并后仓库 524 文件 / 88 提交、两分支 `MERGE_COMPATIBLE=True`、
+`9/9 core checks`、统一验收 `ALL_PASS = True`（140 项断言）；
 文档声明过期 0 条，依赖登记漂移 0 条。

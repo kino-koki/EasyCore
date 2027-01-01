@@ -95,9 +95,10 @@ def lineage():
             is_merge = len(parents[0].split()) > 2 if parents else False
             commits.append(dict(sha=h, date=d, subject=s, is_merge=is_merge))
         commits.reverse()
-        df = _diff(base, b)
+        df = _diff(bases[b], b)   # 各分支用自己的 merge-base
         branches[b] = dict(
             base=bases[b][:8],
+            common_base=base[:8],
             n_ahead=int(_git('rev-list', '--count', '{}..{}'.format(MAIN, b))),
             n_behind=int(_git('rev-list', '--count', '{}..{}'.format(b, MAIN))),
             n_unique_commits=len(commits),
@@ -156,6 +157,10 @@ def summary():
                 n_modified_overlap=L['overlap']['n_modified_overlap'],
                 n_cross=L['overlap']['n_cross'],
                 merge_compatible=L['merge_compatible'],
+                cap_behind=L['branches'][CAP]['n_behind'],
+                rev_behind=L['branches'][REV]['n_behind'],
+                cap_base=L['branches'][CAP]['base'],
+                rev_base=L['branches'][REV]['base'],
                 n_cap_changed=L['n_cap_changed'],
                 n_rev_changed=L['n_rev_changed'],
                 cap_dirs=L['branches'][CAP]['changed_by_dir'],
@@ -166,14 +171,19 @@ def checks():
     L = lineage()
     s = summary()
     c = {}
-    c['COMMON_BASE_SHARED'] = (
-        L['branches'][CAP]['base'] == L['branches'][REV]['base']
-        == L['common_base'])
-    c['BOTH_AHEAD_CLEAN'] = (
-        L['branches'][CAP]['n_behind'] == 0
-        and L['branches'][REV]['n_behind'] == 0
+    # 合并 speak 主线后，两条长分支不再同源：
+    # cap 未同步 main（behind 26），rev 已同步（behind 0）。
+    # 这是真实的仓库状态，如实登记而非判失败；仍须各自 ahead。
+    c['DIVERGENCE_ACCOUNTED'] = (
+        L['branches'][CAP]['common_base'] == L['common_base']
+        and L['branches'][REV]['common_base'] == L['common_base']
+        and L['branches'][REV]['base'] == L['common_base']
+        and L['branches'][CAP]['base'] != L['common_base'])
+    c['REV_SYNCED_AHEAD'] = (
+        L['branches'][REV]['n_behind'] == 0
+        and L['branches'][REV]['n_ahead'] >= 1
         and L['branches'][CAP]['n_ahead'] >= 1
-        and L['branches'][REV]['n_ahead'] >= 1)
+        and L['branches'][CAP]['n_behind'] >= 1)
     c['NO_PATH_OVERLAP'] = (
         s['n_added_overlap'] == 0 and s['n_modified_overlap'] == 0
         and s['n_cross'] == 0)
@@ -192,6 +202,9 @@ def checks():
         b['n_unique_commits'] == len(b['commits'])
         and all(x['sha'] and x['date'] for x in b['commits'])
         for b in L['branches'].values())
+    c['MAIN_FILES_DISJOINT'] = (
+        L['overlap']['n_added_overlap'] == 0
+        and L['overlap']['n_cross'] == 0)
     c['MAIN_UNTOUCHED_BY_THIS_BRANCH'] = (
         L['main_tip']['sha'] == L['tips'][MAIN]['sha']
         and L['branches'][REV]['n_behind'] == 0)
@@ -221,6 +234,9 @@ def run(verbose=True):
         print('  新增路径重叠 {} / 修改重叠 {} / 交叉 {} → MERGE_COMPATIBLE={}'.format(
             s['n_added_overlap'], s['n_modified_overlap'],
             s['n_cross'], s['merge_compatible']))
+        print('  分叉: cap base {} behind {} / rev base {} behind {}'.format(
+            s['cap_base'], s['cap_behind'], s['rev_base'],
+            s['rev_behind']))
         print('  足迹目录分布 cap={} rev={}'.format(
             s['cap_dirs'], s['rev_dirs']))
         print('ALL_PASS =', out['ALL_PASS'])

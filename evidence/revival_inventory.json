@@ -1,9 +1,9 @@
 {
  "title": "EasyCore main git 历史审计与模块复兴清单",
  "branch": "feat/sgc-revival",
- "base": "origin/main @ 01d5190",
+ "base": "origin/main @ b6f03de",
  "history": {
-  "n_commits": 77,
+  "n_commits": 78,
   "commits": [
    {
     "sha": "1aefd73",
@@ -466,9 +466,15 @@
     "date": "2027-01-01",
     "subject": "power23(speak): user-approved red-line relaxation - gradient training ALSO fails, bottleneck localized to corpus scale",
     "files_changed": 16
+   },
+   {
+    "sha": "b6f03de",
+    "date": "2027-01-01",
+    "subject": "chore(power23): force-add trained weights as reproducible evidence",
+    "files_changed": 2
    }
   ],
-  "n_tree_files": 484,
+  "n_tree_files": 485,
   "by_dir": {
    "(root)": 4,
    "contracts": 16,
@@ -478,7 +484,7 @@
    "evidence": 120,
    "\"evidence": 29,
    "harness": 12,
-   "speak": 226,
+   "speak": 227,
    "\"speak": 24,
    "tools": 1
   },
@@ -492,8 +498,8 @@
   "py": 46
  },
  "live_main_counts": {
-  "commits": 77,
-  "tree_files": 484,
+  "commits": 78,
+  "tree_files": 485,
   "py": 135,
   "speak_py": 89
  },

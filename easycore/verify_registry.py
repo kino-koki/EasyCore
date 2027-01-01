@@ -50,12 +50,19 @@ def main():
     main_py = {p for p in _git('ls-tree', '-r', '--name-only',
                                'origin/main').splitlines() if p.endswith('.py')}
     registered_py = {m['path'] for m in R.MODULES if m['path'].endswith('.py')}
-    check('COVERS_ALL_PYTHON_FILES', py_files == registered_py,
-          'branch tree {} py / registered {} py, missing={}'.format(
-              len(py_files), len(registered_py),
-              sorted(py_files - registered_py)[:5]))
-    check('COVERS_MAIN_PYTHON_FILES', main_py <= registered_py,
-          'origin/main {} py all registered'.format(len(main_py)))
+    # 合并 speak 主线后：登记层覆盖【核心区】，speak/ 由
+    # easycore/speak_lineage.py 单独审计，不塞进同一张登记表。
+    core_py = {p for p in py_files if not p.startswith('speak/')}
+    speak_py = py_files - core_py
+    main_core = {p for p in main_py if not p.startswith('speak/')}
+    check('COVERS_CORE_PYTHON_FILES', core_py == registered_py,
+          'core {} py / registered {} py'.format(
+              len(core_py), len(registered_py)))
+    check('COVERS_MAIN_CORE_PYTHON_FILES', main_core <= registered_py,
+          'origin/main core {} py all registered'.format(len(main_core)))
+    check('SPEAK_LINE_SEPARATE',
+          len(speak_py) >= 80 and not (speak_py & registered_py),
+          '{} speak py handled by speak_lineage'.format(len(speak_py)))
 
     # 2. 契约 16 项
     contracts = {p for p in _git('ls-tree', '-r', '--name-only',
