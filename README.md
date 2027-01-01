@@ -988,7 +988,7 @@ toy 机制层系统，不宣称组合泛化、规模化质量或超越预训练�
 
 > 报告 `speak/power_up7/第七轮报告_换范式第一步的失败方式.md`；复现
 > `cd speak/power_up7 && python compose7.py && python inject.py && python inject_full.py`。
-> 口径冻结于 `FREEZE7.md`，**主判据一字未改**，架构未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE7.md`，**主判据一字未改**，架构未动，署名恒 kino-kino。
 
 第六轮要求「换范式」。本轮执行最小合法第一步：用训练流 bigram 的
 **传递闭包**构造 `comp = {(x,y,z): (x,y)∈bigram ∧ (y,z)∈bigram ∧
@@ -1031,7 +1031,7 @@ full hit3 从 0.7325 崩到 0.3353~0.4370（T2 崩坏）。
 
 > 报告 `speak/power_up8/第八轮报告_降纯度换全面性能.md`；复现
 > `cd speak/power_up8 && python balance8.py && python verdict8.py`。
-> 口径冻结于 `FREEZE8.md`，**主判据一字未改**，架构未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE8.md`，**主判据一字未改**，架构未动，署名恒 kino-kino。
 
 **降纯度的精确定义**（不是改尺子）：把 `pure_hit3` 从"必须 >0.0207 且
 >0.0459 的门槛"降为综合矩阵里的一条**记录轴**（权重仅 0.05）；
@@ -1080,7 +1080,7 @@ E1/E4/E5 与 P2、第七轮边界精确化结论不变；toy 机制层系统，
 
 > 报告 `speak/power_up9/第九轮报告_全面档再优化与端到端可用化.md`；复现
 > `cd speak/power_up9 && python opt9.py && python usability9.py`。
-> 口径冻结于 `FREEZE9.md`，**主判据一字未改**，架构未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE9.md`，**主判据一字未改**，架构未动，署名恒 kino-kino。
 
 **T1 Pareto 推进**：固定 50k 流（boot 13.7s、状态 5,505,544 B 不变），
 一次生成 32×32=1024 候选池后只重算重排分数。新增广义解析项全部只引用
@@ -1130,7 +1130,7 @@ toy 机制层系统，不宣称组合泛化、规模化质量或超越预训练�
 
 > 报告 `speak/power_up10/第十轮报告_100M级免预训练实例.md`；复现
 > `cd speak/power_up10 && python scale100m.py && python usability100m.py`。
-> 口径冻结于 `FREEZE10.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE10.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 **「100m」消歧**：本架构无可训练参数，与「100M 参数」最接近且可核查的是
 **显式可寻址常驻状态**。解析扫描全部合法档后取最近的
@@ -1180,7 +1180,7 @@ toy 机制层系统，不宣称组合泛化、文案级可用、规模化质量�
 
 > 报告 `speak/power_up11/第十一轮报告_似然桥接的判决.md`；复现
 > `cd speak/power_up11 && python bridge11.py && python corr11.py`。
-> 口径冻结于 `FREEZE11.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE11.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 第十轮反差：100M 档 held bpc 2.1918 明显更好，生成质量却没涨。
 现有 `rank_on_train.score` 是训练流 3-gram 命中率（检索式计数重排），
@@ -1239,7 +1239,7 @@ E1/E4/E5、P2 与第五~十轮结论均不变；toy 机制层系统，
 
 > 报告 `speak/power_up12/第十二轮报告_使其可用.md`；复现
 > `cd speak/power_up12 && python repair12.py && python ngram_repair.py && python final12.py`。
-> 口径冻结于 `FREEZE12.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE12.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 「继续，使其可以为止」按主线理解为「直到真正可用」。机制层已触顶，
 离可用最近的可证伪一层是**输出造词**（第九/十轮 chat 造词率 20.21%/17.89%）。
@@ -1312,7 +1312,7 @@ E1/E4/E5、P2 与第五~十一轮结论均不变（本轮是第十一轮相关�
 
 > 报告 `speak/power_up13/第十三轮报告_排印规范化与replay裁决.md`；复现
 > `cd speak/power_up13 && python detok13.py && python replay13.py && python final13.py`。
-> 口径冻结于 `FREEZE13.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE13.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 补上「能读」之前最后一层展示缺口：`ready_final.py` 用 `' '.join(tokens)`
 导致标点被空格切开。从 `byte_corpus5.train_text` 逐标点统计前驱/后继是否
@@ -1382,7 +1382,7 @@ E1/E4/E5、P2 与第五~十二轮结论均不变；toy 机制层系统，
 
 > 报告 `speak/power_up14/第十四轮报告_分级贴附与高阶命中的边界.md`；复现
 > `cd speak/power_up14 && python sym14.py && python power14.py && python confirm14.py && python final14.py`。
-> 口径冻结于 `FREEZE14.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE14.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 **T1 上轮"未做"的符号贴附：一刀切翻车、分级做是白得。**
 训练流多数投票（规则表 831 B 含第十三轮标点）：`_` 一致率 0.9941/0.9917、
@@ -1458,7 +1458,7 @@ E1/E4/E5、P2 与第五~十三轮结论均不变；toy 机制层系统，
 
 > 报告 `speak/power_up15/第十五轮报告_配对纠正与长会话终检.md`；复现
 > `cd speak/power_up15 && python pair15.py && python stress15.py`。
-> 口径冻结于 `FREEZE15.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE15.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 **统计假设成立**：第十四轮把 `"` 当单个符号投票，一致率仅
 0.5318/0.6189。本轮把 2826 个引号按出现顺序配成 **1413 对**（正好偶数），
@@ -1532,7 +1532,7 @@ E1/E4/E5、P2 与第五~十四轮结论均不变；toy 机制层系统，
 
 > 报告 `speak/power_up16/第十六轮报告_换范式第一步的判定.md`；复现
 > `cd speak/power_up16 && python class16.py && python rerank16.py && python boundary16.py`。
-> 口径冻结于 `FREEZE16.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE16.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 前十五轮一直说"需换范式"，本轮**真正执行最小合法第一步**：
 从词级训练流（40000 token，V=256）构造**解析分布式类表示**——
@@ -1593,7 +1593,7 @@ E1/E4/E5、P2 与第五~十五轮结论均不变；toy 机制层系统，
 
 > 报告 `speak/power_up17/第十七轮报告_连续相容性与判别重排断点.md`；复现
 > `cd speak/power_up17 && python bridge17.py && python rerank17.py && python verdict17.py`。
-> 口径冻结于 `FREEZE17.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE17.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 第十六轮要求"在 23.6 万合法空间内部做判别"，本轮把二值可组合性换成
 **连续相容性 `bridge` = log1p(C(a,b)/C(b)) + log1p(C(b,c)/C(b))**
@@ -1665,7 +1665,7 @@ E1/E4/E5、P2 与第五~十六轮结论均不变；toy 机制层系统，
 
 > 报告 `speak/power_up18/第十八轮报告_改采样路径与内部准则反转.md`；复现
 > `cd speak/power_up18 && python select18.py && python decode_bridge18.py && python power18.py && python verdict18.py`。
-> 口径冻结于 `FREEZE18.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE18.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 第十七轮说"要改生成/采样路径"，本轮**真改了**：
 `decode_bridge` 复制 `B4.decode` 结构，不改 `Easy` / `predict()` /
@@ -1746,7 +1746,7 @@ E1/E4/E5、P2 与第五~十七轮结论均不变；toy 机制层系统，
 
 > 报告 `speak/power_up19/第十九轮报告_显式构造未见合法组合与边界闭环.md`；复现
 > `cd speak/power_up19 && python decode_compose19.py && python power19.py && python verdict19.py`。
-> 口径冻结于 `FREEZE19.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE19.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 第十八轮说"需要的是能生成未见但合法组合的表示/采样机制"，本轮**真的造出来了**：
 `decode_compose19` 不是给 `predict()` 加偏置，而是**提议-验收（propose-verify）
@@ -1821,7 +1821,7 @@ E1/E4/E5、P2 与第五~十八轮结论均不变；toy 机制层系统，
 > 报告 `speak/power_up20/第二十轮报告_统一门控与零和前沿.md`；复现
 > `cd speak/power_up20 && python decode_joint20.py && python power20.py && python verdict20.py`。
 > 口径冻结于 `FREEZE20.md`（含实验设计修正追加节），**主判据一字未改**，
-> 架构代码未动，署名恒 kino-koki。
+> 架构代码未动，署名恒 kino-kino。
 
 第十九轮留下一条没用过的读数：`corr(verify_logP, novel_comp) = −0.9393`、
 `corr(..., ALL) = +0.5409`，并指出"缺的是把结构合法与语言概率
@@ -1890,7 +1890,7 @@ E1/E4/E5、P2 与第五~十九轮结论均不变；toy 机制层系统，
 
 > 报告 `speak/power_up21/第二十一轮报告_闭式可学习表示与边界最终闭环.md`；复现
 > `cd speak/power_up21 && python ridge21.py && python discriminate21.py && python decode_ridge21.py && python power21.py && python verdict21.py`。
-> 口径冻结于 `FREEZE21.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE21.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 第二十轮说"统一二者需要**可学习的分布式表示**（即放预训练红线）"。
 本轮把全系列唯一没用在这条路线上的合法能力搬出来：**E1 同构的闭式岭读出**
@@ -1970,7 +1970,7 @@ E1/E4/E5、P2 与第五~二十轮结论均不变；toy 机制层系统，
 
 > 报告 `speak/power_up22/第二十二轮报告_总收口与统一账本.md`；复现
 > `cd speak/power_up22 && python integrity22.py && python regress22.py && python ledger22.py`。
-> 口径冻结于 `FREEZE22.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE22.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 二十一轮把换范式路线推到"边界最终闭环"（六路径全 `passing=[]`、
 解析/闭式自由度已穷尽）。本轮**不再新增注定失败的路径**，
@@ -2033,7 +2033,7 @@ P2 能力轴触顶；换范式五路径全 `passing=[]`。
 
 **T4 主干同步**：远端 `main` 从 `e79cc39` fast-forward 到本轮 HEAD
 （无改写、无覆盖、无 rebase），本地 `main` 同步、全入口最终复核、
-署名 author/committer 均 `kino-koki`。
+署名 author/committer 均 `kino-kino`。
 **本轮不改默认、不加新入口、不放宽任何红线**；
 归一化是解析账本不是新实验，不把"U 口径对齐"包装成能力突破。
 
@@ -2044,7 +2044,7 @@ E1/E4/E5、P2 与第五~二十一轮结论均不变；toy 机制层系统，
 
 > 报告 `speak/power_up23/第二十三轮报告_放宽红线后的梯度训练与边界精确化.md`；
 > 复现 `cd speak/power_up23 && python train23.py && python select_beta23.py && python decode_learned23.py && python discriminate23.py && python power23.py && python verdict23.py`。
-> 口径冻结于 `FREEZE23.md`，**主判据一字未改**，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE23.md`，**主判据一字未改**，架构代码未动，署名恒 kino-kino。
 
 第二十二轮写明「继续突破需用户显式拍板是否放预训练语料/梯度红线」，
 用户**明确选择「放宽红线做真训练」**并已知代价（放弃免预训练核心定位）。
@@ -2113,7 +2113,7 @@ toy 机制层对照，不宣称规模化质量或超越任何真正的预训练�
 
 > 报告 `speak/power_up24/第二十四轮报告_付费买能力与H1首次成立.md`；
 > 复现 `cd speak/power_up24 && python joint24.py --quick|--full|--long|--long2 && python gates24.py`。
-> 口径冻结于 `FREEZE24.md`；探针口径一字未改，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE24.md`；探针口径一字未改，架构代码未动，署名恒 kino-kino。
 
 用户本轮指令：「开始突破瓶颈，只要**不预训练**并且**便宜**、**能力强**，
 **到底是不是白得不重要**」。据此**撤销**第二十三轮「放宽红线做真训练」
@@ -2188,7 +2188,7 @@ H1 首次成立、长屏障非触顶组增益仍在。第二十三轮「真正�
 
 > 报告 `speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md`；
 > 复现 `cd speak/power_up25 && python capacity25.py --align|--scan|--confirm|--edge18 && python confirm25.py && python verdict25.py`。
-> 口径冻结于 `FREEZE25.md`；探针口径一字未改，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE25.md`；探针口径一字未改，架构代码未动，署名恒 kino-kino。
 
 沿第二十四轮证实的真实杠杆（在线闭式读出容量）继续付费，
 **不预训练/便宜/允许付费**三条不变。`CapReadout` 只改特征 z 的容量与族：
@@ -2244,7 +2244,7 @@ edge18 108(240.3s) / uncap 18 / edge 18 jobs。
 
 > 报告 `speak/power_up26/第二十六轮报告_换特征机制与求解范式边界.md`；
 > 复现 `cd speak/power_up26 && python mixreadout26.py --align && python mixreadout26.py --full && python verdict26.py`。
-> 口径冻结于 `FREEZE26.md`；探针口径一字未改，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE26.md`；探针口径一字未改，架构代码未动，署名恒 kino-kino。
 
 r25 说「要扩张需另一种特征/记忆机制或架构改动」，本轮真换了：
 `MixReadout` 复刻 `PP.T2` 求解语义（`W=solve(A,b)` 每步闭式、λ=1、严格

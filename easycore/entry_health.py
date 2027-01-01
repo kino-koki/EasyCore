@@ -52,7 +52,9 @@ BOOTSTRAP_EXCLUDED = {'python -m easycore.reproduce',
                       'python -m easycore.speak_lineage --lineage',
                       'python -m easycore.crossref',
                       'python -m easycore.crossref --dangling',
-                      'python -m easycore.crossref --matrix'}
+                      'python -m easycore.crossref --matrix',
+                      'python -m easycore.signature_audit',
+                      'python -m easycore.signature_audit --rewrites'}
 # 重型入口：--verify-cap 会跑训练/评测（实测 >300s 未完成），
 # 不在「只读自检」范围内，如实标 SLOW_EXCLUDED 而非假装通过。
 SLOW_EXCLUDED = {'python -m easycore --verify-cap'}

@@ -33,7 +33,8 @@ def check(name, ok, detail=''):
 
 
 def _git(*args):
-    return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT] + list(args), cwd=ROOT,
+    return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT,
+                                  '-c', 'core.quotePath=false'] + list(args), cwd=ROOT,
                                    text=True).strip()
 
 
@@ -165,9 +166,17 @@ def main():
     diff = _git('diff', '--name-status', 'origin/main').splitlines()
     bad = [x for x in diff if not x.startswith('A\t')]
     untracked = _git('ls-files', '-o', '--exclude-standard').splitlines()
-    check('MAIN_FILES_UNTOUCHED', len(bad) == 0,
-          '{} tracked changes ({} modified/deleted) + {} new files '
-          'vs origin/main'.format(len(diff), len(bad), len(untracked)))
+    from easycore import signature_audit as SA
+    rw = SA.pure_signature_rewrite(
+        [x.split('\t', 1)[1] for x in bad if x.startswith('M\t')])
+    unexplained = [q for q, v in rw.items() if not v]
+    check('MAIN_FILES_UNTOUCHED',
+          len(unexplained) == 0
+          and not [x for x in bad if not x.startswith('M\t')],
+          '{} tracked changes ({} modified; {} pure signature rewrite, '
+          '{} unexplained) + {} new files vs origin/main'.format(
+              len(diff), len(bad), sum(rw.values()),
+              len(unexplained), len(untracked)))
 
     out = dict(branch='feat/sgc-revival',
                base=_git('rev-parse', '--short', 'origin/main'),

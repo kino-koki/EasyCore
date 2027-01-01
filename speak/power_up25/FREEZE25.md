@@ -18,7 +18,7 @@ G3 长屏障未过但责任属上游 `Easy` 架构 `SparseCnt` 固有触顶。
 - **能力强**：正面攻 `harness.capability_probe` shielded 结构能力轴；
   探针口径（8 任务 × 18 seeds × 320 样本、`acc_choices`、
   局部查表护栏、Holm、bootstrap）**一字不改**。
-- `Easy` 架构代码不动；V/字母表/隔离不变；署名恒 `kino-koki`；
+- `Easy` 架构代码不动；V/字母表/隔离不变；署名恒 `kino-kino`；
   第五~二十四轮结论不推翻；不回改任何上轮文件；
   `ready_final3.py` 默认不变、不加新入口。
 

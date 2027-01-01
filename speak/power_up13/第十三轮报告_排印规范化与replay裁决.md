@@ -3,7 +3,7 @@
 > 2027-01-01 本地迭代收口。承接 `feat/easy-speaks`（`c28b1fc`）。
 > 口径冻结于 `FREEZE13.md`；**主判据一字未改**（同 `talk.judge_one`、
 > 同 32 组 = 8 prompt × 4 seed、同阈值、同基线、同 eval3/held4）；
-> 生成/重排/修复/排印只引用训练流；`Easy` 架构代码不动；署名恒 `kino-koki`。
+> 生成/重排/修复/排印只引用训练流；`Easy` 架构代码不动；署名恒 `kino-kino`。
 > 复现：`cd power_up13 && python detok13.py && python replay13.py
 > && python final13.py`。
 

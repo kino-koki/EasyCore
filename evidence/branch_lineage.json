@@ -27,10 +27,10 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "eeb5c1a",
+   "sha": "0912861",
    "date": "2027-01-01",
-   "subject": "feat(revival): ingest r26 solver-paradigm ceiling, regen audits",
-   "n_commits": 101,
+   "subject": "chore(revival): final converged evidence after r26 merge",
+   "n_commits": 102,
    "n_files": 563
   }
  },
@@ -118,9 +118,9 @@
   "origin/feat/sgc-revival": {
    "base": "58e89424",
    "common_base": "58e89424",
-   "n_ahead": 20,
+   "n_ahead": 21,
    "n_behind": 0,
-   "n_unique_commits": 20,
+   "n_unique_commits": 21,
    "n_merge_commits": 6,
    "commits": [
     {
@@ -241,6 +241,12 @@
      "sha": "eeb5c1a",
      "date": "2027-01-01",
      "subject": "feat(revival): ingest r26 solver-paradigm ceiling, regen audits",
+     "is_merge": false
+    },
+    {
+     "sha": "0912861",
+     "date": "2027-01-01",
+     "subject": "chore(revival): final converged evidence after r26 merge",
      "is_merge": false
     }
    ],
@@ -390,9 +396,9 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "eeb5c1a",
+    "sha": "0912861",
     "n_files": 563,
-    "n_commits": 101
+    "n_commits": 102
    }
   },
   "n_cap_added": 0,

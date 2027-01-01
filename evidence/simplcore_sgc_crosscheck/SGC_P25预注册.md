@@ -76,5 +76,5 @@
 
 - 所有 A 类读数写入 `p25_*.json` 与 `P25_剩余项实证报告.md`，append-only 到总纲 §11。
 - B 类逐条列在报告「仍不可达」节，不因为 A 类做成而放宽。
-- 提交署名一律 `kino-koki`，推送 `kino-koki/EasyCore`。
+- 提交署名一律 `kino-kino`，推送 `kino-koki/EasyCore`。
 - 判据在任何 P25 训练产物生成前已写入本文件并推送，**不按结果改**。

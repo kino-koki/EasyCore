@@ -64,6 +64,9 @@ ENTRIES = [
     ('python -m easycore.crossref', '跨文档引用图与悬空引用审计'),
     ('python -m easycore.crossref --dangling', '只列真悬空引用'),
     ('python -m easycore.crossref --matrix', '跨区引用矩阵'),
+    ('python -m easycore.signature_audit', '署名统一审计'),
+    ('python -m easycore.signature_audit --rewrites', '只列署名改写文件'),
+
 
 
 
@@ -120,7 +123,7 @@ def checks():
     n = nav()
     c = {}
     c['ON_REVIVAL_BRANCH'] = n['branch'] == 'feat/sgc-revival'
-    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 81
+    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 82
     c['BURIAL_SIGNALS_PRESERVED'] = (
         n['burial_signals']['buried_executables'] == 9
         and n['burial_signals']['contract_nav_refs'] == 0)

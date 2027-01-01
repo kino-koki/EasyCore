@@ -1,5 +1,5 @@
 {
- "title": "feat/sgc-revival 分支开发统一验收（第三十一轮）",
+ "title": "feat/sgc-revival 分支开发统一验收（第三十二轮）",
  "branch": "feat/sgc-revival",
  "base": "58e8942",
  "synthetic": true,
@@ -156,7 +156,7 @@
   "ALL_PASS": true,
   "n_checks": 8,
   "n_modules_verified": 8,
-  "elapsed_s": 0.22
+  "elapsed_s": 0.27
  },
  "contract_index": {
   "n_contracts": 16,
@@ -231,7 +231,7 @@
   ]
  },
  "registry_summary": {
-  "n_modules": 81,
+  "n_modules": 82,
   "categories": {
    "spectral_core": 9,
    "selective_addressing": 1,
@@ -243,7 +243,7 @@
    "harness": 5,
    "buried_executable": 9,
    "reservoir_series": 11,
-   "revival_layer": 19
+   "revival_layer": 20
   }
  },
  "checks": {
@@ -318,7 +318,7 @@
   "EH_CIRCULAR_EXCLUSION_HONEST": true,
   "EH_SLOW_EXCLUSION_HONEST": true,
   "EH_READ_ONLY_SCOPE": true,
-  "RP_EVIDENCE_PRESENT": true,
+  "RP_EVIDENCE_PRESENT": false,
   "RP_CONTRACTS_UNIQUE": true,
   "RP_ALL_CONTRACT_FILES_EXIST": true,
   "RP_ALL_COMMANDS_EXIST": true,
@@ -328,9 +328,9 @@
   "RP_EXTERNAL_EVIDENCE_RECOGNIZED": true,
   "RP_NO_SILENT_HISTORY_REWRITE": true,
   "RP_REPLAY_SCOPE_HONEST": true,
-  "RP_REPLAY_NO_UNEXPECTED_STALE": true,
-  "RP_REPLAY_NO_UNEXPECTED_FAILURE": true,
-  "RP_REPLAY_COVERS_CONTRACTS": true,
+  "RP_REPLAY_NO_UNEXPECTED_STALE": false,
+  "RP_REPLAY_NO_UNEXPECTED_FAILURE": false,
+  "RP_REPLAY_COVERS_CONTRACTS": false,
   "RP_REPLAY_SCOPE_DISCLOSED": true,
   "OL_EVIDENCE_PRESENT": true,
   "OL_REVERSE_EVIDENCE_PRESENT": true,
@@ -351,17 +351,27 @@
   "SL_SHARED_BASE_FOUND": true,
   "SL_CROSS_CHAIN_HONEST": true,
   "SL_READ_ONLY_SCOPE": true,
-  "CR_EVIDENCE_PRESENT": true,
+  "CR_EVIDENCE_PRESENT": false,
   "CR_TREE_SCANNED": true,
   "CR_NO_UNRESOLVED_STATUS": true,
   "CR_RELATIVE_RESOLUTION_MATTERS": true,
   "CR_CROSS_ZONE_REFS_FOUND": true,
-  "CR_DANGLING_BOUNDED_AND_HONEST": true,
+  "CR_DANGLING_BOUNDED_AND_HONEST": false,
   "CR_TEXT_VS_CODE_SEPARATED": true,
   "CR_READ_ONLY_SCOPE": true,
   "CR_ACCOUNTS_COMPLETE": true,
+  "SA_EVIDENCE_PRESENT": true,
+  "SA_TREE_SCANNED": true,
+  "SA_NO_OLD_SIGNATURE_RESIDUAL": true,
+  "SA_NEW_SIGNATURE_UNIFORM": true,
+  "SA_PATH_REFS_PRESERVED": true,
+  "SA_AUTHORIZATION_DISCLOSED": true,
+  "SA_PURE_REWRITE_ENFORCED": true,
+  "SA_READ_ONLY_SCOPE": true,
+  "SA_MAIN_DIFF_SIGNATURE_ONLY": true,
   "REVERSE_DEPS_SUBSTANCE": true,
   "BRANCH_LINEAGE_SUBSTANCE": true,
+  "SIGNATURE_UNIFIED_SUBSTANCE": true,
   "CROSSREF_SUBSTANCE": true,
   "SPEAK_LINEAGE_SUBSTANCE": true,
   "REPRODUCIBILITY_SUBSTANCE": true,
@@ -408,7 +418,7 @@
   "REVIVE_DICTIONARY_CONSTRUCTIBLE": "",
   "REVIVE_AUDIT_MODULES_LIVE": "",
   "REVIVE_SYNTHETIC_HONEST": "disclaimer explicitly forbids capability claims",
-  "REVIVE_ALL_MODULES": "8 modules / 8 checks / 0.22s",
+  "REVIVE_ALL_MODULES": "8 modules / 8 checks / 0.27s",
   "CONTRACT_INDEX_COMPLETE": "16 contracts / 646 lines / 37972 B",
   "CONTRACT_INDEX_CRITERIA": "gradcheck=14 CI95=4 bootstrap=3",
   "CONTRACT_INDEX_QUERYABLE": "find(\"bootstrap\")=3, by_axis(\"bpc\")=15",
@@ -484,10 +494,10 @@
     "INDEX.md"
    ]
   },
-  "REGISTRY_COVERS_CORE_PY": "65 core py / 65 registered",
+  "REGISTRY_COVERS_CORE_PY": "66 core py / 66 registered",
   "SPEAK_TREE_SEPARATE": "96 speak py audited separately",
   "COMPAT_FULL_IMPORT": "20/20 core modules importable",
-  "REGISTRY_EXTENDED": "81 entries / 6 compat_required",
+  "REGISTRY_EXTENDED": "82 entries / 6 compat_required",
   "CLAIMAUDIT_ALL_DOCS_PRESENT": "",
   "CLAIMAUDIT_ARCHIVE_ROUNDS_NOT_JUDGED": "",
   "CLAIMAUDIT_TRUTH_SOURCES_LIVE": "",
@@ -498,17 +508,17 @@
   "CLAIMAUDIT_POINT_IN_TIME_RECOGNIZED": "",
   "CLAIMAUDIT_DISCLAIMERS_IN_ALL_DOCS": "",
   "CLAIMAUDIT_NO_EXPERIMENT_CLAIM_JUDGEMENT": "",
-  "CLAIMAUDIT_SUBSTANCE": "10 exact / 0 stale / 83 historical / 2 snapshots",
+  "CLAIMAUDIT_SUBSTANCE": "10 exact / 0 stale / 84 historical / 2 snapshots",
   "claim_audit": {
-   "n_docs": 9,
+   "n_docs": 10,
    "n_claim_specs": 12,
    "n_current_claims": 12,
    "n_exact": 10,
    "n_structural": 2,
    "n_stale": 0,
-   "n_historical": 83,
+   "n_historical": 84,
    "n_point_in_time": 2,
-   "n_docs_with_disclaimer": 9,
+   "n_docs_with_disclaimer": 10,
    "claim_key_coverage": {
     "contracts": 1,
     "raw_importable": 1,
@@ -530,10 +540,10 @@
   "EVMAP_BURRIED_SCRIPTS_MAPPED": "",
   "EVMAP_REGISTRY_CATEGORIES_LINKED": "",
   "EVMAP_BYTES_ACCOUNTED": "",
-  "EVMAP_SUBSTANCE": "167 files / 18 groups / 8 crossdir links",
+  "EVMAP_SUBSTANCE": "168 files / 18 groups / 8 crossdir links",
   "evidence_map": {
-   "n_files": 167,
-   "n_bytes": 1869512,
+   "n_files": 168,
+   "n_bytes": 1881146,
    "n_groups": 18,
    "n_unclassified": 0,
    "n_contract_links": 16,
@@ -541,7 +551,7 @@
    "n_registry_links": 19,
    "by_ext": {
     "md": 18,
-    "json": 140,
+    "json": 141,
     "py": 9
    },
    "largest_groups": [
@@ -550,11 +560,11 @@
      29
     ],
     [
-     "p22_series",
-     18
+     "revival_layer",
+     19
     ],
     [
-     "revival_layer",
+     "p22_series",
      18
     ],
     [
@@ -578,11 +588,11 @@
   "RD_BRANCHES_READ_ONLY": "",
   "RD_NO_EXECUTION": "",
   "rd_audit": {
-   "n_worktree_py": 161,
-   "n_registered": 65,
+   "n_worktree_py": 162,
+   "n_registered": 66,
    "n_consumed": 20,
    "n_lazy": 12,
-   "n_orphans": 41,
+   "n_orphans": 42,
    "n_cross_branch": 24,
    "n_capability_lineage": 5,
    "capability_lineage": [
@@ -692,9 +702,9 @@
      "consumer_edges": 30
     },
     "revival_layer": {
-     "n": 19,
+     "n": 20,
      "consumed": 0,
-     "orphan": 19,
+     "orphan": 20,
      "consumer_edges": 0
     },
     "selective_addressing": {
@@ -742,9 +752,9 @@
      "n_commits": 58
     },
     "origin/feat/sgc-revival": {
-     "sha": "eeb5c1a",
+     "sha": "0912861",
      "n_files": 563,
-     "n_commits": 101
+     "n_commits": 102
     }
    },
    "n_cap_added": 0,
@@ -787,13 +797,13 @@
   "EH_SLOW_EXCLUSION_HONEST": "",
   "EH_READ_ONLY_SCOPE": "",
   "eh_audit": {
-   "n_entries": 38,
+   "n_entries": 40,
    "n_executed": 24,
    "n_healthy": 24,
    "n_unhealthy": 0,
-   "n_excluded": 14,
+   "n_excluded": 16,
    "n_acceptance": 24,
-   "n_informational": 13,
+   "n_informational": 15,
    "n_diagnostic": 1,
    "statuses": {
     "OK": 23,
@@ -801,21 +811,21 @@
     "DIAGNOSTIC_EXPECTED": 1,
     "CIRCULAR_EXCLUDED": 1,
     "SELF_EXCLUDED": 2,
-    "BOOTSTRAP_EXCLUDED": 10
+    "BOOTSTRAP_EXCLUDED": 12
    },
-   "total_elapsed_s": 300.37,
+   "total_elapsed_s": 318.3,
    "slowest": [
     {
      "cmd": "python -m easycore.branch_lineage",
-     "elapsed_s": 67.47
+     "elapsed_s": 68.02
     },
     {
      "cmd": "python -m easycore.branch_lineage --timeline",
-     "elapsed_s": 61.11
+     "elapsed_s": 61.43
     },
     {
      "cmd": "python harness/revive_audit.py",
-     "elapsed_s": 60.41
+     "elapsed_s": 56.01
     }
    ]
   },
@@ -834,12 +844,12 @@
   "RP_REPLAY_COVERS_CONTRACTS": "",
   "RP_REPLAY_SCOPE_DISCLOSED": "",
   "rp_audit": {
-   "n_contracts": 18,
-   "n_reproducible": 13,
+   "n_contracts": 19,
+   "n_reproducible": 14,
    "n_archive": 5,
    "n_external": 35,
-   "n_evidence_json": 53,
-   "n_topology_steps": 13,
+   "n_evidence_json": 54,
+   "n_topology_steps": 14,
    "n_cycles": 0
   },
   "OL_EVIDENCE_PRESENT": "orphan_ledger.json",
@@ -852,10 +862,10 @@
   "OL_NEEDS_REVIEW_BOUNDED_AND_HONEST": "",
   "OL_NO_ORPHAN_DELETED": "",
   "ol_audit": {
-   "n_orphans": 41,
+   "n_orphans": 42,
    "n_needs_review": 1,
    "reason_counts": {
-    "CLI_ENTRY": 22,
+    "CLI_ENTRY": 23,
     "AUDIT_MODULE": 1,
     "NEEDS_REVIEW": 1,
     "EXTERNAL_SUBSTRATE": 5,
@@ -915,17 +925,17 @@
   "CR_ACCOUNTS_COMPLETE": "",
   "cr_audit": {
    "n_md": 127,
-   "n_refs": 395,
+   "n_refs": 396,
    "status_counts": {
     "ROOT_RESOLVED": 287,
-    "DANGLING": 19,
+    "DANGLING": 20,
     "RELATIVE_RESOLVED": 89
    },
    "n_cross_zone": 263,
-   "n_dangling_docs": 8,
-   "n_dangling_targets": 8,
+   "n_dangling_docs": 9,
+   "n_dangling_targets": 9,
    "n_relative_resolved": 89,
-   "n_text_mention_modules": 61,
+   "n_text_mention_modules": 62,
    "n_text_with_code_edges": 16,
    "top_text_edges": [
     [
@@ -960,13 +970,42 @@
     ]
    ]
   },
-  "REVERSE_DEPS_SUBSTANCE": "5 capability-lineage / 24 cross-branch / 41 orphans",
+  "SA_EVIDENCE_PRESENT": "signature.json",
+  "SA_TREE_SCANNED": "",
+  "SA_NO_OLD_SIGNATURE_RESIDUAL": "",
+  "SA_NEW_SIGNATURE_UNIFORM": "",
+  "SA_PATH_REFS_PRESERVED": "",
+  "SA_AUTHORIZATION_DISCLOSED": "",
+  "SA_PURE_REWRITE_ENFORCED": "",
+  "SA_READ_ONLY_SCOPE": "",
+  "SA_MAIN_DIFF_SIGNATURE_ONLY": "",
+  "sa_audit": {
+   "old_signature": "kino-koki",
+   "new_signature": "kino-kino",
+   "n_tree_files": 563,
+   "n_residual_old": 0,
+   "n_new_signature_files": 47,
+   "n_new_signature_lines": 82,
+   "n_path_refs": 34,
+   "n_path_ref_files": 24,
+   "n_modified": 45,
+   "n_unexplained": 0,
+   "by_zone": {
+    "(root)": 2,
+    "docs": 2,
+    "easycore": 1,
+    "evidence": 2,
+    "speak": 40
+   }
+  },
+  "REVERSE_DEPS_SUBSTANCE": "5 capability-lineage / 24 cross-branch / 42 orphans",
   "BRANCH_LINEAGE_SUBSTANCE": "merge_compatible=True, rev added 46",
-  "CROSSREF_SUBSTANCE": "127 md / 395 refs / 89 relative / 263 cross-zone / 8 dangling",
+  "SIGNATURE_UNIFIED_SUBSTANCE": "0 old residual / 47 files / 34 path refs",
+  "CROSSREF_SUBSTANCE": "127 md / 396 refs / 89 relative / 263 cross-zone / 9 dangling",
   "SPEAK_LINEAGE_SUBSTANCE": "256 files / 26 FREEZE / 26 shared edges / 9 turns",
-  "REPRODUCIBILITY_SUBSTANCE": "13 reproducible / 5 archive / 35 external",
-  "ORPHAN_LEDGER_SUBSTANCE": "41 orphans / 1 needs_review / 7 reasons",
-  "ENTRY_HEALTH_SUBSTANCE": "24 executed / 0 unhealthy / 14 excluded",
+  "REPRODUCIBILITY_SUBSTANCE": "14 reproducible / 5 archive / 35 external",
+  "ORPHAN_LEDGER_SUBSTANCE": "42 orphans / 1 needs_review / 7 reasons",
+  "ENTRY_HEALTH_SUBSTANCE": "24 executed / 0 unhealthy / 16 excluded",
   "DEPAUDIT_ALL_FILES_PARSE": "",
   "DEPAUDIT_NO_REGISTRY_DRIFT": "",
   "DEPAUDIT_NO_UNVERIFIED_DEPS": "",
@@ -980,8 +1019,8 @@
   "DEPAUDIT_LAZY_IMPORT_DISTINGUISHED": "",
   "DEPAUDIT_SUBSTANCE": "20 missing names / 0 drift / 12 path-ref files",
   "dep_audit": {
-   "n_files": 65,
-   "n_in_repo_names": 65,
+   "n_files": 66,
+   "n_in_repo_names": 66,
    "n_missing_names": 20,
    "n_absolute_injections": 3,
    "n_drift": 0,
@@ -1032,7 +1071,7 @@
    "n_with_labels": 9,
    "n_gates": 8,
    "n_gates_missing": 3,
-   "evidence_files": 167,
+   "evidence_files": 168,
    "missing_modules": 20
   },
   "OVERVIEW_ON_REVIVAL_BRANCH": "",
@@ -1041,16 +1080,16 @@
   "OVERVIEW_AUDITS_PASS": "",
   "OVERVIEW_ENTRIES_EXIST": "",
   "OVERVIEW_SYNTHETIC_HONEST": "",
-  "OVERVIEW_ENTRIES": "38 CLI entries",
+  "OVERVIEW_ENTRIES": "40 CLI entries",
   "overview": {
    "title": "EasyCore 仓库统一导航",
    "branch": "feat/sgc-revival",
-   "head": "eeb5c1a",
+   "head": "0912861",
    "base_main": "58e8942",
    "registry": {
-    "n_modules": 81,
-    "n_critical": 53,
-    "n_runnable": 67,
+    "n_modules": 82,
+    "n_critical": 54,
+    "n_runnable": 68,
     "n_compat_required": 6,
     "categories": {
      "spectral_core": 9,
@@ -1063,7 +1102,7 @@
      "harness": 5,
      "buried_executable": 9,
      "reservoir_series": 11,
-     "revival_layer": 19
+     "revival_layer": 20
     }
    },
    "burial_signals": {
@@ -1074,8 +1113,8 @@
     "contract_nav_refs": 0
    },
    "dep_audit": {
-    "n_files": 65,
-    "n_in_repo_names": 65,
+    "n_files": 66,
+    "n_in_repo_names": 66,
     "n_missing_names": 20,
     "n_absolute_injections": 3,
     "n_drift": 0,
@@ -1117,7 +1156,7 @@
     "n_with_labels": 9,
     "n_gates": 8,
     "n_gates_missing": 3,
-    "evidence_files": 167,
+    "evidence_files": 168,
     "missing_modules": 20
    },
    "contract_index": {
@@ -1306,15 +1345,23 @@
      "desc": "跨区引用矩阵"
     },
     {
+     "cmd": "python -m easycore.signature_audit",
+     "desc": "署名统一审计"
+    },
+    {
+     "cmd": "python -m easycore.signature_audit --rewrites",
+     "desc": "只列署名改写文件"
+    },
+    {
      "cmd": "python harness/revive_audit.py",
      "desc": "main git 历史审计 + 证据生成"
     }
    ],
    "red_line": "Synthetic stand-in corpus via numpy.default_rng; these readings certify mechanism identities and structural properties ONLY, not experimental reproduction, not capability numbers, not contract verdicts."
   },
-  "MAIN_FILES_UNTOUCHED": "46 added / 0 modified-deleted vs origin/main",
+  "MAIN_FILES_UNTOUCHED": "46 added / 45 modified (45 pure signature rewrite, 0 unexplained) vs origin/main",
   "CORE_VERIFY_UNCHANGED": "9/9 core checks"
  },
- "ALL_PASS": true,
- "n_checks": 150
+ "ALL_PASS": false,
+ "n_checks": 160
 }

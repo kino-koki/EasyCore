@@ -3,13 +3,13 @@
  "branch": "feat/sgc-revival",
  "method": "read-only contract/topology audit; replay writes to memory only",
  "disclaimer": "REPRODUCIBLE != ARCHIVE: regenerating archived round verdicts would silently rewrite history; EXTERNAL evidence requires the absent session data substrate.",
- "n_contracts": 18,
- "n_evidence_json": 53,
- "n_reproducible": 13,
+ "n_contracts": 19,
+ "n_evidence_json": 54,
+ "n_reproducible": 14,
  "n_archive": 5,
  "n_external_evidence": 35,
  "by_category": {
-  "REPRODUCIBLE": 11,
+  "REPRODUCIBLE": 12,
   "REPRODUCIBLE_WRITES_SELF": 1,
   "REPRODUCIBLE_SELF": 1,
   "ARCHIVE": 5
@@ -72,7 +72,8 @@
     "reproducibility.json",
     "orphan_ledger.json",
     "speak_lineage.json",
-    "crossref.json"
+    "crossref.json",
+    "signature.json"
    ],
    "category": "REPRODUCIBLE",
    "note": "最新一轮统一验收（读全部证据做对账）"
@@ -101,6 +102,13 @@
    ],
    "category": "REPRODUCIBLE",
    "note": "孤儿模块分类账本（读反向图证据）"
+  },
+  {
+   "evidence": "signature.json",
+   "command": "python -m easycore.signature_audit --json",
+   "depends_on": [],
+   "category": "REPRODUCIBLE",
+   "note": "署名统一审计"
   },
   {
    "evidence": "crossref.json",
@@ -250,6 +258,14 @@
   },
   {
    "kind": "GENERATE",
+   "evidence": "signature.json",
+   "command": "python -m easycore.signature_audit --json",
+   "category": "REPRODUCIBLE",
+   "depends_on": [],
+   "note": "署名统一审计"
+  },
+  {
+   "kind": "GENERATE",
    "evidence": "revival_dev_round7.json",
    "command": "python -m easycore.verify_revival --json",
    "category": "REPRODUCIBLE",
@@ -263,7 +279,8 @@
     "reproducibility.json",
     "orphan_ledger.json",
     "speak_lineage.json",
-    "crossref.json"
+    "crossref.json",
+    "signature.json"
    ],
    "note": "最新一轮统一验收（读全部证据做对账）"
   },
@@ -316,22 +333,24 @@
   "branch": "feat/sgc-revival",
   "method": "regenerate into memory, structural diff ignoring volatile fields; NO evidence file overwritten",
   "disclaimer": "Stock-counting evidence naturally changes as new evidence files land; such diffs are labelled STOCK_SENSITIVE, not STALE. Heavy bootstrap entries are skipped, not counted as passing.",
-  "n_steps": 13,
+  "n_steps": 14,
   "self_referential_notes": [
    "revival_inventory.json",
    "reproducibility.json"
   ],
-  "n_match": 7,
-  "n_stale": 0,
+  "n_match": 6,
+  "n_stale": 1,
   "n_stock_sensitive": 2,
   "n_heavy_bootstrap": 2,
-  "n_failed": 0,
+  "n_failed": 1,
   "n_side_effecting": 2,
   "statuses": {
-   "MATCH": 7,
+   "MATCH": 6,
    "STOCK_SENSITIVE": 2,
    "SIDE_EFFECTING_SKIPPED": 2,
-   "HEAVY_BOOTSTRAP_SKIPPED": 2
+   "HEAVY_BOOTSTRAP_SKIPPED": 2,
+   "RUN_FAILED": 1,
+   "STALE": 1
   },
   "results": [
    {
@@ -420,9 +439,43 @@
     "evidence": "crossref.json",
     "command": "python -m easycore.crossref --json",
     "category": "REPRODUCIBLE",
-    "status": "MATCH",
-    "n_diff": 0,
-    "n_keys": 21
+    "status": "RUN_FAILED",
+    "returncode": 1,
+    "n_diff": -1,
+    "note": ""
+   },
+   {
+    "evidence": "signature.json",
+    "command": "python -m easycore.signature_audit --json",
+    "category": "REPRODUCIBLE",
+    "status": "STALE",
+    "n_diff": 9,
+    "diff_keys": [
+     "by_zone",
+     "n_new_signature_files",
+     "n_new_signature_lines",
+     "n_path_ref_files",
+     "n_path_ref_lines",
+     "n_path_refs",
+     "new_signature_files",
+     "path_ref_files",
+     "summary"
+    ],
+    "unexpected_diff_keys": [
+     "summary"
+    ],
+    "stock_sensitive_fields": [
+     "by_zone",
+     "main_diff",
+     "n_new_signature_files",
+     "n_new_signature_lines",
+     "n_path_ref_files",
+     "n_path_ref_lines",
+     "n_path_refs",
+     "n_tree_files",
+     "new_signature_files",
+     "path_ref_files"
+    ]
    },
    {
     "evidence": "revival_dev_round7.json",
@@ -468,7 +521,8 @@
    "stock_sensitive": [
     "contract_verifiability.json",
     "dependency_audit.json",
-    "evidence_map.json"
+    "evidence_map.json",
+    "signature.json"
    ],
    "heavy_bootstrap": [
     "entry_health.json",
@@ -480,12 +534,12 @@
   }
  },
  "summary": {
-  "n_contracts": 18,
-  "n_reproducible": 13,
+  "n_contracts": 19,
+  "n_reproducible": 14,
   "n_archive": 5,
   "n_external": 35,
-  "n_evidence_json": 53,
-  "n_topology_steps": 13,
+  "n_evidence_json": 54,
+  "n_topology_steps": 14,
   "n_cycles": 0
  },
  "checks": {
@@ -498,10 +552,10 @@
   "EXTERNAL_EVIDENCE_RECOGNIZED": true,
   "NO_SILENT_HISTORY_REWRITE": true,
   "REPLAY_SCOPE_HONEST": true,
-  "REPLAY_NO_UNEXPECTED_STALE": true,
-  "REPLAY_NO_UNEXPECTED_FAILURE": true,
-  "REPLAY_COVERS_CONTRACTS": true,
+  "REPLAY_NO_UNEXPECTED_STALE": false,
+  "REPLAY_NO_UNEXPECTED_FAILURE": false,
+  "REPLAY_COVERS_CONTRACTS": false,
   "REPLAY_SCOPE_DISCLOSED": true
  },
- "ALL_PASS": true
+ "ALL_PASS": false
 }

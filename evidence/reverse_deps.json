@@ -3,12 +3,12 @@
  "branch": "feat/sgc-revival",
  "method": "AST import edges only; read-only git show, NO execution, NO branch switch",
  "disclaimer": "An import edge is usage-lineage, not proof of correctness or capability.",
- "n_worktree_py": 161,
- "n_registered_modules": 65,
- "n_edges": 161,
+ "n_worktree_py": 162,
+ "n_registered_modules": 66,
+ "n_edges": 162,
  "n_modules_with_consumers": 20,
  "n_modules_with_lazy_consumers": 12,
- "n_orphans": 41,
+ "n_orphans": 42,
  "n_cross_branch": 24,
  "n_capability_lineage": 5,
  "capability_files": [
@@ -119,9 +119,9 @@
    "consumer_edges": 30
   },
   "revival_layer": {
-   "n": 19,
+   "n": 20,
    "consumed": 0,
-   "orphan": 19,
+   "orphan": 20,
    "consumer_edges": 0
   },
   "selective_addressing": {
@@ -241,6 +241,7 @@
   "harness/run_sgc_neg.py",
   "easycore/sgc_real_cost.py",
   "harness/sgcv6_final_judge.py",
+  "easycore/signature_audit.py",
   "easycore/speak_lineage.py",
   "harness/stat_validation.py",
   "easycore/verify.py",
@@ -1500,6 +1501,18 @@
    "is_orphan": false
   },
   {
+   "module": "signature_audit",
+   "path": "easycore/signature_audit.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
    "module": "speak_lineage",
    "path": "easycore/speak_lineage.py",
    "category": "revival_layer",
@@ -1573,11 +1586,11 @@
   }
  ],
  "summary": {
-  "n_worktree_py": 161,
-  "n_registered": 65,
+  "n_worktree_py": 162,
+  "n_registered": 66,
   "n_consumed": 20,
   "n_lazy": 12,
-  "n_orphans": 41,
+  "n_orphans": 42,
   "n_cross_branch": 24,
   "n_capability_lineage": 5,
   "capability_lineage": [
@@ -1687,9 +1700,9 @@
     "consumer_edges": 30
    },
    "revival_layer": {
-    "n": 19,
+    "n": 20,
     "consumed": 0,
-    "orphan": 19,
+    "orphan": 20,
     "consumer_edges": 0
    },
    "selective_addressing": {

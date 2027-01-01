@@ -269,6 +269,12 @@ MODULES = [
        scope='extended', note='第二十五轮：契约可核验性地图，把判据分为结构型/'
             '统计型/统一口径型，明确统计判据 NOT_VERIFIABLE_HERE；'
             '只读，不判定契约。'),
+    _m('easycore/signature_audit.py', 'revival_layer', 'critical',
+       ['report', 'pure_signature_rewrite', 'checks'],
+       scope='extended', note='第三十二轮：用户显式授权的署名统一'
+            '（旧署名 → kino-kino）只读核验；精确判定相对 '
+            'origin/main 的 M 文件是否只含署名 token 改写，'
+            '事实性 kino-koki/xxx 仓库路径原样保留。'),
     _m('easycore/crossref.py', 'revival_layer', 'critical',
        ['graph', 'summary', 'checks'],
        scope='extended', note='第三十一轮：124 份 md 的 370 条路径引用图，'

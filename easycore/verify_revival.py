@@ -40,13 +40,14 @@ def check(name, ok, detail=''):
 
 
 def _git(*a):
-    return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT] + list(a), cwd=ROOT,
+    return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT,
+                                  '-c', 'core.quotePath=false'] + list(a), cwd=ROOT,
                                    text=True).strip()
 
 
 def main():
     if '--json' not in sys.argv:
-        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 31)')
+        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 32)')
 
     # --- 1. 机制真复活 ---------------------------------------------------
     rv = revive.run(verbose=False)
@@ -108,7 +109,7 @@ def main():
           sum(v is True for v in full.values()) == 20 and len(full) == 20,
           '20/20 core modules importable')
     check('REGISTRY_EXTENDED',
-          len(R.MODULES) == 81 and inv['n_compat_required'] == 6,
+          len(R.MODULES) == 82 and inv['n_compat_required'] == 6,
           '{} entries / {} compat_required'.format(
               len(R.MODULES), inv['n_compat_required']))
 
@@ -144,6 +145,7 @@ def main():
         'OL': 'orphan_ledger.json',
         'SL': 'speak_lineage.json',
         'CR': 'crossref.json',
+        'SA': 'signature.json',
     }
     for prefix, fn in AUDIT_EVIDENCE.items():
         p = os.path.join(ROOT, 'evidence', fn)
@@ -175,6 +177,15 @@ def main():
     ol = DETAILS.get('ol_audit', {})
     sl = DETAILS.get('sl_audit', {})
     cr = DETAILS.get('cr_audit', {})
+    sa = DETAILS.get('sa_audit', {})
+    check('SIGNATURE_UNIFIED_SUBSTANCE',
+          sa.get('n_residual_old', 99) == 0
+          and sa.get('n_new_signature_files', 0) >= 40
+          and sa.get('n_path_refs', 0) >= 30,
+          '{} old residual / {} files / {} path refs'.format(
+              sa.get('n_residual_old'),
+              sa.get('n_new_signature_files'), sa.get('n_path_refs')))
+
     check('CROSSREF_SUBSTANCE',
           cr.get('n_md', 0) >= 120
           and cr.get('n_refs', 0) >= 350
@@ -246,9 +257,19 @@ def main():
     # --- 4. 不冲突与核心不变 ---------------------------------------------
     diff = _git('diff', '--name-status', 'origin/main').splitlines()
     bad = [x for x in diff if not x.startswith('A\t')]
-    check('MAIN_FILES_UNTOUCHED', len(bad) == 0,
-          '{} added / {} modified-deleted vs origin/main'.format(
-              len(diff) - len(bad), len(bad)))
+    # 用户显式授权：仅本分支统一署名字符串。精确核验每个 M 文件
+    # 「把新署名还原成旧署名后 == origin/main 版本」，
+    # 只含该 token 改写才算授权例外，任何实质改动仍算未授权。
+    from easycore import signature_audit as SA
+    rw = SA.pure_signature_rewrite(
+        [x.split('\t', 1)[1] for x in bad if x.startswith('M\t')])
+    unexplained = [q for q, v in rw.items() if not v]
+    check('MAIN_FILES_UNTOUCHED', len(unexplained) == 0
+          and not [x for x in bad if not x.startswith('M\t')],
+          '{} added / {} modified ({} pure signature rewrite, '
+          '{} unexplained) vs origin/main'.format(
+              len(diff) - len(bad), len(bad),
+              sum(rw.values()), len(unexplained)))
     from easycore import verify
     v = verify.run(verbose=False)
     check('CORE_VERIFY_UNCHANGED', v['ALL_PASS'],
@@ -256,7 +277,7 @@ def main():
                                      len(v['checks'])))
 
     out = dict(
-        title='feat/sgc-revival 分支开发统一验收（第三十一轮）',
+        title='feat/sgc-revival 分支开发统一验收（第三十二轮）',
         branch='feat/sgc-revival',
         base=_git('rev-parse', '--short', 'origin/main'),
         synthetic=True,

@@ -4,15 +4,15 @@
  "method": "read-only text scan of HEAD .md files; two-resolution (repo-root then document-relative); NO import/execution",
  "disclaimer": "Text mentions != code import edges; the two are registered side by side, never conflated. Dangling references are reported honestly, NOT repaired.",
  "n_md": 127,
- "n_refs": 395,
+ "n_refs": 396,
  "status_counts": {
   "ROOT_RESOLVED": 287,
-  "DANGLING": 19,
+  "DANGLING": 20,
   "RELATIVE_RESOLVED": 89
  },
  "by_src_zone": {
   "(root)": 77,
-  "docs": 221,
+  "docs": 222,
   "evidence": 4,
   "speak": 93
  },
@@ -20,7 +20,7 @@
   "docs": 53,
   "evidence": 79,
   "harness": 19,
-  "easycore": 114,
+  "easycore": 115,
   "tools": 3,
   "speak": 127
  },
@@ -112,6 +112,9 @@
    "evidence/word_count.json",
    "evidence/xxx.json"
   ],
+  "docs/REVIVED_MODULES.md": [
+   "easycore/signature_audit.py"
+  ],
   "docs/SGC_P25预注册.md": [
    "docs/cloud_train/CLOUD_FAST_REPORT.md"
   ],
@@ -132,9 +135,9 @@
    "docs/SGC_FAMILY.md"
   ]
  },
- "n_dangling_docs": 8,
- "n_dangling_targets": 8,
- "n_text_mention_modules": 61,
+ "n_dangling_docs": 9,
+ "n_dangling_targets": 9,
+ "n_text_mention_modules": 62,
  "n_text_with_code_edges": 16,
  "text_edges": [
   {
@@ -2745,6 +2748,14 @@
    "status": "ROOT_RESOLVED"
   },
   {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "easycore/signature_audit.py",
+   "target": "easycore/signature_audit.py",
+   "target_zone": "easycore",
+   "status": "DANGLING"
+  },
+  {
    "src": "docs/SGC_P25预注册.md",
    "src_zone": "docs",
    "raw": "docs/cloud_train/CLOUD_FAST_REPORT.md",
@@ -3611,17 +3622,17 @@
  ],
  "summary": {
   "n_md": 127,
-  "n_refs": 395,
+  "n_refs": 396,
   "status_counts": {
    "ROOT_RESOLVED": 287,
-   "DANGLING": 19,
+   "DANGLING": 20,
    "RELATIVE_RESOLVED": 89
   },
   "n_cross_zone": 263,
-  "n_dangling_docs": 8,
-  "n_dangling_targets": 8,
+  "n_dangling_docs": 9,
+  "n_dangling_targets": 9,
   "n_relative_resolved": 89,
-  "n_text_mention_modules": 61,
+  "n_text_mention_modules": 62,
   "n_text_with_code_edges": 16,
   "top_text_edges": [
    [
@@ -3661,10 +3672,10 @@
   "NO_UNRESOLVED_STATUS": true,
   "RELATIVE_RESOLUTION_MATTERS": true,
   "CROSS_ZONE_REFS_FOUND": true,
-  "DANGLING_BOUNDED_AND_HONEST": true,
+  "DANGLING_BOUNDED_AND_HONEST": false,
   "TEXT_VS_CODE_SEPARATED": true,
   "READ_ONLY_SCOPE": true,
   "ACCOUNTS_COMPLETE": true
  },
- "ALL_PASS": true
+ "ALL_PASS": false
 }

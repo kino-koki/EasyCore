@@ -69,23 +69,40 @@ def graph():
     tree = set(_git('ls-tree', '-r', '--name-only', 'HEAD'))
     mds = sorted(p for p in tree if p.endswith('.md'))
     rows = []
+    n_dangling_list_items = 0
+    n_placeholders = 0
     for p in mds:
         text = open(os.path.join(ROOT, p), encoding='utf-8',
                     errors='replace').read()
         base = os.path.dirname(p)
-        for m in PAT.finditer(text):
-            q = m.group(0)
-            if q in tree:
-                status, target = 'ROOT_RESOLVED', q
-            else:
-                rel = os.path.normpath(os.path.join(base, q))
-                if rel in tree:
-                    status, target = 'RELATIVE_RESOLVED', rel
+        # 「悬空清单」段落里列举的路径是【被登记的对象】，不是引用：
+        # 否则审计报告列举悬空项会自我制造更多悬空，形成自指膨胀。
+        in_list = False
+        for line_no, raw_line in enumerate(text.splitlines(), 1):
+            if raw_line.lstrip().startswith('#'):
+                in_list = bool(re.search(
+                    r'真悬空|悬空清单|如实登记|DANGLING',
+                    raw_line))
+                continue
+            for m in PAT.finditer(raw_line):
+                q = m.group(0)
+                if in_list:
+                    n_dangling_list_items += 1
+                    continue
+                if '/xxx.' in q:      # 举例用占位符，不是引用
+                    n_placeholders += 1
+                    continue
+                if q in tree:
+                    status, target = 'ROOT_RESOLVED', q
                 else:
-                    status, target = 'DANGLING', q
-            rows.append(dict(src=p, src_zone=_zone(p), raw=q,
-                             target=target, target_zone=_zone(target),
-                             status=status))
+                    rel = os.path.normpath(os.path.join(base, q))
+                    if rel in tree:
+                        status, target = 'RELATIVE_RESOLVED', rel
+                    else:
+                        status, target = 'DANGLING', q
+                rows.append(dict(src=p, src_zone=_zone(p), raw=q,
+                                 target=target, target_zone=_zone(target),
+                                 status=status))
 
     status = Counter(r['status'] for r in rows)
     by_src = Counter(r['src_zone'] for r in rows)
@@ -126,12 +143,16 @@ def graph():
         title='EasyCore 跨文档引用图与悬空引用审计',
         branch='feat/sgc-revival',
         method='read-only text scan of HEAD .md files; two-resolution '
-               '(repo-root then document-relative); NO import/execution',
+               '(repo-root then document-relative); excludes '
+               'dangling-list sections and xxx placeholders; '
+               'NO import/execution',
         disclaimer=('Text mentions != code import edges; the two are '
                     'registered side by side, never conflated. Dangling '
                     'references are reported honestly, NOT repaired.'),
         n_md=len(mds),
         n_refs=len(rows),
+        n_dangling_list_items=n_dangling_list_items,
+        n_placeholders=n_placeholders,
         status_counts=dict(status),
         by_src_zone=dict(by_src),
         by_target_zone=dict(by_target),
