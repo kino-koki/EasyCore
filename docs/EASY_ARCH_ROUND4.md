@@ -137,8 +137,11 @@ OPENBLAS_NUM_THREADS=1 numactl --cpunodebind=0 --membind=0 \
 
 - P0 默认档 bpc/state 与改动前逐位等价；`--verify-easy` **38/38**；
   9 项 `--verify`、10 项 `--verify-icsp`、27 轮 speak 结论均不推翻。
-- 局部聚合仍是 AA/Hedge 形式（局部遗憾界与全局同阶），**没有**破坏
-  1-mixable 保证；未采用第三轮否决过的「强行抬权重」。
+- 局部聚合仍是 AA/Hedge 形式，未采用第三轮否决过的「强行抬权重」。
+  ⚠️ **本行「局部遗憾界与全局同阶」的说法已在第五轮被更正**：见
+  `docs/EASY_ARCH_ROUND5.md` 与 `easycore/regret.py` —— slot 档的真实
+  聚合损失只有平凡上界 `logK + 2B`（实测 B≈2.6×10⁶），即局部聚合
+  以失去紧遗憾保证换取经验增益。
 - 长流用循环 README 语料，会抬高 verbatim 记忆读数，不外推到真实
   1e9 独立语料；分片外推是线性上界，需实机复核。
 - V=256 字节级、状态 4.14 MB，**不是 1B 参数模型**；全程无梯度、

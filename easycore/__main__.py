@@ -160,6 +160,25 @@ def main():
         print(json.dumps({k: v for k, v in agg.items() if k != 'shards'},
                         indent=1, ensure_ascii=False))
         return 0
+    if '--verify-regret' in a:
+        from easycore.regret import suite
+        import os
+        import numpy as np
+
+        def ro(name, default=None):
+            return (a[a.index(name) + 1]
+                    if name in a and a.index(name) + 1 < len(a) else default)
+
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        seq = np.frombuffer(open(os.path.join(here, 'README.md'), 'rb').read(),
+                            dtype=np.uint8).astype(np.int64)[:int(ro('--steps', 2500))]
+        cfg = dict(V=int(ro('--V', 256)), vocab_mode='budget',
+                   slot_budget=256, gate_mode='slot',
+                   deep=ro('--deep', 'on'), cap_policy='decay')
+        r = suite(seq, cfg, verbose=not ('--json' in a))
+        if '--json' in a:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
     if '--easy-demo' in a:
         from easycore import Easy
         from easycore.easy_adapt import bigram_seq
