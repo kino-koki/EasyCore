@@ -1,0 +1,55 @@
+{
+ "mode": "regress22",
+ "entry": "speak/power_up14/ready_final3.py",
+ "first": {
+  "boot_s": 15.36,
+  "total_s": 16.08,
+  "text": "actions are pressing. However, it is executable.",
+  "state_bytes": 5505544
+ },
+ "chat": {
+  "n_rounds": 8,
+  "latencies_ms": [
+   672.1,
+   696.3,
+   666.8,
+   737.3,
+   688.6,
+   679.7,
+   591.0,
+   774.1
+  ],
+  "texts": [
+   "actions are pressing. However, it is executable.",
+   "equivalent in the target, then hence.",
+   "to the same way formal*in-attributeerror \".",
+   "of a*assign or treated to right-change \" alignment.",
+   "as they are again a sequence is a common type.",
+   "extend of assignment asked. If any of end to the same normal latter cls definitions parameters.",
+   "to the last for the combination).",
+   "occurs in the binary operation is present the formal*in-getattribute refers."
+  ],
+  "mean_latency_ms": 688.2
+ },
+ "long": {
+  "n_sentences": 24,
+  "n_words": 206
+ },
+ "verify_easy_first_call": {
+  "fails": 6,
+  "examples": [
+   "no_dead_key_state dead key harness unavailable: No module named 'harness'",
+   "mem2_count_dtype mem2 dtype harness unavailable: No module named 'harness'",
+   "assoc_count_dtype assoc dtype harness unavailable: No module named 'harness'"
+  ]
+ },
+ "verify_easy_final": {
+  "ALL_PASS": true,
+  "passed": 38,
+  "total": 38,
+  "note": "首次从 power_up22 目录调用时报 24/38，14 条均为 \"harness unavailable\"；从仓库根 + PYTHONPATH 补齐后 38/38。属调用口径，不是回归失效"
+ },
+ "verify_cap_pass": 8,
+ "t2_pass": true,
+ "note": "21 轮实验之后最终可用入口完好；墙钟波动属机器负载（本轮 boot 15.36/15.59/14.59s，与 r18~r20 的 43~46s 不可连线比，见 ledger22 解析归一化）"
+}

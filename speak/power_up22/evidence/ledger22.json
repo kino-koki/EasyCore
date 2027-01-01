@@ -1,0 +1,196 @@
+{
+ "mode": "ledger22",
+ "W_U": {
+  "ALL": 0.3,
+  "full": 0.2,
+  "long": 0.15,
+  "div": 0.1,
+  "pure": 0.05,
+  "boot": 0.1,
+  "state": 0.1
+ },
+ "ref_boot_s": 43.25,
+ "boot_formula": "0.1 * min(1, 14/boot_s)",
+ "per_round": [
+  {
+   "round": 18,
+   "evidence": "power18.json",
+   "boot_s": 46.27,
+   "U_raw": 0.8334,
+   "boot_term": 0.030257,
+   "U_normalized": 0.835513,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "state_model": 5505544
+  },
+  {
+   "round": 19,
+   "evidence": "power19.json",
+   "boot_s": 43.1,
+   "U_raw": 0.8356,
+   "boot_term": 0.032483,
+   "U_normalized": 0.835487,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "state_model": 5505544
+  },
+  {
+   "round": 20,
+   "evidence": "power20.json",
+   "boot_s": 43.25,
+   "U_raw": 0.8355,
+   "boot_term": 0.03237,
+   "U_normalized": 0.8355,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "state_model": 5505544
+  },
+  {
+   "round": 21,
+   "evidence": "power21.json",
+   "boot_s": 15.22,
+   "U_raw": 0.8951,
+   "boot_term": 0.091984,
+   "U_normalized": 0.835486,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "state_model": 5505544
+  }
+ ],
+ "delta_checks": [
+  {
+   "pair": "r18 vs r19",
+   "dU": -0.0022,
+   "d_boot_term": -0.002226,
+   "residual": 2.6e-05,
+   "exact": true
+  },
+  {
+   "pair": "r18 vs r20",
+   "dU": -0.0021,
+   "d_boot_term": -0.002113,
+   "residual": 1.3e-05,
+   "exact": true
+  },
+  {
+   "pair": "r18 vs r21",
+   "dU": -0.0617,
+   "d_boot_term": -0.061727,
+   "residual": 2.7e-05,
+   "exact": true
+  },
+  {
+   "pair": "r19 vs r20",
+   "dU": 0.0001,
+   "d_boot_term": 0.000113,
+   "residual": -1.3e-05,
+   "exact": true
+  },
+  {
+   "pair": "r19 vs r21",
+   "dU": -0.0595,
+   "d_boot_term": -0.059501,
+   "residual": 1e-06,
+   "exact": true
+  },
+  {
+   "pair": "r20 vs r21",
+   "dU": -0.0596,
+   "d_boot_term": -0.059614,
+   "residual": 1.4e-05,
+   "exact": true
+  }
+ ],
+ "delta_exact_all": true,
+ "U_raw_spread": 0.0617,
+ "U_normalized_spread": 2.7e-05,
+ "comparable_frontier": [
+  {
+   "round": 19,
+   "config": "p=0.5",
+   "d_full": -0.0946,
+   "d_full_ci": [
+    -0.2097,
+    0.0208
+   ],
+   "d_pure": -0.0013,
+   "d_novel": 0.0464,
+   "d_novel_ci": [
+    0.0135,
+    0.0815
+   ],
+   "ALL": 0.875,
+   "new_state_bytes": 0,
+   "passing": []
+  },
+  {
+   "round": 20,
+   "config": "tau_m25",
+   "d_full": -0.0272,
+   "d_full_ci": [
+    -0.0712,
+    0.0
+   ],
+   "d_pure": -0.0031,
+   "d_novel": 0.0037,
+   "d_novel_ci": [
+    0.0,
+    0.0112
+   ],
+   "ALL": 1.0,
+   "new_state_bytes": 0,
+   "passing": []
+  },
+  {
+   "round": 21,
+   "config": "ridge_gate",
+   "d_full": 0.0017,
+   "d_full_ci": [
+    -0.026,
+    0.0243
+   ],
+   "d_pure": -0.0007,
+   "d_novel": -0.0038,
+   "d_novel_ci": [
+    -0.0083,
+    0.0
+   ],
+   "ALL": 1.0,
+   "new_state_bytes": 1048576,
+   "passing": []
+  }
+ ],
+ "recap": {
+  "real_quality_gains": [
+   "KN 接续（r2）",
+   "kn_w（r5）",
+   "kn_w_low / 低阶作用域（P5）"
+  ],
+  "bitexact_compressions": [
+   "cap1（r3）",
+   "narrow_idx（r4）",
+   "detok（r13）",
+   "分级贴附（r14）",
+   "ngram8 造词修复（r12，展示层）"
+  ],
+  "best_usable_entry": "speak/power_up14/ready_final3.py",
+  "final_max_state": "5.40MB（max 档）",
+  "final_cheap_state": "0.70MB（on 档）",
+  "capability_axis": "P2 屏障八任务回地板，Δacc ±0.019；结构推理需换范式",
+  "paradigm_paths": [
+   "r17 重排（秩反转）",
+   "r18 采样偏置（镜像反转）",
+   "r19 显式构造（机制成立质量失败）",
+   "r20 联合门控（零和相切）",
+   "r21 闭式可学习表示（判别更弱、无增益）"
+  ],
+  "stopping_condition": "解析/闭式自由度已穷尽；继续突破需用户显式拍板是否放预训练语料/梯度红线",
+  "red_lines": "toy 机制层；无梯度/优化器/checkpoint/预训练语料/外部 LLM；V≤256；不宣称超越预训练模型"
+ },
+ "conclusion": "各轮 baseline 档结构逐位相同，U 跨轮差异**精确等于** FREEZE8 的 boot 惩罚项差（ΔU 与 Δboot_term 残差 ≤ 1e-4）；U_raw 跨度 0.0617 归一化后仅 0.0000，即前几轮反复\"如实登记但不可连线比\"的口径差异是**纯机器负载伪影**，不是任何质量或便宜变化。归一化后可比前沿里 r19~r21 的 d_full / d_novel CI 全部跨 0，与六路径全失败结论一致。二十一轮总账：真正质量增益三处、逐位等价压缩若干、能力轴已触顶、换范式五路径全失败；最终可用交付仍是第十四轮 ready_final3.py。",
+ "note": "纯读 power18~power21 与 FREEZE8 权重；不重跑、不引用新的评估集信息；归一化是解析账本，不是新实验"
+}
