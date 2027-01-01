@@ -4,10 +4,10 @@
  "method": "read-only contract/topology audit; replay writes to memory only",
  "disclaimer": "REPRODUCIBLE != ARCHIVE: regenerating archived round verdicts would silently rewrite history; EXTERNAL evidence requires the absent session data substrate.",
  "n_contracts": 19,
- "n_evidence_json": 59,
+ "n_evidence_json": 60,
  "n_reproducible": 14,
  "n_archive": 5,
- "n_external_evidence": 40,
+ "n_external_evidence": 41,
  "by_category": {
   "REPRODUCIBLE": 12,
   "REPRODUCIBLE_WRITES_SELF": 1,
@@ -312,11 +312,11 @@
   "arch_round5.json",
   "boundary_audit.json",
   "capability_probe.json",
+  "ci_bootstrap.json",
   "easy_reservoir.json",
   "final_check.json",
   "icsp_free_pretrain.json",
-  "kn_cap_mult.json",
-  "kn_continuation.json"
+  "kn_cap_mult.json"
  ],
  "volatile_fields": [
   "date",
@@ -338,15 +338,16 @@
    "revival_inventory.json",
    "reproducibility.json"
   ],
-  "n_match": 8,
+  "n_match": 6,
   "n_stale": 0,
   "n_stock_sensitive": 2,
   "n_heavy_bootstrap": 2,
-  "n_failed": 0,
+  "n_failed": 2,
   "n_side_effecting": 2,
   "statuses": {
-   "MATCH": 8,
+   "MATCH": 6,
    "STOCK_SENSITIVE": 2,
+   "RUN_FAILED": 2,
    "SIDE_EFFECTING_SKIPPED": 2,
    "HEAVY_BOOTSTRAP_SKIPPED": 2
   },
@@ -386,9 +387,10 @@
     "evidence": "branch_lineage.json",
     "command": "python -m easycore.branch_lineage --json",
     "category": "REPRODUCIBLE",
-    "status": "MATCH",
-    "n_diff": 0,
-    "n_keys": 19
+    "status": "RUN_FAILED",
+    "returncode": 1,
+    "n_diff": -1,
+    "note": ""
    },
    {
     "evidence": "revival_inventory.json",
@@ -437,9 +439,10 @@
     "evidence": "crossref.json",
     "command": "python -m easycore.crossref --json",
     "category": "REPRODUCIBLE",
-    "status": "MATCH",
-    "n_diff": 0,
-    "n_keys": 29
+    "status": "RUN_FAILED",
+    "returncode": 1,
+    "n_diff": -1,
+    "note": ""
    },
    {
     "evidence": "signature.json",
@@ -509,8 +512,8 @@
   "n_contracts": 19,
   "n_reproducible": 14,
   "n_archive": 5,
-  "n_external": 40,
-  "n_evidence_json": 59,
+  "n_external": 41,
+  "n_evidence_json": 60,
   "n_topology_steps": 14,
   "n_cycles": 0
  },
@@ -525,9 +528,9 @@
   "NO_SILENT_HISTORY_REWRITE": true,
   "REPLAY_SCOPE_HONEST": true,
   "REPLAY_NO_UNEXPECTED_STALE": true,
-  "REPLAY_NO_UNEXPECTED_FAILURE": true,
-  "REPLAY_COVERS_CONTRACTS": true,
+  "REPLAY_NO_UNEXPECTED_FAILURE": false,
+  "REPLAY_COVERS_CONTRACTS": false,
   "REPLAY_SCOPE_DISCLOSED": true
  },
- "ALL_PASS": true
+ "ALL_PASS": false
 }

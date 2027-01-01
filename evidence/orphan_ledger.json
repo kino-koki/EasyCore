@@ -3,8 +3,8 @@
  "branch": "feat/sgc-revival",
  "method": "read-only evidence reconciliation of reverse_deps.json against live registry/overview; NO graph re-run",
  "disclaimer": "No-consumer is NOT dead code: CLI/subprocess/audit modules do not appear in import graphs. NEEDS_REVIEW entries are reported honestly, never whitened or deleted.",
- "n_orphans": 49,
- "n_registered": 90,
+ "n_orphans": 50,
+ "n_registered": 91,
  "n_cli_entries": 42,
  "by_reason": {
   "AUDIT_MODULE": {
@@ -57,7 +57,7 @@
    ]
   },
   "SELF_CONTAINED_SCRIPT": {
-   "n": 11,
+   "n": 12,
    "samples": [
     "harness/arch_probe.py",
     "harness/arch_round2.py",
@@ -74,7 +74,7 @@
   "NEEDS_REVIEW": 1,
   "EXTERNAL_SUBSTRATE": 5,
   "BURIED_EXECUTABLE": 5,
-  "SELF_CONTAINED_SCRIPT": 11,
+  "SELF_CONTAINED_SCRIPT": 12,
   "BUILD_TOOL": 1
  },
  "needs_review": [
@@ -522,6 +522,16 @@
    "in_cli_entries": false
   },
   {
+   "path": "harness/machine_bench.py",
+   "category": "arch_series",
+   "scope": "core",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "SELF_CONTAINED_SCRIPT",
+   "explanation": "harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import",
+   "in_cli_entries": false
+  },
+  {
    "path": "harness/real_text_eval.py",
    "category": "reservoir_series",
    "scope": "extended",
@@ -583,7 +593,7 @@
   }
  ],
  "summary": {
-  "n_orphans": 49,
+  "n_orphans": 50,
   "n_needs_review": 1,
   "reason_counts": {
    "CLI_ENTRY": 25,
@@ -591,7 +601,7 @@
    "NEEDS_REVIEW": 1,
    "EXTERNAL_SUBSTRATE": 5,
    "BURIED_EXECUTABLE": 5,
-   "SELF_CONTAINED_SCRIPT": 11,
+   "SELF_CONTAINED_SCRIPT": 12,
    "BUILD_TOOL": 1
   },
   "needs_review": [

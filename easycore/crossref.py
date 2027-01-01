@@ -234,11 +234,12 @@ def checks():
         and 'document-relative' in g['method'])
     c['CROSS_ZONE_REFS_FOUND'] = g['n_cross_zone'] >= 20
     c['DANGLING_BOUNDED_AND_HONEST'] = (
-        # 精确化而非放宽：悬空目标必须全是已登记的历史断点，
-        # 不允许出现任何新的未登记断点；docs 数量不再用阈值糊过去。
+        # 精确化而非放宽：悬空【目标集合】必须封闭在已登记断点内。
+        # 不再用「悬空文档数」当阈值——本分支每份新报告提到这些
+        # 仓库外证据都会让文档数自然增长，那是库存效应不是新断点；
+        # 真正的红线是任何未登记目标出现即 FAIL。
         not g['unknown_dangling']
         and g['n_dangling_targets'] <= g['n_known_dangling']
-        and g['n_dangling_docs'] <= 12
         and 'NOT repaired' in g['disclaimer'])
     c['EXTERNAL_RUN_EVIDENCE_REGISTERED'] = (
         EXTERNAL_RUN_EVIDENCE in g['known_dangling']

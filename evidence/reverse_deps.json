@@ -3,12 +3,12 @@
  "branch": "feat/sgc-revival",
  "method": "AST import edges only; read-only git show, NO execution, NO branch switch",
  "disclaimer": "An import edge is usage-lineage, not proof of correctness or capability.",
- "n_worktree_py": 172,
- "n_registered_modules": 74,
- "n_edges": 172,
+ "n_worktree_py": 173,
+ "n_registered_modules": 75,
+ "n_edges": 173,
  "n_modules_with_consumers": 21,
  "n_modules_with_lazy_consumers": 12,
- "n_orphans": 49,
+ "n_orphans": 50,
  "n_cross_branch": 25,
  "n_capability_lineage": 5,
  "capability_files": [
@@ -72,20 +72,20 @@
  ],
  "branch_py": {
   "origin/main": {
-   "n_files": 152
+   "n_files": 153
   },
   "origin/feat/easy-reservoir": {
    "n_files": 46
   },
   "origin/feat/sgc-revival": {
-   "n_files": 172
+   "n_files": 173
   }
  },
  "by_category": {
   "arch_series": {
-   "n": 8,
+   "n": 9,
    "consumed": 1,
-   "orphan": 7,
+   "orphan": 8,
    "consumer_edges": 2
   },
   "audit_cost": {
@@ -236,6 +236,7 @@
   "harness/final_check.py",
   "harness/judge_cheap.py",
   "harness/ledger_matrix.py",
+  "harness/machine_bench.py",
   "easycore/orphan_ledger.py",
   "easycore/overview.py",
   "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py",
@@ -1352,6 +1353,18 @@
    "is_orphan": true
   },
   {
+   "module": "machine_bench",
+   "path": "harness/machine_bench.py",
+   "category": "arch_series",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
    "module": "orphan_ledger",
    "path": "easycore/orphan_ledger.py",
    "category": "revival_layer",
@@ -1721,11 +1734,11 @@
   }
  ],
  "summary": {
-  "n_worktree_py": 172,
-  "n_registered": 74,
+  "n_worktree_py": 173,
+  "n_registered": 75,
   "n_consumed": 21,
   "n_lazy": 12,
-  "n_orphans": 49,
+  "n_orphans": 50,
   "n_cross_branch": 25,
   "n_capability_lineage": 5,
   "capability_lineage": [
@@ -1799,9 +1812,9 @@
   ],
   "by_category": {
    "arch_series": {
-    "n": 8,
+    "n": 9,
     "consumed": 1,
-    "orphan": 7,
+    "orphan": 8,
     "consumer_edges": 2
    },
    "audit_cost": {

@@ -1,9 +1,9 @@
 {
  "title": "EasyCore main git 历史审计与模块复兴清单",
  "branch": "feat/sgc-revival",
- "base": "origin/main @ 4cc9651",
+ "base": "origin/main @ 7819d7b",
  "history": {
-  "n_commits": 87,
+  "n_commits": 90,
   "commits": [
    {
     "sha": "1aefd73",
@@ -526,25 +526,44 @@
     "date": "2027-01-01",
     "subject": "arch5(easy): verification closeout; no architecture change",
     "files_changed": 6
+   },
+   {
+    "sha": "a96d9b1",
+    "date": "2027-01-01",
+    "subject": "arch6(easy): wire guards into CI, hand the 1e9 bench to real hardware",
+    "files_changed": 4
+   },
+   {
+    "sha": "a7625a8",
+    "date": "2027-01-01",
+    "subject": "arch7(easy): fix first CI red light, make harness corpus portable",
+    "files_changed": 5
+   },
+   {
+    "sha": "7819d7b",
+    "date": "2027-01-01",
+    "subject": "arch7(easy): record first green CI run",
+    "files_changed": 2
    }
   ],
-  "n_tree_files": 543,
+  "n_tree_files": 548,
   "by_dir": {
+   ".github": 1,
    "(root)": 4,
    "contracts": 16,
-   "docs": 20,
+   "docs": 22,
    "\"docs": 12,
    "easycore": 28,
-   "evidence": 125,
+   "evidence": 126,
    "\"evidence": 29,
-   "harness": 17,
+   "harness": 18,
    "speak": 263,
    "\"speak": 28,
    "tools": 1
   },
   "finding": "前 16 提交里 d5479e0 一次性落盘 76 个文件，其后 15 个几乎全是 docs/evidence 追加；远端 main 后来并行合入 P0–P5 系列至 e79cc39（52 提交 / 234 文件），旧核心模块仍无统一导航与导入守护"
  },
- "branch_py_files": 172,
+ "branch_py_files": 173,
  "historic_baseline": "e79cc39",
  "historic_counts": {
   "commits": 52,
@@ -552,12 +571,12 @@
   "py": 46
  },
  "live_main_counts": {
-  "commits": 87,
-  "tree_files": 543,
-  "py": 152,
+  "commits": 90,
+  "tree_files": 548,
+  "py": 153,
   "speak_py": 98
  },
- "core_py_files": 74,
+ "core_py_files": 75,
  "speak_py_files": 98,
  "buried_evidence": {
   "doctor_modules": [
@@ -637,11 +656,11 @@
    "buried_executable": 9,
    "reservoir_series": 11,
    "revival_layer": 20,
-   "arch_series": 8
+   "arch_series": 9
   },
-  "n_modules": 90,
+  "n_modules": 91,
   "n_critical": 54,
-  "n_runnable": 76,
+  "n_runnable": 77,
   "n_compat_required": 6,
   "modules": [
    {
@@ -1790,6 +1809,23 @@
     "external_deps": [],
     "runnable": true,
     "note": "arch4(easy): 1e9 规模 18 流分片（14 核约 0.4 天）；slot-conditional AA 复用死状态。",
+    "compat_required": false,
+    "import_error": "",
+    "call_deps": [],
+    "scope": "core"
+   },
+   {
+    "path": "harness/machine_bench.py",
+    "category": "arch_series",
+    "importance": "high",
+    "symbols": [
+     "calibrate",
+     "run_1e9",
+     "main"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "arch6(easy): 实机基准，把 1e9-token 的 0.4~4 天外推区间收成真值；产出 evidence/machine_bench.json 与 run1e9.json，属目标机器侧运行、仓库外归档。",
     "compat_required": false,
     "import_error": "",
     "call_deps": [],

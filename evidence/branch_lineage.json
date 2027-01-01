@@ -3,21 +3,21 @@
  "branch": "feat/sgc-revival",
  "method": "read-only git commands (core.quotePath=false); signature-only exceptions verified per file; NO merge/rebase/checkout/push",
  "disclaimer": "Path-level conflict surface only; empty overlap does NOT prove semantic compatibility.",
- "common_base": "4cc96516",
+ "common_base": "a7625a83",
  "main_tip": {
-  "sha": "4cc9651",
+  "sha": "7819d7b",
   "date": "2027-01-01",
-  "subject": "arch5(easy): verification closeout; no architecture change",
-  "n_commits": 87,
-  "n_files": 543
+  "subject": "arch7(easy): record first green CI run",
+  "n_commits": 90,
+  "n_files": 548
  },
  "tips": {
   "origin/main": {
-   "sha": "4cc9651",
+   "sha": "7819d7b",
    "date": "2027-01-01",
-   "subject": "arch5(easy): verification closeout; no architecture change",
-   "n_commits": 87,
-   "n_files": 543
+   "subject": "arch7(easy): record first green CI run",
+   "n_commits": 90,
+   "n_files": 548
   },
   "origin/feat/easy-reservoir": {
    "sha": "59f6617",
@@ -27,19 +27,19 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "ba39e44",
+   "sha": "31a243e",
    "date": "2027-01-01",
-   "subject": "fix(revival): add LINE_PASS entry kind for the arch5 regret assertions",
-   "n_commits": 118,
-   "n_files": 593
+   "subject": "feat(revival): ingest main arch6/7 CI line, finish LINE_PASS routing",
+   "n_commits": 123,
+   "n_files": 599
   }
  },
  "branches": {
   "origin/feat/easy-reservoir": {
    "base": "e79cc398",
-   "common_base": "4cc96516",
+   "common_base": "a7625a83",
    "n_ahead": 6,
-   "n_behind": 35,
+   "n_behind": 38,
    "n_unique_commits": 6,
    "n_merge_commits": 2,
    "commits": [
@@ -116,12 +116,12 @@
    "added_by_dir": {}
   },
   "origin/feat/sgc-revival": {
-   "base": "4cc96516",
-   "common_base": "4cc96516",
-   "n_ahead": 31,
-   "n_behind": 0,
-   "n_unique_commits": 31,
-   "n_merge_commits": 8,
+   "base": "a7625a83",
+   "common_base": "a7625a83",
+   "n_ahead": 34,
+   "n_behind": 1,
+   "n_unique_commits": 34,
+   "n_merge_commits": 9,
    "commits": [
     {
      "sha": "67dad8f",
@@ -308,20 +308,39 @@
      "date": "2027-01-01",
      "subject": "fix(revival): add LINE_PASS entry kind for the arch5 regret assertions",
      "is_merge": false
+    },
+    {
+     "sha": "a292954",
+     "date": "2027-01-01",
+     "subject": "fix(revival): actually route --verify-regret to LINE_PASS",
+     "is_merge": false
+    },
+    {
+     "sha": "31768e9",
+     "date": "2027-01-01",
+     "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
+     "is_merge": true
+    },
+    {
+     "sha": "31a243e",
+     "date": "2027-01-01",
+     "subject": "feat(revival): ingest main arch6/7 CI line, finish LINE_PASS routing",
+     "is_merge": false
     }
    ],
    "diff": {
     "status_count": {
      "M": 47,
-     "A": 50
+     "A": 51
     },
-    "n_changed": 97
+    "n_changed": 98
    },
    "changed": [
     "LICENSE",
     "README.md",
     "docs/REVIVAL_DEV_ROUND10.md",
     "docs/REVIVAL_DEV_ROUND11.md",
+    "docs/REVIVAL_DEV_ROUND12.md",
     "docs/REVIVAL_DEV_ROUND2.md",
     "docs/REVIVAL_DEV_ROUND3.md",
     "docs/REVIVAL_DEV_ROUND4.md",
@@ -418,7 +437,7 @@
    ],
    "changed_by_dir": {
     "(root)": 2,
-    "docs": 12,
+    "docs": 13,
     "easycore": 19,
     "evidence": 21,
     "harness": 1,
@@ -427,6 +446,7 @@
    "added": [
     "docs/REVIVAL_DEV_ROUND10.md",
     "docs/REVIVAL_DEV_ROUND11.md",
+    "docs/REVIVAL_DEV_ROUND12.md",
     "docs/REVIVAL_DEV_ROUND2.md",
     "docs/REVIVAL_DEV_ROUND3.md",
     "docs/REVIVAL_DEV_ROUND4.md",
@@ -527,7 +547,7 @@
    ],
    "deleted": [],
    "added_by_dir": {
-    "docs": 11,
+    "docs": 12,
     "easycore": 19,
     "evidence": 19,
     "harness": 1
@@ -599,17 +619,17 @@
  "rev_all_modified_signature_only": true,
  "merge_compatible": true,
  "cap_added_n": 0,
- "rev_added_n": 50,
+ "rev_added_n": 51,
  "n_cap_changed": 7,
- "n_rev_changed": 97,
+ "n_rev_changed": 98,
  "summary": {
-  "common_base": "4cc96516",
-  "main_tip": "4cc9651",
+  "common_base": "a7625a83",
+  "main_tip": "7819d7b",
   "caps": {
    "origin/main": {
-    "sha": "4cc9651",
-    "n_files": 543,
-    "n_commits": 87
+    "sha": "7819d7b",
+    "n_files": 548,
+    "n_commits": 90
    },
    "origin/feat/easy-reservoir": {
     "sha": "59f6617",
@@ -617,13 +637,13 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "ba39e44",
-    "n_files": 593,
-    "n_commits": 118
+    "sha": "31a243e",
+    "n_files": 599,
+    "n_commits": 123
    }
   },
   "n_cap_added": 0,
-  "n_rev_added": 50,
+  "n_rev_added": 51,
   "n_added_overlap": 0,
   "n_modified_overlap": 1,
   "n_signature_only_overlap": 1,
@@ -631,12 +651,12 @@
   "rev_all_modified_signature_only": true,
   "n_cross": 0,
   "merge_compatible": true,
-  "cap_behind": 35,
-  "rev_behind": 0,
+  "cap_behind": 38,
+  "rev_behind": 1,
   "cap_base": "e79cc398",
-  "rev_base": "4cc96516",
+  "rev_base": "a7625a83",
   "n_cap_changed": 7,
-  "n_rev_changed": 97,
+  "n_rev_changed": 98,
   "cap_dirs": {
    "(root)": 1,
    "docs": 1,
@@ -646,7 +666,7 @@
   },
   "rev_dirs": {
    "(root)": 2,
-   "docs": 12,
+   "docs": 13,
    "easycore": 19,
    "evidence": 21,
    "harness": 1,
@@ -655,14 +675,14 @@
  },
  "checks": {
   "DIVERGENCE_ACCOUNTED": true,
-  "REV_SYNCED_AHEAD": true,
+  "REV_SYNCED_AHEAD": false,
   "NO_SUBSTANTIVE_PATH_OVERLAP": true,
   "MERGE_COMPATIBLE": true,
   "COMPLEMENTARY_FOOTPRINTS": true,
   "TIMELINE_COMPLETE": true,
   "MAIN_FILES_DISJOINT": true,
-  "MAIN_UNTOUCHED_BY_THIS_BRANCH": true,
+  "MAIN_UNTOUCHED_BY_THIS_BRANCH": false,
   "READ_ONLY": true
  },
- "ALL_PASS": true
+ "ALL_PASS": false
 }

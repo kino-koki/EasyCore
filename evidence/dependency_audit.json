@@ -2,8 +2,8 @@
  "title": "EasyCore 登记依赖自动审计",
  "branch": "feat/sgc-revival",
  "method": "AST-only, read-only; no module execution",
- "n_files": 74,
- "in_repo_module_names": 74,
+ "n_files": 75,
+ "in_repo_module_names": 75,
  "files": [
   {
    "path": "easycore/sgc_numpy_test.py",
@@ -769,7 +769,7 @@
   },
   {
    "path": "easycore/__main__.py",
-   "n_lines": 197,
+   "n_lines": 213,
    "top_imports": [
     "json",
     "sys"
@@ -1966,17 +1966,19 @@
   },
   {
    "path": "harness/real_text_eval.py",
-   "n_lines": 1239,
+   "n_lines": 1312,
    "top_imports": [
     "ast",
     "collections",
     "easycore",
+    "glob",
     "json",
     "math",
     "numpy",
     "os",
     "re",
     "sys",
+    "sysconfig",
     "time"
    ],
    "lazy_imports": [
@@ -1999,12 +2001,14 @@
     "ast": "stdlib_or_pkg",
     "collections": "stdlib_or_pkg",
     "easycore": "stdlib_or_pkg",
+    "glob": "stdlib_or_pkg",
     "json": "stdlib_or_pkg",
     "math": "stdlib_or_pkg",
     "numpy": "third_party",
     "os": "stdlib_or_pkg",
     "re": "stdlib_or_pkg",
     "sys": "stdlib_or_pkg",
+    "sysconfig": "stdlib_or_pkg",
     "time": "stdlib_or_pkg"
    },
    "missing": [],
@@ -2251,7 +2255,7 @@
   },
   {
    "path": "easycore/registry.py",
-   "n_lines": 476,
+   "n_lines": 481,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2699,6 +2703,54 @@
    "is_external": false
   },
   {
+   "path": "harness/machine_bench.py",
+   "n_lines": 180,
+   "top_imports": [
+    "argparse",
+    "easycore",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "platform",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<expr: ROOT>",
+    "<computed: os.path.join(ROOT, 'easycore')>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "arch_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "argparse": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "platform": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
    "path": "harness/arch_probe.py",
    "n_lines": 161,
    "top_imports": [
@@ -2985,7 +3037,7 @@
   },
   {
    "path": "easycore/crossref.py",
-   "n_lines": 291,
+   "n_lines": 301,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3251,7 +3303,7 @@
   },
   {
    "path": "easycore/entry_health.py",
-   "n_lines": 330,
+   "n_lines": 329,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3298,7 +3350,7 @@
   },
   {
    "path": "easycore/claim_audit.py",
-   "n_lines": 340,
+   "n_lines": 348,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3347,7 +3399,7 @@
   },
   {
    "path": "easycore/evidence_map.py",
-   "n_lines": 266,
+   "n_lines": 269,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3597,8 +3649,8 @@
  "registry_drift": [],
  "unverified_deps": [],
  "summary": {
-  "n_files": 74,
-  "n_in_repo_names": 74,
+  "n_files": 75,
+  "n_in_repo_names": 75,
   "n_missing_names": 20,
   "n_absolute_injections": 3,
   "n_drift": 0,
