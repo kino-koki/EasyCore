@@ -1,0 +1,230 @@
+{
+ "mode": "verdict21",
+ "discrimination": [
+  {
+   "signal": "ridge",
+   "auc": 0.642,
+   "ci": [
+    0.6133,
+    0.6702
+   ]
+  },
+  {
+   "signal": "bridge",
+   "auc": 0.6984,
+   "ci": [
+    0.6712,
+    0.7246
+   ]
+  },
+  {
+   "signal": "comp",
+   "auc": 0.6192,
+   "ci": [
+    0.5959,
+    0.6425
+   ]
+  },
+  {
+   "signal": "unigram",
+   "auc": 0.3176,
+   "ci": [
+    0.2901,
+    0.3448
+   ]
+  }
+ ],
+ "ridge_vs_bridge": {
+  "mean_diff": -0.0568,
+  "ci95": [
+   -0.0865,
+   -0.0271
+  ]
+ },
+ "frontier": [
+  {
+   "name": "baseline",
+   "tau": null,
+   "n_accept": 0.0,
+   "novel": 0.0853,
+   "d_novel": 0.0,
+   "d_novel_ci": [
+    0.0,
+    0.0
+   ],
+   "ALL": 1.0,
+   "full": 0.5958,
+   "d_full": 0.0,
+   "d_full_ci": [
+    0.0,
+    0.0
+   ],
+   "pure": 0.0144,
+   "d_pure": 0.0,
+   "U": 0.8951,
+   "vlp": null
+  },
+  {
+   "name": "ridge_no_gate",
+   "tau": null,
+   "n_accept": 0.291015625,
+   "novel": 0.0898,
+   "d_novel": 0.0045,
+   "d_novel_ci": [
+    -0.0068,
+    0.0179
+   ],
+   "ALL": 1.0,
+   "full": 0.5913,
+   "d_full": -0.0045,
+   "d_full_ci": [
+    -0.047,
+    0.0371
+   ],
+   "pure": 0.0106,
+   "d_pure": -0.0038,
+   "U": 0.8901,
+   "vlp": -5.5598
+  },
+  {
+   "name": "ridge_gate",
+   "tau": -2.5,
+   "n_accept": 0.0625,
+   "novel": 0.0815,
+   "d_novel": -0.0038,
+   "d_novel_ci": [
+    -0.0083,
+    0.0
+   ],
+   "ALL": 1.0,
+   "full": 0.5975,
+   "d_full": 0.0017,
+   "d_full_ci": [
+    -0.026,
+    0.0243
+   ],
+   "pure": 0.0138,
+   "d_pure": -0.0007,
+   "U": 0.895,
+   "vlp": -2.0128
+  },
+  {
+   "name": "ridge_gate_strict",
+   "tau": -1.5,
+   "n_accept": 0.00390625,
+   "novel": 0.0853,
+   "d_novel": 0.0,
+   "d_novel_ci": [
+    0.0,
+    0.0
+   ],
+   "ALL": 1.0,
+   "full": 0.5958,
+   "d_full": 0.0,
+   "d_full_ci": [
+    0.0,
+    0.0
+   ],
+   "pure": 0.0144,
+   "d_pure": 0.0,
+   "U": 0.8951,
+   "vlp": -1.1579
+  }
+ ],
+ "ridge_vs_bridge_grid": {
+  "no_gate": {
+   "bridge_acc": 0.2421875,
+   "bridge_novel": 0.0842,
+   "bridge_d_novel": -0.0011,
+   "bridge_full": 0.5934,
+   "ridge_acc": 0.291015625,
+   "ridge_novel": 0.0898,
+   "ridge_d_novel": 0.0045,
+   "ridge_full": 0.5913
+  },
+  "tau_star": {
+   "bridge_acc": 0.044921875,
+   "bridge_novel": 0.089,
+   "bridge_d_full": -0.0272,
+   "ridge_acc": 0.0625,
+   "ridge_novel": 0.0815,
+   "ridge_d_full": 0.0017
+  }
+ },
+ "tau_strict_equals_baseline": true,
+ "downstream_paths": {
+  "r17_rerank": {
+   "note": "判别信号作重排项 w_br",
+   "breakpoint": "判别强度 ↔ 增益秩反转",
+   "passing": []
+  },
+  "r18_sampler_bias": {
+   "note": "判别信号作词首字节加法偏置 λ",
+   "breakpoint": "内部似然 ↔ 生成质量完全镜像反转",
+   "passing": []
+  },
+  "r19_compose": {
+   "note": "显式构造未见合法组合",
+   "breakpoint": "机制成立 ↔ 质量全退化",
+   "passing": []
+  },
+  "r20_joint_gate": {
+   "note": "结构闸 × 模型概率门控（接受决策统一）",
+   "breakpoint": "构造 ↔ 质量零和前沿相切",
+   "passing": []
+  },
+  "r21_learnable_repr": {
+   "note": "E1 同构闭式岭读出（可学习分布式表示）作提议",
+   "breakpoint": "判别已弱于解析 bridge；构造被重排隐式筛掉；无增益",
+   "passing": [],
+   "t1_auc": 0.642,
+   "t1_vs_bridge": [
+    -0.0865,
+    -0.0271
+   ],
+   "key_verdict": "LEARNABLE-REPRESENTATION-ALSO-FAILS"
+  }
+ },
+ "paradigm_route": {
+  "r16": {
+   "space": 235913,
+   "real": 305,
+   "density": 0.001293,
+   "class_auc": 0.5219
+  },
+  "r17": {
+   "bridge_auc": 0.6984,
+   "t1_pass": true
+  },
+  "r18": {
+   "internal_lambda": 4.0,
+   "t1_pass": false
+  },
+  "r19": {
+   "key_verdict": "MECHANISM-WORKS-QUALITY-FAILS"
+  },
+  "r20": {
+   "key_verdict": "GATE-REMOVES-CONSTRUCTION",
+   "zero_sum_tangency": true
+  },
+  "r21": {
+   "lam": 1000.0,
+   "beta": 20.0,
+   "ridge_auc": 0.642,
+   "ridge_vs_bridge": -0.0568,
+   "W_bytes": 1048576,
+   "key_verdict": "LEARNABLE-REPRESENTATION-ALSO-FAILS",
+   "t2_pass": false
+  }
+ },
+ "cheap_ledger": {
+  "ridge_W_bytes": 1048576,
+  "composer_bytes": 20544,
+  "model_state_bytes": 5505544,
+  "boot_s": 15.22,
+  "note": "本轮首次**新增常驻状态 1,048,576 B**（W 矩阵），不是 0 B 白得；composer 20,544 B 复用 r17 只读"
+ },
+ "regime_note": "本轮 boot 15.22s / 每档池 20.4~22.9s 明显快于r17~r20 的 43s/55s，属机器负载波动；U baseline 0.8951 与 0.835x 系列不可连线比；freeze8 的 boot 惩罚项随负载变化",
+ "conclusion": "把 E1 同构的**闭式可学习分布式读出**（W=solve(ΦᵀΦ+λI, ΦᵀY)，无梯度/优化器/checkpoint/预训练语料，可折叠进推理流）用作未见合法组合的提议分布，仍未打破零和前沿。T1 判别 ridge AUC 0.6420（CI 下界>0.5，通过）却**显著输给解析 bridge 0.6984**（−0.0568，CI 全负）；内部验证 λ=1000/β=20 也没能把它抬起来。T2 四档 `passing=[]`、机制性亦不成立：ridge_no_gate 接受 0.29/decode（比 bridge 0.24 更多），novel_comp 仅 +0.0045 且 CI 跨 0；τ=-2.5 的 full +0.0017 CI 跨 0、novel −0.0038；τ=-1.5 与基线逐位相同。根因与 r20 一致：冻结重排是隐式语言概率门，构造出的未见组合被自动筛掉，且 ridge 判别本身更弱。至此六条路径全失败，边界最终闭环：连 E1 同构的闭式可学习表示也不够，统一结构合法与语言概率需要真正放预训练红线（大规模语料 / 梯度训练 / 层次化分布式表示 / 算力），而不是任何解析门控、判别、偏置、构造或小规模闭式读出。",
+ "note": "纯读第二十一轮与各前序证据；不重跑、不引用新的评估集信息"
+}

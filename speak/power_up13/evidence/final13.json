@@ -1,0 +1,210 @@
+{
+ "mode": "final13",
+ "cfg": {
+  "n_cands": 16,
+  "w_copy": 0.6,
+  "w_end": 0.08,
+  "w_unk": 0.25,
+  "w_bi": 0.2,
+  "w_4": 0.0,
+  "w_len": 0.0
+ },
+ "cold_start": {
+  "rows": [
+   {
+    "run": 0,
+    "boot_s": 23.65,
+    "first_ms": 1136.9,
+    "total_s": 24.79,
+    "text": "actions are pressing. However, it is executable.",
+    "unk": 0.0,
+    "attach": 1.0,
+    "state_bytes": 5505544
+   },
+   {
+    "run": 1,
+    "boot_s": 23.74,
+    "first_ms": 1130.5,
+    "total_s": 24.87,
+    "text": "modulo). 5. 5. If the identifier \" or \" _ _ rand object.",
+    "unk": 0.0,
+    "attach": 1.0,
+    "state_bytes": 5505544
+   },
+   {
+    "run": 2,
+    "boot_s": 24.04,
+    "first_ms": 1248.4,
+    "total_s": 25.29,
+    "text": "difference * attributeref is writes. As a).",
+    "unk": 0.0,
+    "attach": 1.0,
+    "state_bytes": 5505544
+   }
+  ],
+  "mean_boot_s": 23.81,
+  "mean_first_ms": 1171.9,
+  "mean_total_s": 24.98,
+  "mean_unk": 0.0,
+  "mean_attach": 1.0
+ },
+ "chat": {
+  "rows": [
+   {
+    "round": 0,
+    "text": "actions are pressing. However, it is executable.",
+    "latency_ms": 1095.0,
+    "ALL": true,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "hit3": 0.875,
+    "unk": 0.0,
+    "attach": 1.0
+   },
+   {
+    "round": 1,
+    "text": "equivalent in the target, then hence.",
+    "latency_ms": 992.6,
+    "ALL": true,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "hit3": 0.1667,
+    "unk": 0.0,
+    "attach": 1.0
+   },
+   {
+    "round": 2,
+    "text": "to the same way formal * in - attributeerror \".",
+    "latency_ms": 1026.9,
+    "ALL": true,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "hit3": 0.4444,
+    "unk": 0.0,
+    "attach": 1.0
+   },
+   {
+    "round": 3,
+    "text": "of a * assign or treated to right - change \" alignment.",
+    "latency_ms": 1137.3,
+    "ALL": true,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "hit3": 0.6364,
+    "unk": 0.0,
+    "attach": 1.0
+   },
+   {
+    "round": 4,
+    "text": "as they are again a sequence is a common type.",
+    "latency_ms": 1041.7,
+    "ALL": true,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "hit3": 0.2222,
+    "unk": 0.0,
+    "attach": 1.0
+   },
+   {
+    "round": 5,
+    "text": "extend of assignment asked. If any of end to the same normal latter cls definitions parameters.",
+    "latency_ms": 1086.3,
+    "ALL": true,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "hit3": 0.4286,
+    "unk": 0.0,
+    "attach": 1.0
+   },
+   {
+    "round": 6,
+    "text": "to the last for the combination).",
+    "latency_ms": 922.8,
+    "ALL": true,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "hit3": 0.8333,
+    "unk": 0.0,
+    "attach": 1.0
+   },
+   {
+    "round": 7,
+    "text": "occurs in the binary operation is present the formal * in - getattribute refers.",
+    "latency_ms": 1212.4,
+    "ALL": true,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "hit3": 0.4615,
+    "unk": 0.0,
+    "attach": 1.0
+   }
+  ],
+  "n": 8,
+  "ALL": 1.0,
+  "g1": 1.0,
+  "g2": 1.0,
+  "g3": 1.0,
+  "g4": 1.0,
+  "mean_hit3": 0.5085,
+  "mean_unk": 0.0,
+  "mean_attach": 1.0,
+  "unk_zero_rate": 1.0,
+  "attach_one_rate": 1.0,
+  "mean_latency_ms": 1064.4
+ },
+ "long": {
+  "n_sentences": 24,
+  "n_words": 261,
+  "wall_s": 11.3,
+  "hit3": 0.5178,
+  "hit4": 0.2305,
+  "unk": 0.0,
+  "attach": 1.0,
+  "text": "references, then an insert statements, and inst. x = = (x / / y, and assignments defparameter * the sent is properties). Assertions for a mapping is describe is present, it is described to \" a. x \" do not hit _ targets \" and binding statement. Code block written a targets, it is raised. both of the assignment is assigned as subclass. See the slot is a similarly, it either a descriptor. This class that hand of \" a. x \" is precision an object (such as abs. abc. quest. That are expressing the name. stored. and contrast the \" _ _ dict _ _ \" is descriptors formed by added, \" not \". If the name don statement. valueerror left - h the combination the conditional useful: less that cl. The object is the same way asked to an attribute is list | a _ expr \" iter _ _ (This occurring, \" a. x \" is an executable name. A script through the slots _ _ * do. This is handled when over occurring and bind indexerror \". of them. alone, the object. _ _ dict _ _ (self, rather primary the function *. The for each of the able object. _ _ dir _ _ \" and control the same single statements. If the \" _ _ dict _ _ [' x ' _ _ getattr _ _ (and the sequence. allows of \" x (into defines a del augmented operator. Note: t"
+ },
+ "peak_rss_kb": 65704,
+ "state_model": 5505544,
+ "readonly_extra_bytes": 16969,
+ "reference": {
+  "round12": {
+   "cold_total": 15.29,
+   "chat_ALL": 1.0,
+   "chat_hit3": 0.5085,
+   "chat_unk": 0.0,
+   "long_hit3": 0.5352,
+   "long_hit4": 0.2454
+  },
+  "detok13": {
+   "raw_attach": 0.0,
+   "train_attach": 1.0,
+   "bitexact": true,
+   "random_del_attach": 0.0807
+  },
+  "replay13": {
+   "original_hit3": 0.5721,
+   "repaired_hit3": 0.5821,
+   "ci95": [
+    -0.0112,
+    0.0331
+   ],
+   "go_repaired": false
+  }
+ },
+ "note": "排印为展示层白得；状态回放仍用原始字节串；主判据一字未改；chat/long 为补充口径"
+}

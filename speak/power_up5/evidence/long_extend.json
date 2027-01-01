@@ -1,0 +1,2425 @@
+{
+ "mode": "long_extend",
+ "py_ratio": 0.3333333333333333,
+ "boot_s": 59.3,
+ "V": 104,
+ "state_bytes": 5505544,
+ "groups": [
+  {
+   "n_sentences": 12,
+   "n": 6,
+   "coherent_rate": 1.0,
+   "shape_rate": 0.0,
+   "mean_hit3": 0.4964,
+   "mean_hit4": 0.2367,
+   "mean_words": 90.3,
+   "mean_head_hit3": 0.5558,
+   "mean_tail_hit3": 0.5012,
+   "state_constant": true,
+   "state_bytes": 5505544,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517,
+   "rows": [
+    {
+     "seed": 0,
+     "n_sentences": 12,
+     "n_words": 87,
+     "unk": 34,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.5424,
+     "hit4": 0.2893,
+     "mean_sentence_hit3": 0.6146,
+     "head_hit3": 0.4583,
+     "tail_hit3": 0.5333,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "result reque of \"str\", \"break\" statement of an expressing the same list.",
+       "hit3": 0.375,
+       "n_grams": 16,
+       "n_words": 12
+      },
+      {
+       "text": "The result to be rewrite.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "g. \"\"mlass of the \"__clase class).",
+       "hit3": 0.5,
+       "n_grams": 12,
+       "n_words": 6
+      },
+      {
+       "text": "This is determinations a boidnto detect.",
+       "hit3": 1.0,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "__boolean ote that is unnot parents).",
+       "hit3": 0.875,
+       "n_grams": 8,
+       "n_words": 6
+      },
+      {
+       "text": "The \"try\" statements to be describe in the closing \"praoype.",
+       "hit3": 0.6667,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "Parrguuments in another is in the same simplement, af.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "suite terminates to a singleton.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Also supports are contain oating to \"__exit_list : \".",
+       "hit3": 0.6923,
+       "n_grams": 13,
+       "n_words": 9
+      },
+      {
+       "text": "\" NAssertion of the reflectIftheir type.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "Descripted. A way to suse if well.",
+       "hit3": 0.7143,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "from_trice they are the same value.",
+       "hit3": 0.2857,
+       "n_grams": 7,
+       "n_words": 6
+      }
+     ],
+     "text": "result reque of \"str\", \"break\" statement of an expressing the same list. The result to be rewrite. g. \"\"mlass of the \"__clase class). This is determinations a boidnto detect. __boolean ote that is unnot parents). The \"try\" statements to be describe in the closing \"praoype. Parrguuments in another is in the same simplement, af. suite terminates to a singleton. Also supports are contain oating to \"__exit_list : \". \" NAssertion of the reflectIftheir type. Descripted. A way to suse if well. from_trice they are the same value."
+    },
+    {
+     "seed": 1,
+     "n_sentences": 12,
+     "n_words": 98,
+     "unk": 42,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4932,
+     "hit4": 0.2628,
+     "mean_sentence_hit3": 0.5281,
+     "head_hit3": 0.5694,
+     "tail_hit3": 0.4667,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "is exponentype result be a diction is sa, but not has been reginnot prefixed-length.",
+       "hit3": 0.4375,
+       "n_grams": 16,
+       "n_words": 14
+      },
+      {
+       "text": "Tversion 3.7: \"await\" exping is defined in the \"else\" clause.",
+       "hit3": 0.6875,
+       "n_grams": 16,
+       "n_words": 10
+      },
+      {
+       "text": "A zero).ill the expressions fstring the \"__getattr__( \"TypeError\" is a \"resentations the syn.",
+       "hit3": 0.5833,
+       "n_grams": 24,
+       "n_words": 13
+      },
+      {
+       "text": "The expression1 il\"__getattr__\" module attribute is both.",
+       "hit3": 0.5,
+       "n_grams": 14,
+       "n_words": 7
+      },
+      {
+       "text": "hed,in the definite overridden by an ov occurs.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "Those positions. Simythe \"case\" be pape(",
+       "hit3": 0.5,
+       "n_grams": 8,
+       "n_words": 6
+      },
+      {
+       "text": "If *coroutine* \"type(iund the \"gc\" or \"__n.",
+       "hit3": 0.5625,
+       "n_grams": 16,
+       "n_words": 7
+      },
+      {
+       "text": "string notations of \"__new instant tg code block.",
+       "hit3": 0.5,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "Aofloat(notation of the current frame.",
+       "hit3": 0.5,
+       "n_grams": 6,
+       "n_words": 5
+      },
+      {
+       "text": "The start \" thperators can be used.",
+       "hit3": 0.5,
+       "n_grams": 6,
+       "n_words": 7
+      },
+      {
+       "text": "l mn )\" method of the \"try\" statement.",
+       "hit3": 0.4,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "The class of the breakpointflseement.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      }
+     ],
+     "text": "is exponentype result be a diction is sa, but not has been reginnot prefixed-length. Tversion 3.7: \"await\" exping is defined in the \"else\" clause. A zero).ill the expressions fstring the \"__getattr__( \"TypeError\" is a \"resentations the syn. The expression1 il\"__getattr__\" module attribute is both. hed,in the definite overridden by an ov occurs. Those positions. Simythe \"case\" be pape( If *coroutine* \"type(iund the \"gc\" or \"__n. string notations of \"__new instant tg code block. Aofloat(notation of the current frame. The start \" thperators can be used. l mn )\" method of the \"try\" statement. The class of the breakpointflseement."
+    },
+    {
+     "seed": 2,
+     "n_sentences": 12,
+     "n_words": 85,
+     "unk": 40,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4615,
+     "hit4": 0.1463,
+     "mean_sentence_hit3": 0.5326,
+     "head_hit3": 0.7278,
+     "tail_hit3": 0.4496,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "Foo: passes with the built-in fun unders in a \".",
+       "hit3": 0.75,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "on the current frame, fd.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "other mrlthan annotation deriven if the name.",
+       "hit3": 0.8333,
+       "n_grams": 6,
+       "n_words": 7
+      },
+      {
+       "text": "As aill be interpreter value, \"not x !",
+       "hit3": 0.125,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "= y\" ( \" [ods. .",
+       "hit3": 0.5714,
+       "n_grams": 7,
+       "n_words": 6
+      },
+      {
+       "text": ".. }\" mNotImplement is tt(sys.exc_info( program bypassed to true.",
+       "hit3": 0.5625,
+       "n_grams": 16,
+       "n_words": 9
+      },
+      {
+       "text": "Ia \"TypeError\" exception. Furrent functional arguments.",
+       "hit3": 0.25,
+       "n_grams": 8,
+       "n_words": 6
+      },
+      {
+       "text": "The combinations are not equal subpattern.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "If the same consistent scope.",
+       "hit3": 0.75,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Decorator is tt(sys.exc_info( passes will be protocol).",
+       "hit3": 0.6154,
+       "n_grams": 13,
+       "n_words": 7
+      },
+      {
+       "text": "__entered. If its value to the subject.",
+       "hit3": 0.3333,
+       "n_grams": 9,
+       "n_words": 7
+      },
+      {
+       "text": "__dict__\" and the cases may be actual sho[positional parameters.",
+       "hit3": 0.4,
+       "n_grams": 15,
+       "n_words": 9
+      }
+     ],
+     "text": "Foo: passes with the built-in fun unders in a \". on the current frame, fd. other mrlthan annotation deriven if the name. As aill be interpreter value, \"not x ! = y\" ( \" [ods. . .. }\" mNotImplement is tt(sys.exc_info( program bypassed to true. Ia \"TypeError\" exception. Furrent functional arguments. The combinations are not equal subpattern. If the same consistent scope. Decorator is tt(sys.exc_info( passes will be protocol). __entered. If its value to the subject. __dict__\" and the cases may be actual sho[positional parameters."
+    },
+    {
+     "seed": 3,
+     "n_sentences": 12,
+     "n_words": 86,
+     "unk": 36,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4956,
+     "hit4": 0.2419,
+     "mean_sentence_hit3": 0.5674,
+     "head_hit3": 0.6818,
+     "tail_hit3": 0.5007,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "same as reached.  The resolved in the class also: passembdas.",
+       "hit3": 0.5455,
+       "n_grams": 11,
+       "n_words": 10
+      },
+      {
+       "text": "Norn all exith a simplement is tt(instances.",
+       "hit3": 0.5,
+       "n_grams": 8,
+       "n_words": 7
+      },
+      {
+       "text": "If a clauses .nit.Eariables up.",
+       "hit3": 1.0,
+       "n_grams": 6,
+       "n_words": 5
+      },
+      {
+       "text": "_setattr__\" with the surrounding is definity(iple terms \"None\".",
+       "hit3": 0.6,
+       "n_grams": 15,
+       "n_words": 8
+      },
+      {
+       "text": "When    the \"else\" clause.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 4
+      },
+      {
+       "text": "\"Num pair.",
+       "hit3": 1.0,
+       "n_grams": 2,
+       "n_words": 2
+      },
+      {
+       "text": "abcrename:lineno | for builtin the debugger program can be a Python.",
+       "hit3": 0.3333,
+       "n_grams": 12,
+       "n_words": 11
+      },
+      {
+       "text": "\"x<=y\" can be a string of st.",
+       "hit3": 0.0,
+       "n_grams": 11,
+       "n_words": 7
+      },
+      {
+       "text": "When a strings in the ements that can be used to occurs.",
+       "hit3": 0.7273,
+       "n_grams": 11,
+       "n_words": 12
+      },
+      {
+       "text": "T = ans._fix(ck. If an ou.",
+       "hit3": 0.4545,
+       "n_grams": 11,
+       "n_words": 6
+      },
+      {
+       "text": "int all, it will succati supplaons.",
+       "hit3": 0.3333,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "The same value is unaffers to rarily calcontext.",
+       "hit3": 0.7143,
+       "n_grams": 7,
+       "n_words": 8
+      }
+     ],
+     "text": "same as reached.  The resolved in the class also: passembdas. Norn all exith a simplement is tt(instances. If a clauses .nit.Eariables up. _setattr__\" with the surrounding is definity(iple terms \"None\". When    the \"else\" clause. \"Num pair. abcrename:lineno | for builtin the debugger program can be a Python. \"x<=y\" can be a string of st. When a strings in the ements that can be used to occurs. T = ans._fix(ck. If an ou. int all, it will succati supplaons. The same value is unaffers to rarily calcontext."
+    },
+    {
+     "seed": 4,
+     "n_sentences": 12,
+     "n_words": 87,
+     "unk": 36,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.5238,
+     "hit4": 0.2612,
+     "mean_sentence_hit3": 0.6241,
+     "head_hit3": 0.4222,
+     "tail_hit3": 0.5555,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "elid-only occurrent is used to the same as a finitian inst.",
+       "hit3": 0.4167,
+       "n_grams": 12,
+       "n_words": 11
+      },
+      {
+       "text": "x == y\" (for the class name is the body.",
+       "hit3": 0.25,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "(Usual, most once; it is them between dtions.",
+       "hit3": 0.6,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "This invoked. If the specified.",
+       "hit3": 1.0,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "The opti      ans.",
+       "hit3": 1.0,
+       "n_grams": 2,
+       "n_words": 3
+      },
+      {
+       "text": "_fix_nans(self, contains_ubcy be diction and across that enG\".",
+       "hit3": 0.6667,
+       "n_grams": 15,
+       "n_words": 8
+      },
+      {
+       "text": "xecution is calls \"x.__getattr__( func(parameters.",
+       "hit3": 0.5,
+       "n_grams": 14,
+       "n_words": 5
+      },
+      {
+       "text": "When the loop code block.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Aon behavior for the specify the \"else\" clause.",
+       "hit3": 0.8889,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "The result of the for the inversion (e.",
+       "hit3": 0.75,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "g., \"x < y\" implements. Python p  rms.",
+       "hit3": 0.5833,
+       "n_grams": 12,
+       "n_words": 8
+      },
+      {
+       "text": "The \"as\" to actutedPrint is tt( function (",
+       "hit3": 0.3333,
+       "n_grams": 9,
+       "n_words": 8
+      }
+     ],
+     "text": "elid-only occurrent is used to the same as a finitian inst. x == y\" (for the class name is the body. (Usual, most once; it is them between dtions. This invoked. If the specified. The opti      ans. _fix_nans(self, contains_ubcy be diction and across that enG\". xecution is calls \"x.__getattr__( func(parameters. When the loop code block. Aon behavior for the specify the \"else\" clause. The result of the for the inversion (e. g., \"x < y\" implements. Python p  rms. The \"as\" to actutedPrint is tt( function ("
+    },
+    {
+     "seed": 5,
+     "n_sentences": 12,
+     "n_words": 99,
+     "unk": 35,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4621,
+     "hit4": 0.2185,
+     "mean_sentence_hit3": 0.5176,
+     "head_hit3": 0.4754,
+     "tail_hit3": 0.5016,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "longer for a received a single unders in the code.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 10
+      },
+      {
+       "text": ". signed to have the loop : \"async\" for these are subject.",
+       "hit3": 0.3846,
+       "n_grams": 13,
+       "n_words": 12
+      },
+      {
+       "text": "__slots__* are not results in the notes it referent frame (i.",
+       "hit3": 0.375,
+       "n_grams": 16,
+       "n_words": 11
+      },
+      {
+       "text": "e. \"(a)\" method is a dictionary in the \"guard evaluated.",
+       "hit3": 0.2,
+       "n_grams": 15,
+       "n_words": 10
+      },
+      {
+       "text": "Al as for theption of \"ob of the scriptor.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "This objects a string) the \"__hash__(",
+       "hit3": 0.2727,
+       "n_grams": 11,
+       "n_words": 6
+      },
+      {
+       "text": "TypeError: 'sp.__le__(self, other is assignment.",
+       "hit3": 0.5333,
+       "n_grams": 15,
+       "n_words": 5
+      },
+      {
+       "text": "The \"annotation. For each keadif a represent is comparisons for instanher.",
+       "hit3": 0.75,
+       "n_grams": 12,
+       "n_words": 11
+      },
+      {
+       "text": "_isinfinition or start manageError\" is red.",
+       "hit3": 0.8571,
+       "n_grams": 7,
+       "n_words": 6
+      },
+      {
+       "text": "Ra* Ift to do the class do.",
+       "hit3": 0.5714,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "Tverride the subject (e.g., \"x !",
+       "hit3": 0.6,
+       "n_grams": 10,
+       "n_words": 6
+      },
+      {
+       "text": "= y\" and sets are failed.",
+       "hit3": 0.3333,
+       "n_grams": 6,
+       "n_words": 6
+      }
+     ],
+     "text": "longer for a received a single unders in the code. . signed to have the loop : \"async\" for these are subject. __slots__* are not results in the notes it referent frame (i. e. \"(a)\" method is a dictionary in the \"guard evaluated. Al as for theption of \"ob of the scriptor. This objects a string) the \"__hash__( TypeError: 'sp.__le__(self, other is assignment. The \"annotation. For each keadif a represent is comparisons for instanher. _isinfinition or start manageError\" is red. Ra* Ift to do the class do. Tverride the subject (e.g., \"x ! = y\" and sets are failed."
+    }
+   ]
+  },
+  {
+   "n_sentences": 20,
+   "n": 6,
+   "coherent_rate": 1.0,
+   "shape_rate": 0.0,
+   "mean_hit3": 0.4716,
+   "mean_hit4": 0.2389,
+   "mean_words": 153.8,
+   "mean_head_hit3": 0.5937,
+   "mean_tail_hit3": 0.5469,
+   "state_constant": true,
+   "state_bytes": 5505544,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517,
+   "rows": [
+    {
+     "seed": 0,
+     "n_sentences": 20,
+     "n_words": 154,
+     "unk": 61,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4706,
+     "hit4": 0.2634,
+     "mean_sentence_hit3": 0.5906,
+     "head_hit3": 0.65,
+     "tail_hit3": 0.4956,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "result reque of \"str\", \"break\" statement of an expressing the same list.",
+       "hit3": 0.375,
+       "n_grams": 16,
+       "n_words": 12
+      },
+      {
+       "text": "The result to be rewrite.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "g. \"\"mlass of the \"__clase class).",
+       "hit3": 0.5,
+       "n_grams": 12,
+       "n_words": 6
+      },
+      {
+       "text": "This is determinations a boidnto detect.",
+       "hit3": 1.0,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "__boolean ote that is unnot parents).",
+       "hit3": 0.875,
+       "n_grams": 8,
+       "n_words": 6
+      },
+      {
+       "text": "The \"try\" statements to be describe in the closing \"praoype.",
+       "hit3": 0.6667,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "Parrguuments in another is in the same simplement, af.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "suite terminates to a singleton.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Also supports are contain oating to \"__exit_list : \".",
+       "hit3": 0.6923,
+       "n_grams": 13,
+       "n_words": 9
+      },
+      {
+       "text": "\" NAssertion of the reflectIftheir type.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "Descripted. A way to suse if well.",
+       "hit3": 0.7143,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "from_trice they are the same value.",
+       "hit3": 0.2857,
+       "n_grams": 7,
+       "n_words": 6
+      },
+      {
+       "text": "sons in the exceptions is desired.",
+       "hit3": 1.0,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "The suite is sas tement itself.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "_int =  Ether the class’s \"_main__\" functions.",
+       "hit3": 0.3571,
+       "n_grams": 14,
+       "n_words": 7
+      },
+      {
+       "text": "abc.MB(float : attributesulting the builtins\" or \"__new__( to a *me inst.",
+       "hit3": 0.5909,
+       "n_grams": 22,
+       "n_words": 11
+      },
+      {
+       "text": "x as a string of *coroutine function definition.",
+       "hit3": 0.25,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "In the for-loop make neainly if *x* is a code is readrc* fuo.",
+       "hit3": 0.4706,
+       "n_grams": 17,
+       "n_words": 13
+      },
+      {
+       "text": "The \"if\" name. If *x* is sas been regit+.",
+       "hit3": 0.5,
+       "n_grams": 14,
+       "n_words": 9
+      },
+      {
+       "text": "The \"if\" statement, the class o digits.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 7
+      }
+     ],
+     "text": "result reque of \"str\", \"break\" statement of an expressing the same list. The result to be rewrite. g. \"\"mlass of the \"__clase class). This is determinations a boidnto detect. __boolean ote that is unnot parents). The \"try\" statements to be describe in the closing \"praoype. Parrguuments in another is in the same simplement, af. suite terminates to a singleton. Also supports are contain oating to \"__exit_list : \". \" NAssertion of the reflectIftheir type. Descripted. A way to suse if well. from_trice they are the same value. sons in the exceptions is desired. The suite is sas tement itself. _int =  Ether the class’s \"_main__\" functions. abc.MB(float : attributesulting the builtins\" or \"__new__( to a *me inst. x as a string of *coroutine function definition. In the for-loop make neainly if *x* is a code is readrc* fuo. The \"if\" name. If *x* is sas been regit+. The \"if\" statement, the class o"
+    },
+    {
+     "seed": 1,
+     "n_sentences": 20,
+     "n_words": 173,
+     "unk": 74,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.5,
+     "hit4": 0.2621,
+     "mean_sentence_hit3": 0.5601,
+     "head_hit3": 0.575,
+     "tail_hit3": 0.5527,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "is exponentype result be a diction is sa, but not has been reginnot prefixed-length.",
+       "hit3": 0.4375,
+       "n_grams": 16,
+       "n_words": 14
+      },
+      {
+       "text": "Tversion 3.7: \"await\" exping is defined in the \"else\" clause.",
+       "hit3": 0.6875,
+       "n_grams": 16,
+       "n_words": 10
+      },
+      {
+       "text": "A zero).ill the expressions fstring the \"__getattr__( \"TypeError\" is a \"resentations the syn.",
+       "hit3": 0.5833,
+       "n_grams": 24,
+       "n_words": 13
+      },
+      {
+       "text": "The expression1 il\"__getattr__\" module attribute is both.",
+       "hit3": 0.5,
+       "n_grams": 14,
+       "n_words": 7
+      },
+      {
+       "text": "hed,in the definite overridden by an ov occurs.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "Those positions. Simythe \"case\" be pape(",
+       "hit3": 0.5,
+       "n_grams": 8,
+       "n_words": 6
+      },
+      {
+       "text": "If *coroutine* \"type(iund the \"gc\" or \"__n.",
+       "hit3": 0.5625,
+       "n_grams": 16,
+       "n_words": 7
+      },
+      {
+       "text": "string notations of \"__new instant tg code block.",
+       "hit3": 0.5,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "Aofloat(notation of the current frame.",
+       "hit3": 0.5,
+       "n_grams": 6,
+       "n_words": 5
+      },
+      {
+       "text": "The start \" thperators can be used.",
+       "hit3": 0.5,
+       "n_grams": 6,
+       "n_words": 7
+      },
+      {
+       "text": "l mn )\" method of the \"try\" statement.",
+       "hit3": 0.4,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "The class of the breakpointflseement.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "The returned. Rawill be a similar, done.",
+       "hit3": 0.75,
+       "n_grams": 8,
+       "n_words": 7
+      },
+      {
+       "text": "The specification, and \"nonlocal\" statement to directly they are access.",
+       "hit3": 0.6667,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "The \"iOUP 636** - Metaclasses in the same as if the first stops incoroutines a \"StopIte.",
+       "hit3": 0.6842,
+       "n_grams": 19,
+       "n_words": 16
+      },
+      {
+       "text": "If the class the sizes of a collection.",
+       "hit3": 0.4286,
+       "n_grams": 7,
+       "n_words": 8
+      },
+      {
+       "text": ") When opti in raasplaUn of a fp\" rs.",
+       "hit3": 0.4444,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "iterator be defines a “gits of the locals exact, Rounded, in a function.",
+       "hit3": 0.5333,
+       "n_grams": 15,
+       "n_words": 13
+      },
+      {
+       "text": "A matching slot is used.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "lays the lattern matches ouhiqNDescription with\" statement.",
+       "hit3": 0.8571,
+       "n_grams": 7,
+       "n_words": 7
+      }
+     ],
+     "text": "is exponentype result be a diction is sa, but not has been reginnot prefixed-length. Tversion 3.7: \"await\" exping is defined in the \"else\" clause. A zero).ill the expressions fstring the \"__getattr__( \"TypeError\" is a \"resentations the syn. The expression1 il\"__getattr__\" module attribute is both. hed,in the definite overridden by an ov occurs. Those positions. Simythe \"case\" be pape( If *coroutine* \"type(iund the \"gc\" or \"__n. string notations of \"__new instant tg code block. Aofloat(notation of the current frame. The start \" thperators can be used. l mn )\" method of the \"try\" statement. The class of the breakpointflseement. The returned. Rawill be a similar, done. The specification, and \"nonlocal\" statement to directly they are access. The \"iOUP 636** - Metaclasses in the same as if the first stops incoroutines a \"StopIte. If the class the sizes of a collection. ) When opti in raasplaU"
+    },
+    {
+     "seed": 2,
+     "n_sentences": 20,
+     "n_words": 141,
+     "unk": 66,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4439,
+     "hit4": 0.1822,
+     "mean_sentence_hit3": 0.5076,
+     "head_hit3": 0.5759,
+     "tail_hit3": 0.4302,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "Foo: passes with the built-in fun unders in a \".",
+       "hit3": 0.75,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "on the current frame, fd.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "other mrlthan annotation deriven if the name.",
+       "hit3": 0.8333,
+       "n_grams": 6,
+       "n_words": 7
+      },
+      {
+       "text": "As aill be interpreter value, \"not x !",
+       "hit3": 0.125,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "= y\" ( \" [ods. .",
+       "hit3": 0.5714,
+       "n_grams": 7,
+       "n_words": 6
+      },
+      {
+       "text": ".. }\" mNotImplement is tt(sys.exc_info( program bypassed to true.",
+       "hit3": 0.5625,
+       "n_grams": 16,
+       "n_words": 9
+      },
+      {
+       "text": "Ia \"TypeError\" exception. Furrent functional arguments.",
+       "hit3": 0.25,
+       "n_grams": 8,
+       "n_words": 6
+      },
+      {
+       "text": "The combinations are not equal subpattern.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "If the same consistent scope.",
+       "hit3": 0.75,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Decorator is tt(sys.exc_info( passes will be protocol).",
+       "hit3": 0.6154,
+       "n_grams": 13,
+       "n_words": 7
+      },
+      {
+       "text": "__entered. If its value to the subject.",
+       "hit3": 0.3333,
+       "n_grams": 9,
+       "n_words": 7
+      },
+      {
+       "text": "__dict__\" and the cases may be actual sho[positional parameters.",
+       "hit3": 0.4,
+       "n_grams": 15,
+       "n_words": 9
+      },
+      {
+       "text": "For than \"Attrib,jeclaration in the \"for\" statement.",
+       "hit3": 0.6364,
+       "n_grams": 11,
+       "n_words": 7
+      },
+      {
+       "text": "matching, usewith the class’s \"__eq__( is the same sign the normally.",
+       "hit3": 0.4737,
+       "n_grams": 19,
+       "n_words": 11
+      },
+      {
+       "text": "After than an examples formatting.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "By definity(me, skip replace = (lToration.",
+       "hit3": 0.5556,
+       "n_grams": 9,
+       "n_words": 6
+      },
+      {
+       "text": "\"x and the current function.",
+       "hit3": 0.0,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "If this made is unafter is None\".",
+       "hit3": 0.4286,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "o4ror details, *o auditing the empted.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 6
+      },
+      {
+       "text": "The code is up. An examples for the \"case_ble.",
+       "hit3": 0.5,
+       "n_grams": 12,
+       "n_words": 9
+      }
+     ],
+     "text": "Foo: passes with the built-in fun unders in a \". on the current frame, fd. other mrlthan annotation deriven if the name. As aill be interpreter value, \"not x ! = y\" ( \" [ods. . .. }\" mNotImplement is tt(sys.exc_info( program bypassed to true. Ia \"TypeError\" exception. Furrent functional arguments. The combinations are not equal subpattern. If the same consistent scope. Decorator is tt(sys.exc_info( passes will be protocol). __entered. If its value to the subject. __dict__\" and the cases may be actual sho[positional parameters. For than \"Attrib,jeclaration in the \"for\" statement. matching, usewith the class’s \"__eq__( is the same sign the normally. After than an examples formatting. By definity(me, skip replace = (lToration. \"x and the current function. If this made is unafter is None\". o4ror details, *o auditing the empted. The code is up. An examples for the \"case_ble."
+    },
+    {
+     "seed": 3,
+     "n_sentences": 20,
+     "n_words": 140,
+     "unk": 61,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4973,
+     "hit4": 0.2679,
+     "mean_sentence_hit3": 0.5766,
+     "head_hit3": 0.6491,
+     "tail_hit3": 0.6156,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "same as reached.  The resolved in the class also: passembdas.",
+       "hit3": 0.5455,
+       "n_grams": 11,
+       "n_words": 10
+      },
+      {
+       "text": "Norn all exith a simplement is tt(instances.",
+       "hit3": 0.5,
+       "n_grams": 8,
+       "n_words": 7
+      },
+      {
+       "text": "If a clauses .nit.Eariables up.",
+       "hit3": 1.0,
+       "n_grams": 6,
+       "n_words": 5
+      },
+      {
+       "text": "_setattr__\" with the surrounding is definity(iple terms \"None\".",
+       "hit3": 0.6,
+       "n_grams": 15,
+       "n_words": 8
+      },
+      {
+       "text": "When    the \"else\" clause.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 4
+      },
+      {
+       "text": "\"Num pair.",
+       "hit3": 1.0,
+       "n_grams": 2,
+       "n_words": 2
+      },
+      {
+       "text": "abcrename:lineno | for builtin the debugger program can be a Python.",
+       "hit3": 0.3333,
+       "n_grams": 12,
+       "n_words": 11
+      },
+      {
+       "text": "\"x<=y\" can be a string of st.",
+       "hit3": 0.0,
+       "n_grams": 11,
+       "n_words": 7
+      },
+      {
+       "text": "When a strings in the ements that can be used to occurs.",
+       "hit3": 0.7273,
+       "n_grams": 11,
+       "n_words": 12
+      },
+      {
+       "text": "T = ans._fix(ck. If an ou.",
+       "hit3": 0.4545,
+       "n_grams": 11,
+       "n_words": 6
+      },
+      {
+       "text": "int all, it will succati supplaons.",
+       "hit3": 0.3333,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "The same value is unaffers to rarily calcontext.",
+       "hit3": 0.7143,
+       "n_grams": 7,
+       "n_words": 8
+      },
+      {
+       "text": "__a__herwise the same of the \"__getattr__(self.",
+       "hit3": 0.5,
+       "n_grams": 16,
+       "n_words": 6
+      },
+      {
+       "text": "_exp, op1.exc_info.with_item)* [ statements to the \"formed to a list.",
+       "hit3": 0.5217,
+       "n_grams": 23,
+       "n_words": 10
+      },
+      {
+       "text": "The except inheritances. The star subjects are stored.",
+       "hit3": 0.625,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "It supported to ach eastavitionary.",
+       "hit3": 0.75,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "StruNone: correspondings made in the bitwise (i.",
+       "hit3": 0.75,
+       "n_grams": 8,
+       "n_words": 7
+      },
+      {
+       "text": "e., the body of the currently require brack.",
+       "hit3": 0.7778,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "The precededContext is not subclass).",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "This method, to the function.",
+       "hit3": 0.2,
+       "n_grams": 5,
+       "n_words": 5
+      }
+     ],
+     "text": "same as reached.  The resolved in the class also: passembdas. Norn all exith a simplement is tt(instances. If a clauses .nit.Eariables up. _setattr__\" with the surrounding is definity(iple terms \"None\". When    the \"else\" clause. \"Num pair. abcrename:lineno | for builtin the debugger program can be a Python. \"x<=y\" can be a string of st. When a strings in the ements that can be used to occurs. T = ans._fix(ck. If an ou. int all, it will succati supplaons. The same value is unaffers to rarily calcontext. __a__herwise the same of the \"__getattr__(self. _exp, op1.exc_info.with_item)* [ statements to the \"formed to a list. The except inheritances. The star subjects are stored. It supported to ach eastavitionary. StruNone: correspondings made in the bitwise (i. e., the body of the currently require brack. The precededContext is not subclass). This method, to the function."
+    },
+    {
+     "seed": 4,
+     "n_sentences": 20,
+     "n_words": 149,
+     "unk": 60,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4641,
+     "hit4": 0.2533,
+     "mean_sentence_hit3": 0.6008,
+     "head_hit3": 0.6533,
+     "tail_hit3": 0.6054,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "elid-only occurrent is used to the same as a finitian inst.",
+       "hit3": 0.4167,
+       "n_grams": 12,
+       "n_words": 11
+      },
+      {
+       "text": "x == y\" (for the class name is the body.",
+       "hit3": 0.25,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "(Usual, most once; it is them between dtions.",
+       "hit3": 0.6,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "This invoked. If the specified.",
+       "hit3": 1.0,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "The opti      ans.",
+       "hit3": 1.0,
+       "n_grams": 2,
+       "n_words": 3
+      },
+      {
+       "text": "_fix_nans(self, contains_ubcy be diction and across that enG\".",
+       "hit3": 0.6667,
+       "n_grams": 15,
+       "n_words": 8
+      },
+      {
+       "text": "xecution is calls \"x.__getattr__( func(parameters.",
+       "hit3": 0.5,
+       "n_grams": 14,
+       "n_words": 5
+      },
+      {
+       "text": "When the loop code block.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Aon behavior for the specify the \"else\" clause.",
+       "hit3": 0.8889,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "The result of the for the inversion (e.",
+       "hit3": 0.75,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "g., \"x < y\" implements. Python p  rms.",
+       "hit3": 0.5833,
+       "n_grams": 12,
+       "n_words": 8
+      },
+      {
+       "text": "The \"as\" to actutedPrint is tt( function (",
+       "hit3": 0.3333,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "\" with locals=None):      #   !",
+       "hit3": 0.5714,
+       "n_grams": 7,
+       "n_words": 5
+      },
+      {
+       "text": "= other. Ea single error, this raise\" statement.",
+       "hit3": 0.4,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "If *commands [bkeys (e.g., a *formatting lead of the result.",
+       "hit3": 0.5294,
+       "n_grams": 17,
+       "n_words": 10
+      },
+      {
+       "text": "abc.Ha mal(0), result is an appened for the same attribute.",
+       "hit3": 0.4,
+       "n_grams": 15,
+       "n_words": 10
+      },
+      {
+       "text": "Its opnumber of the results.",
+       "hit3": 0.75,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Simythat canot touch the result.",
+       "hit3": 0.75,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "sign of \"not terms, \"P1\" to be es the name.",
+       "hit3": 0.5714,
+       "n_grams": 14,
+       "n_words": 10
+      },
+      {
+       "text": "It is tree variables in the class’s \"__delete__(self, other.",
+       "hit3": 0.5556,
+       "n_grams": 18,
+       "n_words": 9
+      }
+     ],
+     "text": "elid-only occurrent is used to the same as a finitian inst. x == y\" (for the class name is the body. (Usual, most once; it is them between dtions. This invoked. If the specified. The opti      ans. _fix_nans(self, contains_ubcy be diction and across that enG\". xecution is calls \"x.__getattr__( func(parameters. When the loop code block. Aon behavior for the specify the \"else\" clause. The result of the for the inversion (e. g., \"x < y\" implements. Python p  rms. The \"as\" to actutedPrint is tt( function ( \" with locals=None):      #   ! = other. Ea single error, this raise\" statement. If *commands [bkeys (e.g., a *formatting lead of the result. abc.Ha mal(0), result is an appened for the same attribute. Its opnumber of the results. Simythat canot touch the result. sign of \"not terms, \"P1\" to be es the name. It is tree variables in the class’s \"__delete__(self, other."
+    },
+    {
+     "seed": 5,
+     "n_sentences": 20,
+     "n_words": 166,
+     "unk": 61,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4538,
+     "hit4": 0.2046,
+     "mean_sentence_hit3": 0.5295,
+     "head_hit3": 0.4586,
+     "tail_hit3": 0.5822,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "longer for a received a single unders in the code.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 10
+      },
+      {
+       "text": ". signed to have the loop : \"async\" for these are subject.",
+       "hit3": 0.3846,
+       "n_grams": 13,
+       "n_words": 12
+      },
+      {
+       "text": "__slots__* are not results in the notes it referent frame (i.",
+       "hit3": 0.375,
+       "n_grams": 16,
+       "n_words": 11
+      },
+      {
+       "text": "e. \"(a)\" method is a dictionary in the \"guard evaluated.",
+       "hit3": 0.2,
+       "n_grams": 15,
+       "n_words": 10
+      },
+      {
+       "text": "Al as for theption of \"ob of the scriptor.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "This objects a string) the \"__hash__(",
+       "hit3": 0.2727,
+       "n_grams": 11,
+       "n_words": 6
+      },
+      {
+       "text": "TypeError: 'sp.__le__(self, other is assignment.",
+       "hit3": 0.5333,
+       "n_grams": 15,
+       "n_words": 5
+      },
+      {
+       "text": "The \"annotation. For each keadif a represent is comparisons for instanher.",
+       "hit3": 0.75,
+       "n_grams": 12,
+       "n_words": 11
+      },
+      {
+       "text": "_isinfinition or start manageError\" is red.",
+       "hit3": 0.8571,
+       "n_grams": 7,
+       "n_words": 6
+      },
+      {
+       "text": "Ra* Ift to do the class do.",
+       "hit3": 0.5714,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "Tverride the subject (e.g., \"x !",
+       "hit3": 0.6,
+       "n_grams": 10,
+       "n_words": 6
+      },
+      {
+       "text": "= y\" and sets are failed.",
+       "hit3": 0.3333,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "[1,2,3. namespaceerators can also be used and \"ces of an object, or if the formanager).",
+       "hit3": 0.2174,
+       "n_grams": 23,
+       "n_words": 15
+      },
+      {
+       "text": "__exrepresentable defined in a sequenceerns : expectehen leaSUnder\" or \".",
+       "hit3": 0.75,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": ". When   ans = ans.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "_fix(ck be transformed; exit = getcontext.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 6
+      },
+      {
+       "text": "Emaxsult. Division 3.2: The properties) or a groupuntime.",
+       "hit3": 0.3333,
+       "n_grams": 12,
+       "n_words": 8
+      },
+      {
+       "text": "Note: The signabler crei is a string a \"with\" statement.",
+       "hit3": 0.6667,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "If the determined in version 3.",
+       "hit3": 0.8,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "7: The resultext.prec+1)self._sign = 0, 1, 233.",
+       "hit3": 0.4444,
+       "n_grams": 18,
+       "n_words": 7
+      }
+     ],
+     "text": "longer for a received a single unders in the code. . signed to have the loop : \"async\" for these are subject. __slots__* are not results in the notes it referent frame (i. e. \"(a)\" method is a dictionary in the \"guard evaluated. Al as for theption of \"ob of the scriptor. This objects a string) the \"__hash__( TypeError: 'sp.__le__(self, other is assignment. The \"annotation. For each keadif a represent is comparisons for instanher. _isinfinition or start manageError\" is red. Ra* Ift to do the class do. Tverride the subject (e.g., \"x ! = y\" and sets are failed. [1,2,3. namespaceerators can also be used and \"ces of an object, or if the formanager). __exrepresentable defined in a sequenceerns : expectehen leaSUnder\" or \". . When   ans = ans. _fix(ck be transformed; exit = getcontext. Emaxsult. Division 3.2: The properties) or a groupuntime. Note: The signabler crei is a string a \"with\" statem"
+    }
+   ]
+  },
+  {
+   "n_sentences": 24,
+   "n": 6,
+   "coherent_rate": 1.0,
+   "shape_rate": 0.0,
+   "mean_hit3": 0.4734,
+   "mean_hit4": 0.2446,
+   "mean_words": 186.7,
+   "mean_head_hit3": 0.5966,
+   "mean_tail_hit3": 0.6355,
+   "state_constant": true,
+   "state_bytes": 5505544,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517,
+   "rows": [
+    {
+     "seed": 0,
+     "n_sentences": 24,
+     "n_words": 191,
+     "unk": 82,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4476,
+     "hit4": 0.2622,
+     "mean_sentence_hit3": 0.5773,
+     "head_hit3": 0.6528,
+     "tail_hit3": 0.5352,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "result reque of \"str\", \"break\" statement of an expressing the same list.",
+       "hit3": 0.375,
+       "n_grams": 16,
+       "n_words": 12
+      },
+      {
+       "text": "The result to be rewrite.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "g. \"\"mlass of the \"__clase class).",
+       "hit3": 0.5,
+       "n_grams": 12,
+       "n_words": 6
+      },
+      {
+       "text": "This is determinations a boidnto detect.",
+       "hit3": 1.0,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "__boolean ote that is unnot parents).",
+       "hit3": 0.875,
+       "n_grams": 8,
+       "n_words": 6
+      },
+      {
+       "text": "The \"try\" statements to be describe in the closing \"praoype.",
+       "hit3": 0.6667,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "Parrguuments in another is in the same simplement, af.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "suite terminates to a singleton.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Also supports are contain oating to \"__exit_list : \".",
+       "hit3": 0.6923,
+       "n_grams": 13,
+       "n_words": 9
+      },
+      {
+       "text": "\" NAssertion of the reflectIftheir type.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "Descripted. A way to suse if well.",
+       "hit3": 0.7143,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "from_trice they are the same value.",
+       "hit3": 0.2857,
+       "n_grams": 7,
+       "n_words": 6
+      },
+      {
+       "text": "sons in the exceptions is desired.",
+       "hit3": 1.0,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "The suite is sas tement itself.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "_int =  Ether the class’s \"_main__\" functions.",
+       "hit3": 0.3571,
+       "n_grams": 14,
+       "n_words": 7
+      },
+      {
+       "text": "abc.MB(float : attributesulting the builtins\" or \"__new__( to a *me inst.",
+       "hit3": 0.5909,
+       "n_grams": 22,
+       "n_words": 11
+      },
+      {
+       "text": "x as a string of *coroutine function definition.",
+       "hit3": 0.25,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "In the for-loop make neainly if *x* is a code is readrc* fuo.",
+       "hit3": 0.4706,
+       "n_grams": 17,
+       "n_words": 13
+      },
+      {
+       "text": "The \"if\" name. If *x* is sas been regit+.",
+       "hit3": 0.5,
+       "n_grams": 14,
+       "n_words": 9
+      },
+      {
+       "text": "The \"if\" statement, the class o digits.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 7
+      },
+      {
+       "text": "Thsete a \"__callable star subpattern \"Dist\"yiafteull succeed.",
+       "hit3": 0.8182,
+       "n_grams": 11,
+       "n_words": 7
+      },
+      {
+       "text": "The *m ud an inheritance of *context.",
+       "hit3": 0.375,
+       "n_grams": 8,
+       "n_words": 7
+      },
+      {
+       "text": "_raised. If the \"glober a divisionByZero was exact, ROUND_HALF_UP, so \"__dir__\" ant.",
+       "hit3": 0.7083,
+       "n_grams": 24,
+       "n_words": 12
+      },
+      {
+       "text": "_raised as definity: \"x < y < z\" statemented the target.",
+       "hit3": 0.1429,
+       "n_grams": 14,
+       "n_words": 11
+      }
+     ],
+     "text": "result reque of \"str\", \"break\" statement of an expressing the same list. The result to be rewrite. g. \"\"mlass of the \"__clase class). This is determinations a boidnto detect. __boolean ote that is unnot parents). The \"try\" statements to be describe in the closing \"praoype. Parrguuments in another is in the same simplement, af. suite terminates to a singleton. Also supports are contain oating to \"__exit_list : \". \" NAssertion of the reflectIftheir type. Descripted. A way to suse if well. from_trice they are the same value. sons in the exceptions is desired. The suite is sas tement itself. _int =  Ether the class’s \"_main__\" functions. abc.MB(float : attributesulting the builtins\" or \"__new__( to a *me inst. x as a string of *coroutine function definition. In the for-loop make neainly if *x* is a code is readrc* fuo. The \"if\" name. If *x* is sas been regit+. The \"if\" statement, the class o"
+    },
+    {
+     "seed": 1,
+     "n_sentences": 24,
+     "n_words": 208,
+     "unk": 96,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4844,
+     "hit4": 0.255,
+     "mean_sentence_hit3": 0.562,
+     "head_hit3": 0.5625,
+     "tail_hit3": 0.6071,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "is exponentype result be a diction is sa, but not has been reginnot prefixed-length.",
+       "hit3": 0.4375,
+       "n_grams": 16,
+       "n_words": 14
+      },
+      {
+       "text": "Tversion 3.7: \"await\" exping is defined in the \"else\" clause.",
+       "hit3": 0.6875,
+       "n_grams": 16,
+       "n_words": 10
+      },
+      {
+       "text": "A zero).ill the expressions fstring the \"__getattr__( \"TypeError\" is a \"resentations the syn.",
+       "hit3": 0.5833,
+       "n_grams": 24,
+       "n_words": 13
+      },
+      {
+       "text": "The expression1 il\"__getattr__\" module attribute is both.",
+       "hit3": 0.5,
+       "n_grams": 14,
+       "n_words": 7
+      },
+      {
+       "text": "hed,in the definite overridden by an ov occurs.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "Those positions. Simythe \"case\" be pape(",
+       "hit3": 0.5,
+       "n_grams": 8,
+       "n_words": 6
+      },
+      {
+       "text": "If *coroutine* \"type(iund the \"gc\" or \"__n.",
+       "hit3": 0.5625,
+       "n_grams": 16,
+       "n_words": 7
+      },
+      {
+       "text": "string notations of \"__new instant tg code block.",
+       "hit3": 0.5,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "Aofloat(notation of the current frame.",
+       "hit3": 0.5,
+       "n_grams": 6,
+       "n_words": 5
+      },
+      {
+       "text": "The start \" thperators can be used.",
+       "hit3": 0.5,
+       "n_grams": 6,
+       "n_words": 7
+      },
+      {
+       "text": "l mn )\" method of the \"try\" statement.",
+       "hit3": 0.4,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "The class of the breakpointflseement.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "The returned. Rawill be a similar, done.",
+       "hit3": 0.75,
+       "n_grams": 8,
+       "n_words": 7
+      },
+      {
+       "text": "The specification, and \"nonlocal\" statement to directly they are access.",
+       "hit3": 0.6667,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "The \"iOUP 636** - Metaclasses in the same as if the first stops incoroutines a \"StopIte.",
+       "hit3": 0.6842,
+       "n_grams": 19,
+       "n_words": 16
+      },
+      {
+       "text": "If the class the sizes of a collection.",
+       "hit3": 0.4286,
+       "n_grams": 7,
+       "n_words": 8
+      },
+      {
+       "text": ") When opti in raasplaUn of a fp\" rs.",
+       "hit3": 0.4444,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "iterator be defines a “gits of the locals exact, Rounded, in a function.",
+       "hit3": 0.5333,
+       "n_grams": 15,
+       "n_words": 13
+      },
+      {
+       "text": "A matching slot is used.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "lays the lattern matches ouhiqNDescription with\" statement.",
+       "hit3": 0.8571,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "This is wrrefutable. (Usually crn clso be for-loo majorder.",
+       "hit3": 0.5833,
+       "n_grams": 12,
+       "n_words": 9
+      },
+      {
+       "text": "_ision behavior ointing the subject.__get__le_star_pattern is determs \"sign.",
+       "hit3": 0.5882,
+       "n_grams": 17,
+       "n_words": 8
+      },
+      {
+       "text": "compare the following compatibility compoundedmodifootnote that is through the same number.",
+       "hit3": 0.4,
+       "n_grams": 10,
+       "n_words": 11
+      },
+      {
+       "text": "ents \"__eq__( the exent_introduced to the function.",
+       "hit3": 0.7143,
+       "n_grams": 14,
+       "n_words": 7
+      }
+     ],
+     "text": "is exponentype result be a diction is sa, but not has been reginnot prefixed-length. Tversion 3.7: \"await\" exping is defined in the \"else\" clause. A zero).ill the expressions fstring the \"__getattr__( \"TypeError\" is a \"resentations the syn. The expression1 il\"__getattr__\" module attribute is both. hed,in the definite overridden by an ov occurs. Those positions. Simythe \"case\" be pape( If *coroutine* \"type(iund the \"gc\" or \"__n. string notations of \"__new instant tg code block. Aofloat(notation of the current frame. The start \" thperators can be used. l mn )\" method of the \"try\" statement. The class of the breakpointflseement. The returned. Rawill be a similar, done. The specification, and \"nonlocal\" statement to directly they are access. The \"iOUP 636** - Metaclasses in the same as if the first stops incoroutines a \"StopIte. If the class the sizes of a collection. ) When opti in raasplaU"
+    },
+    {
+     "seed": 2,
+     "n_sentences": 24,
+     "n_words": 173,
+     "unk": 79,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4612,
+     "hit4": 0.1923,
+     "mean_sentence_hit3": 0.5323,
+     "head_hit3": 0.5737,
+     "tail_hit3": 0.6318,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "Foo: passes with the built-in fun unders in a \".",
+       "hit3": 0.75,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "on the current frame, fd.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "other mrlthan annotation deriven if the name.",
+       "hit3": 0.8333,
+       "n_grams": 6,
+       "n_words": 7
+      },
+      {
+       "text": "As aill be interpreter value, \"not x !",
+       "hit3": 0.125,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "= y\" ( \" [ods. .",
+       "hit3": 0.5714,
+       "n_grams": 7,
+       "n_words": 6
+      },
+      {
+       "text": ".. }\" mNotImplement is tt(sys.exc_info( program bypassed to true.",
+       "hit3": 0.5625,
+       "n_grams": 16,
+       "n_words": 9
+      },
+      {
+       "text": "Ia \"TypeError\" exception. Furrent functional arguments.",
+       "hit3": 0.25,
+       "n_grams": 8,
+       "n_words": 6
+      },
+      {
+       "text": "The combinations are not equal subpattern.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "If the same consistent scope.",
+       "hit3": 0.75,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Decorator is tt(sys.exc_info( passes will be protocol).",
+       "hit3": 0.6154,
+       "n_grams": 13,
+       "n_words": 7
+      },
+      {
+       "text": "__entered. If its value to the subject.",
+       "hit3": 0.3333,
+       "n_grams": 9,
+       "n_words": 7
+      },
+      {
+       "text": "__dict__\" and the cases may be actual sho[positional parameters.",
+       "hit3": 0.4,
+       "n_grams": 15,
+       "n_words": 9
+      },
+      {
+       "text": "For than \"Attrib,jeclaration in the \"for\" statement.",
+       "hit3": 0.6364,
+       "n_grams": 11,
+       "n_words": 7
+      },
+      {
+       "text": "matching, usewith the class’s \"__eq__( is the same sign the normally.",
+       "hit3": 0.4737,
+       "n_grams": 19,
+       "n_words": 11
+      },
+      {
+       "text": "After than an examples formatting.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "By definity(me, skip replace = (lToration.",
+       "hit3": 0.5556,
+       "n_grams": 9,
+       "n_words": 6
+      },
+      {
+       "text": "\"x and the current function.",
+       "hit3": 0.0,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "If this made is unafter is None\".",
+       "hit3": 0.4286,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "o4ror details, *o auditing the empted.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 6
+      },
+      {
+       "text": "The code is up. An examples for the \"case_ble.",
+       "hit3": 0.5,
+       "n_grams": 12,
+       "n_words": 9
+      },
+      {
+       "text": "py\" now write is search statements to sew in value.",
+       "hit3": 0.7,
+       "n_grams": 10,
+       "n_words": 10
+      },
+      {
+       "text": "If *args . try: if the \"for\" statement.",
+       "hit3": 0.3636,
+       "n_grams": 11,
+       "n_words": 8
+      },
+      {
+       "text": "E.__seturned. \"dir( specified by preader*.",
+       "hit3": 0.8333,
+       "n_grams": 12,
+       "n_words": 5
+      },
+      {
+       "text": "A frame. Without a \"for\" statement of the \".",
+       "hit3": 0.7273,
+       "n_grams": 11,
+       "n_words": 9
+      }
+     ],
+     "text": "Foo: passes with the built-in fun unders in a \". on the current frame, fd. other mrlthan annotation deriven if the name. As aill be interpreter value, \"not x ! = y\" ( \" [ods. . .. }\" mNotImplement is tt(sys.exc_info( program bypassed to true. Ia \"TypeError\" exception. Furrent functional arguments. The combinations are not equal subpattern. If the same consistent scope. Decorator is tt(sys.exc_info( passes will be protocol). __entered. If its value to the subject. __dict__\" and the cases may be actual sho[positional parameters. For than \"Attrib,jeclaration in the \"for\" statement. matching, usewith the class’s \"__eq__( is the same sign the normally. After than an examples formatting. By definity(me, skip replace = (lToration. \"x and the current function. If this made is unafter is None\". o4ror details, *o auditing the empted. The code is up. An examples for the \"case_ble. py\" now write is "
+    },
+    {
+     "seed": 3,
+     "n_sentences": 24,
+     "n_words": 175,
+     "unk": 80,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.5116,
+     "hit4": 0.2857,
+     "mean_sentence_hit3": 0.6136,
+     "head_hit3": 0.7076,
+     "tail_hit3": 0.6657,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "same as reached.  The resolved in the class also: passembdas.",
+       "hit3": 0.5455,
+       "n_grams": 11,
+       "n_words": 10
+      },
+      {
+       "text": "Norn all exith a simplement is tt(instances.",
+       "hit3": 0.5,
+       "n_grams": 8,
+       "n_words": 7
+      },
+      {
+       "text": "If a clauses .nit.Eariables up.",
+       "hit3": 1.0,
+       "n_grams": 6,
+       "n_words": 5
+      },
+      {
+       "text": "_setattr__\" with the surrounding is definity(iple terms \"None\".",
+       "hit3": 0.6,
+       "n_grams": 15,
+       "n_words": 8
+      },
+      {
+       "text": "When    the \"else\" clause.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 4
+      },
+      {
+       "text": "\"Num pair.",
+       "hit3": 1.0,
+       "n_grams": 2,
+       "n_words": 2
+      },
+      {
+       "text": "abcrename:lineno | for builtin the debugger program can be a Python.",
+       "hit3": 0.3333,
+       "n_grams": 12,
+       "n_words": 11
+      },
+      {
+       "text": "\"x<=y\" can be a string of st.",
+       "hit3": 0.0,
+       "n_grams": 11,
+       "n_words": 7
+      },
+      {
+       "text": "When a strings in the ements that can be used to occurs.",
+       "hit3": 0.7273,
+       "n_grams": 11,
+       "n_words": 12
+      },
+      {
+       "text": "T = ans._fix(ck. If an ou.",
+       "hit3": 0.4545,
+       "n_grams": 11,
+       "n_words": 6
+      },
+      {
+       "text": "int all, it will succati supplaons.",
+       "hit3": 0.3333,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "The same value is unaffers to rarily calcontext.",
+       "hit3": 0.7143,
+       "n_grams": 7,
+       "n_words": 8
+      },
+      {
+       "text": "__a__herwise the same of the \"__getattr__(self.",
+       "hit3": 0.5,
+       "n_grams": 16,
+       "n_words": 6
+      },
+      {
+       "text": "_exp, op1.exc_info.with_item)* [ statements to the \"formed to a list.",
+       "hit3": 0.5217,
+       "n_grams": 23,
+       "n_words": 10
+      },
+      {
+       "text": "The except inheritances. The star subjects are stored.",
+       "hit3": 0.625,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "It supported to ach eastavitionary.",
+       "hit3": 0.75,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "StruNone: correspondings made in the bitwise (i.",
+       "hit3": 0.75,
+       "n_grams": 8,
+       "n_words": 7
+      },
+      {
+       "text": "e., the body of the currently require brack.",
+       "hit3": 0.7778,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "The precededContext is not subclass).",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "This method, to the function.",
+       "hit3": 0.2,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "The standalone can leaving any of the \"help\" or \"eval( builtins_ubject.",
+       "hit3": 0.625,
+       "n_grams": 16,
+       "n_words": 11
+      },
+      {
+       "text": "__getattribute and the resolved in the next of a coroutines work thread.",
+       "hit3": 0.7692,
+       "n_grams": 13,
+       "n_words": 12
+      },
+      {
+       "text": "If evaluate in a based slot).",
+       "hit3": 1.0,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "Sa tALion othin the current stack.",
+       "hit3": 0.8,
+       "n_grams": 5,
+       "n_words": 6
+      }
+     ],
+     "text": "same as reached.  The resolved in the class also: passembdas. Norn all exith a simplement is tt(instances. If a clauses .nit.Eariables up. _setattr__\" with the surrounding is definity(iple terms \"None\". When    the \"else\" clause. \"Num pair. abcrename:lineno | for builtin the debugger program can be a Python. \"x<=y\" can be a string of st. When a strings in the ements that can be used to occurs. T = ans._fix(ck. If an ou. int all, it will succati supplaons. The same value is unaffers to rarily calcontext. __a__herwise the same of the \"__getattr__(self. _exp, op1.exc_info.with_item)* [ statements to the \"formed to a list. The except inheritances. The star subjects are stored. It supported to ach eastavitionary. StruNone: correspondings made in the bitwise (i. e., the body of the currently require brack. The precededContext is not subclass). This method, to the function. The standalone can l"
+    },
+    {
+     "seed": 4,
+     "n_sentences": 24,
+     "n_words": 179,
+     "unk": 77,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4583,
+     "hit4": 0.2491,
+     "mean_sentence_hit3": 0.6063,
+     "head_hit3": 0.6556,
+     "tail_hit3": 0.61,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "elid-only occurrent is used to the same as a finitian inst.",
+       "hit3": 0.4167,
+       "n_grams": 12,
+       "n_words": 11
+      },
+      {
+       "text": "x == y\" (for the class name is the body.",
+       "hit3": 0.25,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "(Usual, most once; it is them between dtions.",
+       "hit3": 0.6,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "This invoked. If the specified.",
+       "hit3": 1.0,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "The opti      ans.",
+       "hit3": 1.0,
+       "n_grams": 2,
+       "n_words": 3
+      },
+      {
+       "text": "_fix_nans(self, contains_ubcy be diction and across that enG\".",
+       "hit3": 0.6667,
+       "n_grams": 15,
+       "n_words": 8
+      },
+      {
+       "text": "xecution is calls \"x.__getattr__( func(parameters.",
+       "hit3": 0.5,
+       "n_grams": 14,
+       "n_words": 5
+      },
+      {
+       "text": "When the loop code block.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Aon behavior for the specify the \"else\" clause.",
+       "hit3": 0.8889,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "The result of the for the inversion (e.",
+       "hit3": 0.75,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "g., \"x < y\" implements. Python p  rms.",
+       "hit3": 0.5833,
+       "n_grams": 12,
+       "n_words": 8
+      },
+      {
+       "text": "The \"as\" to actutedPrint is tt( function (",
+       "hit3": 0.3333,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "\" with locals=None):      #   !",
+       "hit3": 0.5714,
+       "n_grams": 7,
+       "n_words": 5
+      },
+      {
+       "text": "= other. Ea single error, this raise\" statement.",
+       "hit3": 0.4,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "If *commands [bkeys (e.g., a *formatting lead of the result.",
+       "hit3": 0.5294,
+       "n_grams": 17,
+       "n_words": 10
+      },
+      {
+       "text": "abc.Ha mal(0), result is an appened for the same attribute.",
+       "hit3": 0.4,
+       "n_grams": 15,
+       "n_words": 10
+      },
+      {
+       "text": "Its opnumber of the results.",
+       "hit3": 0.75,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Simythat canot touch the result.",
+       "hit3": 0.75,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "sign of \"not terms, \"P1\" to be es the name.",
+       "hit3": 0.5714,
+       "n_grams": 14,
+       "n_words": 10
+      },
+      {
+       "text": "It is tree variables in the class’s \"__delete__(self, other.",
+       "hit3": 0.5556,
+       "n_grams": 18,
+       "n_words": 9
+      },
+      {
+       "text": "_rep chain the collected by allowed.",
+       "hit3": 0.8333,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "There is assupport pdb; pdb.",
+       "hit3": 0.8,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "Pdb\". itten a number of the subjoccstru ynt indingle line ast.",
+       "hit3": 0.5,
+       "n_grams": 12,
+       "n_words": 11
+      },
+      {
+       "text": "xble-length of the target\" pairs much as definitions.",
+       "hit3": 0.4,
+       "n_grams": 10,
+       "n_words": 8
+      }
+     ],
+     "text": "elid-only occurrent is used to the same as a finitian inst. x == y\" (for the class name is the body. (Usual, most once; it is them between dtions. This invoked. If the specified. The opti      ans. _fix_nans(self, contains_ubcy be diction and across that enG\". xecution is calls \"x.__getattr__( func(parameters. When the loop code block. Aon behavior for the specify the \"else\" clause. The result of the for the inversion (e. g., \"x < y\" implements. Python p  rms. The \"as\" to actutedPrint is tt( function ( \" with locals=None):      #   ! = other. Ea single error, this raise\" statement. If *commands [bkeys (e.g., a *formatting lead of the result. abc.Ha mal(0), result is an appened for the same attribute. Its opnumber of the results. Simythat canot touch the result. sign of \"not terms, \"P1\" to be es the name. It is tree variables in the class’s \"__delete__(self, other. _rep chain the collecte"
+    },
+    {
+     "seed": 5,
+     "n_sentences": 24,
+     "n_words": 194,
+     "unk": 76,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.4776,
+     "hit4": 0.2233,
+     "mean_sentence_hit3": 0.5801,
+     "head_hit3": 0.4276,
+     "tail_hit3": 0.763,
+     "state_after": 5505544,
+     "shape_ok": false,
+     "coherent": true,
+     "per_sentence": [
+      {
+       "text": "longer for a received a single unders in the code.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 10
+      },
+      {
+       "text": ". signed to have the loop : \"async\" for these are subject.",
+       "hit3": 0.3846,
+       "n_grams": 13,
+       "n_words": 12
+      },
+      {
+       "text": "__slots__* are not results in the notes it referent frame (i.",
+       "hit3": 0.375,
+       "n_grams": 16,
+       "n_words": 11
+      },
+      {
+       "text": "e. \"(a)\" method is a dictionary in the \"guard evaluated.",
+       "hit3": 0.2,
+       "n_grams": 15,
+       "n_words": 10
+      },
+      {
+       "text": "Al as for theption of \"ob of the scriptor.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "This objects a string) the \"__hash__(",
+       "hit3": 0.2727,
+       "n_grams": 11,
+       "n_words": 6
+      },
+      {
+       "text": "TypeError: 'sp.__le__(self, other is assignment.",
+       "hit3": 0.5333,
+       "n_grams": 15,
+       "n_words": 5
+      },
+      {
+       "text": "The \"annotation. For each keadif a represent is comparisons for instanher.",
+       "hit3": 0.75,
+       "n_grams": 12,
+       "n_words": 11
+      },
+      {
+       "text": "_isinfinition or start manageError\" is red.",
+       "hit3": 0.8571,
+       "n_grams": 7,
+       "n_words": 6
+      },
+      {
+       "text": "Ra* Ift to do the class do.",
+       "hit3": 0.5714,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "Tverride the subject (e.g., \"x !",
+       "hit3": 0.6,
+       "n_grams": 10,
+       "n_words": 6
+      },
+      {
+       "text": "= y\" and sets are failed.",
+       "hit3": 0.3333,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "[1,2,3. namespaceerators can also be used and \"ces of an object, or if the formanager).",
+       "hit3": 0.2174,
+       "n_grams": 23,
+       "n_words": 15
+      },
+      {
+       "text": "__exrepresentable defined in a sequenceerns : expectehen leaSUnder\" or \".",
+       "hit3": 0.75,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": ". When   ans = ans.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "_fix(ck be transformed; exit = getcontext.",
+       "hit3": 0.6667,
+       "n_grams": 9,
+       "n_words": 6
+      },
+      {
+       "text": "Emaxsult. Division 3.2: The properties) or a groupuntime.",
+       "hit3": 0.3333,
+       "n_grams": 12,
+       "n_words": 8
+      },
+      {
+       "text": "Note: The signabler crei is a string a \"with\" statement.",
+       "hit3": 0.6667,
+       "n_grams": 12,
+       "n_words": 10
+      },
+      {
+       "text": "If the determined in version 3.",
+       "hit3": 0.8,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "7: The resultext.prec+1)self._sign = 0, 1, 233.",
+       "hit3": 0.4444,
+       "n_grams": 18,
+       "n_words": 7
+      },
+      {
+       "text": "45   __rom \"collowing exc).",
+       "hit3": 1.0,
+       "n_grams": 7,
+       "n_words": 4
+      },
+      {
+       "text": "The attr \"__gthting scope.",
+       "hit3": 1.0,
+       "n_grams": 6,
+       "n_words": 4
+      },
+      {
+       "text": "The following is determined in a \".",
+       "hit3": 0.6667,
+       "n_grams": 6,
+       "n_words": 7
+      },
+      {
+       "text": ". If always succeed. (Tvalue is execute that characebacoroutine for expecteh the \"continue.",
+       "hit3": 0.6667,
+       "n_grams": 15,
+       "n_words": 13
+      }
+     ],
+     "text": "longer for a received a single unders in the code. . signed to have the loop : \"async\" for these are subject. __slots__* are not results in the notes it referent frame (i. e. \"(a)\" method is a dictionary in the \"guard evaluated. Al as for theption of \"ob of the scriptor. This objects a string) the \"__hash__( TypeError: 'sp.__le__(self, other is assignment. The \"annotation. For each keadif a represent is comparisons for instanher. _isinfinition or start manageError\" is red. Ra* Ift to do the class do. Tverride the subject (e.g., \"x ! = y\" and sets are failed. [1,2,3. namespaceerators can also be used and \"ces of an object, or if the formanager). __exrepresentable defined in a sequenceerns : expectehen leaSUnder\" or \". . When   ans = ans. _fix(ck be transformed; exit = getcontext. Emaxsult. Division 3.2: The properties) or a groupuntime. Note: The signabler crei is a string a \"with\" statem"
+    }
+   ]
+  }
+ ],
+ "prev": {
+  "n_sentences": 12,
+  "mean_hit3": 0.5292,
+  "mean_hit4": 0.2624,
+  "mean_words": 90.7
+ },
+ "note": "同一分句续写机制、同连贯阈值 0.288；只延长句数；模型/判据/评估集未动"
+}

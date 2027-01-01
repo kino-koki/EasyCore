@@ -1,0 +1,90 @@
+{
+ "mode": "train23",
+ "arch": {
+  "V": 256,
+  "d": 32,
+  "h": 64,
+  "lr": 0.01,
+  "batch": 256,
+  "epochs_grid": 12
+ },
+ "params_bytes": 231936,
+ "epoch_selected": 1,
+ "selection": "训练流前80%拟合 / 后20%内部未见三元组 mean logP；评估集未参与（与 select18/select21 同准则）",
+ "epochs": [
+  {
+   "epoch": 1,
+   "internal_mean_logp": -4.564059,
+   "epoch_wall_s": 0.14,
+   "cumulative_wall_s": 0.14
+  },
+  {
+   "epoch": 2,
+   "internal_mean_logp": -4.639911,
+   "epoch_wall_s": 0.14,
+   "cumulative_wall_s": 0.29
+  },
+  {
+   "epoch": 3,
+   "internal_mean_logp": -4.748999,
+   "epoch_wall_s": 0.15,
+   "cumulative_wall_s": 0.44
+  },
+  {
+   "epoch": 4,
+   "internal_mean_logp": -4.87372,
+   "epoch_wall_s": 0.14,
+   "cumulative_wall_s": 0.58
+  },
+  {
+   "epoch": 5,
+   "internal_mean_logp": -4.953848,
+   "epoch_wall_s": 0.15,
+   "cumulative_wall_s": 0.76
+  },
+  {
+   "epoch": 6,
+   "internal_mean_logp": -5.034675,
+   "epoch_wall_s": 0.15,
+   "cumulative_wall_s": 0.9
+  },
+  {
+   "epoch": 7,
+   "internal_mean_logp": -5.077193,
+   "epoch_wall_s": 0.15,
+   "cumulative_wall_s": 1.07
+  },
+  {
+   "epoch": 8,
+   "internal_mean_logp": -5.128813,
+   "epoch_wall_s": 0.16,
+   "cumulative_wall_s": 1.28
+  },
+  {
+   "epoch": 9,
+   "internal_mean_logp": -5.241407,
+   "epoch_wall_s": 0.15,
+   "cumulative_wall_s": 1.47
+  },
+  {
+   "epoch": 10,
+   "internal_mean_logp": -5.32943,
+   "epoch_wall_s": 0.14,
+   "cumulative_wall_s": 1.62
+  },
+  {
+   "epoch": 11,
+   "internal_mean_logp": -5.430992,
+   "epoch_wall_s": 0.15,
+   "cumulative_wall_s": 1.81
+  },
+  {
+   "epoch": 12,
+   "internal_mean_logp": -5.476874,
+   "epoch_wall_s": 0.15,
+   "cumulative_wall_s": 2.01
+  }
+ ],
+ "total_train_s": 2.68,
+ "note": "numpy 手写前向/反向/Adam；无外部框架；这是用户拍板放宽「梯度训练/多epoch自监督」红线后的最小形态预训练；免预训练定位自此作废但只在本轮对照内"
+}

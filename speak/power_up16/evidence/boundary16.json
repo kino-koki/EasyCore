@@ -1,0 +1,31 @@
+{
+ "mode": "boundary16",
+ "summary": {
+  "composable_space": 249092,
+  "novel_composable": 235913,
+  "pure_clean": 709,
+  "pure_covered_by_composable": 305,
+  "coverage_of_pure": 0.4302,
+  "real_density_in_space": 0.001293,
+  "auc_composable": 0.6212976022566996,
+  "auc_composable_ci": [
+   0.598,
+   0.6439
+  ],
+  "auc_class": 0.5219373718123422,
+  "auc_class_ci": [
+   0.4922,
+   0.5518
+  ],
+  "auc_unigram": 0.31786560462798474,
+  "pure_composable_rate": 0.4302,
+  "random_novel_composable_rate": 0.1876,
+  "generated_comp3": 1.0,
+  "generated_unseen_comp": 0.0853,
+  "generated_pure_hit3": 0.0144,
+  "generated_full_hit3": 0.5958,
+  "note": "可组合空间巨大但真实短语极稀疏；生成器已近 100% 可组合，却仍几乎不命中真实未见短语 → 可组合性是必要非充分条件"
+ },
+ "t1_pass": false,
+ "t2_passing": []
+}

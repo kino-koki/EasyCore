@@ -1,0 +1,1723 @@
+{
+ "mode": "round4",
+ "setup": {
+  "V": 104,
+  "state_bytes": 5505544,
+  "quality_boot_s": 58.9,
+  "baselines": {
+   "uniform": 0.0,
+   "unigram": 0.14398692810457517
+  },
+  "prompts": 8
+ },
+ "T1_hard": {
+  "explore": [
+   {
+    "cfg": {
+     "n_sentences": 12,
+     "n_cands": 8
+    },
+    "n": 2,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.5,
+    "pass_rate": 0.0,
+    "mean_hit3": 0.3043,
+    "mean_hit4": 0.1204,
+    "mean_words": 82.0,
+    "mean_unk": 13.0,
+    "mean_eligible_rate": 0.3334,
+    "threshold_2x": 0.288,
+    "baseline": 0.14398692810457517
+   },
+   {
+    "cfg": {
+     "n_sentences": 16,
+     "n_cands": 8
+    },
+    "n": 2,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.5,
+    "pass_rate": 0.0,
+    "mean_hit3": 0.2814,
+    "mean_hit4": 0.1024,
+    "mean_words": 112.0,
+    "mean_unk": 17.5,
+    "mean_eligible_rate": 0.25,
+    "threshold_2x": 0.288,
+    "baseline": 0.14398692810457517
+   },
+   {
+    "cfg": {
+     "n_sentences": 12,
+     "n_cands": 24
+    },
+    "n": 2,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.0,
+    "pass_rate": 0.0,
+    "mean_hit3": 0.1827,
+    "mean_hit4": 0.0529,
+    "mean_words": 76.5,
+    "mean_unk": 7.0,
+    "mean_eligible_rate": 0.4166,
+    "threshold_2x": 0.288,
+    "baseline": 0.14398692810457517
+   },
+   {
+    "cfg": {
+     "n_sentences": 16,
+     "n_cands": 24
+    },
+    "n": 2,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.0,
+    "pass_rate": 0.0,
+    "mean_hit3": 0.1761,
+    "mean_hit4": 0.0403,
+    "mean_words": 103.5,
+    "mean_unk": 9.5,
+    "mean_eligible_rate": 0.4062,
+    "threshold_2x": 0.288,
+    "baseline": 0.14398692810457517
+   },
+   {
+    "cfg": {
+     "n_sentences": 12,
+     "n_cands": 40
+    },
+    "n": 2,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.0,
+    "pass_rate": 0.0,
+    "mean_hit3": 0.2096,
+    "mean_hit4": 0.066,
+    "mean_words": 73.0,
+    "mean_unk": 5.5,
+    "mean_eligible_rate": 0.5,
+    "threshold_2x": 0.288,
+    "baseline": 0.14398692810457517
+   },
+   {
+    "cfg": {
+     "n_sentences": 16,
+     "n_cands": 40
+    },
+    "n": 2,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.0,
+    "pass_rate": 0.0,
+    "mean_hit3": 0.1856,
+    "mean_hit4": 0.0542,
+    "mean_words": 103.0,
+    "mean_unk": 5.5,
+    "mean_eligible_rate": 0.625,
+    "threshold_2x": 0.288,
+    "baseline": 0.14398692810457517
+   }
+  ],
+  "best_cfg": {
+   "n_sentences": 16,
+   "n_cands": 40
+  },
+  "final": {
+   "cfg": {
+    "n_sentences": 16,
+    "n_cands": 40
+   },
+   "n": 6,
+   "shape_rate": 0.0,
+   "coherent_rate": 0.0,
+   "pass_rate": 0.0,
+   "mean_hit3": 0.2016,
+   "mean_hit4": 0.062,
+   "mean_words": 101.8,
+   "mean_unk": 4.5,
+   "mean_eligible_rate": 0.7188,
+   "threshold_2x": 0.288,
+   "baseline": 0.14398692810457517,
+   "rows": [
+    {
+     "seed": 0,
+     "n_words": 104,
+     "unk": 7,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.1594,
+     "hit4": 0.0426,
+     "mean_sentence_hit3": 0.1862,
+     "eligible_rate": 0.5,
+     "eligible": 8,
+     "no_eligible": 8,
+     "shape_ok": false,
+     "coherent": false,
+     "ok": false,
+     "per_sentence": [
+      {
+       "text": "mutable objects, ony      context.",
+       "hit3": 0.0,
+       "n_grams": 4,
+       "n_words": 4
+      },
+      {
+       "text": "_raises and empty of the result = self.",
+       "hit3": 0.0,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "_int,     self.",
+       "hit3": 0.3333,
+       "n_grams": 3,
+       "n_words": 2
+      },
+      {
+       "text": "_int + object’s length of the same keyword argument.",
+       "hit3": 0.0909,
+       "n_grams": 11,
+       "n_words": 9
+      },
+      {
+       "text": "Also not a string argument is Name result.",
+       "hit3": 0.0,
+       "n_grams": 7,
+       "n_words": 8
+      },
+      {
+       "text": "if a class.",
+       "hit3": 0.5,
+       "n_grams": 2,
+       "n_words": 3
+      },
+      {
+       "text": "Any of the function obj it.",
+       "hit3": 0.4,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "The left a name is empty, x3.",
+       "hit3": 0.125,
+       "n_grams": 8,
+       "n_words": 7
+      },
+      {
+       "text": "The remain list are the built-in \"True\".",
+       "hit3": 0.5,
+       "n_grams": 10,
+       "n_words": 7
+      },
+      {
+       "text": "or \"try\" suite] and by the interprete result.",
+       "hit3": 0.2,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "if self.",
+       "hit3": 0.0,
+       "n_grams": 1,
+       "n_words": 2
+      },
+      {
+       "text": "_int) or name \" pattern is also the \"else\" clause.",
+       "hit3": 0.2308,
+       "n_grams": 13,
+       "n_words": 10
+      },
+      {
+       "text": "if value must be a statement.",
+       "hit3": 0.2,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "The assignment_expr (slots from any of a method was the exception.",
+       "hit3": 0.0,
+       "n_grams": 13,
+       "n_words": 11
+      },
+      {
+       "text": "An expression\" expr : '_'\" to used.",
+       "hit3": 0.2,
+       "n_grams": 10,
+       "n_words": 7
+      },
+      {
+       "text": "length of the same number operation.",
+       "hit3": 0.2,
+       "n_grams": 5,
+       "n_words": 6
+      }
+     ],
+     "text": "mutable objects, ony      context. _raises and empty of the result = self. _int,     self. _int + object’s length of the same keyword argument. Also not a string argument is Name result. if a class. Any of the function obj it. The left a name is empty, x3. The remain list are the built-in \"True\". or \"try\" suite] and by the interprete result. if self. _int) or name \" pattern is also the \"else\" clause. if value must be a statement. The assignment_expr (slots from any of a method was the exception. An expression\" expr : '_'\" to used. length of the same number operation."
+    },
+    {
+     "seed": 1,
+     "n_words": 102,
+     "unk": 4,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.2119,
+     "hit4": 0.0658,
+     "mean_sentence_hit3": 0.1829,
+     "eligible_rate": 0.75,
+     "eligible": 12,
+     "no_eligible": 4,
+     "shape_ok": false,
+     "coherent": false,
+     "ok": false,
+     "per_sentence": [
+      {
+       "text": "the name is return 10. .",
+       "hit3": 0.0,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "0 code block). arguments. When    there are match.",
+       "hit3": 0.2,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "Tperos; e. t\" and the iterable*.",
+       "hit3": 0.0,
+       "n_grams": 9,
+       "n_words": 6
+      },
+      {
+       "text": "A function and the \"for\" a sequence.",
+       "hit3": 0.125,
+       "n_grams": 8,
+       "n_words": 7
+      },
+      {
+       "text": "Also, the classes for match statement.",
+       "hit3": 0.0,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "Previously, the instances. *__slots__* arguments and all object.",
+       "hit3": 0.2,
+       "n_grams": 15,
+       "n_words": 8
+      },
+      {
+       "text": "If the call its *expression.",
+       "hit3": 0.0,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "The *andefined to the class block.",
+       "hit3": 0.6667,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "T( is not have \".",
+       "hit3": 0.0,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "\" is presented at , e.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "g., a \"-c\" to the first-   .",
+       "hit3": 0.1818,
+       "n_grams": 11,
+       "n_words": 7
+      },
+      {
+       "text": "..      \"Returns.",
+       "hit3": 0.3333,
+       "n_grams": 3,
+       "n_words": 2
+      },
+      {
+       "text": "The code: Variable-length( are new object.",
+       "hit3": 0.0,
+       "n_grams": 9,
+       "n_words": 6
+      },
+      {
+       "text": "__hash value in the function is a global.",
+       "hit3": 0.3333,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "If s. If a class default value.",
+       "hit3": 0.2857,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "Also, t\" and on the two use also pattern.",
+       "hit3": 0.0,
+       "n_grams": 10,
+       "n_words": 9
+      }
+     ],
+     "text": "the name is return 10. . 0 code block). arguments. When    there are match. Tperos; e. t\" and the iterable*. A function and the \"for\" a sequence. Also, the classes for match statement. Previously, the instances. *__slots__* arguments and all object. If the call its *expression. The *andefined to the class block. T( is not have \". \" is presented at , e. g., a \"-c\" to the first-   . ..      \"Returns. The code: Variable-length( are new object. __hash value in the function is a global. If s. If a class default value. Also, t\" and on the two use also pattern."
+    },
+    {
+     "seed": 2,
+     "n_words": 97,
+     "unk": 3,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.1953,
+     "hit4": 0.0391,
+     "mean_sentence_hit3": 0.2019,
+     "eligible_rate": 0.8125,
+     "eligible": 13,
+     "no_eligible": 3,
+     "shape_ok": false,
+     "coherent": false,
+     "ok": false,
+     "per_sentence": [
+      {
+       "text": "object is a \"__exlsion)] \" but its value.",
+       "hit3": 0.1667,
+       "n_grams": 12,
+       "n_words": 8
+      },
+      {
+       "text": "It is used, but not other.",
+       "hit3": 0.3333,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "_raise the reference must be in Python.",
+       "hit3": 0.0,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "If no new exception. The subject.",
+       "hit3": 0.0,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "This is that can be expils.",
+       "hit3": 0.6,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "If the same line.",
+       "hit3": 0.0,
+       "n_grams": 3,
+       "n_words": 4
+      },
+      {
+       "text": "With Strings, the two object.",
+       "hit3": 0.0,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "__new__( function of any of the name.",
+       "hit3": 0.2727,
+       "n_grams": 11,
+       "n_words": 7
+      },
+      {
+       "text": "In the same names to match.",
+       "hit3": 0.2,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "used to the base   : \".",
+       "hit3": 0.0,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "\" is in the comparison should be a Python.",
+       "hit3": 0.125,
+       "n_grams": 8,
+       "n_words": 9
+      },
+      {
+       "text": "Syntax: can defined with the current of the length.",
+       "hit3": 0.0,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "else: the loop.",
+       "hit3": 0.6667,
+       "n_grams": 3,
+       "n_words": 3
+      },
+      {
+       "text": "If the integer. The statement.",
+       "hit3": 0.2,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "The class, then a list).",
+       "hit3": 0.1667,
+       "n_grams": 6,
+       "n_words": 5
+      },
+      {
+       "text": "The result of the suite.",
+       "hit3": 0.5,
+       "n_grams": 4,
+       "n_words": 5
+      }
+     ],
+     "text": "object is a \"__exlsion)] \" but its value. It is used, but not other. _raise the reference must be in Python. If no new exception. The subject. This is that can be expils. If the same line. With Strings, the two object. __new__( function of any of the name. In the same names to match. used to the base   : \". \" is in the comparison should be a Python. Syntax: can defined with the current of the length. else: the loop. If the integer. The statement. The class, then a list). The result of the suite."
+    },
+    {
+     "seed": 3,
+     "n_words": 100,
+     "unk": 7,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.2345,
+     "hit4": 0.0959,
+     "mean_sentence_hit3": 0.2865,
+     "eligible_rate": 0.625,
+     "eligible": 10,
+     "no_eligible": 6,
+     "shape_ok": false,
+     "coherent": false,
+     "ok": false,
+     "per_sentence": [
+      {
+       "text": "subject’s suite is empty or in the identifier.",
+       "hit3": 0.1111,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "The length of the namespace.",
+       "hit3": 0.25,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "Names for the suite of a code object__.",
+       "hit3": 0.2222,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "t the same is not relf.",
+       "hit3": 0.4,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "_is_nan      \"Comparison.",
+       "hit3": 0.2,
+       "n_grams": 5,
+       "n_words": 2
+      },
+      {
+       "text": "Howevtionitionary class names can also \"__dict__['x'",
+       "hit3": 0.1538,
+       "n_grams": 13,
+       "n_words": 6
+      },
+      {
+       "text": "(such as a \"finally: 2.",
+       "hit3": 0.2857,
+       "n_grams": 7,
+       "n_words": 5
+      },
+      {
+       "text": "variables not convert the follows.",
+       "hit3": 0.75,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "The result instance(value is used, and so on.",
+       "hit3": 0.2,
+       "n_grams": 10,
+       "n_words": 8
+      },
+      {
+       "text": "If its of the same as \"None\" and the classes.",
+       "hit3": 0.2727,
+       "n_grams": 11,
+       "n_words": 10
+      },
+      {
+       "text": "In this ction if the built-in function.",
+       "hit3": 0.5,
+       "n_grams": 8,
+       "n_words": 7
+      },
+      {
+       "text": "This objects.the iterable*. The line.",
+       "hit3": 0.125,
+       "n_grams": 8,
+       "n_words": 5
+      },
+      {
+       "text": "If the exception is case block.",
+       "hit3": 0.0,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "A suite and in version 3.",
+       "hit3": 0.4,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "2: The reference of the same key.",
+       "hit3": 0.1429,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "A suite in the \"else\" clauses.",
+       "hit3": 0.5714,
+       "n_grams": 7,
+       "n_words": 6
+      }
+     ],
+     "text": "subject’s suite is empty or in the identifier. The length of the namespace. Names for the suite of a code object__. t the same is not relf. _is_nan      \"Comparison. Howevtionitionary class names can also \"__dict__['x' (such as a \"finally: 2. variables not convert the follows. The result instance(value is used, and so on. If its of the same as \"None\" and the classes. In this ction if the built-in function. This objects.the iterable*. The line. If the exception is case block. A suite and in version 3. 2: The reference of the same key. A suite in the \"else\" clauses."
+    },
+    {
+     "seed": 4,
+     "n_words": 104,
+     "unk": 3,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.2292,
+     "hit4": 0.0548,
+     "mean_sentence_hit3": 0.1835,
+     "eligible_rate": 0.8125,
+     "eligible": 13,
+     "no_eligible": 3,
+     "shape_ok": false,
+     "coherent": false,
+     "ok": false,
+     "per_sentence": [
+      {
+       "text": "or on the \"range( methods.",
+       "hit3": 0.0,
+       "n_grams": 6,
+       "n_words": 5
+      },
+      {
+       "text": "The result within the \"__set_expr | attribute arguments.",
+       "hit3": 0.1667,
+       "n_grams": 12,
+       "n_words": 8
+      },
+      {
+       "text": "When then to ):will instances with the expression 3.",
+       "hit3": 0.0,
+       "n_grams": 10,
+       "n_words": 9
+      },
+      {
+       "text": "9: Function. If a built-in type.",
+       "hit3": 0.2222,
+       "n_grams": 9,
+       "n_words": 6
+      },
+      {
+       "text": "In the \"try\" statement function.",
+       "hit3": 0.1667,
+       "n_grams": 6,
+       "n_words": 5
+      },
+      {
+       "text": "If the current case, if it is a code.",
+       "hit3": 0.2222,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "..      else: The \"if\" station.",
+       "hit3": 0.5,
+       "n_grams": 8,
+       "n_words": 5
+      },
+      {
+       "text": "The reference pattern : \".",
+       "hit3": 0.0,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "If an argument. The statement.",
+       "hit3": 0.4,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "An exception of the expression).",
+       "hit3": 0.0,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "This all name). \"x and assignment.",
+       "hit3": 0.375,
+       "n_grams": 8,
+       "n_words": 6
+      },
+      {
+       "text": "If \"a\" is a code block.",
+       "hit3": 0.5714,
+       "n_grams": 7,
+       "n_words": 6
+      },
+      {
+       "text": "If this object is used that clause.",
+       "hit3": 0.0,
+       "n_grams": 6,
+       "n_words": 7
+      },
+      {
+       "text": "This is a new value of the sequence_patterns.",
+       "hit3": 0.1111,
+       "n_grams": 9,
+       "n_words": 8
+      },
+      {
+       "text": "If the function of their types.",
+       "hit3": 0.2,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "The numeric argsame line function of a sequence pattern.",
+       "hit3": 0.0,
+       "n_grams": 8,
+       "n_words": 9
+      }
+     ],
+     "text": "or on the \"range( methods. The result within the \"__set_expr | attribute arguments. When then to ):will instances with the expression 3. 9: Function. If a built-in type. In the \"try\" statement function. If the current case, if it is a code. ..      else: The \"if\" station. The reference pattern : \". If an argument. The statement. An exception of the expression). This all name). \"x and assignment. If \"a\" is a code block. If this object is used that clause. This is a new value of the sequence_patterns. If the function of their types. The numeric argsame line function of a sequence pattern."
+    },
+    {
+     "seed": 5,
+     "n_words": 104,
+     "unk": 3,
+     "punct_run": 2,
+     "cycle": false,
+     "hit3": 0.1791,
+     "hit4": 0.0735,
+     "mean_sentence_hit3": 0.1996,
+     "eligible_rate": 0.8125,
+     "eligible": 13,
+     "no_eligible": 3,
+     "shape_ok": false,
+     "coherent": false,
+     "ok": false,
+     "per_sentence": [
+      {
+       "text": "#   <strings in Python.",
+       "hit3": 0.0,
+       "n_grams": 4,
+       "n_words": 4
+      },
+      {
+       "text": "Syntax are should return False\" clause.",
+       "hit3": 0.0,
+       "n_grams": 6,
+       "n_words": 6
+      },
+      {
+       "text": "A Python. Syntax and on method of the namespace.",
+       "hit3": 0.0,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "Note: If the number .",
+       "hit3": 0.25,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": ". with a subject sequence is.",
+       "hit3": 0.0,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "Otherwise, the current line that can be sequence pattern.",
+       "hit3": 0.1111,
+       "n_grams": 9,
+       "n_words": 9
+      },
+      {
+       "text": "The result of the function is require \"types.",
+       "hit3": 0.625,
+       "n_grams": 8,
+       "n_words": 8
+      },
+      {
+       "text": "Mapping point that this object value.",
+       "hit3": 0.0,
+       "n_grams": 5,
+       "n_words": 6
+      },
+      {
+       "text": "Target list of there’s suite is to the function.",
+       "hit3": 0.1,
+       "n_grams": 10,
+       "n_words": 9
+      },
+      {
+       "text": "This should have the integer in s\".",
+       "hit3": 0.2857,
+       "n_grams": 7,
+       "n_words": 7
+      },
+      {
+       "text": "return 0, e.g., \"x < y a list.",
+       "hit3": 0.4615,
+       "n_grams": 13,
+       "n_words": 8
+      },
+      {
+       "text": "Syntax.  The special = True).",
+       "hit3": 0.0,
+       "n_grams": 6,
+       "n_words": 5
+      },
+      {
+       "text": "The revioesn’t be a function.",
+       "hit3": 0.1667,
+       "n_grams": 6,
+       "n_words": 5
+      },
+      {
+       "text": "If a name in s\".",
+       "hit3": 0.8,
+       "n_grams": 5,
+       "n_words": 5
+      },
+      {
+       "text": "Note the function is result.",
+       "hit3": 0.25,
+       "n_grams": 4,
+       "n_words": 5
+      },
+      {
+       "text": "ally, the base class of the statement.",
+       "hit3": 0.1429,
+       "n_grams": 7,
+       "n_words": 7
+      }
+     ],
+     "text": "#   <strings in Python. Syntax are should return False\" clause. A Python. Syntax and on method of the namespace. Note: If the number . . with a subject sequence is. Otherwise, the current line that can be sequence pattern. The result of the function is require \"types. Mapping point that this object value. Target list of there’s suite is to the function. This should have the integer in s\". return 0, e.g., \"x < y a list. Syntax.  The special = True). The revioesn’t be a function. If a name in s\". Note the function is result. ally, the base class of the statement."
+    }
+   ]
+  },
+  "note": "硬过滤只用词表成员判定；重排只用训练流 rank3；形态口径与连贯阈值均未改"
+ },
+ "T2_quality": {
+  "configs": [
+   {
+    "w_end": 0.08,
+    "w_copy": 0.0,
+    "min_words": 0,
+    "n_cands": 24,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.7325,
+    "mean_words": 11.8,
+    "G4_group": {
+     "mean": 0.7325,
+     "baseline": 0.144,
+     "ratio": 5.09,
+     "ci95": [
+      0.6677,
+      0.795
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.3,
+    "min_words": 0,
+    "n_cands": 24,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.7239,
+    "mean_words": 11.4,
+    "G4_group": {
+     "mean": 0.7239,
+     "baseline": 0.144,
+     "ratio": 5.03,
+     "ci95": [
+      0.6589,
+      0.7873
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 24,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.7163,
+    "mean_words": 11.2,
+    "G4_group": {
+     "mean": 0.7163,
+     "baseline": 0.144,
+     "ratio": 4.97,
+     "ci95": [
+      0.6502,
+      0.7793
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.0,
+    "min_words": 0,
+    "n_cands": 32,
+    "ALL": 0.969,
+    "g1": 0.969,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6794,
+    "mean_words": 10.7,
+    "G4_group": {
+     "mean": 0.6794,
+     "baseline": 0.144,
+     "ratio": 4.72,
+     "ci95": [
+      0.5987,
+      0.7527
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.3,
+    "min_words": 0,
+    "n_cands": 32,
+    "ALL": 0.969,
+    "g1": 0.969,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6755,
+    "mean_words": 10.4,
+    "G4_group": {
+     "mean": 0.6755,
+     "baseline": 0.144,
+     "ratio": 4.69,
+     "ci95": [
+      0.5953,
+      0.7488
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 32,
+    "ALL": 0.969,
+    "g1": 0.969,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6755,
+    "mean_words": 10.4,
+    "G4_group": {
+     "mean": 0.6755,
+     "baseline": 0.144,
+     "ratio": 4.69,
+     "ci95": [
+      0.5953,
+      0.7488
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.0,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 0.969,
+    "g1": 0.969,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6806,
+    "mean_words": 10.1,
+    "G4_group": {
+     "mean": 0.6806,
+     "baseline": 0.144,
+     "ratio": 4.73,
+     "ci95": [
+      0.5954,
+      0.7599
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.3,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 0.969,
+    "g1": 0.969,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6806,
+    "mean_words": 9.8,
+    "G4_group": {
+     "mean": 0.6806,
+     "baseline": 0.144,
+     "ratio": 4.73,
+     "ci95": [
+      0.5954,
+      0.7599
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 0.969,
+    "g1": 0.969,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6806,
+    "mean_words": 9.8,
+    "G4_group": {
+     "mean": 0.6806,
+     "baseline": 0.144,
+     "ratio": 4.73,
+     "ci95": [
+      0.5954,
+      0.7599
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.0,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 0.969,
+    "g1": 0.969,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6607,
+    "mean_words": 10.1,
+    "G4_group": {
+     "mean": 0.6607,
+     "baseline": 0.144,
+     "ratio": 4.59,
+     "ci95": [
+      0.5718,
+      0.7456
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.3,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 0.969,
+    "g1": 0.969,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6576,
+    "mean_words": 9.7,
+    "G4_group": {
+     "mean": 0.6576,
+     "baseline": 0.144,
+     "ratio": 4.57,
+     "ci95": [
+      0.5678,
+      0.7432
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 0.969,
+    "g1": 0.969,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6576,
+    "mean_words": 9.7,
+    "G4_group": {
+     "mean": 0.6576,
+     "baseline": 0.144,
+     "ratio": 4.57,
+     "ci95": [
+      0.5678,
+      0.7432
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   }
+  ],
+  "best": {
+   "w_end": 0.08,
+   "w_copy": 0.0,
+   "min_words": 0,
+   "n_cands": 24,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "mean_hit3": 0.7325,
+   "mean_words": 11.8,
+   "G4_group": {
+    "mean": 0.7325,
+    "baseline": 0.144,
+    "ratio": 5.09,
+    "ci95": [
+     0.6677,
+     0.795
+    ],
+    "pos": 32,
+    "n": 32,
+    "p_sign": 2.3283064365386963e-10
+   }
+  },
+  "eligible_all1": [
+   {
+    "w_end": 0.08,
+    "w_copy": 0.0,
+    "min_words": 0,
+    "n_cands": 24,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.7325,
+    "mean_words": 11.8,
+    "G4_group": {
+     "mean": 0.7325,
+     "baseline": 0.144,
+     "ratio": 5.09,
+     "ci95": [
+      0.6677,
+      0.795
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.3,
+    "min_words": 0,
+    "n_cands": 24,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.7239,
+    "mean_words": 11.4,
+    "G4_group": {
+     "mean": 0.7239,
+     "baseline": 0.144,
+     "ratio": 5.03,
+     "ci95": [
+      0.6589,
+      0.7873
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 24,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.7163,
+    "mean_words": 11.2,
+    "G4_group": {
+     "mean": 0.7163,
+     "baseline": 0.144,
+     "ratio": 4.97,
+     "ci95": [
+      0.6502,
+      0.7793
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   }
+  ],
+  "eligible_all1_keep_hit3": [
+   {
+    "w_end": 0.08,
+    "w_copy": 0.0,
+    "min_words": 0,
+    "n_cands": 24,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.7325,
+    "mean_words": 11.8,
+    "G4_group": {
+     "mean": 0.7325,
+     "baseline": 0.144,
+     "ratio": 5.09,
+     "ci95": [
+      0.6677,
+      0.795
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   }
+  ]
+ },
+ "T3_cheap": {
+  "configs": [
+   {
+    "w_end": 0.08,
+    "w_copy": 0.0,
+    "min_words": 0,
+    "n_cands": 24,
+    "ALL": 0.906,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 0.938,
+    "g4": 0.969,
+    "mean_hit3": 0.6278,
+    "mean_words": 11.4,
+    "G4_group": {
+     "mean": 0.6278,
+     "baseline": 0.144,
+     "ratio": 4.36,
+     "ci95": [
+      0.537,
+      0.7147
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.3,
+    "min_words": 0,
+    "n_cands": 24,
+    "ALL": 0.969,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.627,
+    "mean_words": 11.2,
+    "G4_group": {
+     "mean": 0.627,
+     "baseline": 0.144,
+     "ratio": 4.35,
+     "ci95": [
+      0.5429,
+      0.7074
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 24,
+    "ALL": 0.969,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6182,
+    "mean_words": 11.2,
+    "G4_group": {
+     "mean": 0.6182,
+     "baseline": 0.144,
+     "ratio": 4.29,
+     "ci95": [
+      0.5343,
+      0.6977
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.0,
+    "min_words": 0,
+    "n_cands": 32,
+    "ALL": 0.938,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 0.969,
+    "g4": 0.969,
+    "mean_hit3": 0.6746,
+    "mean_words": 10.7,
+    "G4_group": {
+     "mean": 0.6746,
+     "baseline": 0.144,
+     "ratio": 4.68,
+     "ci95": [
+      0.5789,
+      0.7682
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.3,
+    "min_words": 0,
+    "n_cands": 32,
+    "ALL": 0.969,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6507,
+    "mean_words": 10.6,
+    "G4_group": {
+     "mean": 0.6507,
+     "baseline": 0.144,
+     "ratio": 4.52,
+     "ci95": [
+      0.5585,
+      0.7399
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 32,
+    "ALL": 0.969,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 0.969,
+    "mean_hit3": 0.6507,
+    "mean_words": 10.6,
+    "G4_group": {
+     "mean": 0.6507,
+     "baseline": 0.144,
+     "ratio": 4.52,
+     "ci95": [
+      0.5585,
+      0.7399
+     ],
+     "pos": 31,
+     "n": 32,
+     "p_sign": 7.683411240577698e-09
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.0,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 0.969,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 0.969,
+    "g4": 1.0,
+    "mean_hit3": 0.7145,
+    "mean_words": 11.1,
+    "G4_group": {
+     "mean": 0.7145,
+     "baseline": 0.144,
+     "ratio": 4.96,
+     "ci95": [
+      0.6431,
+      0.7832
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.3,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6805,
+    "mean_words": 11.0,
+    "G4_group": {
+     "mean": 0.6805,
+     "baseline": 0.144,
+     "ratio": 4.73,
+     "ci95": [
+      0.6097,
+      0.7501
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6753,
+    "mean_words": 10.5,
+    "G4_group": {
+     "mean": 0.6753,
+     "baseline": 0.144,
+     "ratio": 4.69,
+     "ci95": [
+      0.5982,
+      0.7498
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.0,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 0.969,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 0.969,
+    "g4": 1.0,
+    "mean_hit3": 0.7099,
+    "mean_words": 11.3,
+    "G4_group": {
+     "mean": 0.7099,
+     "baseline": 0.144,
+     "ratio": 4.93,
+     "ci95": [
+      0.6397,
+      0.7758
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.3,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6747,
+    "mean_words": 10.8,
+    "G4_group": {
+     "mean": 0.6747,
+     "baseline": 0.144,
+     "ratio": 4.69,
+     "ci95": [
+      0.5989,
+      0.7467
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6862,
+    "mean_words": 10.4,
+    "G4_group": {
+     "mean": 0.6862,
+     "baseline": 0.144,
+     "ratio": 4.77,
+     "ci95": [
+      0.6154,
+      0.7548
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   }
+  ],
+  "best": {
+   "w_end": 0.08,
+   "w_copy": 0.6,
+   "min_words": 0,
+   "n_cands": 64,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "mean_hit3": 0.6862,
+   "mean_words": 10.4,
+   "G4_group": {
+    "mean": 0.6862,
+    "baseline": 0.144,
+    "ratio": 4.77,
+    "ci95": [
+     0.6154,
+     0.7548
+    ],
+    "pos": 32,
+    "n": 32,
+    "p_sign": 2.3283064365386963e-10
+   }
+  },
+  "eligible_all1": [
+   {
+    "w_end": 0.08,
+    "w_copy": 0.3,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6805,
+    "mean_words": 11.0,
+    "G4_group": {
+     "mean": 0.6805,
+     "baseline": 0.144,
+     "ratio": 4.73,
+     "ci95": [
+      0.6097,
+      0.7501
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6753,
+    "mean_words": 10.5,
+    "G4_group": {
+     "mean": 0.6753,
+     "baseline": 0.144,
+     "ratio": 4.69,
+     "ci95": [
+      0.5982,
+      0.7498
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.3,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6747,
+    "mean_words": 10.8,
+    "G4_group": {
+     "mean": 0.6747,
+     "baseline": 0.144,
+     "ratio": 4.69,
+     "ci95": [
+      0.5989,
+      0.7467
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6862,
+    "mean_words": 10.4,
+    "G4_group": {
+     "mean": 0.6862,
+     "baseline": 0.144,
+     "ratio": 4.77,
+     "ci95": [
+      0.6154,
+      0.7548
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   }
+  ],
+  "eligible_all1_keep_hit3": [],
+  "boot_s": 13.4,
+  "k": 50000,
+  "prev_cheap": {
+   "boot_s": 14.2,
+   "ALL": 0.969,
+   "mean_hit3": 0.6905
+  },
+  "target": {
+   "ALL": 1.0,
+   "hit3": 0.6905,
+   "boot_le": 15
+  },
+  "target_met": []
+ },
+ "S_state": {
+  "state_start": 5505544,
+  "state_after_16_sentences": 5505544,
+  "state_constant": true,
+  "n_words": 158,
+  "n_sentences": 16,
+  "long_hit3": 0.4058,
+  "long_hit4": 0.1982,
+  "held_bpc_after": 17.73,
+  "baseline_uniform_bpc": 6.7004,
+  "note": "生成 16 句后状态账本不变；held-out bpc 为冻结打分（不更新）"
+ }
+}

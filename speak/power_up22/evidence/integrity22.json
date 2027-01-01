@@ -1,0 +1,135 @@
+{
+ "mode": "integrity22",
+ "rounds": [
+  {
+   "round": 16,
+   "config_sha_repo": "e614ec88ec3910f52cd2239da596fb94c0c8ca4750c09b1ffce5cf2a3c4c1735",
+   "config_sha_local": "e614ec88ec3910f52cd2239da596fb94c0c8ca4750c09b1ffce5cf2a3c4c1735",
+   "sha_match": true,
+   "evidence_parsed": true,
+   "evidence_files": [
+    "class16.json",
+    "rerank16.json",
+    "boundary16.json"
+   ]
+  },
+  {
+   "round": 17,
+   "config_sha_repo": "d8be42b89737593562f53de592d3fa1f07dadea0512f8dde01a5a83b9953c85a",
+   "config_sha_local": "d8be42b89737593562f53de592d3fa1f07dadea0512f8dde01a5a83b9953c85a",
+   "sha_match": true,
+   "evidence_parsed": true,
+   "evidence_files": [
+    "bridge17.json",
+    "rerank17.json",
+    "verdict17.json"
+   ]
+  },
+  {
+   "round": 18,
+   "config_sha_repo": "317a04cfc4c2d0f2aaf1193242e02cee06ccc115953d0843086692438cc0d3f8",
+   "config_sha_local": "317a04cfc4c2d0f2aaf1193242e02cee06ccc115953d0843086692438cc0d3f8",
+   "sha_match": true,
+   "evidence_parsed": true,
+   "evidence_files": [
+    "select18.json",
+    "gate18.json",
+    "power18.json",
+    "verdict18.json"
+   ]
+  },
+  {
+   "round": 19,
+   "config_sha_repo": "c324aec079826bf48850befae9b8b11b3b4ccd45ead91429c9d31810d891bdc3",
+   "config_sha_local": "c324aec079826bf48850befae9b8b11b3b4ccd45ead91429c9d31810d891bdc3",
+   "sha_match": true,
+   "evidence_parsed": true,
+   "evidence_files": [
+    "gate19.json",
+    "power19.json",
+    "verdict19.json"
+   ]
+  },
+  {
+   "round": 20,
+   "config_sha_repo": "10bda0ad76313df18c54c0b9f2c810bffa64a057c39d0734359a75665b2dc31c",
+   "config_sha_local": "10bda0ad76313df18c54c0b9f2c810bffa64a057c39d0734359a75665b2dc31c",
+   "sha_match": true,
+   "evidence_parsed": true,
+   "evidence_files": [
+    "gate20.json",
+    "power20.json",
+    "verdict20.json"
+   ]
+  },
+  {
+   "round": 21,
+   "config_sha_repo": "f55ea545a8fa7d5fedbed1d0cbe479dc2d6bee431a0263a06badf01c52c4bdbc",
+   "config_sha_local": "f55ea545a8fa7d5fedbed1d0cbe479dc2d6bee431a0263a06badf01c52c4bdbc",
+   "sha_match": true,
+   "evidence_parsed": true,
+   "evidence_files": [
+    "select21.json",
+    "discriminate21.json",
+    "gate21.json",
+    "power21.json",
+    "verdict21.json"
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "round": 16,
+   "file": "class16.json",
+   "field": "t1_pass",
+   "value": false,
+   "passing": null
+  },
+  {
+   "round": 17,
+   "file": "bridge17.json",
+   "field": "t1_pass",
+   "value": true,
+   "passing": null
+  },
+  {
+   "round": 18,
+   "file": "power18.json",
+   "field": "t1_pass",
+   "value": false,
+   "passing": []
+  },
+  {
+   "round": 19,
+   "file": "power19.json",
+   "field": "t1_pass",
+   "value": false,
+   "passing": []
+  },
+  {
+   "round": 20,
+   "file": "power20.json",
+   "field": "t1_pass",
+   "value": false,
+   "passing": []
+  },
+  {
+   "round": 21,
+   "file": "power21.json",
+   "field": "t2_pass",
+   "value": false,
+   "passing": []
+  }
+ ],
+ "repo": {
+  "clean": true,
+  "main": "9bbd0025088fe1e85b8b19e484ea5d7bd35c9475",
+  "feat": "1ff63f9ffc3644235106538bbcb686f226a74e33",
+  "commits_ahead": 59,
+  "commits_behind": 0,
+  "merge_base": "9bbd0025088fe1e85b8b19e484ea5d7bd35c9475",
+  "fast_forward_possible": true
+ },
+ "t1_pass": true,
+ "note": "纯读核对：不回改任何上轮文件；U 权重与归一化见 ledger22.py"
+}

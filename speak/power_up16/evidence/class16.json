@@ -1,0 +1,150 @@
+{
+ "mode": "class16",
+ "selected": {
+  "method": "greedy",
+  "m": null,
+  "K": 8,
+  "val": -0.8983312852039165
+ },
+ "candidates": [
+  {
+   "method": "simhash",
+   "m": 3,
+   "K": 8,
+   "val": -1.3425281484292464
+  },
+  {
+   "method": "simhash",
+   "m": 4,
+   "K": 16,
+   "val": -1.547648506310345
+  },
+  {
+   "method": "simhash",
+   "m": 5,
+   "K": 32,
+   "val": -1.7314133217560186
+  },
+  {
+   "method": "simhash",
+   "m": 6,
+   "K": 64,
+   "val": -1.805586049592728
+  },
+  {
+   "method": "simhash",
+   "m": 7,
+   "K": 128,
+   "val": -2.1728409127322776
+  },
+  {
+   "method": "greedy",
+   "m": null,
+   "K": 8,
+   "val": -0.8983312852039165
+  },
+  {
+   "method": "greedy",
+   "m": null,
+   "K": 16,
+   "val": -1.295251857303146
+  },
+  {
+   "method": "greedy",
+   "m": null,
+   "K": 32,
+   "val": -1.7708638124583125
+  },
+  {
+   "method": "greedy",
+   "m": null,
+   "K": 64,
+   "val": -2.361176350676371
+  }
+ ],
+ "sets": {
+  "n_pure_clean": 709,
+  "n_neg_unigram": 709,
+  "n_neg_uniform": 709,
+  "n_eval3": 4910,
+  "n_train3": 14374
+ },
+ "class_lm": {
+  "K": 8,
+  "n_c1": 8,
+  "n_c2": 51,
+  "n_c3": 245,
+  "state_bytes": 1216
+ },
+ "discrimination": [
+  {
+   "method": "exact",
+   "auc_vs_unigram": 0.5,
+   "auc_ci95": [
+    0.5,
+    0.5
+   ],
+   "auc_vs_uniform": 0.5,
+   "mean_pos": 0.0,
+   "mean_neg": 0.0
+  },
+  {
+   "method": "composable",
+   "auc_vs_unigram": 0.6212976022566996,
+   "auc_ci95": [
+    0.598,
+    0.6439
+   ],
+   "auc_vs_uniform": 0.7115655853314528,
+   "mean_pos": 0.4302,
+   "mean_neg": 0.1876
+  },
+  {
+   "method": "unigram",
+   "auc_vs_unigram": 0.31786560462798474,
+   "auc_ci95": [
+    0.2908,
+    0.3455
+   ],
+   "auc_vs_uniform": 0.8945225699797685,
+   "mean_pos": -153.056,
+   "mean_neg": -106.2964
+  },
+  {
+   "method": "class",
+   "auc_vs_unigram": 0.5219373718123422,
+   "auc_ci95": [
+    0.4922,
+    0.5518
+   ],
+   "auc_vs_uniform": 0.6557538478677332,
+   "mean_pos": -1.5543,
+   "mean_neg": -1.7512
+  }
+ ],
+ "auc_deltas": {
+  "exact": {
+   "mean_diff": 0.0213,
+   "ci95": [
+    -0.0078,
+    0.051
+   ]
+  },
+  "composable": {
+   "mean_diff": -0.1,
+   "ci95": [
+    -0.136,
+    -0.0618
+   ]
+  },
+  "unigram": {
+   "mean_diff": 0.2034,
+   "ci95": [
+    0.1665,
+    0.242
+   ]
+  }
+ },
+ "t1_pass": false,
+ "note": "K 由训练流内部验证（前80%/后20%类似然）选定，评估集信息只在最终判别单向使用；判别信号不等于生成能力或组合泛化"
+}

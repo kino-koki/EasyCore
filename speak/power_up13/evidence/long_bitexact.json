@@ -1,0 +1,20 @@
+{
+ "off": {
+  "n_words": 329,
+  "hit3": 0.5352,
+  "hit4": 0.2454,
+  "unk": 0.0,
+  "attach": 0.0,
+  "head": "old returned . py the base class runcall inst . x assigned , enter with the returned . In the same assigning them may be assist . x as 4 lists on be a single ta"
+ },
+ "on": {
+  "n_words": 279,
+  "hit3": 0.5352,
+  "hit4": 0.2454,
+  "unk": 0.0,
+  "attach": 1.0,
+  "head": "old returned. py the base class runcall inst. x assigned, enter with the returned. In the same assigning them may be assist. x as 4 lists on be a single target "
+ },
+ "bitexact": true,
+ "note": "两种 detok 模式各从全新实例出发、同 seed_base；判据逐位一致证明排印不影响质量；final13.py 的 long 读数复用跑过 8 轮 chat 的实例，状态起点不同，不可与第十二轮 long 连线比较"
+}

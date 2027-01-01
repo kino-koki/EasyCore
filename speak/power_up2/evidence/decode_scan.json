@@ -1,0 +1,136 @@
+{
+ "mode": "decode_scan",
+ "configs": [
+  {
+   "min_words": 0,
+   "n_cands": 6,
+   "ALL": 0.938,
+   "g1": 0.938,
+   "g3": 1.0,
+   "g4": 1.0,
+   "mean_hit3": 0.6224,
+   "mean_words": 12.8
+  },
+  {
+   "min_words": 0,
+   "n_cands": 12,
+   "ALL": 0.938,
+   "g1": 0.969,
+   "g3": 0.969,
+   "g4": 1.0,
+   "mean_hit3": 0.7162,
+   "mean_words": 11.6
+  },
+  {
+   "min_words": 3,
+   "n_cands": 6,
+   "ALL": 0.938,
+   "g1": 0.938,
+   "g3": 1.0,
+   "g4": 1.0,
+   "mean_hit3": 0.6224,
+   "mean_words": 12.8
+  },
+  {
+   "min_words": 3,
+   "n_cands": 12,
+   "ALL": 0.938,
+   "g1": 0.969,
+   "g3": 0.969,
+   "g4": 1.0,
+   "mean_hit3": 0.7162,
+   "mean_words": 11.6
+  },
+  {
+   "min_words": 4,
+   "n_cands": 6,
+   "ALL": 0.938,
+   "g1": 0.938,
+   "g3": 1.0,
+   "g4": 1.0,
+   "mean_hit3": 0.6224,
+   "mean_words": 12.8
+  },
+  {
+   "min_words": 4,
+   "n_cands": 12,
+   "ALL": 0.938,
+   "g1": 0.969,
+   "g3": 0.969,
+   "g4": 1.0,
+   "mean_hit3": 0.7162,
+   "mean_words": 11.6
+  },
+  {
+   "min_words": 5,
+   "n_cands": 6,
+   "ALL": 0.938,
+   "g1": 0.938,
+   "g3": 1.0,
+   "g4": 1.0,
+   "mean_hit3": 0.6224,
+   "mean_words": 12.8
+  },
+  {
+   "min_words": 5,
+   "n_cands": 12,
+   "ALL": 0.938,
+   "g1": 0.969,
+   "g3": 0.969,
+   "g4": 1.0,
+   "mean_hit3": 0.7162,
+   "mean_words": 11.6
+  },
+  {
+   "min_words": 6,
+   "n_cands": 6,
+   "ALL": 0.938,
+   "g1": 0.938,
+   "g3": 1.0,
+   "g4": 1.0,
+   "mean_hit3": 0.6224,
+   "mean_words": 12.8
+  },
+  {
+   "min_words": 6,
+   "n_cands": 12,
+   "ALL": 0.938,
+   "g1": 0.969,
+   "g3": 0.969,
+   "g4": 1.0,
+   "mean_hit3": 0.7162,
+   "mean_words": 11.6
+  },
+  {
+   "min_words": 8,
+   "n_cands": 6,
+   "ALL": 0.906,
+   "g1": 0.906,
+   "g3": 1.0,
+   "g4": 1.0,
+   "mean_hit3": 0.603,
+   "mean_words": 13.7
+  },
+  {
+   "min_words": 8,
+   "n_cands": 12,
+   "ALL": 0.938,
+   "g1": 0.969,
+   "g3": 0.969,
+   "g4": 1.0,
+   "mean_hit3": 0.6861,
+   "mean_words": 12.9
+  }
+ ],
+ "best": {
+  "min_words": 0,
+  "n_cands": 12,
+  "ALL": 0.938,
+  "g1": 0.969,
+  "g3": 0.969,
+  "g4": 1.0,
+  "mean_hit3": 0.7162,
+  "mean_words": 11.6
+ },
+ "note": "同尺子一次候选池多次重排；判据一字未改"
+}

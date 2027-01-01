@@ -1,0 +1,83 @@
+{
+ "mode": "discriminate21",
+ "lam": 1000.0,
+ "beta": 20.0,
+ "W_bytes": 1048576,
+ "setup": {
+  "n_pure_clean": 709,
+  "n_neg_unigram": 709,
+  "n_neg_uniform": 709
+ },
+ "discrimination": [
+  {
+   "signal": "ridge",
+   "auc": 0.642,
+   "ci95": [
+    0.6133,
+    0.6702
+   ],
+   "auc_vs_uniform": 0.7934,
+   "mean_pos": 0.0125,
+   "mean_neg": 0.0084
+  },
+  {
+   "signal": "bridge",
+   "auc": 0.6984,
+   "ci95": [
+    0.6712,
+    0.7246
+   ],
+   "auc_vs_uniform": 0.8672,
+   "mean_pos": 0.0779,
+   "mean_neg": 0.0321
+  },
+  {
+   "signal": "comp",
+   "auc": 0.6192,
+   "ci95": [
+    0.5959,
+    0.6425
+   ],
+   "auc_vs_uniform": 0.7116,
+   "mean_pos": 0.4302,
+   "mean_neg": 0.1918
+  },
+  {
+   "signal": "unigram",
+   "auc": 0.3176,
+   "ci95": [
+    0.2901,
+    0.3448
+   ],
+   "auc_vs_uniform": 0.8935,
+   "mean_pos": -153.056,
+   "mean_neg": -106.217
+  }
+ ],
+ "auc_deltas": {
+  "bridge": {
+   "mean_diff": -0.0568,
+   "ci95": [
+    -0.0865,
+    -0.0271
+   ]
+  },
+  "comp": {
+   "mean_diff": 0.0221,
+   "ci95": [
+    -0.0104,
+    0.0547
+   ]
+  },
+  "unigram": {
+   "mean_diff": 0.3242,
+   "ci95": [
+    0.293,
+    0.356
+   ]
+  }
+ },
+ "t1_pass": true,
+ "ridge_beats_bridge": false,
+ "note": "λ/β 由训练流内部验证选定；评估集只用于正式判别；判别不等于生成能力或组合泛化"
+}

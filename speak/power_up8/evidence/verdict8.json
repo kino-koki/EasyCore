@@ -1,0 +1,3238 @@
+{
+ "mode": "verdict8",
+ "weights": {
+  "ALL": 0.3,
+  "full": 0.2,
+  "long": 0.15,
+  "div": 0.1,
+  "pure": 0.05,
+  "boot": 0.1,
+  "state": 0.1
+ },
+ "div_baseline": 0.9976,
+ "long_quality": {
+  "tag": "Q",
+  "mean_hit3": 0.4734,
+  "mean_hit4": 0.2446,
+  "mean_words": 186.7,
+  "coherent_rate": 1.0,
+  "shape_rate": 0.0,
+  "state_constant": true,
+  "head": 0.5966,
+  "tail": 0.6355,
+  "rows": [
+   {
+    "seed": 0,
+    "n_sentences": 24,
+    "n_words": 191,
+    "unk": 82,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4476,
+    "hit4": 0.2622,
+    "mean_sentence_hit3": 0.5773,
+    "head_hit3": 0.6528,
+    "tail_hit3": 0.5352,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "result reque of \"str\", \"break\" statement of an expressing the same list.",
+      "hit3": 0.375,
+      "n_grams": 16,
+      "n_words": 12
+     },
+     {
+      "text": "The result to be rewrite.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "g. \"\"mlass of the \"__clase class).",
+      "hit3": 0.5,
+      "n_grams": 12,
+      "n_words": 6
+     },
+     {
+      "text": "This is determinations a boidnto detect.",
+      "hit3": 1.0,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "__boolean ote that is unnot parents).",
+      "hit3": 0.875,
+      "n_grams": 8,
+      "n_words": 6
+     },
+     {
+      "text": "The \"try\" statements to be describe in the closing \"praoype.",
+      "hit3": 0.6667,
+      "n_grams": 12,
+      "n_words": 10
+     },
+     {
+      "text": "Parrguuments in another is in the same simplement, af.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 9
+     },
+     {
+      "text": "suite terminates to a singleton.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "Also supports are contain oating to \"__exit_list : \".",
+      "hit3": 0.6923,
+      "n_grams": 13,
+      "n_words": 9
+     },
+     {
+      "text": "\" NAssertion of the reflectIftheir type.",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "Descripted. A way to suse if well.",
+      "hit3": 0.7143,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "from_trice they are the same value.",
+      "hit3": 0.2857,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": "sons in the exceptions is desired.",
+      "hit3": 1.0,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "The suite is sas tement itself.",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "_int =  Ether the class’s \"_main__\" functions.",
+      "hit3": 0.3571,
+      "n_grams": 14,
+      "n_words": 7
+     },
+     {
+      "text": "abc.MB(float : attributesulting the builtins\" or \"__new__( to a *me inst.",
+      "hit3": 0.5909,
+      "n_grams": 22,
+      "n_words": 11
+     },
+     {
+      "text": "x as a string of *coroutine function definition.",
+      "hit3": 0.25,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "In the for-loop make neainly if *x* is a code is readrc* fuo.",
+      "hit3": 0.4706,
+      "n_grams": 17,
+      "n_words": 13
+     },
+     {
+      "text": "The \"if\" name. If *x* is sas been regit+.",
+      "hit3": 0.5,
+      "n_grams": 14,
+      "n_words": 9
+     },
+     {
+      "text": "The \"if\" statement, the class o digits.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 7
+     },
+     {
+      "text": "Thsete a \"__callable star subpattern \"Dist\"yiafteull succeed.",
+      "hit3": 0.8182,
+      "n_grams": 11,
+      "n_words": 7
+     },
+     {
+      "text": "The *m ud an inheritance of *context.",
+      "hit3": 0.375,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "_raised. If the \"glober a divisionByZero was exact, ROUND_HALF_UP, so \"__dir__\" ant.",
+      "hit3": 0.7083,
+      "n_grams": 24,
+      "n_words": 12
+     },
+     {
+      "text": "_raised as definity: \"x < y < z\" statemented the target.",
+      "hit3": 0.1429,
+      "n_grams": 14,
+      "n_words": 11
+     }
+    ],
+    "text": "result reque of \"str\", \"break\" statement of an expressing the same list. The result to be rewrite. g. \"\"mlass of the \"__clase class). This is determinations a boidnto detect. __boolean ote that is unnot parents). The \"try\" statements to be describe in the closing \"praoype. Parrguuments in another is in the same simplement, af. suite terminates to a singleton. Also supports are contain oating to \"__exit_list : \". \" NAssertion of the reflectIftheir type. Descripted. A way to suse if well. from_trice they are the same value. sons in the exceptions is desired. The suite is sas tement itself. _int =  Ether the class’s \"_main__\" functions. abc.MB(float : attributesulting the builtins\" or \"__new__( to a *me inst. x as a string of *coroutine function definition. In the for-loop make neainly if *x* is a code is readrc* fuo. The \"if\" name. If *x* is sas been regit+. The \"if\" statement, the class o"
+   },
+   {
+    "seed": 1,
+    "n_sentences": 24,
+    "n_words": 208,
+    "unk": 96,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4844,
+    "hit4": 0.255,
+    "mean_sentence_hit3": 0.562,
+    "head_hit3": 0.5625,
+    "tail_hit3": 0.6071,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "is exponentype result be a diction is sa, but not has been reginnot prefixed-length.",
+      "hit3": 0.4375,
+      "n_grams": 16,
+      "n_words": 14
+     },
+     {
+      "text": "Tversion 3.7: \"await\" exping is defined in the \"else\" clause.",
+      "hit3": 0.6875,
+      "n_grams": 16,
+      "n_words": 10
+     },
+     {
+      "text": "A zero).ill the expressions fstring the \"__getattr__( \"TypeError\" is a \"resentations the syn.",
+      "hit3": 0.5833,
+      "n_grams": 24,
+      "n_words": 13
+     },
+     {
+      "text": "The expression1 il\"__getattr__\" module attribute is both.",
+      "hit3": 0.5,
+      "n_grams": 14,
+      "n_words": 7
+     },
+     {
+      "text": "hed,in the definite overridden by an ov occurs.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 8
+     },
+     {
+      "text": "Those positions. Simythe \"case\" be pape(",
+      "hit3": 0.5,
+      "n_grams": 8,
+      "n_words": 6
+     },
+     {
+      "text": "If *coroutine* \"type(iund the \"gc\" or \"__n.",
+      "hit3": 0.5625,
+      "n_grams": 16,
+      "n_words": 7
+     },
+     {
+      "text": "string notations of \"__new instant tg code block.",
+      "hit3": 0.5,
+      "n_grams": 10,
+      "n_words": 8
+     },
+     {
+      "text": "Aofloat(notation of the current frame.",
+      "hit3": 0.5,
+      "n_grams": 6,
+      "n_words": 5
+     },
+     {
+      "text": "The start \" thperators can be used.",
+      "hit3": 0.5,
+      "n_grams": 6,
+      "n_words": 7
+     },
+     {
+      "text": "l mn )\" method of the \"try\" statement.",
+      "hit3": 0.4,
+      "n_grams": 10,
+      "n_words": 8
+     },
+     {
+      "text": "The class of the breakpointflseement.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "The returned. Rawill be a similar, done.",
+      "hit3": 0.75,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "The specification, and \"nonlocal\" statement to directly they are access.",
+      "hit3": 0.6667,
+      "n_grams": 12,
+      "n_words": 10
+     },
+     {
+      "text": "The \"iOUP 636** - Metaclasses in the same as if the first stops incoroutines a \"StopIte.",
+      "hit3": 0.6842,
+      "n_grams": 19,
+      "n_words": 16
+     },
+     {
+      "text": "If the class the sizes of a collection.",
+      "hit3": 0.4286,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": ") When opti in raasplaUn of a fp\" rs.",
+      "hit3": 0.4444,
+      "n_grams": 9,
+      "n_words": 9
+     },
+     {
+      "text": "iterator be defines a “gits of the locals exact, Rounded, in a function.",
+      "hit3": 0.5333,
+      "n_grams": 15,
+      "n_words": 13
+     },
+     {
+      "text": "A matching slot is used.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "lays the lattern matches ouhiqNDescription with\" statement.",
+      "hit3": 0.8571,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "This is wrrefutable. (Usually crn clso be for-loo majorder.",
+      "hit3": 0.5833,
+      "n_grams": 12,
+      "n_words": 9
+     },
+     {
+      "text": "_ision behavior ointing the subject.__get__le_star_pattern is determs \"sign.",
+      "hit3": 0.5882,
+      "n_grams": 17,
+      "n_words": 8
+     },
+     {
+      "text": "compare the following compatibility compoundedmodifootnote that is through the same number.",
+      "hit3": 0.4,
+      "n_grams": 10,
+      "n_words": 11
+     },
+     {
+      "text": "ents \"__eq__( the exent_introduced to the function.",
+      "hit3": 0.7143,
+      "n_grams": 14,
+      "n_words": 7
+     }
+    ],
+    "text": "is exponentype result be a diction is sa, but not has been reginnot prefixed-length. Tversion 3.7: \"await\" exping is defined in the \"else\" clause. A zero).ill the expressions fstring the \"__getattr__( \"TypeError\" is a \"resentations the syn. The expression1 il\"__getattr__\" module attribute is both. hed,in the definite overridden by an ov occurs. Those positions. Simythe \"case\" be pape( If *coroutine* \"type(iund the \"gc\" or \"__n. string notations of \"__new instant tg code block. Aofloat(notation of the current frame. The start \" thperators can be used. l mn )\" method of the \"try\" statement. The class of the breakpointflseement. The returned. Rawill be a similar, done. The specification, and \"nonlocal\" statement to directly they are access. The \"iOUP 636** - Metaclasses in the same as if the first stops incoroutines a \"StopIte. If the class the sizes of a collection. ) When opti in raasplaU"
+   },
+   {
+    "seed": 2,
+    "n_sentences": 24,
+    "n_words": 173,
+    "unk": 79,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4612,
+    "hit4": 0.1923,
+    "mean_sentence_hit3": 0.5323,
+    "head_hit3": 0.5737,
+    "tail_hit3": 0.6318,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "Foo: passes with the built-in fun unders in a \".",
+      "hit3": 0.75,
+      "n_grams": 12,
+      "n_words": 10
+     },
+     {
+      "text": "on the current frame, fd.",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "other mrlthan annotation deriven if the name.",
+      "hit3": 0.8333,
+      "n_grams": 6,
+      "n_words": 7
+     },
+     {
+      "text": "As aill be interpreter value, \"not x !",
+      "hit3": 0.125,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "= y\" ( \" [ods. .",
+      "hit3": 0.5714,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": ".. }\" mNotImplement is tt(sys.exc_info( program bypassed to true.",
+      "hit3": 0.5625,
+      "n_grams": 16,
+      "n_words": 9
+     },
+     {
+      "text": "Ia \"TypeError\" exception. Furrent functional arguments.",
+      "hit3": 0.25,
+      "n_grams": 8,
+      "n_words": 6
+     },
+     {
+      "text": "The combinations are not equal subpattern.",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "If the same consistent scope.",
+      "hit3": 0.75,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "Decorator is tt(sys.exc_info( passes will be protocol).",
+      "hit3": 0.6154,
+      "n_grams": 13,
+      "n_words": 7
+     },
+     {
+      "text": "__entered. If its value to the subject.",
+      "hit3": 0.3333,
+      "n_grams": 9,
+      "n_words": 7
+     },
+     {
+      "text": "__dict__\" and the cases may be actual sho[positional parameters.",
+      "hit3": 0.4,
+      "n_grams": 15,
+      "n_words": 9
+     },
+     {
+      "text": "For than \"Attrib,jeclaration in the \"for\" statement.",
+      "hit3": 0.6364,
+      "n_grams": 11,
+      "n_words": 7
+     },
+     {
+      "text": "matching, usewith the class’s \"__eq__( is the same sign the normally.",
+      "hit3": 0.4737,
+      "n_grams": 19,
+      "n_words": 11
+     },
+     {
+      "text": "After than an examples formatting.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "By definity(me, skip replace = (lToration.",
+      "hit3": 0.5556,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "\"x and the current function.",
+      "hit3": 0.0,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "If this made is unafter is None\".",
+      "hit3": 0.4286,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "o4ror details, *o auditing the empted.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "The code is up. An examples for the \"case_ble.",
+      "hit3": 0.5,
+      "n_grams": 12,
+      "n_words": 9
+     },
+     {
+      "text": "py\" now write is search statements to sew in value.",
+      "hit3": 0.7,
+      "n_grams": 10,
+      "n_words": 10
+     },
+     {
+      "text": "If *args . try: if the \"for\" statement.",
+      "hit3": 0.3636,
+      "n_grams": 11,
+      "n_words": 8
+     },
+     {
+      "text": "E.__seturned. \"dir( specified by preader*.",
+      "hit3": 0.8333,
+      "n_grams": 12,
+      "n_words": 5
+     },
+     {
+      "text": "A frame. Without a \"for\" statement of the \".",
+      "hit3": 0.7273,
+      "n_grams": 11,
+      "n_words": 9
+     }
+    ],
+    "text": "Foo: passes with the built-in fun unders in a \". on the current frame, fd. other mrlthan annotation deriven if the name. As aill be interpreter value, \"not x ! = y\" ( \" [ods. . .. }\" mNotImplement is tt(sys.exc_info( program bypassed to true. Ia \"TypeError\" exception. Furrent functional arguments. The combinations are not equal subpattern. If the same consistent scope. Decorator is tt(sys.exc_info( passes will be protocol). __entered. If its value to the subject. __dict__\" and the cases may be actual sho[positional parameters. For than \"Attrib,jeclaration in the \"for\" statement. matching, usewith the class’s \"__eq__( is the same sign the normally. After than an examples formatting. By definity(me, skip replace = (lToration. \"x and the current function. If this made is unafter is None\". o4ror details, *o auditing the empted. The code is up. An examples for the \"case_ble. py\" now write is "
+   },
+   {
+    "seed": 3,
+    "n_sentences": 24,
+    "n_words": 175,
+    "unk": 80,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.5116,
+    "hit4": 0.2857,
+    "mean_sentence_hit3": 0.6136,
+    "head_hit3": 0.7076,
+    "tail_hit3": 0.6657,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "same as reached.  The resolved in the class also: passembdas.",
+      "hit3": 0.5455,
+      "n_grams": 11,
+      "n_words": 10
+     },
+     {
+      "text": "Norn all exith a simplement is tt(instances.",
+      "hit3": 0.5,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "If a clauses .nit.Eariables up.",
+      "hit3": 1.0,
+      "n_grams": 6,
+      "n_words": 5
+     },
+     {
+      "text": "_setattr__\" with the surrounding is definity(iple terms \"None\".",
+      "hit3": 0.6,
+      "n_grams": 15,
+      "n_words": 8
+     },
+     {
+      "text": "When    the \"else\" clause.",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 4
+     },
+     {
+      "text": "\"Num pair.",
+      "hit3": 1.0,
+      "n_grams": 2,
+      "n_words": 2
+     },
+     {
+      "text": "abcrename:lineno | for builtin the debugger program can be a Python.",
+      "hit3": 0.3333,
+      "n_grams": 12,
+      "n_words": 11
+     },
+     {
+      "text": "\"x<=y\" can be a string of st.",
+      "hit3": 0.0,
+      "n_grams": 11,
+      "n_words": 7
+     },
+     {
+      "text": "When a strings in the ements that can be used to occurs.",
+      "hit3": 0.7273,
+      "n_grams": 11,
+      "n_words": 12
+     },
+     {
+      "text": "T = ans._fix(ck. If an ou.",
+      "hit3": 0.4545,
+      "n_grams": 11,
+      "n_words": 6
+     },
+     {
+      "text": "int all, it will succati supplaons.",
+      "hit3": 0.3333,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "The same value is unaffers to rarily calcontext.",
+      "hit3": 0.7143,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": "__a__herwise the same of the \"__getattr__(self.",
+      "hit3": 0.5,
+      "n_grams": 16,
+      "n_words": 6
+     },
+     {
+      "text": "_exp, op1.exc_info.with_item)* [ statements to the \"formed to a list.",
+      "hit3": 0.5217,
+      "n_grams": 23,
+      "n_words": 10
+     },
+     {
+      "text": "The except inheritances. The star subjects are stored.",
+      "hit3": 0.625,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "It supported to ach eastavitionary.",
+      "hit3": 0.75,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "StruNone: correspondings made in the bitwise (i.",
+      "hit3": 0.75,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "e., the body of the currently require brack.",
+      "hit3": 0.7778,
+      "n_grams": 9,
+      "n_words": 8
+     },
+     {
+      "text": "The precededContext is not subclass).",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "This method, to the function.",
+      "hit3": 0.2,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "The standalone can leaving any of the \"help\" or \"eval( builtins_ubject.",
+      "hit3": 0.625,
+      "n_grams": 16,
+      "n_words": 11
+     },
+     {
+      "text": "__getattribute and the resolved in the next of a coroutines work thread.",
+      "hit3": 0.7692,
+      "n_grams": 13,
+      "n_words": 12
+     },
+     {
+      "text": "If evaluate in a based slot).",
+      "hit3": 1.0,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "Sa tALion othin the current stack.",
+      "hit3": 0.8,
+      "n_grams": 5,
+      "n_words": 6
+     }
+    ],
+    "text": "same as reached.  The resolved in the class also: passembdas. Norn all exith a simplement is tt(instances. If a clauses .nit.Eariables up. _setattr__\" with the surrounding is definity(iple terms \"None\". When    the \"else\" clause. \"Num pair. abcrename:lineno | for builtin the debugger program can be a Python. \"x<=y\" can be a string of st. When a strings in the ements that can be used to occurs. T = ans._fix(ck. If an ou. int all, it will succati supplaons. The same value is unaffers to rarily calcontext. __a__herwise the same of the \"__getattr__(self. _exp, op1.exc_info.with_item)* [ statements to the \"formed to a list. The except inheritances. The star subjects are stored. It supported to ach eastavitionary. StruNone: correspondings made in the bitwise (i. e., the body of the currently require brack. The precededContext is not subclass). This method, to the function. The standalone can l"
+   },
+   {
+    "seed": 4,
+    "n_sentences": 24,
+    "n_words": 179,
+    "unk": 77,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4583,
+    "hit4": 0.2491,
+    "mean_sentence_hit3": 0.6063,
+    "head_hit3": 0.6556,
+    "tail_hit3": 0.61,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "elid-only occurrent is used to the same as a finitian inst.",
+      "hit3": 0.4167,
+      "n_grams": 12,
+      "n_words": 11
+     },
+     {
+      "text": "x == y\" (for the class name is the body.",
+      "hit3": 0.25,
+      "n_grams": 12,
+      "n_words": 10
+     },
+     {
+      "text": "(Usual, most once; it is them between dtions.",
+      "hit3": 0.6,
+      "n_grams": 10,
+      "n_words": 8
+     },
+     {
+      "text": "This invoked. If the specified.",
+      "hit3": 1.0,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "The opti      ans.",
+      "hit3": 1.0,
+      "n_grams": 2,
+      "n_words": 3
+     },
+     {
+      "text": "_fix_nans(self, contains_ubcy be diction and across that enG\".",
+      "hit3": 0.6667,
+      "n_grams": 15,
+      "n_words": 8
+     },
+     {
+      "text": "xecution is calls \"x.__getattr__( func(parameters.",
+      "hit3": 0.5,
+      "n_grams": 14,
+      "n_words": 5
+     },
+     {
+      "text": "When the loop code block.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "Aon behavior for the specify the \"else\" clause.",
+      "hit3": 0.8889,
+      "n_grams": 9,
+      "n_words": 8
+     },
+     {
+      "text": "The result of the for the inversion (e.",
+      "hit3": 0.75,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "g., \"x < y\" implements. Python p  rms.",
+      "hit3": 0.5833,
+      "n_grams": 12,
+      "n_words": 8
+     },
+     {
+      "text": "The \"as\" to actutedPrint is tt( function (",
+      "hit3": 0.3333,
+      "n_grams": 9,
+      "n_words": 8
+     },
+     {
+      "text": "\" with locals=None):      #   !",
+      "hit3": 0.5714,
+      "n_grams": 7,
+      "n_words": 5
+     },
+     {
+      "text": "= other. Ea single error, this raise\" statement.",
+      "hit3": 0.4,
+      "n_grams": 10,
+      "n_words": 8
+     },
+     {
+      "text": "If *commands [bkeys (e.g., a *formatting lead of the result.",
+      "hit3": 0.5294,
+      "n_grams": 17,
+      "n_words": 10
+     },
+     {
+      "text": "abc.Ha mal(0), result is an appened for the same attribute.",
+      "hit3": 0.4,
+      "n_grams": 15,
+      "n_words": 10
+     },
+     {
+      "text": "Its opnumber of the results.",
+      "hit3": 0.75,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "Simythat canot touch the result.",
+      "hit3": 0.75,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "sign of \"not terms, \"P1\" to be es the name.",
+      "hit3": 0.5714,
+      "n_grams": 14,
+      "n_words": 10
+     },
+     {
+      "text": "It is tree variables in the class’s \"__delete__(self, other.",
+      "hit3": 0.5556,
+      "n_grams": 18,
+      "n_words": 9
+     },
+     {
+      "text": "_rep chain the collected by allowed.",
+      "hit3": 0.8333,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "There is assupport pdb; pdb.",
+      "hit3": 0.8,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "Pdb\". itten a number of the subjoccstru ynt indingle line ast.",
+      "hit3": 0.5,
+      "n_grams": 12,
+      "n_words": 11
+     },
+     {
+      "text": "xble-length of the target\" pairs much as definitions.",
+      "hit3": 0.4,
+      "n_grams": 10,
+      "n_words": 8
+     }
+    ],
+    "text": "elid-only occurrent is used to the same as a finitian inst. x == y\" (for the class name is the body. (Usual, most once; it is them between dtions. This invoked. If the specified. The opti      ans. _fix_nans(self, contains_ubcy be diction and across that enG\". xecution is calls \"x.__getattr__( func(parameters. When the loop code block. Aon behavior for the specify the \"else\" clause. The result of the for the inversion (e. g., \"x < y\" implements. Python p  rms. The \"as\" to actutedPrint is tt( function ( \" with locals=None):      #   ! = other. Ea single error, this raise\" statement. If *commands [bkeys (e.g., a *formatting lead of the result. abc.Ha mal(0), result is an appened for the same attribute. Its opnumber of the results. Simythat canot touch the result. sign of \"not terms, \"P1\" to be es the name. It is tree variables in the class’s \"__delete__(self, other. _rep chain the collecte"
+   },
+   {
+    "seed": 5,
+    "n_sentences": 24,
+    "n_words": 194,
+    "unk": 76,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4776,
+    "hit4": 0.2233,
+    "mean_sentence_hit3": 0.5801,
+    "head_hit3": 0.4276,
+    "tail_hit3": 0.763,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "longer for a received a single unders in the code.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 10
+     },
+     {
+      "text": ". signed to have the loop : \"async\" for these are subject.",
+      "hit3": 0.3846,
+      "n_grams": 13,
+      "n_words": 12
+     },
+     {
+      "text": "__slots__* are not results in the notes it referent frame (i.",
+      "hit3": 0.375,
+      "n_grams": 16,
+      "n_words": 11
+     },
+     {
+      "text": "e. \"(a)\" method is a dictionary in the \"guard evaluated.",
+      "hit3": 0.2,
+      "n_grams": 15,
+      "n_words": 10
+     },
+     {
+      "text": "Al as for theption of \"ob of the scriptor.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 9
+     },
+     {
+      "text": "This objects a string) the \"__hash__(",
+      "hit3": 0.2727,
+      "n_grams": 11,
+      "n_words": 6
+     },
+     {
+      "text": "TypeError: 'sp.__le__(self, other is assignment.",
+      "hit3": 0.5333,
+      "n_grams": 15,
+      "n_words": 5
+     },
+     {
+      "text": "The \"annotation. For each keadif a represent is comparisons for instanher.",
+      "hit3": 0.75,
+      "n_grams": 12,
+      "n_words": 11
+     },
+     {
+      "text": "_isinfinition or start manageError\" is red.",
+      "hit3": 0.8571,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": "Ra* Ift to do the class do.",
+      "hit3": 0.5714,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "Tverride the subject (e.g., \"x !",
+      "hit3": 0.6,
+      "n_grams": 10,
+      "n_words": 6
+     },
+     {
+      "text": "= y\" and sets are failed.",
+      "hit3": 0.3333,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "[1,2,3. namespaceerators can also be used and \"ces of an object, or if the formanager).",
+      "hit3": 0.2174,
+      "n_grams": 23,
+      "n_words": 15
+     },
+     {
+      "text": "__exrepresentable defined in a sequenceerns : expectehen leaSUnder\" or \".",
+      "hit3": 0.75,
+      "n_grams": 12,
+      "n_words": 10
+     },
+     {
+      "text": ". When   ans = ans.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "_fix(ck be transformed; exit = getcontext.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "Emaxsult. Division 3.2: The properties) or a groupuntime.",
+      "hit3": 0.3333,
+      "n_grams": 12,
+      "n_words": 8
+     },
+     {
+      "text": "Note: The signabler crei is a string a \"with\" statement.",
+      "hit3": 0.6667,
+      "n_grams": 12,
+      "n_words": 10
+     },
+     {
+      "text": "If the determined in version 3.",
+      "hit3": 0.8,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "7: The resultext.prec+1)self._sign = 0, 1, 233.",
+      "hit3": 0.4444,
+      "n_grams": 18,
+      "n_words": 7
+     },
+     {
+      "text": "45   __rom \"collowing exc).",
+      "hit3": 1.0,
+      "n_grams": 7,
+      "n_words": 4
+     },
+     {
+      "text": "The attr \"__gthting scope.",
+      "hit3": 1.0,
+      "n_grams": 6,
+      "n_words": 4
+     },
+     {
+      "text": "The following is determined in a \".",
+      "hit3": 0.6667,
+      "n_grams": 6,
+      "n_words": 7
+     },
+     {
+      "text": ". If always succeed. (Tvalue is execute that characebacoroutine for expecteh the \"continue.",
+      "hit3": 0.6667,
+      "n_grams": 15,
+      "n_words": 13
+     }
+    ],
+    "text": "longer for a received a single unders in the code. . signed to have the loop : \"async\" for these are subject. __slots__* are not results in the notes it referent frame (i. e. \"(a)\" method is a dictionary in the \"guard evaluated. Al as for theption of \"ob of the scriptor. This objects a string) the \"__hash__( TypeError: 'sp.__le__(self, other is assignment. The \"annotation. For each keadif a represent is comparisons for instanher. _isinfinition or start manageError\" is red. Ra* Ift to do the class do. Tverride the subject (e.g., \"x ! = y\" and sets are failed. [1,2,3. namespaceerators can also be used and \"ces of an object, or if the formanager). __exrepresentable defined in a sequenceerns : expectehen leaSUnder\" or \". . When   ans = ans. _fix(ck be transformed; exit = getcontext. Emaxsult. Division 3.2: The properties) or a groupuntime. Note: The signabler crei is a string a \"with\" statem"
+   }
+  ]
+ },
+ "long_cheap": {
+  "tag": "C",
+  "mean_hit3": 0.4441,
+  "mean_hit4": 0.1969,
+  "mean_words": 201.2,
+  "coherent_rate": 1.0,
+  "shape_rate": 0.0,
+  "state_constant": true,
+  "head": 0.4954,
+  "tail": 0.5736,
+  "rows": [
+   {
+    "seed": 0,
+    "n_sentences": 24,
+    "n_words": 210,
+    "unk": 87,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4795,
+    "hit4": 0.2261,
+    "mean_sentence_hit3": 0.5262,
+    "head_hit3": 0.4917,
+    "tail_hit3": 0.5509,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "modicdefined. A literals. Fption. The result is performer operanager, if the target.",
+      "hit3": 0.5333,
+      "n_grams": 15,
+      "n_words": 12
+     },
+     {
+      "text": "A literal | sumentrol be used to deter evaluating the lass.",
+      "hit3": 0.8,
+      "n_grams": 10,
+      "n_words": 11
+     },
+     {
+      "text": "If any of the object.",
+      "hit3": 0.0,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "Aparentheses the class__\" are avoid to immentation in the object.",
+      "hit3": 0.4167,
+      "n_grams": 12,
+      "n_words": 10
+     },
+     {
+      "text": "This mapping\". The resultiple startion of Py to it.",
+      "hit3": 0.7,
+      "n_grams": 10,
+      "n_words": 9
+     },
+     {
+      "text": "Comression of name is equally bute accessed *before coroutine function is a \"y the normal assign *__slots.",
+      "hit3": 0.5,
+      "n_grams": 20,
+      "n_words": 17
+     },
+     {
+      "text": "The coroutined to an opti for the following: -defined.",
+      "hit3": 0.3,
+      "n_grams": 10,
+      "n_words": 9
+     },
+     {
+      "text": "Otheref | subscriptor of \"__setattributesult.",
+      "hit3": 0.7143,
+      "n_grams": 7,
+      "n_words": 5
+     },
+     {
+      "text": "alled with the builting a common type convenitionallow in a single target.",
+      "hit3": 0.3636,
+      "n_grams": 11,
+      "n_words": 12
+     },
+     {
+      "text": "Aclassmearred to the binary conheritances, e.",
+      "hit3": 0.8333,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "g., \"a.x\". Fperands, a \"TypeError\" except in the specificannotation.",
+      "hit3": 0.5,
+      "n_grams": 18,
+      "n_words": 9
+     },
+     {
+      "text": "This colels tributesulting as a listead.",
+      "hit3": 1.0,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "If the result.a starred to a coroutine function of an object.",
+      "hit3": 0.3333,
+      "n_grams": 12,
+      "n_words": 11
+     },
+     {
+      "text": "__setattributer the assignment evaluating points are definitionary.",
+      "hit3": 0.375,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "This occurring, \"a.x\" is an executable name.",
+      "hit3": 0.4545,
+      "n_grams": 11,
+      "n_words": 7
+     },
+     {
+      "text": "A descript through the slots__* do.",
+      "hit3": 0.375,
+      "n_grams": 8,
+      "n_words": 6
+     },
+     {
+      "text": "This is hatled when over occurrings and by parameters.",
+      "hit3": 0.375,
+      "n_grams": 8,
+      "n_words": 9
+     },
+     {
+      "text": "If \"__get__( metnt scope, \"a.",
+      "hit3": 0.75,
+      "n_grams": 12,
+      "n_words": 5
+     },
+     {
+      "text": "x\". If the builtin class \"obj.",
+      "hit3": 0.625,
+      "n_grams": 8,
+      "n_words": 6
+     },
+     {
+      "text": "nary operation is evaluated assignments, cause in a pairget.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 9
+     },
+     {
+      "text": "The stance varioustomizations. See second option or divior attributesult be.",
+      "hit3": 0.7,
+      "n_grams": 10,
+      "n_words": 10
+     },
+     {
+      "text": "__delete identifier\"__getattr__\" with the named *in-place togiven an iden them (i.",
+      "hit3": 0.4091,
+      "n_grams": 22,
+      "n_words": 11
+     },
+     {
+      "text": "Tssignment statements, a \"TypeError\" exception is evaluate to implied to the object.",
+      "hit3": 0.5714,
+      "n_grams": 14,
+      "n_words": 12
+     },
+     {
+      "text": "Multiple sequence repending \"property evaluate target.",
+      "hit3": 0.3333,
+      "n_grams": 6,
+      "n_words": 6
+     }
+    ],
+    "text": "modicdefined. A literals. Fption. The result is performer operanager, if the target. A literal | sumentrol be used to deter evaluating the lass. If any of the object. Aparentheses the class__\" are avoid to immentation in the object. This mapping\". The resultiple startion of Py to it. Comression of name is equally bute accessed *before coroutine function is a \"y the normal assign *__slots. The coroutined to an opti for the following: -defined. Otheref | subscriptor of \"__setattributesult. alled with the builting a common type convenitionallow in a single target. Aclassmearred to the binary conheritances, e. g., \"a.x\". Fperands, a \"TypeError\" except in the specificannotation. This colels tributesulting as a listead. If the result.a starred to a coroutine function of an object. __setattributer the assignment evaluating points are definitionary. This occurring, \"a.x\" is an executable name. A"
+   },
+   {
+    "seed": 1,
+    "n_sentences": 24,
+    "n_words": 190,
+    "unk": 81,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4017,
+    "hit4": 0.1749,
+    "mean_sentence_hit3": 0.4702,
+    "head_hit3": 0.3457,
+    "tail_hit3": 0.6486,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "exd object.__getattribute__( and an assignifier\" assing \"pers or a (wion defined assists.",
+      "hit3": 0.45,
+      "n_grams": 20,
+      "n_words": 12
+     },
+     {
+      "text": "Prever, if the sequence’s guments the type.",
+      "hit3": 0.0,
+      "n_grams": 9,
+      "n_words": 7
+     },
+     {
+      "text": "Nex for a mappears in the inst.",
+      "hit3": 0.8333,
+      "n_grams": 6,
+      "n_words": 7
+     },
+     {
+      "text": "x + 1\" to a “starget, so apre transformeresponding.",
+      "hit3": 0.0909,
+      "n_grams": 11,
+      "n_words": 9
+     },
+     {
+      "text": "See Special methods. The numeric arguments.",
+      "hit3": 0.0,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "The proposalue byce body of underscores, it is the looked.",
+      "hit3": 0.7,
+      "n_grams": 10,
+      "n_words": 10
+     },
+     {
+      "text": "It should yield always recog.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "The single suple)\" is uses and \"__setattribute.",
+      "hit3": 0.8182,
+      "n_grams": 11,
+      "n_words": 7
+     },
+     {
+      "text": "Bet (the other mes. The first looked.",
+      "hit3": 0.375,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "Ithe name). adds keywords : ie instanages.",
+      "hit3": 0.75,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "The priose name is that compute.",
+      "hit3": 0.2,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "The first looked. Ithbute from annotation \"turns an example, \"a.",
+      "hit3": 0.3077,
+      "n_grams": 13,
+      "n_words": 10
+     },
+     {
+      "text": "x\"assigned to *__slots__* defines a list).",
+      "hit3": 0.2857,
+      "n_grams": 14,
+      "n_words": 6
+     },
+     {
+      "text": "Fing module \"__dict__( an empty tument of a comma, assigned object.",
+      "hit3": 0.4118,
+      "n_grams": 17,
+      "n_words": 11
+     },
+     {
+      "text": "__slots__* declared) attributeError\". If the length the specifier to the ow).",
+      "hit3": 0.4737,
+      "n_grams": 19,
+      "n_words": 11
+     },
+     {
+      "text": "The lone of its are statements, whors for dictional assigned one to a class.",
+      "hit3": 0.3571,
+      "n_grams": 14,
+      "n_words": 14
+     },
+     {
+      "text": "Python to performs tga[ibET: \"a.",
+      "hit3": 0.125,
+      "n_grams": 8,
+      "n_words": 5
+     },
+     {
+      "text": "x\" is onteger, Non define function.",
+      "hit3": 0.7143,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": "Nortain sension instan\" is used to it.",
+      "hit3": 0.7143,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "The program is a singly, it is used in position.",
+      "hit3": 1.0,
+      "n_grams": 10,
+      "n_words": 10
+     },
+     {
+      "text": "Ipt module attribute refer fronous iter).",
+      "hit3": 0.5,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "__dir__\" function is a \"Syntax may be funcnal.",
+      "hit3": 0.5385,
+      "n_grams": 13,
+      "n_words": 8
+     },
+     {
+      "text": "The referent cawhile right-hand side as the syn.",
+      "hit3": 0.8889,
+      "n_grams": 9,
+      "n_words": 8
+     },
+     {
+      "text": "Note the target is able.",
+      "hit3": 0.25,
+      "n_grams": 4,
+      "n_words": 5
+     }
+    ],
+    "text": "exd object.__getattribute__( and an assignifier\" assing \"pers or a (wion defined assists. Prever, if the sequence’s guments the type. Nex for a mappears in the inst. x + 1\" to a “starget, so apre transformeresponding. See Special methods. The numeric arguments. The proposalue byce body of underscores, it is the looked. It should yield always recog. The single suple)\" is uses and \"__setattribute. Bet (the other mes. The first looked. Ithe name). adds keywords : ie instanages. The priose name is that compute. The first looked. Ithbute from annotation \"turns an example, \"a. x\"assigned to *__slots__* defines a list). Fing module \"__dict__( an empty tument of a comma, assigned object. __slots__* declared) attributeError\". If the length the specifier to the ow). The lone of its are statements, whors for dictional assigned one to a class. Python to performs tga[ibET: \"a. x\" is onteger, Non defi"
+   },
+   {
+    "seed": 2,
+    "n_sentences": 24,
+    "n_words": 203,
+    "unk": 91,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.405,
+    "hit4": 0.2042,
+    "mean_sentence_hit3": 0.6066,
+    "head_hit3": 0.6173,
+    "tail_hit3": 0.4904,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "Foot\"__havioes not have attribute will be used.",
+      "hit3": 0.4,
+      "n_grams": 10,
+      "n_words": 7
+     },
+     {
+      "text": "Itions of class attribute and \"__setor’ (for iust either rect.",
+      "hit3": 0.4286,
+      "n_grams": 14,
+      "n_words": 10
+     },
+     {
+      "text": "The coxary arget is attributesult.",
+      "hit3": 1.0,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "are not be a single starget_( spect.",
+      "hit3": 0.375,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "__getattr__(self, in a single evaluates the resulting object.",
+      "hit3": 0.7857,
+      "n_grams": 14,
+      "n_words": 8
+     },
+     {
+      "text": "__setion called. \"obj\" is remelist), the owner*.",
+      "hit3": 0.7143,
+      "n_grams": 14,
+      "n_words": 7
+     },
+     {
+      "text": "a computed in the bunds attribute whose names.",
+      "hit3": 0.4286,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": "In the binding syntaxError\" (es, and await aexpr \"/ect.",
+      "hit3": 0.75,
+      "n_grams": 12,
+      "n_words": 9
+     },
+     {
+      "text": "__get__(object.__dict__\" antifier\" is neg the it in ruted or \"__rad onew ver atxcept and the \"he name.",
+      "hit3": 0.5312,
+      "n_grams": 32,
+      "n_words": 17
+     },
+     {
+      "text": "For the named if not hit_expr | m_expression, and \"types.",
+      "hit3": 0.2,
+      "n_grams": 15,
+      "n_words": 10
+     },
+     {
+      "text": "Annotation is traise \"__anext, the computes.",
+      "hit3": 0.8889,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "However, is equivalent to access (ument evaluate acceptable object.",
+      "hit3": 0.7,
+      "n_grams": 10,
+      "n_words": 9
+     },
+     {
+      "text": "__setattribute delete__( The syn bot is a data descriptor.",
+      "hit3": 0.7692,
+      "n_grams": 13,
+      "n_words": 9
+     },
+     {
+      "text": "Next, the remation and an argumentrol overlass transformal parameter the name.",
+      "hit3": 0.5455,
+      "n_grams": 11,
+      "n_words": 11
+     },
+     {
+      "text": "Asserted for the additionary), the target is a different.",
+      "hit3": 0.6,
+      "n_grams": 10,
+      "n_words": 9
+     },
+     {
+      "text": ")\" or \"__getattr__\" with the object.",
+      "hit3": 0.5,
+      "n_grams": 12,
+      "n_words": 6
+     },
+     {
+      "text": "In the body of the \"collections.",
+      "hit3": 1.0,
+      "n_grams": 6,
+      "n_words": 6
+     },
+     {
+      "text": "The formal paramethod loop hand side.",
+      "hit3": 1.0,
+      "n_grams": 3,
+      "n_words": 6
+     },
+     {
+      "text": "Next, the object.__getattr__(self[2*Private) tdurned with\" statements arguments.",
+      "hit3": 0.4762,
+      "n_grams": 21,
+      "n_words": 7
+     },
+     {
+      "text": "The \" u_expr \" uct is a string lidefault value is not, a list.",
+      "hit3": 0.375,
+      "n_grams": 16,
+      "n_words": 14
+     },
+     {
+      "text": "The call: \"A.__dict__\" and the last)",
+      "hit3": 0.2857,
+      "n_grams": 14,
+      "n_words": 6
+     },
+     {
+      "text": "If the added to the sequence.",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "Also, \"obj\" and then added to bee Si impo a class.",
+      "hit3": 0.5385,
+      "n_grams": 13,
+      "n_words": 11
+     },
+     {
+      "text": "If the loop is primod to an * \"mbion.",
+      "hit3": 0.6667,
+      "n_grams": 9,
+      "n_words": 9
+     }
+    ],
+    "text": "Foot\"__havioes not have attribute will be used. Itions of class attribute and \"__setor’ (for iust either rect. The coxary arget is attributesult. are not be a single starget_( spect. __getattr__(self, in a single evaluates the resulting object. __setion called. \"obj\" is remelist), the owner*. a computed in the bunds attribute whose names. In the binding syntaxError\" (es, and await aexpr \"/ect. __get__(object.__dict__\" antifier\" is neg the it in ruted or \"__rad onew ver atxcept and the \"he name. For the named if not hit_expr | m_expression, and \"types. Annotation is traise \"__anext, the computes. However, is equivalent to access (ument evaluate acceptable object. __setattribute delete__( The syn bot is a data descriptor. Next, the remation and an argumentrol overlass transformal parameter the name. Asserted for the additionary), the target is a different. )\" or \"__getattr__\" with the obje"
+   },
+   {
+    "seed": 3,
+    "n_sentences": 24,
+    "n_words": 219,
+    "unk": 87,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4939,
+    "hit4": 0.2278,
+    "mean_sentence_hit3": 0.5388,
+    "head_hit3": 0.521,
+    "tail_hit3": 0.5793,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "\"cone longed to productored value in the target list formal pace.",
+      "hit3": 0.4545,
+      "n_grams": 11,
+      "n_words": 11
+     },
+     {
+      "text": "The value of them must be signifionError\" because operators yield a \"for\" statementation.",
+      "hit3": 0.6,
+      "n_grams": 15,
+      "n_words": 13
+     },
+     {
+      "text": "In obj awansfirst statements arguments.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "Similass definitional arguments to properator.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "Note: If the syn. Hont arguments.",
+      "hit3": 0.5714,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": "If exists, if the same way to it.",
+      "hit3": 0.5,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "__slots__* that restriction is raised. In the assignments the \"collection* assist is performed no we call.",
+      "hit3": 0.3478,
+      "n_grams": 23,
+      "n_words": 16
+     },
+     {
+      "text": "The srehe instanager* argument. This is done.",
+      "hit3": 0.75,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "Note acceptable objects, cause thus, and division of the are control out a single.",
+      "hit3": 0.6,
+      "n_grams": 15,
+      "n_words": 14
+     },
+     {
+      "text": "This the binary must be added to imposition.",
+      "hit3": 0.5714,
+      "n_grams": 7,
+      "n_words": 8
+     },
+     {
+      "text": "Inces, the target\" properties, such as a list of raise an \"async\" formatting.",
+      "hit3": 0.5294,
+      "n_grams": 17,
+      "n_words": 13
+     },
+     {
+      "text": "Eablt  annot be imug__(",
+      "hit3": 0.8,
+      "n_grams": 5,
+      "n_words": 4
+     },
+     {
+      "text": "The standard \"\"__getattr__\" and side.",
+      "hit3": 0.8182,
+      "n_grams": 11,
+      "n_words": 5
+     },
+     {
+      "text": "Fions are diction \"await\" or \"s, if annotation is inde gre code same as the sour a \"",
+      "hit3": 0.45,
+      "n_grams": 20,
+      "n_words": 18
+     },
+     {
+      "text": "erform the object is a dictionary.",
+      "hit3": 0.2,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "In object, it may follows that classignments.",
+      "hit3": 0.2857,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "Python LTPythod. In the binary operator, the owner both from functional argument.",
+      "hit3": 0.5385,
+      "n_grams": 13,
+      "n_words": 12
+     },
+     {
+      "text": "The functionary operation perform the syn list, the \"async funcname is a variable or annotation.",
+      "hit3": 0.4375,
+      "n_grams": 16,
+      "n_words": 15
+     },
+     {
+      "text": "If a common type (increactly evaluates the standard tnon, i.",
+      "hit3": 0.5455,
+      "n_grams": 11,
+      "n_words": 10
+     },
+     {
+      "text": "Foround to it. The primaates *__slots.",
+      "hit3": 0.5556,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "Howeversion of the statements evaluations on the object protoce.",
+      "hit3": 0.625,
+      "n_grams": 8,
+      "n_words": 9
+     },
+     {
+      "text": "A lowing is converted to the target.",
+      "hit3": 0.6667,
+      "n_grams": 6,
+      "n_words": 7
+     },
+     {
+      "text": "The attributes of the ator yield a single starting.",
+      "hit3": 0.75,
+      "n_grams": 8,
+      "n_words": 9
+     },
+     {
+      "text": "Eale. Note: If the sequence.",
+      "hit3": 0.3333,
+      "n_grams": 6,
+      "n_words": 5
+     }
+    ],
+    "text": "\"cone longed to productored value in the target list formal pace. The value of them must be signifionError\" because operators yield a \"for\" statementation. In obj awansfirst statements arguments. Similass definitional arguments to properator. Note: If the syn. Hont arguments. If exists, if the same way to it. __slots__* that restriction is raised. In the assignments the \"collection* assist is performed no we call. The srehe instanager* argument. This is done. Note acceptable objects, cause thus, and division of the are control out a single. This the binary must be added to imposition. Inces, the target\" properties, such as a list of raise an \"async\" formatting. Eablt  annot be imug__( The standard \"\"__getattr__\" and side. Fions are diction \"await\" or \"s, if annotation is inde gre code same as the sour a \" erform the object is a dictionary. In object, it may follows that classignments. Py"
+   },
+   {
+    "seed": 4,
+    "n_sentences": 24,
+    "n_words": 177,
+    "unk": 67,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4498,
+    "hit4": 0.1939,
+    "mean_sentence_hit3": 0.5366,
+    "head_hit3": 0.3936,
+    "tail_hit3": 0.6623,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "operation of an instance, can be customizing from a common type.",
+      "hit3": 0.2727,
+      "n_grams": 11,
+      "n_words": 11
+     },
+     {
+      "text": "Dassign * a class is the statements.",
+      "hit3": 0.1667,
+      "n_grams": 6,
+      "n_words": 7
+     },
+     {
+      "text": "If the futue (if it is transformation.",
+      "hit3": 0.8571,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "\"a.x\" is implements arguments. Python control target.",
+      "hit3": 0.1818,
+      "n_grams": 11,
+      "n_words": 7
+     },
+     {
+      "text": "The object is a \"res a list.",
+      "hit3": 0.4286,
+      "n_grams": 7,
+      "n_words": 7
+     },
+     {
+      "text": "This is tt(either a lists, the base class object.",
+      "hit3": 0.4545,
+      "n_grams": 11,
+      "n_words": 9
+     },
+     {
+      "text": "__slots__* declarly one of the function.",
+      "hit3": 0.4,
+      "n_grams": 10,
+      "n_words": 6
+     },
+     {
+      "text": "\"await\" primplementifier is asked to property(x.",
+      "hit3": 0.7778,
+      "n_grams": 9,
+      "n_words": 6
+     },
+     {
+      "text": "x\". Howed by the resulting the names.",
+      "hit3": 0.625,
+      "n_grams": 8,
+      "n_words": 7
+     },
+     {
+      "text": "The case, that codded sequence.",
+      "hit3": 0.0,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "It support some totations (wher \"__set__(self, in <",
+      "hit3": 0.5333,
+      "n_grams": 15,
+      "n_words": 8
+     },
+     {
+      "text": "This method bycted to the name.",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 6
+     },
+     {
+      "text": "Alioill be bypartion instanheritance is equivalent tg srseType).",
+      "hit3": 1.0,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "If the \"__code__\" and result.",
+      "hit3": 0.5,
+      "n_grams": 10,
+      "n_words": 5
+     },
+     {
+      "text": "__getattr__(self, named \"Ham__slots__* or avate) attrib; defined.",
+      "hit3": 0.4286,
+      "n_grams": 21,
+      "n_words": 7
+     },
+     {
+      "text": "\"a.x\" is recursivel argument, or details.",
+      "hit3": 0.3,
+      "n_grams": 10,
+      "n_words": 6
+     },
+     {
+      "text": "The following methods. The syn.",
+      "hit3": 0.6,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "al mechat the actuter can be single starred to it.",
+      "hit3": 0.7778,
+      "n_grams": 9,
+      "n_words": 10
+     },
+     {
+      "text": "The right, and the iterals.",
+      "hit3": 1.0,
+      "n_grams": 5,
+      "n_words": 5
+     },
+     {
+      "text": "Notes __dict__'\" to it. The floattr__( cannotatement, or a mutable.",
+      "hit3": 0.3684,
+      "n_grams": 19,
+      "n_words": 10
+     },
+     {
+      "text": "statementifiersthe normal converts argumentrol be recogned for attrib.",
+      "hit3": 0.8333,
+      "n_grams": 6,
+      "n_words": 8
+     },
+     {
+      "text": "eakref__* unless than implementation object (subthe assignments \"obj\" and assis remanticss transformell.",
+      "hit3": 0.6471,
+      "n_grams": 17,
+      "n_words": 12
+     },
+     {
+      "text": ", the ould yiions (wher the same value.",
+      "hit3": 0.625,
+      "n_grams": 8,
+      "n_words": 8
+     },
+     {
+      "text": "The names.__dict__\" and resulting points (see section.",
+      "hit3": 0.5,
+      "n_grams": 14,
+      "n_words": 7
+     }
+    ],
+    "text": "operation of an instance, can be customizing from a common type. Dassign * a class is the statements. If the futue (if it is transformation. \"a.x\" is implements arguments. Python control target. The object is a \"res a list. This is tt(either a lists, the base class object. __slots__* declarly one of the function. \"await\" primplementifier is asked to property(x. x\". Howed by the resulting the names. The case, that codded sequence. It support some totations (wher \"__set__(self, in < This method bycted to the name. Alioill be bypartion instanheritance is equivalent tg srseType). If the \"__code__\" and result. __getattr__(self, named \"Ham__slots__* or avate) attrib; defined. \"a.x\" is recursivel argument, or details. The following methods. The syn. al mechat the actuter can be single starred to it. The right, and the iterals. Notes __dict__'\" to it. The floattr__( cannotatement, or a mutable. "
+   },
+   {
+    "seed": 5,
+    "n_sentences": 24,
+    "n_words": 208,
+    "unk": 90,
+    "punct_run": 2,
+    "cycle": false,
+    "hit3": 0.4346,
+    "hit4": 0.1546,
+    "mean_sentence_hit3": 0.5522,
+    "head_hit3": 0.6028,
+    "tail_hit3": 0.5101,
+    "state_after": 5505544,
+    "shape_ok": false,
+    "coherent": true,
+    "per_sentence": [
+     {
+      "text": "invo parsed the class’ \"__dict__\" vof the same as the binding target is a \"NC.",
+      "hit3": 0.2727,
+      "n_grams": 22,
+      "n_words": 15
+     },
+     {
+      "text": "The left-to-r darget \"weak \"__get__(self, name.",
+      "hit3": 0.6667,
+      "n_grams": 18,
+      "n_words": 6
+     },
+     {
+      "text": "Also, which descripted. If bion detail: Annotation is annotarget.",
+      "hit3": 0.7273,
+      "n_grams": 11,
+      "n_words": 9
+     },
+     {
+      "text": "A least statement evaluates to a coroutinespace.",
+      "hit3": 0.8333,
+      "n_grams": 6,
+      "n_words": 7
+     },
+     {
+      "text": "In ords; thus, the syn.",
+      "hit3": 0.6667,
+      "n_grams": 6,
+      "n_words": 5
+     },
+     {
+      "text": "__get__(self, name, argument statement attribute of the target, supporting event \"on.",
+      "hit3": 0.45,
+      "n_grams": 20,
+      "n_words": 11
+     },
+     {
+      "text": "The object.__getattr__\" and the \"__get__( referent of inding dead.",
+      "hit3": 0.7222,
+      "n_grams": 18,
+      "n_words": 9
+     },
+     {
+      "text": "When \"directly of the class__\" or \"__dict__\".",
+      "hit3": 0.4667,
+      "n_grams": 15,
+      "n_words": 7
+     },
+     {
+      "text": "routinesponding deadd__( seare coroution, in a \"fise.",
+      "hit3": 0.7273,
+      "n_grams": 11,
+      "n_words": 7
+     },
+     {
+      "text": "In the case, \"x\". However, contribute accept not complemented assigned to the exception.",
+      "hit3": 0.7059,
+      "n_grams": 17,
+      "n_words": 13
+     },
+     {
+      "text": "Howeve a \"TypeError\" to the \"ed.",
+      "hit3": 0.375,
+      "n_grams": 8,
+      "n_words": 6
+     },
+     {
+      "text": "It should hierarch handled to the class.",
+      "hit3": 0.5,
+      "n_grams": 6,
+      "n_words": 7
+     },
+     {
+      "text": "Howession conver, if __( were no ent expressios alreot.",
+      "hit3": 0.4545,
+      "n_grams": 11,
+      "n_words": 9
+     },
+     {
+      "text": "__getattr__\" when the latterns secontration of \"a.",
+      "hit3": 0.5833,
+      "n_grams": 12,
+      "n_words": 7
+     },
+     {
+      "text": "A leated to the same as if there are implies assigned together.",
+      "hit3": 0.6364,
+      "n_grams": 11,
+      "n_words": 12
+     },
+     {
+      "text": "In he actic objects:ibute access pracces.",
+      "hit3": 0.5714,
+      "n_grams": 7,
+      "n_words": 6
+     },
+     {
+      "text": "The statement tg that ch the target augmented assignment is ontain see Built-in vers.",
+      "hit3": 0.3333,
+      "n_grams": 15,
+      "n_words": 14
+     },
+     {
+      "text": "A least for the object.",
+      "hit3": 0.5,
+      "n_grams": 4,
+      "n_words": 5
+     },
+     {
+      "text": "__get__(_slots__*, and returned. If binstance* is not converted withods.",
+      "hit3": 0.619,
+      "n_grams": 21,
+      "n_words": 9
+     },
+     {
+      "text": "The object.__setattr__\" and__( or \"not 'ment statementifier is is there this method.",
+      "hit3": 0.4783,
+      "n_grams": 23,
+      "n_words": 12
+     },
+     {
+      "text": "De\" and/or \"asynchronous iterabll raises \"Fobject.",
+      "hit3": 0.3,
+      "n_grams": 10,
+      "n_words": 6
+     },
+     {
+      "text": "__get__( the attribute is a \"for the combinatic class.",
+      "hit3": 0.5,
+      "n_grams": 14,
+      "n_words": 9
+     },
+     {
+      "text": "Ple for the contribute is not be a newone.",
+      "hit3": 0.625,
+      "n_grams": 8,
+      "n_words": 9
+     },
+     {
+      "text": "The propertiessios. An oist, performed *in-plat manager* currence.",
+      "hit3": 0.5385,
+      "n_grams": 13,
+      "n_words": 8
+     }
+    ],
+    "text": "invo parsed the class’ \"__dict__\" vof the same as the binding target is a \"NC. The left-to-r darget \"weak \"__get__(self, name. Also, which descripted. If bion detail: Annotation is annotarget. A least statement evaluates to a coroutinespace. In ords; thus, the syn. __get__(self, name, argument statement attribute of the target, supporting event \"on. The object.__getattr__\" and the \"__get__( referent of inding dead. When \"directly of the class__\" or \"__dict__\". routinesponding deadd__( seare coroution, in a \"fise. In the case, \"x\". However, contribute accept not complemented assigned to the exception. Howeve a \"TypeError\" to the \"ed. It should hierarch handled to the class. Howession conver, if __( were no ent expressios alreot. __getattr__\" when the latterns secontration of \"a. A leated to the same as if there are implies assigned together. In he actic objects:ibute access pracces. The s"
+   }
+  ]
+ },
+ "U_current_default": 0.8573,
+ "U_terms_current": {
+  "ALL": 1.0,
+  "full": 1.0,
+  "long": 0.8946,
+  "div": 1.0,
+  "pure": 0.0,
+  "boot": 0.2314,
+  "state": 1.0
+ },
+ "scored": [
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 16,
+    "w_copy": 0.6,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6123,
+   "full_ci": [
+    0.5355,
+    0.6874
+   ],
+   "pure_hit3": 0.011,
+   "pure_pos": 3,
+   "mean_distinct_ratio": 0.9836,
+   "union_distinct_3grams": 244,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8995,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.8359,
+    "long": 0.8392,
+    "div": 0.986,
+    "pure": 0.2394,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 16,
+    "w_copy": 0.3,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 0.969,
+   "g4": 1.0,
+   "full_hit3": 0.6367,
+   "full_ci": [
+    0.56,
+    0.7118
+   ],
+   "pure_hit3": 0.011,
+   "pure_pos": 3,
+   "mean_distinct_ratio": 0.9836,
+   "union_distinct_3grams": 239,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8969,
+   "U_terms": {
+    "ALL": 0.969,
+    "full": 0.8692,
+    "long": 0.8392,
+    "div": 0.986,
+    "pure": 0.2394,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.3,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.969,
+   "full_hit3": 0.627,
+   "full_ci": [
+    0.5445,
+    0.7048
+   ],
+   "pure_hit3": 0.0063,
+   "pure_pos": 2,
+   "mean_distinct_ratio": 0.9887,
+   "union_distinct_3grams": 230,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8896,
+   "U_terms": {
+    "ALL": 0.969,
+    "full": 0.856,
+    "long": 0.8392,
+    "div": 0.9911,
+    "pure": 0.1371,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.6,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.969,
+   "full_hit3": 0.6182,
+   "full_ci": [
+    0.5349,
+    0.6961
+   ],
+   "pure_hit3": 0.0063,
+   "pure_pos": 2,
+   "mean_distinct_ratio": 0.9887,
+   "union_distinct_3grams": 228,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8872,
+   "U_terms": {
+    "ALL": 0.969,
+    "full": 0.844,
+    "long": 0.8392,
+    "div": 0.9911,
+    "pure": 0.1371,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.906,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 0.938,
+   "g4": 0.969,
+   "full_hit3": 0.6278,
+   "full_ci": [
+    0.539,
+    0.7124
+   ],
+   "pure_hit3": 0.0063,
+   "pure_pos": 2,
+   "mean_distinct_ratio": 0.9923,
+   "union_distinct_3grams": 234,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8713,
+   "U_terms": {
+    "ALL": 0.906,
+    "full": 0.8571,
+    "long": 0.8392,
+    "div": 0.9947,
+    "pure": 0.1371,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 16,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.875,
+   "g1": 0.969,
+   "g2": 1.0,
+   "g3": 0.906,
+   "g4": 1.0,
+   "full_hit3": 0.6038,
+   "full_ci": [
+    0.5268,
+    0.6824
+   ],
+   "pure_hit3": 0.011,
+   "pure_pos": 3,
+   "mean_distinct_ratio": 0.9883,
+   "union_distinct_3grams": 257,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8602,
+   "U_terms": {
+    "ALL": 0.875,
+    "full": 0.8243,
+    "long": 0.8392,
+    "div": 0.9907,
+    "pure": 0.2394,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 12,
+    "w_copy": 0.6,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.938,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.938,
+   "full_hit3": 0.5393,
+   "full_ci": [
+    0.4622,
+    0.6172
+   ],
+   "pure_hit3": 0.0078,
+   "pure_pos": 2,
+   "mean_distinct_ratio": 0.9839,
+   "union_distinct_3grams": 272,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8575,
+   "U_terms": {
+    "ALL": 0.938,
+    "full": 0.7362,
+    "long": 0.8392,
+    "div": 0.9863,
+    "pure": 0.1698,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.7325,
+   "full_ci": [
+    0.6697,
+    0.7939
+   ],
+   "pure_hit3": 0.0,
+   "pure_pos": 0,
+   "mean_distinct_ratio": 0.9941,
+   "union_distinct_3grams": 222,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8559,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 1.0,
+    "long": 0.8946,
+    "div": 0.9965,
+    "pure": 0.0,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.3,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.7239,
+   "full_ci": [
+    0.6607,
+    0.7867
+   ],
+   "pure_hit3": 0.0,
+   "pure_pos": 0,
+   "mean_distinct_ratio": 0.9976,
+   "union_distinct_3grams": 214,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8539,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.9883,
+    "long": 0.8946,
+    "div": 1.0,
+    "pure": 0.0,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.6,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.7163,
+   "full_ci": [
+    0.6524,
+    0.7792
+   ],
+   "pure_hit3": 0.0,
+   "pure_pos": 0,
+   "mean_distinct_ratio": 0.9976,
+   "union_distinct_3grams": 209,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8518,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.9779,
+    "long": 0.8946,
+    "div": 1.0,
+    "pure": 0.0,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 16,
+    "w_copy": 0.3,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6677,
+   "full_ci": [
+    0.5975,
+    0.7384
+   ],
+   "pure_hit3": 0.0,
+   "pure_pos": 0,
+   "mean_distinct_ratio": 0.9976,
+   "union_distinct_3grams": 263,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8385,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.9115,
+    "long": 0.8946,
+    "div": 1.0,
+    "pure": 0.0,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 16,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6683,
+   "full_ci": [
+    0.5974,
+    0.7383
+   ],
+   "pure_hit3": 0.0,
+   "pure_pos": 0,
+   "mean_distinct_ratio": 0.9941,
+   "union_distinct_3grams": 264,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8384,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.9124,
+    "long": 0.8946,
+    "div": 0.9965,
+    "pure": 0.0,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 12,
+    "w_copy": 0.3,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.875,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 0.938,
+   "g4": 0.938,
+   "full_hit3": 0.5384,
+   "full_ci": [
+    0.4569,
+    0.6207
+   ],
+   "pure_hit3": 0.0078,
+   "pure_pos": 2,
+   "mean_distinct_ratio": 0.9839,
+   "union_distinct_3grams": 277,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8384,
+   "U_terms": {
+    "ALL": 0.875,
+    "full": 0.735,
+    "long": 0.8392,
+    "div": 0.9863,
+    "pure": 0.1698,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 16,
+    "w_copy": 0.6,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6646,
+   "full_ci": [
+    0.5928,
+    0.7366
+   ],
+   "pure_hit3": 0.0,
+   "pure_pos": 0,
+   "mean_distinct_ratio": 0.9976,
+   "union_distinct_3grams": 256,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8377,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.9073,
+    "long": 0.8946,
+    "div": 1.0,
+    "pure": 0.0,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 12,
+    "w_copy": 0.3,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6319,
+   "full_ci": [
+    0.5553,
+    0.7085
+   ],
+   "pure_hit3": 0.0053,
+   "pure_pos": 2,
+   "mean_distinct_ratio": 0.9976,
+   "union_distinct_3grams": 258,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8345,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.8627,
+    "long": 0.8946,
+    "div": 1.0,
+    "pure": 0.1153,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q_inject",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.03
+   },
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.969,
+   "full_hit3": 0.6341,
+   "full_ci": [
+    0.5475,
+    0.7214
+   ],
+   "pure_hit3": 0.0108,
+   "pure_pos": 3,
+   "mean_distinct_ratio": 0.9881,
+   "union_distinct_3grams": 213,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 27.4,
+   "U": 0.8309,
+   "U_terms": {
+    "ALL": 0.969,
+    "full": 0.8657,
+    "long": 0.8946,
+    "div": 0.9905,
+    "pure": 0.235,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 12,
+    "w_copy": 0.6,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6193,
+   "full_ci": [
+    0.5409,
+    0.699
+   ],
+   "pure_hit3": 0.0035,
+   "pure_pos": 1,
+   "mean_distinct_ratio": 0.9976,
+   "union_distinct_3grams": 253,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8291,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.8455,
+    "long": 0.8946,
+    "div": 1.0,
+    "pure": 0.0762,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 12,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6244,
+   "full_ci": [
+    0.547,
+    0.7031
+   ],
+   "pure_hit3": 0.0018,
+   "pure_pos": 1,
+   "mean_distinct_ratio": 0.9976,
+   "union_distinct_3grams": 256,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8287,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.8524,
+    "long": 0.8946,
+    "div": 1.0,
+    "pure": 0.0392,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q_inject",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.06
+   },
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.969,
+   "full_hit3": 0.6455,
+   "full_ci": [
+    0.5645,
+    0.7276
+   ],
+   "pure_hit3": 0.0045,
+   "pure_pos": 1,
+   "mean_distinct_ratio": 0.9881,
+   "union_distinct_3grams": 200,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 27.7,
+   "U": 0.8271,
+   "U_terms": {
+    "ALL": 0.969,
+    "full": 0.8812,
+    "long": 0.8946,
+    "div": 0.9905,
+    "pure": 0.0979,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 12,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.844,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 0.906,
+   "g4": 0.938,
+   "full_hit3": 0.5274,
+   "full_ci": [
+    0.4446,
+    0.61
+   ],
+   "pure_hit3": 0.0078,
+   "pure_pos": 2,
+   "mean_distinct_ratio": 0.9874,
+   "union_distinct_3grams": 277,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8264,
+   "U_terms": {
+    "ALL": 0.844,
+    "full": 0.72,
+    "long": 0.8392,
+    "div": 0.9898,
+    "pure": 0.1698,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  }
+ ],
+ "pareto_front": [
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 16,
+    "w_copy": 0.6,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6123,
+   "full_ci": [
+    0.5355,
+    0.6874
+   ],
+   "pure_hit3": 0.011,
+   "pure_pos": 3,
+   "mean_distinct_ratio": 0.9836,
+   "union_distinct_3grams": 244,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8995,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.8359,
+    "long": 0.8392,
+    "div": 0.986,
+    "pure": 0.2394,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 16,
+    "w_copy": 0.3,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 0.969,
+   "g4": 1.0,
+   "full_hit3": 0.6367,
+   "full_ci": [
+    0.56,
+    0.7118
+   ],
+   "pure_hit3": 0.011,
+   "pure_pos": 3,
+   "mean_distinct_ratio": 0.9836,
+   "union_distinct_3grams": 239,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8969,
+   "U_terms": {
+    "ALL": 0.969,
+    "full": 0.8692,
+    "long": 0.8392,
+    "div": 0.986,
+    "pure": 0.2394,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.3,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.969,
+   "full_hit3": 0.627,
+   "full_ci": [
+    0.5445,
+    0.7048
+   ],
+   "pure_hit3": 0.0063,
+   "pure_pos": 2,
+   "mean_distinct_ratio": 0.9887,
+   "union_distinct_3grams": 230,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8896,
+   "U_terms": {
+    "ALL": 0.969,
+    "full": 0.856,
+    "long": 0.8392,
+    "div": 0.9911,
+    "pure": 0.1371,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.906,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 0.938,
+   "g4": 0.969,
+   "full_hit3": 0.6278,
+   "full_ci": [
+    0.539,
+    0.7124
+   ],
+   "pure_hit3": 0.0063,
+   "pure_pos": 2,
+   "mean_distinct_ratio": 0.9923,
+   "union_distinct_3grams": 234,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8713,
+   "U_terms": {
+    "ALL": 0.906,
+    "full": 0.8571,
+    "long": 0.8392,
+    "div": 0.9947,
+    "pure": 0.1371,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 16,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.875,
+   "g1": 0.969,
+   "g2": 1.0,
+   "g3": 0.906,
+   "g4": 1.0,
+   "full_hit3": 0.6038,
+   "full_ci": [
+    0.5268,
+    0.6824
+   ],
+   "pure_hit3": 0.011,
+   "pure_pos": 3,
+   "mean_distinct_ratio": 0.9883,
+   "union_distinct_3grams": 257,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8602,
+   "U_terms": {
+    "ALL": 0.875,
+    "full": 0.8243,
+    "long": 0.8392,
+    "div": 0.9907,
+    "pure": 0.2394,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "C",
+   "cfg": {
+    "n_cands": 12,
+    "w_copy": 0.6,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 0.938,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.938,
+   "full_hit3": 0.5393,
+   "full_ci": [
+    0.4622,
+    0.6172
+   ],
+   "pure_hit3": 0.0078,
+   "pure_pos": 2,
+   "mean_distinct_ratio": 0.9839,
+   "union_distinct_3grams": 272,
+   "held_bpc": 2.279,
+   "boot_s": 14.6,
+   "state_bytes": 5505544,
+   "pool_wall_s": 29.1,
+   "U": 0.8575,
+   "U_terms": {
+    "ALL": 0.938,
+    "full": 0.7362,
+    "long": 0.8392,
+    "div": 0.9863,
+    "pure": 0.1698,
+    "boot": 0.9589,
+    "state": 1.0
+   },
+   "long_hit3": 0.4441
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.7325,
+   "full_ci": [
+    0.6697,
+    0.7939
+   ],
+   "pure_hit3": 0.0,
+   "pure_pos": 0,
+   "mean_distinct_ratio": 0.9941,
+   "union_distinct_3grams": 222,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8559,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 1.0,
+    "long": 0.8946,
+    "div": 0.9965,
+    "pure": 0.0,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.3,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.7239,
+   "full_ci": [
+    0.6607,
+    0.7867
+   ],
+   "pure_hit3": 0.0,
+   "pure_pos": 0,
+   "mean_distinct_ratio": 0.9976,
+   "union_distinct_3grams": 214,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8539,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.9883,
+    "long": 0.8946,
+    "div": 1.0,
+    "pure": 0.0,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q",
+   "cfg": {
+    "n_cands": 12,
+    "w_copy": 0.3,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.0
+   },
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6319,
+   "full_ci": [
+    0.5553,
+    0.7085
+   ],
+   "pure_hit3": 0.0053,
+   "pure_pos": 2,
+   "mean_distinct_ratio": 0.9976,
+   "union_distinct_3grams": 258,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 28.9,
+   "U": 0.8345,
+   "U_terms": {
+    "ALL": 1.0,
+    "full": 0.8627,
+    "long": 0.8946,
+    "div": 1.0,
+    "pure": 0.1153,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q_inject",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.03
+   },
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.969,
+   "full_hit3": 0.6341,
+   "full_ci": [
+    0.5475,
+    0.7214
+   ],
+   "pure_hit3": 0.0108,
+   "pure_pos": 3,
+   "mean_distinct_ratio": 0.9881,
+   "union_distinct_3grams": 213,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 27.4,
+   "U": 0.8309,
+   "U_terms": {
+    "ALL": 0.969,
+    "full": 0.8657,
+    "long": 0.8946,
+    "div": 0.9905,
+    "pure": 0.235,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  },
+  {
+   "tag": "Q_inject",
+   "cfg": {
+    "n_cands": 24,
+    "w_copy": 0.0,
+    "w_end": 0.08,
+    "w_comp": 0.0,
+    "p_inject": 0.06
+   },
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 0.969,
+   "full_hit3": 0.6455,
+   "full_ci": [
+    0.5645,
+    0.7276
+   ],
+   "pure_hit3": 0.0045,
+   "pure_pos": 1,
+   "mean_distinct_ratio": 0.9881,
+   "union_distinct_3grams": 200,
+   "held_bpc": 2.0379,
+   "boot_s": 63.5,
+   "state_bytes": 5505544,
+   "pool_wall_s": 27.7,
+   "U": 0.8271,
+   "U_terms": {
+    "ALL": 0.969,
+    "full": 0.8812,
+    "long": 0.8946,
+    "div": 0.9905,
+    "pure": 0.0979,
+    "boot": 0.2205,
+    "state": 1.0
+   },
+   "long_hit3": 0.4734
+  }
+ ],
+ "recommend": {
+  "tag": "C",
+  "cfg": {
+   "n_cands": 16,
+   "w_copy": 0.6,
+   "w_end": 0.08,
+   "w_comp": 0.0,
+   "p_inject": 0.0
+  },
+  "U": 0.8995,
+  "ALL": 1.0,
+  "full_hit3": 0.6123,
+  "pure_hit3": 0.011,
+  "mean_distinct_ratio": 0.9836,
+  "held_bpc": 2.279,
+  "boot_s": 14.6,
+  "state_bytes": 5505544
+ },
+ "current_default_dominated": false,
+ "note": "U 是显式权重的辅助裁决，不替代任何单轴；纯度权重仅 0.05（降纯度的量化体现）；便宜合计 0.20"
+}

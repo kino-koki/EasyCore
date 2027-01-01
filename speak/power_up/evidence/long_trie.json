@@ -1,0 +1,42 @@
+[
+ {
+  "seed": 0,
+  "n_words": 11,
+  "hit3": 0.0625,
+  "unk": 0,
+  "prun": 1,
+  "cycle": false,
+  "ok": false,
+  "text": "number,is evaluated to the left-has a new in version \"by, case,"
+ },
+ {
+  "seed": 1,
+  "n_words": 29,
+  "hit3": 0.0571,
+  "unk": 0,
+  "prun": 1,
+  "cycle": false,
+  "ok": false,
+  "text": "subject._(self._(not def has be a sequence the order be match statement raises any reference of the types (like not be a function or more the exception defined by \""
+ },
+ {
+  "seed": 2,
+  "n_words": 18,
+  "hit3": 0.0769,
+  "unk": 0,
+  "prun": 2,
+  "cycle": false,
+  "ok": false,
+  "text": "new or use.\"method with are no other is comparison methods (instance(value was returns to variable is a \"range(10)"
+ },
+ {
+  "seed": 3,
+  "n_words": 19,
+  "hit3": 0.1667,
+  "unk": 0,
+  "prun": 1,
+  "cycle": false,
+  "ok": false,
+  "text": "context for at the functions can be use all objects are evaluated on the function is a mutable object."
+ }
+]

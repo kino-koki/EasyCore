@@ -1,0 +1,87 @@
+{
+ "mode": "inject_full",
+ "boot_s": 64.3,
+ "n_frags": 229030,
+ "rows": [
+  {
+   "w_comp": 0.0,
+   "w_bad": 0.0,
+   "n_cands": 24,
+   "ALL": 0.938,
+   "g1": 1.0,
+   "g2": 0.969,
+   "g3": 1.0,
+   "g4": 0.969,
+   "full_hit3": 0.5917,
+   "full_ci": [
+    0.519,
+    0.6644
+   ],
+   "pure_hit3": 0.0045,
+   "pure_ci": [
+    0.0,
+    0.0134
+   ],
+   "pure_pos": 1,
+   "mean_composable": 0.1199,
+   "mean_bad_novel": 0.0452,
+   "mean_n_comp": 1.09,
+   "mean_n_pure_hits": 0.031,
+   "p_inject": 0.15,
+   "n_frags": 229030,
+   "mean_inject": 1.11,
+   "union_comp": 1525,
+   "union_pure": 45,
+   "union_comp_hit_pure": 39,
+   "pool_s": 28.0
+  },
+  {
+   "w_comp": 0.0,
+   "w_bad": 0.0,
+   "n_cands": 24,
+   "ALL": 0.75,
+   "g1": 0.938,
+   "g2": 0.812,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.437,
+   "full_ci": [
+    0.3765,
+    0.5017
+   ],
+   "pure_hit3": 0.0104,
+   "pure_ci": [
+    0.0,
+    0.0235
+   ],
+   "pure_pos": 3,
+   "mean_composable": 0.1458,
+   "mean_bad_novel": 0.1143,
+   "mean_n_comp": 1.59,
+   "mean_n_pure_hits": 0.094,
+   "p_inject": 0.3,
+   "n_frags": 229030,
+   "mean_inject": 1.83,
+   "union_comp": 1441,
+   "union_pure": 38,
+   "union_comp_hit_pure": 33,
+   "pool_s": 27.9
+  }
+ ],
+ "topn_reference": {
+  "n_frags": 20000,
+  "p015": {
+   "ALL": 0.906,
+   "pure": 0.0045,
+   "union_comp": 1457,
+   "union_pure": 39
+  },
+  "p030": {
+   "ALL": 0.812,
+   "pure": 0.0073,
+   "union_comp": 1297,
+   "union_pure": 40
+  }
+ },
+ "note": "排除 top-N 截断解释；其余口径与 inject.py 完全相同"
+}

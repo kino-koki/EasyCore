@@ -1,0 +1,603 @@
+{
+ "mode": "fine_sweep",
+ "T1_pareto": {
+  "points": [
+   {
+    "nc": 8,
+    "n": 3,
+    "mean_unk": 17.7,
+    "mean_hit3": 0.2704,
+    "mean_hit4": 0.0899,
+    "mean_eligible_rate": 0.25,
+    "mean_words": 111.7,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.333,
+    "pass_rate": 0.0
+   },
+   {
+    "nc": 16,
+    "n": 3,
+    "mean_unk": 12.0,
+    "mean_hit3": 0.1935,
+    "mean_hit4": 0.0654,
+    "mean_eligible_rate": 0.3125,
+    "mean_words": 107.0,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.0,
+    "pass_rate": 0.0
+   },
+   {
+    "nc": 24,
+    "n": 3,
+    "mean_unk": 8.0,
+    "mean_hit3": 0.1524,
+    "mean_hit4": 0.033,
+    "mean_eligible_rate": 0.5,
+    "mean_words": 106.3,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.0,
+    "pass_rate": 0.0
+   },
+   {
+    "nc": 32,
+    "n": 3,
+    "mean_unk": 6.7,
+    "mean_hit3": 0.2074,
+    "mean_hit4": 0.0672,
+    "mean_eligible_rate": 0.5833,
+    "mean_words": 103.0,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.0,
+    "pass_rate": 0.0
+   },
+   {
+    "nc": 40,
+    "n": 3,
+    "mean_unk": 4.7,
+    "mean_hit3": 0.1889,
+    "mean_hit4": 0.0492,
+    "mean_eligible_rate": 0.6875,
+    "mean_words": 101.0,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.0,
+    "pass_rate": 0.0
+   },
+   {
+    "nc": 56,
+    "n": 3,
+    "mean_unk": 4.0,
+    "mean_hit3": 0.203,
+    "mean_hit4": 0.0739,
+    "mean_eligible_rate": 0.7292,
+    "mean_words": 102.7,
+    "shape_rate": 0.0,
+    "coherent_rate": 0.0,
+    "pass_rate": 0.0
+   }
+  ],
+  "soft_baseline": {
+   "nc": "soft_rerank(上轮)",
+   "mean_unk": 42.7,
+   "mean_hit3": 0.5292,
+   "mean_eligible_rate": null,
+   "shape_rate": 0.0,
+   "coherent_rate": 1.0
+  },
+  "claim": "硬过滤力度↑（合格候选率↑）与长程连贯↓呈单调取舍；unk=0 与 hit3>0.288 在字节表示下不可兼得"
+ },
+ "T3_fine": {
+  "boot_s": 13.7,
+  "k": 50000,
+  "state_bytes": 5505544,
+  "configs": [
+   {
+    "w_end": 0.08,
+    "w_copy": 0.4,
+    "min_words": 0,
+    "n_cands": 40,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.668,
+    "mean_words": 11.2,
+    "G4_group": {
+     "mean": 0.668,
+     "baseline": 0.144,
+     "ratio": 4.64,
+     "ci95": [
+      0.5929,
+      0.7423
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.5,
+    "min_words": 0,
+    "n_cands": 40,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6544,
+    "mean_words": 10.9,
+    "G4_group": {
+     "mean": 0.6544,
+     "baseline": 0.144,
+     "ratio": 4.55,
+     "ci95": [
+      0.5723,
+      0.7338
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 40,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6544,
+    "mean_words": 10.9,
+    "G4_group": {
+     "mean": 0.6544,
+     "baseline": 0.144,
+     "ratio": 4.55,
+     "ci95": [
+      0.5723,
+      0.7338
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.8,
+    "min_words": 0,
+    "n_cands": 40,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6544,
+    "mean_words": 10.9,
+    "G4_group": {
+     "mean": 0.6544,
+     "baseline": 0.144,
+     "ratio": 4.55,
+     "ci95": [
+      0.5723,
+      0.7338
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.4,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6888,
+    "mean_words": 10.8,
+    "G4_group": {
+     "mean": 0.6888,
+     "baseline": 0.144,
+     "ratio": 4.78,
+     "ci95": [
+      0.6198,
+      0.756
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.5,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6753,
+    "mean_words": 10.5,
+    "G4_group": {
+     "mean": 0.6753,
+     "baseline": 0.144,
+     "ratio": 4.69,
+     "ci95": [
+      0.5982,
+      0.7498
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6753,
+    "mean_words": 10.5,
+    "G4_group": {
+     "mean": 0.6753,
+     "baseline": 0.144,
+     "ratio": 4.69,
+     "ci95": [
+      0.5982,
+      0.7498
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.8,
+    "min_words": 0,
+    "n_cands": 48,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6753,
+    "mean_words": 10.5,
+    "G4_group": {
+     "mean": 0.6753,
+     "baseline": 0.144,
+     "ratio": 4.69,
+     "ci95": [
+      0.5982,
+      0.7498
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.4,
+    "min_words": 0,
+    "n_cands": 56,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6885,
+    "mean_words": 10.8,
+    "G4_group": {
+     "mean": 0.6885,
+     "baseline": 0.144,
+     "ratio": 4.78,
+     "ci95": [
+      0.6171,
+      0.7563
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.5,
+    "min_words": 0,
+    "n_cands": 56,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6916,
+    "mean_words": 10.7,
+    "G4_group": {
+     "mean": 0.6916,
+     "baseline": 0.144,
+     "ratio": 4.8,
+     "ci95": [
+      0.6233,
+      0.7573
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 56,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6916,
+    "mean_words": 10.7,
+    "G4_group": {
+     "mean": 0.6916,
+     "baseline": 0.144,
+     "ratio": 4.8,
+     "ci95": [
+      0.6233,
+      0.7573
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.8,
+    "min_words": 0,
+    "n_cands": 56,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6916,
+    "mean_words": 10.7,
+    "G4_group": {
+     "mean": 0.6916,
+     "baseline": 0.144,
+     "ratio": 4.8,
+     "ci95": [
+      0.6233,
+      0.7573
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.4,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6831,
+    "mean_words": 10.6,
+    "G4_group": {
+     "mean": 0.6831,
+     "baseline": 0.144,
+     "ratio": 4.74,
+     "ci95": [
+      0.6094,
+      0.7532
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.5,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6862,
+    "mean_words": 10.4,
+    "G4_group": {
+     "mean": 0.6862,
+     "baseline": 0.144,
+     "ratio": 4.77,
+     "ci95": [
+      0.6154,
+      0.7548
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6862,
+    "mean_words": 10.4,
+    "G4_group": {
+     "mean": 0.6862,
+     "baseline": 0.144,
+     "ratio": 4.77,
+     "ci95": [
+      0.6154,
+      0.7548
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.8,
+    "min_words": 0,
+    "n_cands": 64,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6862,
+    "mean_words": 10.4,
+    "G4_group": {
+     "mean": 0.6862,
+     "baseline": 0.144,
+     "ratio": 4.77,
+     "ci95": [
+      0.6154,
+      0.7548
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   }
+  ],
+  "best": {
+   "w_end": 0.08,
+   "w_copy": 0.5,
+   "min_words": 0,
+   "n_cands": 56,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "mean_hit3": 0.6916,
+   "mean_words": 10.7,
+   "G4_group": {
+    "mean": 0.6916,
+    "baseline": 0.144,
+    "ratio": 4.8,
+    "ci95": [
+     0.6233,
+     0.7573
+    ],
+    "pos": 32,
+    "n": 32,
+    "p_sign": 2.3283064365386963e-10
+   }
+  },
+  "target_met": [
+   {
+    "w_end": 0.08,
+    "w_copy": 0.5,
+    "min_words": 0,
+    "n_cands": 56,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6916,
+    "mean_words": 10.7,
+    "G4_group": {
+     "mean": 0.6916,
+     "baseline": 0.144,
+     "ratio": 4.8,
+     "ci95": [
+      0.6233,
+      0.7573
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.6,
+    "min_words": 0,
+    "n_cands": 56,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6916,
+    "mean_words": 10.7,
+    "G4_group": {
+     "mean": 0.6916,
+     "baseline": 0.144,
+     "ratio": 4.8,
+     "ci95": [
+      0.6233,
+      0.7573
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   },
+   {
+    "w_end": 0.08,
+    "w_copy": 0.8,
+    "min_words": 0,
+    "n_cands": 56,
+    "ALL": 1.0,
+    "g1": 1.0,
+    "g2": 1.0,
+    "g3": 1.0,
+    "g4": 1.0,
+    "mean_hit3": 0.6916,
+    "mean_words": 10.7,
+    "G4_group": {
+     "mean": 0.6916,
+     "baseline": 0.144,
+     "ratio": 4.8,
+     "ci95": [
+      0.6233,
+      0.7573
+     ],
+     "pos": 32,
+     "n": 32,
+     "p_sign": 2.3283064365386963e-10
+    }
+   }
+  ],
+  "target": {
+   "ALL": 1.0,
+   "hit3": 0.6905,
+   "boot_le": 15
+  },
+  "note": "同尺子 32 组、隔离重排、boot 不变；判据一字未改"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "mode": "decode_learned23_gate",
+ "composer_state_bytes": 20544,
+ "n_vocab": 251,
+ "n_wbytes": 251,
+ "n_bigram": 4883,
+ "n_train3": 14374,
+ "bitexact": {
+  "n": 24,
+  "mismatches": 0,
+  "bitexact": true,
+  "r19_equiv_mismatches": 0,
+  "r19_equiv": true,
+  "r20_equiv_mismatches": 0,
+  "r20_equiv": true
+ }
+}

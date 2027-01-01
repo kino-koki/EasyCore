@@ -1,0 +1,306 @@
+{
+ "mode": "compose7",
+ "setup": {
+  "V": 104,
+  "boot_s": 63.5,
+  "state_bytes": 5505544,
+  "baselines_full": {
+   "uniform": 0.0,
+   "unigram": 0.14398692810457517
+  },
+  "baselines_pure": {
+   "uniform": 0.0,
+   "unigram": 0.04594771241830065
+  },
+  "eval3": 4910,
+  "pure": 2280,
+  "prompts": 8
+ },
+ "struct": {
+  "V": 256,
+  "n_train_words": 40000,
+  "n_bigram": 4883,
+  "n_gram3": 14563,
+  "n_train3_text": 14374,
+  "n_composable_novel": 234529,
+  "composable_hit_pure": 797,
+  "composable_hit_pure_ratio": 0.0034,
+  "pure_covered": 797,
+  "pure_coverage": 0.3496,
+  "composable_hit_eval3": 921,
+  "state_bytes_upper": 65536,
+  "state_note": "bigram 表可解析重建整个 comp；真正新增的显式可寻址状态是 V^2 uint8 表（64 KB），comp 为即时派生、不落盘",
+  "note": "命中 pure 的比例是评估诊断，绝不参与生成/重排"
+ },
+ "pool_diag": {
+  "n_cands": 768,
+  "union_3grams": 4946,
+  "union_in_comp": 1564,
+  "union_in_pure": 58,
+  "union_comp_hit_pure": 46,
+  "comp_real_ratio": 0.0294
+ },
+ "configs": [
+  {
+   "w_comp": 0.0,
+   "w_bad": 0.0,
+   "n_cands": 24,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.7325,
+   "full_ci": [
+    0.6697,
+    0.7939
+   ],
+   "pure_hit3": 0.0,
+   "pure_ci": [
+    0.0,
+    0.0
+   ],
+   "pure_pos": 0,
+   "mean_composable": 0.0492,
+   "mean_bad_novel": 0.0,
+   "mean_n_comp": 0.56,
+   "mean_n_pure_hits": 0.0
+  },
+  {
+   "w_comp": 0.0,
+   "w_bad": 0.3,
+   "n_cands": 24,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.7325,
+   "full_ci": [
+    0.6697,
+    0.7939
+   ],
+   "pure_hit3": 0.0,
+   "pure_ci": [
+    0.0,
+    0.0
+   ],
+   "pure_pos": 0,
+   "mean_composable": 0.0492,
+   "mean_bad_novel": 0.0,
+   "mean_n_comp": 0.56,
+   "mean_n_pure_hits": 0.0
+  },
+  {
+   "w_comp": 0.1,
+   "w_bad": 0.0,
+   "n_cands": 24,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.7325,
+   "full_ci": [
+    0.6697,
+    0.7939
+   ],
+   "pure_hit3": 0.0,
+   "pure_ci": [
+    0.0,
+    0.0
+   ],
+   "pure_pos": 0,
+   "mean_composable": 0.0492,
+   "mean_bad_novel": 0.0,
+   "mean_n_comp": 0.56,
+   "mean_n_pure_hits": 0.0
+  },
+  {
+   "w_comp": 0.1,
+   "w_bad": 0.3,
+   "n_cands": 24,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.7325,
+   "full_ci": [
+    0.6697,
+    0.7939
+   ],
+   "pure_hit3": 0.0,
+   "pure_ci": [
+    0.0,
+    0.0
+   ],
+   "pure_pos": 0,
+   "mean_composable": 0.0492,
+   "mean_bad_novel": 0.0,
+   "mean_n_comp": 0.56,
+   "mean_n_pure_hits": 0.0
+  },
+  {
+   "w_comp": 0.3,
+   "w_bad": 0.0,
+   "n_cands": 24,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.7078,
+   "full_ci": [
+    0.6395,
+    0.775
+   ],
+   "pure_hit3": 0.0028,
+   "pure_ci": [
+    0.0,
+    0.0085
+   ],
+   "pure_pos": 1,
+   "mean_composable": 0.0605,
+   "mean_bad_novel": 0.0,
+   "mean_n_comp": 0.66,
+   "mean_n_pure_hits": 0.031
+  },
+  {
+   "w_comp": 0.3,
+   "w_bad": 0.3,
+   "n_cands": 24,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.7078,
+   "full_ci": [
+    0.6395,
+    0.775
+   ],
+   "pure_hit3": 0.0028,
+   "pure_ci": [
+    0.0,
+    0.0085
+   ],
+   "pure_pos": 1,
+   "mean_composable": 0.0605,
+   "mean_bad_novel": 0.0,
+   "mean_n_comp": 0.66,
+   "mean_n_pure_hits": 0.031
+  },
+  {
+   "w_comp": 0.6,
+   "w_bad": 0.0,
+   "n_cands": 24,
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 0.969,
+   "g4": 1.0,
+   "full_hit3": 0.6538,
+   "full_ci": [
+    0.5769,
+    0.7291
+   ],
+   "pure_hit3": 0.0,
+   "pure_ci": [
+    0.0,
+    0.0
+   ],
+   "pure_pos": 0,
+   "mean_composable": 0.0825,
+   "mean_bad_novel": 0.0,
+   "mean_n_comp": 0.84,
+   "mean_n_pure_hits": 0.0
+  },
+  {
+   "w_comp": 0.6,
+   "w_bad": 0.3,
+   "n_cands": 24,
+   "ALL": 0.969,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 0.969,
+   "g4": 1.0,
+   "full_hit3": 0.6538,
+   "full_ci": [
+    0.5769,
+    0.7291
+   ],
+   "pure_hit3": 0.0,
+   "pure_ci": [
+    0.0,
+    0.0
+   ],
+   "pure_pos": 0,
+   "mean_composable": 0.0825,
+   "mean_bad_novel": 0.0,
+   "mean_n_comp": 0.84,
+   "mean_n_pure_hits": 0.0
+  },
+  {
+   "w_comp": 1.0,
+   "w_bad": 0.0,
+   "n_cands": 24,
+   "ALL": 0.875,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 0.969,
+   "g4": 0.906,
+   "full_hit3": 0.3353,
+   "full_ci": [
+    0.2825,
+    0.3908
+   ],
+   "pure_hit3": 0.0018,
+   "pure_ci": [
+    0.0,
+    0.0055
+   ],
+   "pure_pos": 1,
+   "mean_composable": 0.3567,
+   "mean_bad_novel": 0.0,
+   "mean_n_comp": 3.44,
+   "mean_n_pure_hits": 0.031
+  },
+  {
+   "w_comp": 1.0,
+   "w_bad": 0.3,
+   "n_cands": 24,
+   "ALL": 0.875,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 0.969,
+   "g4": 0.906,
+   "full_hit3": 0.3353,
+   "full_ci": [
+    0.2825,
+    0.3908
+   ],
+   "pure_hit3": 0.0018,
+   "pure_ci": [
+    0.0,
+    0.0055
+   ],
+   "pure_pos": 1,
+   "mean_composable": 0.3567,
+   "mean_bad_novel": 0.0,
+   "mean_n_comp": 3.44,
+   "mean_n_pure_hits": 0.031
+  }
+ ],
+ "prev": {
+  "pure_best": 0.0107,
+  "random_ci": [
+   0.0014,
+   0.0207
+  ],
+  "unigram_baseline": 0.04594771241830065,
+  "full_hit3": 0.7325,
+  "ALL": 1.0
+ },
+ "note": "comp 只由训练流 bigram 解析派生；评估集绝不参与生成/重排；主判据一字未改"
+}

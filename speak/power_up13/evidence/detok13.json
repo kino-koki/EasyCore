@@ -1,0 +1,191 @@
+{
+ "mode": "detok13",
+ "punct_rules": {
+  "rules": {
+   "close:,": {
+    "space": 1,
+    "nonspace": 1171,
+    "rule": "no_space_before",
+    "agree": 0.9991
+   },
+   "close:.": {
+    "space": 51,
+    "nonspace": 1718,
+    "rule": "no_space_before",
+    "agree": 0.9712
+   },
+   "close:!": {
+    "space": 8,
+    "nonspace": 18,
+    "rule": "no_space_before",
+    "agree": 0.6923
+   },
+   "close:?": {
+    "space": 0,
+    "nonspace": 8,
+    "rule": "no_space_before",
+    "agree": 1.0
+   },
+   "close:;": {
+    "space": 0,
+    "nonspace": 102,
+    "rule": "no_space_before",
+    "agree": 1.0
+   },
+   "close::": {
+    "space": 122,
+    "nonspace": 512,
+    "rule": "no_space_before",
+    "agree": 0.8076
+   },
+   "close:)": {
+    "space": 3,
+    "nonspace": 804,
+    "rule": "no_space_before",
+    "agree": 0.9963
+   },
+   "close:]": {
+    "space": 5,
+    "nonspace": 168,
+    "rule": "no_space_before",
+    "agree": 0.9711
+   },
+   "close:}": {
+    "space": 1,
+    "nonspace": 29,
+    "rule": "no_space_before",
+    "agree": 0.9667
+   },
+   "open:(": {
+    "space": 2,
+    "nonspace": 805,
+    "rule": "no_space_after",
+    "agree": 0.9975
+   },
+   "open:[": {
+    "space": 5,
+    "nonspace": 166,
+    "rule": "no_space_after",
+    "agree": 0.9708
+   },
+   "open:{": {
+    "space": 0,
+    "nonspace": 30,
+    "rule": "no_space_after",
+    "agree": 1.0
+   }
+  },
+  "state_bytes": 369,
+  "note": "只由训练流原文多数投票给出；不引用评估集、不硬编码文案"
+ },
+ "cfg_rerank": {
+  "n_cands": 16,
+  "w_copy": 0.6,
+  "w_end": 0.08,
+  "w_unk": 0.25,
+  "w_bi": 0.2,
+  "w_4": 0.0,
+  "w_len": 0.0
+ },
+ "setup": {
+  "boot_s": 23.4,
+  "pool_wall_s": 63.2,
+  "state_model": 5505544,
+  "baselines_full": {
+   "uniform": 0.0,
+   "unigram": 0.14398692810457517
+  },
+  "baselines_pure": {
+   "uniform": 0.0,
+   "unigram": 0.04594771241830065
+  }
+ },
+ "results": {
+  "raw": {
+   "mode": "raw",
+   "n": 32,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.5958,
+   "pure_hit3": 0.0144,
+   "mean_unk": 0.0,
+   "mean_error_rate": 1.0,
+   "mean_attach": 0.0,
+   "mean_spaces": 10.9,
+   "mean_chars": 59.4,
+   "retok_same_rate": 1.0
+  },
+  "random_del": {
+   "mode": "random_del",
+   "n": 32,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.6622,
+   "pure_hit3": 0.0083,
+   "mean_unk": 0.1148,
+   "mean_error_rate": 0.9193,
+   "mean_attach": 0.0807,
+   "mean_spaces": 9.1,
+   "mean_chars": 57.5,
+   "retok_same_rate": 0.2188
+  },
+  "train": {
+   "mode": "train",
+   "n": 32,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.5958,
+   "pure_hit3": 0.0144,
+   "mean_unk": 0.0,
+   "mean_error_rate": 0.0,
+   "mean_attach": 1.0,
+   "mean_spaces": 9.1,
+   "mean_chars": 57.5,
+   "retok_same_rate": 1.0
+  }
+ },
+ "bitexact_metric_train_vs_raw": true,
+ "text_samples": [
+  {
+   "prompt": "the namespace for a ",
+   "raw": "actions are pressing . However , it is executable .",
+   "random_del": "actions arepressing . However , itisexecutable .",
+   "train": "actions are pressing. However, it is executable."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "raw": "do formal arguments and \" not \" nor \" cls .",
+   "random_del": "do formal arguments and \" not \" nor\" cls .",
+   "train": "do formal arguments and \" not \" nor \" cls."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "raw": "commonly a including definitions a difference first items of the \" caller abs .",
+   "random_del": "commonly a including definitions a difference first items of the \" callerabs .",
+   "train": "commonly a including definitions a difference first items of the \" caller abs."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "raw": "difference of this is last as the decide .",
+   "random_del": "difference of this is last asthe decide .",
+   "train": "difference of this is last as the decide."
+  }
+ ],
+ "reference_round12": {
+  "ALL": 1.0,
+  "full": 0.5958,
+  "pure": 0.0144,
+  "unk0": 1.0,
+  "U": 0.9029
+ },
+ "note": "排印规则只由训练流多数投票给出；W.tokenize 应还原同一 token 序列 → 判据逐位等价；引号配对排印本轮不做；主判据一字未改"
+}
