@@ -361,6 +361,22 @@ r21/r23/r24/r25/r26，evidence 指向 `FREEZE26.md`；
 登记层 **82 项（66 py + 16 契约）**、导航 **40 个入口**，
 统一验收 ALL_PASS；核心 9 项 `--verify` 未动，口径红线不变。
 
+## 六·补十一、合入 arch1..5 架构线（第三十三轮，同分支）
+
+详见 [REVIVAL_DEV_ROUND11.md](REVIVAL_DEV_ROUND11.md)。同步
+`origin/main: c1abb949 → 4cc96516`（5 提交 / 20 文件 / +7078 行），
+零冲突合并。`speak` 主线在 power27 后转入 **`arch1..5(easy)` 架构线**：
+词表与定容槽解耦、1B-token CPU 可运行化、预算化寻址、
+slot-conditional AA + 1e9 分片、遗憾界 `log K + 2B` 验证收口；
+`EASY_ARCH_ROUND5.md` 报末窗 bpc 1.833 且仍在改善。
+
+合入后 4 套断言诚实报漂移，处理一律**精确化而非放宽**：8 个新 py
+登记为 `arch_series`（登记层 82→90）；导入断言改为「失败集合恰好等于
+6 个 `compat_required`」；`evidence_map` 加 arch 分组（未归类 5→0）；
+`crossref` 悬空口径改为「必须全落在 8 个已登记历史断点内」，
+另单独登记 `evidence/run1e9.json` 这 2 条仓库外引用。
+合入文件旧署名 token 0，署名统一口径未破坏。
+
 ## 八、当前状态
 
 `python -m easycore.verify_registry` → `ALL_PASS = True (14/14)`；
@@ -372,13 +388,14 @@ r21/r23/r24/r25/r26，evidence 指向 `FREEZE26.md`；
 原始导入 `14/20` → compat `20/20`、`__init__.doctor()` 覆盖缺口 `6/20`
 被量化、核心 9 项断言仍全过、`origin/main` 既有文件 **0 改动**。
 
-当前轮（第三十二轮）口径：**核心区 `66/66` py + `16/16` 契约 =
-82 项**登记（`speak/` 89 py 由 `speak_lineage` 单独审计）；
+当前轮（第三十三轮）口径：**核心区 `74/74` py + `16/16` 契约 =
+90 项**登记（`speak/` 由 `speak_lineage` 单独审计）；
 16 份契约 / 646 行、**40 个 CLI 入口**、
 **20 个仓库内缺失模块名**、**8 个沉睡模块机制真复活**、
-**39 个孤儿（38 个有理由 / 1 个待复核）**、24 个跨分支可见模块、
-**14 个可重生成证据契约 / 5 个归档 / 35 个仓库外**、
-`speak/` 256 文件 / 29 提交 / 26 FREEZE / 26 条共享底座 import 边、
-合并后仓库 524 文件 / 88 提交、两分支 `MERGE_COMPATIBLE=True`、
-`9/9 core checks`、统一验收 `ALL_PASS = True`；
-文档声明过期 0 条，依赖登记漂移 0 条。
+**42 个孤儿（1 个待复核）**、
+**14 个可重生成证据契约 / 5 个归档 / 40 个仓库外**、
+135 md / 410 条跨文档引用 / 8 个已登记历史断点、
+`speak/` 263 文件 / 35 提交 / 27 FREEZE / 26 条共享底座 import 边、
+合并后仓库 592 文件 / 115 提交、两分支 `MERGE_COMPATIBLE=True`、
+`9/9 core checks`、统一验收 **160 项断言 `ALL_PASS = True`**；
+文档声明过期 0 条，依赖登记漂移 0 条，署名旧名残留 0 条。

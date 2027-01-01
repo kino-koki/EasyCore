@@ -123,7 +123,7 @@ def checks():
     n = nav()
     c = {}
     c['ON_REVIVAL_BRANCH'] = n['branch'] == 'feat/sgc-revival'
-    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 82
+    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 90
     c['BURIAL_SIGNALS_PRESERVED'] = (
         n['burial_signals']['buried_executables'] == 9
         and n['burial_signals']['contract_nav_refs'] == 0)

@@ -86,10 +86,17 @@ def main():
         [sys.executable, '-c', code], cwd=ROOT, text=True))
     raw_ok = sum(v is True for v in raw.values())
     raw_fail = sorted(k for k, v in raw.items() if v is not True)
-    check('RAW_IMPORT_GAP_REAL', len(raw) == 20 and raw_ok == 14
-          and len(raw_fail) == 6,
-          'raw {}/20 importable; 6 buried modules: {}'.format(
-              raw_ok, [p.split('/')[-1] for p in raw_fail]))
+    # 合入 main 的 arch 系列后 doctor_all 从 20 变 23。历史结论
+    # 「基线 20 个里 14 可导入、6 个埋没」保留为并列登记；守护口径
+    # 精确化为：失败集合必须恰好等于登记表里 compat_required 的 6 个，
+    # 任何新增失败都会被抓到，且不因新模块加入而误报。
+    compat_set = {m['path'] for m in R.MODULES if m['compat_required']}
+    check('RAW_IMPORT_GAP_REAL',
+          len(raw) >= 20 and raw_ok + len(raw_fail) == len(raw)
+          and set(raw_fail) == compat_set and len(raw_fail) == 6,
+          'raw {}/{} importable; {} buried == compat_required set: {}'.format(
+              raw_ok, len(raw), len(raw_fail),
+              [p.split('/')[-1] for p in raw_fail]))
     DETAILS['raw_failures'] = {k: raw[k] for k in raw_fail}
 
     # 5. compat 整合后全通
@@ -100,8 +107,10 @@ def main():
     compat.install()
     full = R.doctor_all(compat=True)
     full_ok = sum(v is True for v in full.values())
-    check('COMPAT_FULL_IMPORT', len(full) == 20 and full_ok == 20,
-          'compat {}/20 importable'.format(full_ok))
+    check('COMPAT_FULL_IMPORT',
+          len(full) == len(raw) >= 20 and full_ok == len(full)
+          and not [k for k, v in full.items() if v is not True],
+          'compat {}/{} importable'.format(full_ok, len(full)))
 
     # 6. 关键符号确实在复兴后可用
     sym = {}

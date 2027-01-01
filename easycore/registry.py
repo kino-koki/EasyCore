@@ -269,6 +269,30 @@ MODULES = [
        scope='extended', note='第二十五轮：契约可核验性地图，把判据分为结构型/'
             '统计型/统一口径型，明确统计判据 NOT_VERIFIABLE_HERE；'
             '只读，不判定契约。'),
+    # main 并行推进的 arch1..5(easy) 架构线合入后新增的核心模块
+    # （第三十三轮登记；不改动其实现，仅纳入统一登记表）
+    _m('easycore/prequential.py', 'arch_series', 'core',
+       ['Prequential', 'run', 'state'],
+       note='arch2(easy): 让 1B-token prequential adaptation 在 CPU 上'
+            '可运行；流式预quential 适配入口。'),
+    _m('easycore/regret.py', 'arch_series', 'core',
+       ['RegretLedger', 'bound', 'verify'],
+       note='arch5(easy): 用纯账本量给出可逐步重算的遗憾界 '
+            'L_mix <= min_k L_k + log K + 2B，7 条可运行断言。'),
+    _m('easycore/shards.py', 'arch_series', 'core',
+       ['shard', 'merge', 'verify'],
+       note='arch4(easy): 1e9 规模 18 流分片（14 核约 0.4 天）；'
+            'slot-conditional AA 复用死状态。'),
+    _m('harness/arch_probe.py', 'arch_series', 'high', ['probe', 'run'],
+       note='arch1(easy): 词表与定容槽解耦的架构探针。'),
+    _m('harness/arch_round2.py', 'arch_series', 'high', ['run'],
+       note='arch2(easy): 1B-token prequential adaptation 的 CPU 可运行化证据。'),
+    _m('harness/arch_round3.py', 'arch_series', 'high', ['run'],
+       note='arch3(easy): 预算化寻址把长流平台期后推。'),
+    _m('harness/arch_round4.py', 'arch_series', 'high', ['run'],
+       note='arch4(easy): slot-conditional AA 复用死状态、1e9 分片 14 核。'),
+    _m('harness/arch_round5.py', 'arch_series', 'high', ['run'],
+       note='arch5(easy): 验证收口，遗憾界 logK+2B 等 7 条可运行断言。'),
     _m('easycore/signature_audit.py', 'revival_layer', 'critical',
        ['report', 'pure_signature_rewrite', 'checks'],
        scope='extended', note='第三十二轮：用户显式授权的署名统一'

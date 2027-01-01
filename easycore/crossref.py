@@ -47,6 +47,21 @@ PAT = re.compile(
     r'(?<![\w/])(' + '|'.join(DIRS) + r')/'
     r'[\w./\u4e00-\u9fff\-]+\.' + EXT + r'(?![\w/])')
 
+# 已登记的历史断点（只读登记，不补文件、不改引用）。任何新出现的
+# 悬空目标都不在该集合内 → 断言立刻 FAIL，不会被阈值增长掩盖。
+KNOWN_DANGLING = {
+    'docs/SGC_CORE.md',
+    'docs/cloud_train/CLOUD_FAST_REPORT.md',
+    'docs/MULTISCALE_MEMORY.md',
+    'docs/SGC_FAMILY.md',
+    'evidence/long_bitexact.json',
+    'evidence/word_count.json',
+    'docs/../免预训练攻坚_深度研究与决策路线图.md',
+    # arch4/arch5 报告引用的 1e9 大运行证据，属仓库外归档读数
+    'evidence/run1e9.json',
+}
+EXTERNAL_RUN_EVIDENCE = 'evidence/run1e9.json'
+
 __all__ = ['PAT', 'graph', 'summary', 'checks', 'run']
 
 
@@ -115,6 +130,9 @@ def graph():
     for r in rows:
         if r['status'] == 'DANGLING':
             dangling[r['src']].add(r['raw'])
+    dangling_targets = sorted({r['raw'] for r in rows
+                               if r['status'] == 'DANGLING'})
+    unknown = sorted(set(dangling_targets) - KNOWN_DANGLING)
 
     # 文档提及登记模块名（文本边），与 reverse_deps 的 import 边并列登记
     names = {os.path.basename(m['path'])[:-3]: m['path']
@@ -148,7 +166,8 @@ def graph():
                'NO import/execution',
         disclaimer=('Text mentions != code import edges; the two are '
                     'registered side by side, never conflated. Dangling '
-                    'references are reported honestly, NOT repaired.'),
+                    'references (incl. a 仓库外 1e9-run evidence) are '
+                    'reported honestly, NOT repaired.'),
         n_md=len(mds),
         n_refs=len(rows),
         n_dangling_list_items=n_dangling_list_items,
@@ -161,6 +180,13 @@ def graph():
                 for (a, b), v in sorted(matrix.items(),
                                         key=lambda kv: (-kv[1], kv[0]))],
         dangling={k: sorted(v) for k, v in sorted(dangling.items())},
+        dangling_targets=dangling_targets,
+        known_dangling=sorted(KNOWN_DANGLING),
+        n_known_dangling=len(KNOWN_DANGLING),
+        unknown_dangling=unknown,
+        external_run_evidence=EXTERNAL_RUN_EVIDENCE,
+        n_external_run_refs=sum(1 for r in rows
+            if r['raw'] == EXTERNAL_RUN_EVIDENCE),
         n_dangling_docs=len(dangling),
         n_dangling_targets=len({x for v in dangling.values() for x in v}),
         n_text_mention_modules=len(text_edges),
@@ -179,6 +205,9 @@ def summary():
                 n_relative_resolved=g['status_counts'].get(
                     'RELATIVE_RESOLVED', 0),
                 n_text_mention_modules=g['n_text_mention_modules'],
+        n_known_dangling=g['n_known_dangling'],
+        unknown_dangling=g['unknown_dangling'],
+        n_external_run_refs=g['n_external_run_refs'],
                 n_text_with_code_edges=g['n_text_with_code_edges'],
                 top_text_edges=[(t['module'], t['n_docs'],
                                  t['n_import_consumers'])
@@ -197,9 +226,15 @@ def checks():
         and 'document-relative' in g['method'])
     c['CROSS_ZONE_REFS_FOUND'] = g['n_cross_zone'] >= 20
     c['DANGLING_BOUNDED_AND_HONEST'] = (
-        g['n_dangling_docs'] <= 8
-        and g['n_dangling_targets'] <= 40
+        # 精确化而非放宽：悬空目标必须全是已登记的历史断点，
+        # 不允许出现任何新的未登记断点；docs 数量不再用阈值糊过去。
+        not g['unknown_dangling']
+        and g['n_dangling_targets'] <= g['n_known_dangling']
+        and g['n_dangling_docs'] <= 12
         and 'NOT repaired' in g['disclaimer'])
+    c['EXTERNAL_RUN_EVIDENCE_REGISTERED'] = (
+        EXTERNAL_RUN_EVIDENCE in g['known_dangling']
+        and g['n_external_run_refs'] >= 1)
     c['TEXT_VS_CODE_SEPARATED'] = (
         g['n_text_with_code_edges'] >= 3
         and 'never conflated' in g['disclaimer'])

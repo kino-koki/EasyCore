@@ -45,6 +45,8 @@ GROUPS = [
         'reproducibility', 'speak_lineage', 'crossref',
         'signature'))),
     ('cloud_evidence', lambda p: 'cloud_2a90288_evidence' in p),
+    ('arch_series', lambda p: p.startswith('arch_round')),
+
     ('p25_series', lambda p: p.startswith('simplcore_sgc_crosscheck/p25')),
     ('p24_series', lambda p: p.startswith('simplcore_sgc_crosscheck/p24')),
     ('p23_series', lambda p: p.startswith('simplcore_sgc_crosscheck/p23')),
@@ -89,6 +91,7 @@ CONTRACT_LINKS = {
 # 组 → registry 分类血缘
 REGISTRY_LINKS = {
     'revival_layer': ['revival_layer'],
+    'arch_series': ['arch_series'],
     'p_series_audit': ['reservoir_series'],
     'kn_series': ['reservoir_series'],
     'reservoir_series': ['reservoir_series'],
