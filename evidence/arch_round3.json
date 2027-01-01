@@ -1,0 +1,1534 @@
+{
+ "round": "arch3: budgeted addressing + capability-lever probe",
+ "quick": false,
+ "p0_default_bitexact": {
+  "ALL_PASS": true,
+  "bpc": 1.818290541560713,
+  "state_bytes": 305698
+ },
+ "pareto": {
+  "rows": {
+   "hash64_bigram": [
+    {
+     "bpc": 3.783808235556847,
+     "accuracy": 0.33275,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.735953003487998,
+     "accuracy": 0.32325,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.800928233627567,
+     "accuracy": 0.3175,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.6803994746167215,
+     "accuracy": 0.34525,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.881069129380837,
+     "accuracy": 0.30625,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.8082149860970556,
+     "accuracy": 0.31675,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.731441210425049,
+     "accuracy": 0.3145,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.7168885959695395,
+     "accuracy": 0.32925,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.741564766979816,
+     "accuracy": 0.3175,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.7705815418002695,
+     "accuracy": 0.3345,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.690027350333097,
+     "accuracy": 0.33275,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.7386044574246955,
+     "accuracy": 0.33325,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.7093816607995986,
+     "accuracy": 0.327,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.662361804781048,
+     "accuracy": 0.347,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.50722096711324,
+     "accuracy": 0.37725,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.800892630171675,
+     "accuracy": 0.31875,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.667287058689814,
+     "accuracy": 0.3345,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.7411314462507166,
+     "accuracy": 0.312,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    }
+   ],
+   "hash64_text": [
+    {
+     "bpc": 5.057427827462775,
+     "accuracy": 0.286,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.203292803419597,
+     "accuracy": 0.262,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.00472431776245,
+     "accuracy": 0.28425,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.920048142201752,
+     "accuracy": 0.30775,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.919637586621824,
+     "accuracy": 0.30675,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.747638173582362,
+     "accuracy": 0.33175,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.757041716054256,
+     "accuracy": 0.3205,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.040187778903787,
+     "accuracy": 0.29025,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.959777848730075,
+     "accuracy": 0.2975,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.936562897553357,
+     "accuracy": 0.2975,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.834319804006772,
+     "accuracy": 0.31125,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.313348272960468,
+     "accuracy": 0.24625,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.790491648449187,
+     "accuracy": 0.316,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.898552040579754,
+     "accuracy": 0.3075,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.142839140765808,
+     "accuracy": 0.2795,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.224011359485399,
+     "accuracy": 0.27075,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.88398164414159,
+     "accuracy": 0.3075,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.851579652619594,
+     "accuracy": 0.3125,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    }
+   ],
+   "hash64_repeat": [
+    {
+     "bpc": 0.21993997785763497,
+     "accuracy": 0.959,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.2558474321259732,
+     "accuracy": 0.9045,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.15054316540735954,
+     "accuracy": 0.9855,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.25638767294837356,
+     "accuracy": 0.90325,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.14852999948785583,
+     "accuracy": 0.98675,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20008324459353172,
+     "accuracy": 0.958,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20176633676466593,
+     "accuracy": 0.95925,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.25536293208534205,
+     "accuracy": 0.90525,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.36218631437425275,
+     "accuracy": 0.79875,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.2547271639586478,
+     "accuracy": 0.907,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20123312894790799,
+     "accuracy": 0.93375,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20301441977755225,
+     "accuracy": 0.9585,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.15018450189057617,
+     "accuracy": 0.98625,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.3249281281471732,
+     "accuracy": 0.899,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.256516453982279,
+     "accuracy": 0.8805,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20260822399701142,
+     "accuracy": 0.95775,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.2024034533559896,
+     "accuracy": 0.96075,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.1496046820779242,
+     "accuracy": 0.9865,
+     "state_bytes": 489320,
+     "slots": 64,
+     "fast_w": 0.0
+    }
+   ],
+   "budget128_bigram": [
+    {
+     "bpc": 3.3008553593452405,
+     "accuracy": 0.328,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.2119222443620252,
+     "accuracy": 0.33075,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.29084833367532,
+     "accuracy": 0.32975,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.186172776481759,
+     "accuracy": 0.373,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.3569906271298042,
+     "accuracy": 0.3035,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.2392523555211934,
+     "accuracy": 0.35075,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.257527002602389,
+     "accuracy": 0.324,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.233355200905369,
+     "accuracy": 0.335,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.227859067071013,
+     "accuracy": 0.3355,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.2855516476344966,
+     "accuracy": 0.34425,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.2037183165833265,
+     "accuracy": 0.31725,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.257879179324139,
+     "accuracy": 0.33175,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.197904001591222,
+     "accuracy": 0.34125,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.189604171179488,
+     "accuracy": 0.3435,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.093377781947166,
+     "accuracy": 0.363,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.261352337305017,
+     "accuracy": 0.3345,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.163960523826652,
+     "accuracy": 0.34775,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 3.235881520643895,
+     "accuracy": 0.32075,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    }
+   ],
+   "budget128_text": [
+    {
+     "bpc": 4.956020255222193,
+     "accuracy": 0.313,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.103800244790801,
+     "accuracy": 0.2935,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.912395001712747,
+     "accuracy": 0.312,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.834552423539908,
+     "accuracy": 0.33375,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.826416255435094,
+     "accuracy": 0.33825,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.664053121760076,
+     "accuracy": 0.3555,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.670726968849934,
+     "accuracy": 0.34825,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.940577639616014,
+     "accuracy": 0.32025,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.864751083159247,
+     "accuracy": 0.32925,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.852770344427738,
+     "accuracy": 0.327,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.747533459614858,
+     "accuracy": 0.33825,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.203406492341176,
+     "accuracy": 0.27525,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.705050905819334,
+     "accuracy": 0.338,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.824989524529107,
+     "accuracy": 0.3335,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.012718989274559,
+     "accuracy": 0.3105,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.122446834461372,
+     "accuracy": 0.30025,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.77471444658252,
+     "accuracy": 0.3425,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.770854922574974,
+     "accuracy": 0.33275,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    }
+   ],
+   "budget128_repeat": [
+    {
+     "bpc": 0.21970726984450878,
+     "accuracy": 0.95925,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.25592564892908326,
+     "accuracy": 0.90425,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.15054316540735954,
+     "accuracy": 0.9855,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.25642215077906755,
+     "accuracy": 0.90375,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.1482417023053213,
+     "accuracy": 0.9865,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20008324459353172,
+     "accuracy": 0.958,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20181215584317153,
+     "accuracy": 0.9595,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20210866978098233,
+     "accuracy": 0.95875,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.3619374554547915,
+     "accuracy": 0.79825,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.2544261645621703,
+     "accuracy": 0.9065,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20095754376778438,
+     "accuracy": 0.9325,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20301441977755225,
+     "accuracy": 0.9585,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.15021530125160001,
+     "accuracy": 0.9855,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.3249281281471732,
+     "accuracy": 0.899,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.2566288420122849,
+     "accuracy": 0.8805,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.2026890041872575,
+     "accuracy": 0.95775,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.14881998830745075,
+     "accuracy": 0.98725,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.14960845044743995,
+     "accuracy": 0.98625,
+     "state_bytes": 919400,
+     "slots": 128,
+     "fast_w": 0.0
+    }
+   ],
+   "budget256_bigram": [
+    {
+     "bpc": 2.6102698717536614,
+     "accuracy": 0.45725,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.6145793559540054,
+     "accuracy": 0.43725,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.637573037086539,
+     "accuracy": 0.44925,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.579073634180235,
+     "accuracy": 0.4765,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.661472013481989,
+     "accuracy": 0.435,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.6411391925911447,
+     "accuracy": 0.453,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.5880165429020296,
+     "accuracy": 0.44,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.579530207932062,
+     "accuracy": 0.45475,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.59424872861489,
+     "accuracy": 0.44875,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.652215972908287,
+     "accuracy": 0.451,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.5452067176724213,
+     "accuracy": 0.468,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.6208896564128152,
+     "accuracy": 0.4335,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.5654432700185765,
+     "accuracy": 0.45925,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.5515869267752316,
+     "accuracy": 0.4575,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.4770362085951736,
+     "accuracy": 0.478,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.6403521850336342,
+     "accuracy": 0.4425,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.552195761858556,
+     "accuracy": 0.45825,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 2.6036942824816935,
+     "accuracy": 0.43125,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    }
+   ],
+   "budget256_text": [
+    {
+     "bpc": 4.925023478229222,
+     "accuracy": 0.31625,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.0732601104294,
+     "accuracy": 0.29925,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.881435319950905,
+     "accuracy": 0.3155,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.796822895798442,
+     "accuracy": 0.33775,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.792267777953212,
+     "accuracy": 0.34275,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.630804110006545,
+     "accuracy": 0.3605,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.64235825847294,
+     "accuracy": 0.35275,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.90659813730672,
+     "accuracy": 0.32825,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.829537248447324,
+     "accuracy": 0.3345,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.8216788125007035,
+     "accuracy": 0.33275,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.716099900416578,
+     "accuracy": 0.3415,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.158789950932346,
+     "accuracy": 0.28375,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.668469050385819,
+     "accuracy": 0.3445,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.79814095717897,
+     "accuracy": 0.339,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.97116526953556,
+     "accuracy": 0.31725,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 5.084034545267778,
+     "accuracy": 0.30825,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.738720632761223,
+     "accuracy": 0.34875,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 4.740800839973992,
+     "accuracy": 0.33725,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    }
+   ],
+   "budget256_repeat": [
+    {
+     "bpc": 0.21947652367939216,
+     "accuracy": 0.9585,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.2559717231421527,
+     "accuracy": 0.90275,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.15065476448856188,
+     "accuracy": 0.98525,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.2564698362573263,
+     "accuracy": 0.902,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.1482417023053213,
+     "accuracy": 0.9865,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.19993474799912928,
+     "accuracy": 0.958,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20181215584317153,
+     "accuracy": 0.9595,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20224533204168857,
+     "accuracy": 0.95825,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.3083448322024161,
+     "accuracy": 0.85,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20093675868128263,
+     "accuracy": 0.933,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20097669951396133,
+     "accuracy": 0.932,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20232679992968683,
+     "accuracy": 0.95825,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.15026220407072727,
+     "accuracy": 0.98575,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.32515900198739855,
+     "accuracy": 0.898,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.25667164736094233,
+     "accuracy": 0.88025,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.20276326297453176,
+     "accuracy": 0.9575,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.14861620653486732,
+     "accuracy": 0.98625,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    },
+    {
+     "bpc": 0.14977504014551302,
+     "accuracy": 0.98525,
+     "state_bytes": 2565992,
+     "slots": 256,
+     "fast_w": 0.0
+    }
+   ]
+  },
+  "paired_diffs": {
+   "budget128_bigram": {
+    "mean": -0.4985,
+    "ci": [
+     -0.5131,
+     -0.4834
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "budget128_text": {
+    "mean": -0.0943,
+    "ci": [
+     -0.1006,
+     -0.0885
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "budget128_repeat": {
+    "mean": -0.006,
+    "ci": [
+     -0.0149,
+     -0.0
+    ],
+    "p": 0.0088,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "budget256_bigram": {
+    "mean": -1.1363,
+    "ci": [
+     -1.1529,
+     -1.1186
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "budget256_text": {
+    "mean": -0.1283,
+    "ci": [
+     -0.1362,
+     -0.121
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "budget256_repeat": {
+    "mean": -0.012,
+    "ci": [
+     -0.0238,
+     -0.003
+    ],
+    "p": 0.0084,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   }
+  },
+  "frontier": [
+   {
+    "arm": "hash64",
+    "slots": 64,
+    "state_bytes": 489320,
+    "mean_bpc": 2.975
+   },
+   {
+    "arm": "budget128",
+    "slots": 128,
+    "state_bytes": 919400,
+    "mean_bpc": 2.7754
+   },
+   {
+    "arm": "budget256",
+    "slots": 256,
+    "state_bytes": 2565992,
+    "mean_bpc": 2.5495
+   }
+  ],
+  "elapsed_s": 258.8,
+  "preregistered": {
+   "seeds": 18,
+   "settings": [
+    "bigram",
+    "text",
+    "repeat"
+   ],
+   "arms": [
+    "hash64",
+    "budget128",
+    "budget256"
+   ],
+   "L": 4000,
+   "V": 256,
+   "boot": 10000,
+   "ci_seed": 1234
+  }
+ },
+ "negative_panel": {
+  "panel": {
+   "base": {
+    "bpc": 4.925,
+    "accuracy": 0.3162,
+    "state_bytes": 2565992,
+    "fast_w": 0.0,
+    "back_w": 1.0
+   },
+   "feature_addr_onehot": {
+    "bpc": 4.925,
+    "accuracy": 0.3162,
+    "state_bytes": 4046696,
+    "fast_w": 0.0,
+    "back_w": 1.0
+   },
+   "supervise_surprise": {
+    "bpc": 4.9249,
+    "accuracy": 0.316,
+    "state_bytes": 2565992,
+    "fast_w": 0.0,
+    "back_w": 1.0
+   },
+   "both": {
+    "bpc": 4.9249,
+    "accuracy": 0.316,
+    "state_bytes": 4046696,
+    "fast_w": 0.0,
+    "back_w": 1.0
+   }
+  },
+  "gate_ablation": [
+   {
+    "fast_override": 0.0,
+    "off": 4.9139,
+    "addr_onehot": 4.9139,
+    "delta": 0.0
+   },
+   {
+    "fast_override": 0.1,
+    "off": 4.967,
+    "addr_onehot": 4.9462,
+    "delta": -0.0208
+   },
+   {
+    "fast_override": 0.3,
+    "off": 5.1333,
+    "addr_onehot": 5.0773,
+    "delta": -0.056
+   },
+   {
+    "fast_override": 0.5,
+    "off": 5.3729,
+    "addr_onehot": 5.2801,
+    "delta": -0.0928
+   }
+  ],
+  "note": "gate_ablation is a mechanism-level ablation, not a capability verdict; forced fast weight raises bpc"
+ },
+ "boundary": {
+  "verdict": "address budget gives a real state-capability Pareto gain; feature/supervision levers do NOT move end-to-end bpc because AA aggregation locks onto back; gate ablation confirms the feature does encode usable information",
+  "claims": "toy mechanism-level; no scale-quality or SOTA claim"
+ },
+ "long_stream": {
+  "n": 200000,
+  "bpc": 2.9282,
+  "accuracy": 0.4357,
+  "tok_per_s": 2717.0,
+  "elapsed_s": 73.6,
+  "state_bytes": 2565992,
+  "mem2_decays": 0,
+  "max_assoc_count": 3969,
+  "guard": {
+   "verdict": "still_improving",
+   "bpc_tail": [
+    2.9041,
+    2.7433,
+    2.9412,
+    2.6093,
+    2.4705,
+    2.4338
+   ],
+   "bpc_spread": 0.5074,
+   "expert_locked": true,
+   "top_expert": "back",
+   "uint16_saturated": false,
+   "windows": 6,
+   "note": "plateau is a ledger fact, not a capability claim"
+  },
+  "windows": [
+   {
+    "seen": 20000,
+    "bpc": 3.9411,
+    "accuracy": 0.3796,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 357,
+    "max_mem2_count": 130,
+    "state_bytes": 2565992
+   },
+   {
+    "seen": 40000,
+    "bpc": 3.1758,
+    "accuracy": 0.4331,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 761,
+    "max_mem2_count": 276,
+    "state_bytes": 2565992
+   },
+   {
+    "seen": 60000,
+    "bpc": 3.128,
+    "accuracy": 0.4219,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 1202,
+    "max_mem2_count": 439,
+    "state_bytes": 2565992
+   },
+   {
+    "seen": 80000,
+    "bpc": 2.935,
+    "accuracy": 0.442,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 1582,
+    "max_mem2_count": 566,
+    "state_bytes": 2565992
+   },
+   {
+    "seen": 100000,
+    "bpc": 2.9041,
+    "accuracy": 0.4389,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 1951,
+    "max_mem2_count": 683,
+    "state_bytes": 2565992
+   },
+   {
+    "seen": 120000,
+    "bpc": 2.7433,
+    "accuracy": 0.4593,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 2349,
+    "max_mem2_count": 792,
+    "state_bytes": 2565992
+   },
+   {
+    "seen": 140000,
+    "bpc": 2.9412,
+    "accuracy": 0.4248,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 2759,
+    "max_mem2_count": 903,
+    "state_bytes": 2565992
+   },
+   {
+    "seen": 160000,
+    "bpc": 2.6093,
+    "accuracy": 0.437,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 3128,
+    "max_mem2_count": 1039,
+    "state_bytes": 2565992
+   },
+   {
+    "seen": 180000,
+    "bpc": 2.4705,
+    "accuracy": 0.4578,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 3537,
+    "max_mem2_count": 1181,
+    "state_bytes": 2565992
+   },
+   {
+    "seen": 200000,
+    "bpc": 2.4338,
+    "accuracy": 0.4622,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 3969,
+    "max_mem2_count": 1340,
+    "state_bytes": 2565992
+   }
+  ],
+  "note": "cyclic README corpus; verbatim-friendly, no 1e9 independent-corpus extrapolation"
+ }
+}

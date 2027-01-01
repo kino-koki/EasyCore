@@ -114,7 +114,11 @@ def main():
         seq = np.resize(seq, n)
         kw = dict(V=V, vocab_mode=opt('--vocab-mode', 'id'),
                   readout=readout,
-                  cap_policy=opt('--cap-policy', 'decay' if n > 100000 else 'raise'))
+                  cap_policy=opt('--cap-policy', 'decay' if n > 100000 else 'raise'),
+                  feature_mode=opt('--feature-mode', 'off'),
+                  supervise=opt('--supervise', 'all'))
+        if kw['vocab_mode'] == 'budget':
+            kw['slot_budget'] = int(opt('--slot-budget', 256))
         if readout == 'chunk':
             kw['readout_chunk'] = int(opt('--chunk', 256))
         ck = opt('--resume')

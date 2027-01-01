@@ -756,7 +756,10 @@ class ContextMemory:
         # 架构第一轮：软读出对照（slot=None）需要「槽 → 代表 token id」的
         # 解析映射。默认 arange(J_root)，与既有档逐位等价；定容地址模式下
         # 由 Easy 传入确定性哈希的逆映射，保证 _keys 与主路径查询键一致。
-        self.key_ids = (np.arange(self.J_root, dtype=np.int64) if key_ids is None
+        # arch3：加 %V 的解析取模，保证 J_root > V（如小词表 + hash 档）
+        # 时软读出对照不越界；J_root == V 的默认档逐位不变。
+        self.key_ids = ((np.arange(self.J_root, dtype=np.int64) % self.V)
+                        if key_ids is None
                         else np.asarray(key_ids, np.int64))
         # surprise='off'（默认）时写入权重恒为 1.0，计数是整数：
         # uint16 与 float64 累加 1.0 在 < 2^53 范围内逐位等价（且 < 65535
@@ -860,10 +863,29 @@ class Easy:
         # tok % J：沿用 SGC 选择性寻址器 Z(J,H) 的 J=64 定容表口径与
         # DeepBackoff 已有的哈希槽范式，槽数由架构常数解析给出、与 |V|
         # 无关，状态从 O(V²) 降为 O(V)。串槽代价如实登记，不宣称无损。
+        # 架构第三轮：'budget' 档把槽数从架构常数 J 或词表大小 V 中解放，
+        # 由 slot_budget 解析给出；双哈希 (t·DEEP_P + (t>>8)·c) % slots
+        # 降低单哈希的结构性冲突（DEEP_P=131 是 DeepBackoff 既有与槽数
+        # 互质的质数底数，c 同族解析常数，不是拟合超参）。'id'/'hash'
+        # 两档逐位不变。槽数 = min(slot_budget, V) 时退化为精确 id 表。
         self.vocab_mode = cfg.get('vocab_mode', 'id')
-        if self.vocab_mode not in ('id', 'hash'):
-            raise ValueError("vocab_mode must be 'id' or 'hash'")
-        self.addr_slots = self.V if self.vocab_mode == 'id' else int(J)
+        if self.vocab_mode not in ('id', 'hash', 'budget'):
+            raise ValueError("vocab_mode must be 'id', 'hash' or 'budget'")
+        if self.vocab_mode == 'id':
+            self.addr_slots = self.V
+        elif self.vocab_mode == 'hash':
+            self.addr_slots = int(J)
+        else:
+            self.addr_slots = min(int(cfg.get('slot_budget', 256)), self.V)
+        # 架构第三轮：特征层 opt-in（p27 指出覆盖天花板在 FEATURE /
+        # SUPERVISION-CRITERION 层，不在 solver 层）。给读出特征追加一块
+        # 前驱 token 地址的 one-hot，让线性闭式读出能直接分辨上下文槽；
+        # 属于 feature 变更而非 solver 变更。默认 'off' 逐位不变。
+        self.feature_mode = cfg.get('feature_mode', 'off')
+        if self.feature_mode not in ('off', 'addr_onehot'):
+            raise ValueError("feature_mode must be 'off' or 'addr_onehot'")
+        self.P_eff = P + (self.addr_slots
+                          if self.feature_mode == 'addr_onehot' else 0)
         self.res = SpectralReservoir(V=self.V, seed=seed)
         # 架构第二轮：读出范式 opt-in。'rls' = 既有精确递归岭回归（默认，
         # 逐位不变）；'chunk' = 分块闭式 Mesa 式充分统计量（可并行/可长流，
@@ -871,12 +893,13 @@ class Easy:
         self.readout = cfg.get('readout', 'rls')
         if self.readout not in ('rls', 'chunk'):
             raise ValueError("readout must be 'rls' or 'chunk'")
-        self.ridge = (ChunkedRidge(self.V, ridge=cfg['ridge'],
+        self.ridge = (ChunkedRidge(self.V, P_dim=self.P_eff,
+                                   ridge=cfg['ridge'],
                                    chunk=cfg.get('readout_chunk', 256),
                                    decay=cfg.get('readout_decay', 0.5))
                       if self.readout == 'chunk' else
-                      OnlineRidge(self.V, ridge=cfg['ridge'],
-                                  forget=cfg['forget']))
+                      OnlineRidge(self.V, P_dim=self.P_eff,
+                                  ridge=cfg['ridge'], forget=cfg['forget']))
         self.mem = AssocMemory(self.V, J_slots=self.addr_slots,
                                beta_hop=cfg['beta_hop'],
                                surprise=cfg['surprise'],
@@ -914,6 +937,14 @@ class Easy:
             on_cap=self.cap_policy)
         # 对照开关：对 delta rule 也做 surprise 门控（文献负结果，默认关闭）
         self.surprise_ridge = cfg.get('surprise_ridge', 'off')
+        # 架构第三轮：监督准则 opt-in（p27 结论「天花板在 FEATURE /
+        # SUPERVISION-CRITERION 层」的另一半）。'all' = 既有逐步更新，
+        # 逐位不变；'surprise' = 只在聚合预测器对数损失超过解析基线
+        # log|V| 的位置更新快权重（s 已在 observe 内按 prequential 算出，
+        # 无未来信息、无标签泄漏、无拟合阈值）。不改专家数 K、不改状态账本。
+        self.supervise = cfg.get('supervise', 'all')
+        if self.supervise not in ('all', 'surprise'):
+            raise ValueError("supervise must be 'all' or 'surprise'")
         # 预测聚合：'experts' = anytime 在线专家聚合（默认，带遗憾界）；
         # 'analytic' = 上一轮解析可学度门，作为对照保留
         self.gate = cfg.get('gate', 'experts')
@@ -1020,12 +1051,21 @@ class Easy:
         self.reset()
 
     def addr_of(self, tok):
-        """槽号 / 代表 token：'id' 恒等（既有档逐位不变），'hash' 取 J 定容地址。"""
-        return int(tok) if self.vocab_mode == 'id' else int(tok) % int(J)
+        """槽号 / 代表 token：'id' 恒等、'hash' 取 J 定容地址（既有档逐位不变）。
+
+        'budget' 用确定性双哈希，降低单哈希把高位字节整段折叠到同槽的
+        结构性冲突；常数取自 DeepBackoff 的解析质数底数，不拟合数据。
+        """
+        t = int(tok)
+        if self.vocab_mode == 'id':
+            return t
+        if self.vocab_mode == 'hash':
+            return t % int(J)
+        return (t * DEEP_P + (t >> 8) * (DEEP_P // 2 + 1)) % self.addr_slots
 
     def reset(self):
         self.st = self.res.init()
-        self.phi = np.zeros(P, np.float64)
+        self.phi = np.zeros(self.P_eff, np.float64)
         self._buf2 = np.zeros(self.V)
         self.prev_slot = 0
         self.prev_tok, self.prev2_tok = 0, 0   # 二阶上下文的两个前驱 token
@@ -1048,7 +1088,7 @@ class Easy:
         """常驻状态总账（fp64 字节），与 L、|V| 中的 L 无关。"""
         return int(self.res.state_bytes + self.ridge.state_bytes
                    + self.mem.state_bytes + self.mem2.state_bytes
-                   + P * 8 + self.K * 8 + self.mem.J * self.K * 8 + self.mem.J * 8
+                   + self.P_eff * 8 + self.K * 8 + self.mem.J * self.K * 8 + self.mem.J * 8
                    + self.n_sleep * 8 + self.n_sleep * 8
                    + self.K * 8 + 2 * 8
                    + (self.deep.state_bytes if self.deep_on else 0))
@@ -1271,7 +1311,9 @@ class Easy:
         # 1) 在线快权重：样本 (phi_{t-1}, tok_t)，精确递归岭回归
         #    默认无 surprise 门控：delta rule 自带误差项，门控会重复计数（负结果对照）
         gain = min(2.0, s / math.log(self.V)) if self.surprise_ridge == 'on' else 1.0
-        self.ridge.update(self.phi, tok, gain=gain)
+        if self.supervise == 'all' or (self.supervise == 'surprise'
+                                       and s > math.log(self.V)):
+            self.ridge.update(self.phi, tok, gain=gain)
         # 2) 定容联想记忆：以 SGC _addr(前驱) 为槽，surprise 门控写入
         key = self.phi[D + H:2 * D + H]
         a1, a2 = self.addr_of(self.prev_tok), self.addr_of(self.prev2_tok)
@@ -1286,6 +1328,14 @@ class Easy:
             self.deep.observe(tok, self._deep_slots)
         # 3) 吸收 tok_t，推进 SGC 谱态（算子原样）
         self.phi, self.spec, self.st, aux = self.res.absorb(self.st, tok)
+        if self.feature_mode == 'addr_onehot':
+            # feature 层增量（arch3）：把刚吸收的 tok_t 地址做成 one-hot
+            # 拼到读出特征末尾。严格因果（只含已观测的 tok_t），前缀
+            # 105 维与既有档逐位一致，故 _spec_scale / mem.read 的 query
+            # 切片不受影响；仅快权重读出的 P_eff 维整体改变。
+            oh = np.zeros(self.addr_slots, np.float64)
+            oh[self.addr_of(tok)] = 1.0
+            self.phi = np.concatenate([self.phi, oh])
         self.prev2_tok, self.prev_tok = self.prev_tok, int(tok)
         self.prev_slot = self.res.addr(tok)
         self.n += 1
@@ -1318,6 +1368,8 @@ class Easy:
                     D=D, M=M, J=J, H=H, P=P,
                     vocab_mode=self.vocab_mode, addr_slots=self.addr_slots,
                     readout=self.readout, cap_policy=self.cap_policy,
+                    feature_mode=self.feature_mode, P_eff=self.P_eff,
+                    slot_budget=self.addr_slots,
                     gate=self.gate, K=self.K, share=self.share_rate, deep=self.deep_mode,
                     evidence_gate=self.evidence, sleep_scale=self.sleep_scale,
                     n_sleep=self.n_sleep,
