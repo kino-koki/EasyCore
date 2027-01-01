@@ -1,0 +1,162 @@
+{
+ "mode": "capacity25_uncap",
+ "n_seeds": 3,
+ "n_jobs": 18,
+ "elapsed_s": 34.2,
+ "shield": "long",
+ "models": [
+  "C0",
+  "U231"
+ ],
+ "tasks": [
+  "copy_last",
+  "add",
+  "reverse_last"
+ ],
+ "rows": [
+  {
+   "model": "C0",
+   "task": "copy_last",
+   "seed": 20261231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "U231",
+   "task": "copy_last",
+   "seed": 20261231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "C0",
+   "task": "add",
+   "seed": 20261231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "U231",
+   "task": "add",
+   "seed": 20261231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "C0",
+   "task": "reverse_last",
+   "seed": 20261231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "U231",
+   "task": "reverse_last",
+   "seed": 20261231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "C0",
+   "task": "copy_last",
+   "seed": 20262231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "U231",
+   "task": "copy_last",
+   "seed": 20262231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "C0",
+   "task": "add",
+   "seed": 20262231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "U231",
+   "task": "add",
+   "seed": 20262231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "C0",
+   "task": "reverse_last",
+   "seed": 20262231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "U231",
+   "task": "reverse_last",
+   "seed": 20262231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "C0",
+   "task": "copy_last",
+   "seed": 20263231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "U231",
+   "task": "copy_last",
+   "seed": 20263231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "C0",
+   "task": "add",
+   "seed": 20263231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "U231",
+   "task": "add",
+   "seed": 20263231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "C0",
+   "task": "reverse_last",
+   "seed": 20263231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  },
+  {
+   "model": "U231",
+   "task": "reverse_last",
+   "seed": 20263231,
+   "shield": "long",
+   "aborted": true,
+   "error": "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  }
+ ]
+}
