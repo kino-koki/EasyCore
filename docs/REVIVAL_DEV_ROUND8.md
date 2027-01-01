@@ -36,7 +36,7 @@ speak 主线收口」的表述，必须更新而不是让旧结论继续挂在�
 
 - `verdict_chain` 增加第 7 个关键转折 `2bee433`，
   标注「撤销 r23 放宽、付费买能力、H1 首次成立、杠杆为读出容量」；
-  `VERDICT_TURNS_REGISTERED` 从 ≥5 提到 ≥7。
+  `VERDICT_TURNS_REGISTERED` 从 ≥5 提到 ≥8。
 - `cross_lineage` 的 speak 链 ceiling 改为**并列登记** r21 / r23 / r24
   三段结论，evidence 指向 `FREEZE24.md`；
   `convergent_reading` 补上「允许付费状态时天花板可被局部突破」；
@@ -55,15 +55,29 @@ speak 主线收口」的表述，必须更新而不是让旧结论继续挂在�
 
 | 项 | 值 |
 |---|---:|
-| `speak/` 文件 | **236** |
-| 分叉后提交 | **27** |
-| FREEZE / 配置哈希 | **24 / 25** |
-| evidence json / py | 93 / 91 |
+| `speak/` 文件 | **249** |
+| 分叉后提交 | **28** |
+| FREEZE / 配置哈希 | **25 / 26** |
+| evidence json / py | 101 / 94 |
 | 共享底座 import 边 | **26**（全指向 `easy_adapt`） |
-| 关键转折 | 7 |
+| 关键转折 | 8 |
 
-91 个 speak py 全部可解析；`reverse_deps` 第一枢纽仍是
+94 个 speak py 全部可解析；`reverse_deps` 第一枢纽仍是
 `easy_adapt`（24 消费者）。
+
+### 收口时又追上一轮 r25
+
+推送前 `origin/main` 再推进 `82ba929`（`power25(speak)`），
+零冲突合并并纳入对账：沿 r24 的**在线闭式读出容量**杠杆做容量阶梯，
+结论是**付费买的是结构深度，不是通用能力**；
+6-seed 的 parity 信号在 **18 seeds 被证伪**。
+`verdict_chain` 增加第 8 个关键转折，speak 链 ceiling 并列追加 r25，
+`divergent_reading` 明写「r23 结论在 r24 被精化、再在 r25 被约束」，
+并登记 parity 信号随 seeds 扩大被证伪、不作挽救。
+evidence 改指 `speak/power_up25/FREEZE25.md`。
+
+合并后 `speak/` **249 文件 / 28 提交 / 25 FREEZE / 26 配置哈希 /
+101 evidence json / 94 py / 26 条共享边**。
 
 ## 四、验收与口径
 

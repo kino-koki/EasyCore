@@ -162,6 +162,8 @@ def verdict_chain():
         '01d5190': 'r23: 用户拍板放宽红线；梯度训练同样失败，瓶颈定位语料规模',
         '2bee433': 'r24: 撤销 r23 放宽（回到不预训练）；付费买能力，H1 首次成立，'
                    '杠杆是读出容量不是寻址；并定位上游 Easy/SparseCnt 固有触顶',
+        '82ba929': 'r25: 沿 r24 杠杆做容量阶梯；付费买的是结构深度而非通用能力，'
+                   '6-seed parity 信号在 18 seeds 被证伪',
     }
     rows = []
     for c in L['commits']:
@@ -237,8 +239,11 @@ def cross_lineage():
                           'r23 放宽梯度仍失败、瓶颈归语料规模；'
                           'r24 撤销放宽、付费买能力后 H1 首次成立，'
                           '瓶颈重新定位为「读出容量而非寻址」，'
-                          '且暴露上游 Easy/SparseCnt 固有触顶'),
-                 evidence='speak/power_up24/FREEZE24.md'),
+                          '且暴露上游 Easy/SparseCnt 固有触顶；'
+                          'r25 容量阶梯表明付费买的是结构深度'
+                          '而非通用能力，6-seed parity 信号'
+                          '在 18 seeds 被证伪'),
+                 evidence='speak/power_up25/FREEZE25.md'),
             dict(name='feat/sgc-revival（本分支）',
                  metric='只读审计断言数 / 登记覆盖 / 证据可复现性',
                  driver='AST + 元数据 + 证据对账',
@@ -261,8 +266,11 @@ def cross_lineage():
                           'easy-reservoir 用变长上下文继续压低 bpc，'
                           'speak 主线在 r21 六路径全失败后并未收口，'
                           'r23 放宽梯度失败、r24 撤回放宽并付费突破 H1；'
-                          'r23 的「语料规模瓶颈」结论在 r24 被精化，'
-                          '前后结论并列登记、不以后者覆盖前者'),
+                          'r23 的「语料规模瓶颈」结论在 r24 被精化、'
+                          '再在 r25 被约束为「结构深度而非通用能力」，'
+                          '前后结论并列登记、不以后者覆盖前者；'
+                          'parity 信号随 seeds 从 6 到 18 被证伪，'
+                          '如实登记不作挽救'),
         cross_line_link=dict(
             kind='OBSERVED_BOUNDARY_LINK',
             from_chain='feat/sgc-revival / 第十三轮 SparseCnt 定容链表',
@@ -321,7 +329,7 @@ def checks():
     c['FREEZE_ALL_READABLE'] = all(
         r['n_lines'] >= 10 and r['title'] for r in L['freeze_rows'])
     c['STAGE_DIRS_ACCOUNTED'] = s['n_stage_dirs'] >= 20
-    c['VERDICT_TURNS_REGISTERED'] = V['n_key_turns'] >= 7
+    c['VERDICT_TURNS_REGISTERED'] = V['n_key_turns'] >= 8
     c['SHARED_BASE_FOUND'] = (
         B['n_parsed'] == B['n_speak_py']
         and s['n_shared_edges'] >= 20

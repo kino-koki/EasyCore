@@ -303,8 +303,10 @@ r24 **撤销了 r23 的放宽红线**（回到不预训练），允许付费：
 据此更新 `speak_lineage.py`：结论链增加第 7 个关键转折、
 speak 链 ceiling 并列登记 r21/r23/r24（不以后者覆盖前者）、
 新增 `cross_line_link = OBSERVED_BOUNDARY_LINK` 并纳入
-`CROSS_CHAIN_HONEST` 守护。合并后 `speak/` **236 文件 / 27 提交 /
-24 FREEZE / 25 配置哈希 / 93 evidence json / 91 py / 26 条共享边**。
+`CROSS_CHAIN_HONEST` 守护。合并后 `speak/` **249 文件 / 28 提交 /
+25 FREEZE / 26 配置哈希 / 101 evidence json / 94 py / 26 条共享边**；
+r25 沿读出容量杠杆给出「付费买结构深度而非通用能力」，
+6-seed parity 信号在 18 seeds 被证伪，作为第 8 个关键转折并列登记。
 
 ⚠️ 只读登记已落盘结论与连接点，不证明能力突破、不判定因果、
 不重算实验；`main` 既有文件依旧 **0 修改/删除**。
@@ -326,7 +328,7 @@ speak 链 ceiling 并列登记 r21/r23/r24（不以后者覆盖前者）、
 **20 个仓库内缺失模块名**、**8 个沉睡模块机制真复活**、
 **39 个孤儿（38 个有理由 / 1 个待复核）**、24 个跨分支可见模块、
 **12 个可重生成证据契约 / 5 个归档 / 35 个仓库外**、
-`speak/` 236 文件 / 27 提交 / 24 FREEZE / 26 条共享底座 import 边、
+`speak/` 249 文件 / 28 提交 / 25 FREEZE / 26 条共享底座 import 边、
 合并后仓库 524 文件 / 88 提交、两分支 `MERGE_COMPATIBLE=True`、
 `9/9 core checks`、统一验收 `ALL_PASS = True`（140 项断言）；
 文档声明过期 0 条，依赖登记漂移 0 条。
