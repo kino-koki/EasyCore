@@ -1,0 +1,72 @@
+{
+ "mode": "verdict17",
+ "discrimination_vs_rerank": [
+  {
+   "signal": "bridge",
+   "t1_auc": 0.6984,
+   "t2_d_full": 0.0414,
+   "t2_ci": [
+    -0.017,
+    0.1026
+   ],
+   "t2_d_pure": -0.0031,
+   "t2_ALL": 0.9375
+  },
+  {
+   "signal": "sum_log",
+   "t1_auc": 0.6398,
+   "t2_d_full": 0.1181,
+   "t2_ci": [
+    0.0575,
+    0.1847
+   ],
+   "t2_d_pure": -0.0074,
+   "t2_ALL": 0.9688
+  },
+  {
+   "signal": "jac_left",
+   "t1_auc": 0.4799,
+   "t2_d_full": 0.0797,
+   "t2_ci": [
+    0.0322,
+    0.1359
+   ],
+   "t2_d_pure": -0.0062,
+   "t2_ALL": 0.9688
+  }
+ ],
+ "rank_by_auc": [
+  "bridge",
+  "sum_log",
+  "jac_left"
+ ],
+ "rank_by_full": [
+  "sum_log",
+  "jac_left",
+  "bridge"
+ ],
+ "ranks_identical": false,
+ "nonsaturation": {
+  "pool_n": 1024,
+  "min": 0.0284,
+  "max": 0.458,
+  "std": 0.0584,
+  "unique_6dp": 957,
+  "generated_comp3_baseline": 1.0
+ },
+ "bridge_small_weight": {
+  "w": 0.05,
+  "ALL": 1.0,
+  "d_full": 0.0134,
+  "d_full_ci": [
+   0.0,
+   0.0402
+  ],
+  "d_pure": 0.0,
+  "d_mb": 0.0014
+ },
+ "t1_pass": true,
+ "t2_passing": [],
+ "conclusion": "判别「未见但合法」的能力与「抬 full_hit3」不是同一目标：判别最强的 bridge 在重排里推动最小；判别上的反信号 jac_left 反而显著抬 full。连续信号虽不饱和，但判别信号作用在未见组合集合，重排作用在已选中候选，两者在冻结判据体系里方向不一致。",
+ "note": "纯读 evidence/bridge17.json 与 rerank17.json；不重跑 boot、不引用新的评估集信息"
+}
