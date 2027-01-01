@@ -2,8 +2,8 @@
  "title": "EasyCore 登记依赖自动审计",
  "branch": "feat/sgc-revival",
  "method": "AST-only, read-only; no module execution",
- "n_files": 63,
- "in_repo_module_names": 63,
+ "n_files": 64,
+ "in_repo_module_names": 64,
  "files": [
   {
    "path": "easycore/sgc_numpy_test.py",
@@ -2249,7 +2249,7 @@
   },
   {
    "path": "easycore/registry.py",
-   "n_lines": 436,
+   "n_lines": 441,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2582,8 +2582,55 @@
    "is_external": false
   },
   {
+   "path": "easycore/speak_lineage.py",
+   "n_lines": 363,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "ast",
+    "collections",
+    "easycore",
+    "json",
+    "os",
+    "re",
+    "subprocess",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "ast": "stdlib_or_pkg",
+    "collections": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "re": "stdlib_or_pkg",
+    "subprocess": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
    "path": "easycore/reproduce.py",
-   "n_lines": 422,
+   "n_lines": 425,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2755,7 +2802,7 @@
   },
   {
    "path": "easycore/entry_health.py",
-   "n_lines": 293,
+   "n_lines": 299,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2802,7 +2849,7 @@
   },
   {
    "path": "easycore/claim_audit.py",
-   "n_lines": 335,
+   "n_lines": 336,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2894,7 +2941,7 @@
   },
   {
    "path": "easycore/overview.py",
-   "n_lines": 182,
+   "n_lines": 186,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2935,7 +2982,7 @@
   },
   {
    "path": "easycore/verify_revival.py",
-   "n_lines": 248,
+   "n_lines": 266,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2978,7 +3025,7 @@
   },
   {
    "path": "harness/revive_audit.py",
-   "n_lines": 131,
+   "n_lines": 137,
    "top_imports": [
     "__future__",
     "easycore",
@@ -3101,8 +3148,8 @@
  "registry_drift": [],
  "unverified_deps": [],
  "summary": {
-  "n_files": 63,
-  "n_in_repo_names": 63,
+  "n_files": 64,
+  "n_in_repo_names": 64,
   "n_missing_names": 20,
   "n_absolute_injections": 3,
   "n_drift": 0,

@@ -1,0 +1,910 @@
+{
+ "title": "EasyCore speak 主线谱系与结论对账",
+ "branch": "feat/sgc-revival",
+ "method": "read-only git/text/AST; NO execution of speak code, NO training, NO contract verdict, NO capability numbers",
+ "disclaimer": "Independent chains do NOT prove each other: different metrics (prequential bpc vs G1-G6 speech vs read-only audits), different corpora, different frozen criteria.",
+ "base": "e79cc39",
+ "main_tip": "01d5190",
+ "summary": {
+  "n_speak_files": 226,
+  "n_commits": 25,
+  "n_py": 89,
+  "n_evidence_json": 88,
+  "n_md": 25,
+  "n_freeze": 23,
+  "n_config_sha256": 24,
+  "n_stage_dirs": 26,
+  "n_freeze_with_sha256": 23,
+  "n_key_turns": 6,
+  "n_shared_targets": 1,
+  "n_shared_edges": 26,
+  "top_shared": [
+   {
+    "module": "easy_adapt",
+    "n": 26
+   }
+  ],
+  "by_ext": {
+   "md": 25,
+   "json": 88,
+   "txt": 24,
+   "py": 89
+  }
+ },
+ "lineage": {
+  "title": "EasyCore speak 主线谱系",
+  "branch": "feat/sgc-revival",
+  "method": "read-only git + text/AST scan; NO import/execute of speak modules",
+  "main_base": "e79cc39",
+  "main_tip": "01d5190",
+  "n_speak_files": 226,
+  "n_commits": 25,
+  "n_py": 89,
+  "n_evidence_json": 88,
+  "n_md": 25,
+  "n_freeze": 23,
+  "n_config_sha256": 24,
+  "n_stage_dirs": 26,
+  "commits": [
+   {
+    "sha": "ef40a16",
+    "date": "2026-12-31",
+    "subject": "feat(speak): the model says its first sentence, G1-G6 PASS"
+   },
+   {
+    "sha": "2467e0f",
+    "date": "2026-12-31",
+    "subject": "evidence(disruptive): why no pretraining is needed to learn to speak"
+   },
+   {
+    "sha": "68f9205",
+    "date": "2026-12-31",
+    "subject": "power(speak): zero-unk byte representation, +72.4% ALL on frozen metric"
+   },
+   {
+    "sha": "5016c64",
+    "date": "2026-12-31",
+    "subject": "power2(speak): long-generation axis unblocked, +15.2% hit3, 4.3x faster boot"
+   },
+   {
+    "sha": "438b10d",
+    "date": "2027-01-01",
+    "subject": "power3(speak): harden evidence, ALL 1.000, long-range coherence 5.8x"
+   },
+   {
+    "sha": "b201922",
+    "date": "2027-01-01",
+    "subject": "power4(speak): cheap tier target met, quality saturation, shape-coherence frontier"
+   },
+   {
+    "sha": "2d3879c",
+    "date": "2027-01-01",
+    "subject": "power5(speak): mechanism axis, evidence calibration, 24-sentence long-range extension"
+   },
+   {
+    "sha": "f4c91b5",
+    "date": "2027-01-01",
+    "subject": "power6(speak): decisive verdict on combinatorial generalization"
+   },
+   {
+    "sha": "b0fe083",
+    "date": "2027-01-01",
+    "subject": "power7(speak): first paradigm-change step - analytic composability and how it fails"
+   },
+   {
+    "sha": "1c79540",
+    "date": "2027-01-01",
+    "subject": "power8(speak): trade purity for all-round performance, cheap tier wins on balance"
+   },
+   {
+    "sha": "e8e44ba",
+    "date": "2027-01-01",
+    "subject": "power9(speak): Pareto improvement of balanced tier + ready-to-run entry point"
+   },
+   {
+    "sha": "a26b1d4",
+    "date": "2027-01-01",
+    "subject": "power10(speak): a complete ~100M-state pretraining-free instance, and what capacity does NOT buy"
+   },
+   {
+    "sha": "0fd28e2",
+    "date": "2027-01-01",
+    "subject": "power11(speak): decisive verdict on likelihood-bridge reranking, and why bpc gains cannot transfer"
+   },
+   {
+    "sha": "c28b1fc",
+    "date": "2027-01-01",
+    "subject": "power12(speak): make it usable - training-stream ngram-driven word repair + ready_final entry point"
+   },
+   {
+    "sha": "d5ba05e",
+    "date": "2027-01-01",
+    "subject": "power13(speak): training-stream punctuation detok (last usability gap) + 32-group replay verdict"
+   },
+   {
+    "sha": "7b1966d",
+    "date": "2027-01-01",
+    "subject": "power14(speak): confidence-thresholded symbol detok + falsifiable boundary on high-order rerank"
+   },
+   {
+    "sha": "3c16b99",
+    "date": "2027-01-01",
+    "subject": "power15(speak): pair-aware quote correction (statistically right, display-rejected) + 128-group long-session stress"
+   },
+   {
+    "sha": "b5073bb",
+    "date": "2027-01-01",
+    "subject": "power16(speak): first paradigm-change attempt - analytic distributional classes fail, composability saturates, boundary quantified"
+   },
+   {
+    "sha": "4e832f9",
+    "date": "2027-01-01",
+    "subject": "power17(speak): continuous compatibility wins discrimination but hits a rerank breakpoint"
+   },
+   {
+    "sha": "cef6b18",
+    "date": "2027-01-01",
+    "subject": "power18(speak): actually change the sampler path - fully mirrored internal-vs-generation reversal"
+   },
+   {
+    "sha": "89bc041",
+    "date": "2027-01-01",
+    "subject": "power19(speak): explicitly constructs unseen-but-legal combos - mechanism works, quality fully degrades, boundary closed"
+   },
+   {
+    "sha": "1120bad",
+    "date": "2027-01-01",
+    "subject": "power20(speak): unify structural legality with linguistic probability via a joint gate - zero-sum frontier, no sweet spot"
+   },
+   {
+    "sha": "1ff63f9",
+    "date": "2027-01-01",
+    "subject": "power21(speak): E1-isomorphic closed-form learnable distributed representation - boundary finally closed"
+   },
+   {
+    "sha": "f484f2d",
+    "date": "2027-01-01",
+    "subject": "final22(speak): consolidation - regression guard, unified U ledger, main sync"
+   },
+   {
+    "sha": "01d5190",
+    "date": "2027-01-01",
+    "subject": "power23(speak): user-approved red-line relaxation - gradient training ALSO fails, bottleneck localized to corpus scale"
+   }
+  ],
+  "freeze_docs": [
+   "speak/power_up/FREEZE.md",
+   "speak/power_up10/FREEZE10.md",
+   "speak/power_up11/FREEZE11.md",
+   "speak/power_up12/FREEZE12.md",
+   "speak/power_up13/FREEZE13.md",
+   "speak/power_up14/FREEZE14.md",
+   "speak/power_up15/FREEZE15.md",
+   "speak/power_up16/FREEZE16.md",
+   "speak/power_up17/FREEZE17.md",
+   "speak/power_up18/FREEZE18.md",
+   "speak/power_up19/FREEZE19.md",
+   "speak/power_up2/FREEZE2.md",
+   "speak/power_up20/FREEZE20.md",
+   "speak/power_up21/FREEZE21.md",
+   "speak/power_up22/FREEZE22.md",
+   "speak/power_up23/FREEZE23.md",
+   "speak/power_up3/FREEZE3.md",
+   "speak/power_up4/FREEZE4.md",
+   "speak/power_up5/FREEZE5.md",
+   "speak/power_up6/FREEZE6.md",
+   "speak/power_up7/FREEZE7.md",
+   "speak/power_up8/FREEZE8.md",
+   "speak/power_up9/FREEZE9.md"
+  ],
+  "freeze_rows": [
+   {
+    "path": "speak/power_up/FREEZE.md",
+    "title": "变强的验收口径（开工前冻结，不因结果回改）",
+    "n_lines": 28,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up10/FREEZE10.md",
+    "title": "第十轮：造一个完整的 100M 级免预训练 EasyCore 实例（开工前冻结）",
+    "n_lines": 41,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up11/FREEZE11.md",
+    "title": "第十一轮：模型自评重排（把 bpc 优势桥接到生成质量）",
+    "n_lines": 50,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up12/FREEZE12.md",
+    "title": "第十二轮：「使其可以用」—— 造词修复与不退化验收（开工前冻结）",
+    "n_lines": 53,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up13/FREEZE13.md",
+    "title": "第十三轮：排印规范化（最后一层\"可用\"）+ replay 口径正式裁决",
+    "n_lines": 59,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up14/FREEZE14.md",
+    "title": "第十四轮：符号贴附（上轮未做项）+ 高阶局部结构命中的实质检验",
+    "n_lines": 55,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up15/FREEZE15.md",
+    "title": "第十五轮：配对感知的引号排印（纠正单符号投票错误）+ 长会话压力终检",
+    "n_lines": 72,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up16/FREEZE16.md",
+    "title": "第十六轮：换范式第一步 —— 解析分布式类表示，检验「未见但合法」的概率质量",
+    "n_lines": 63,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up17/FREEZE17.md",
+    "title": "第十七轮：从「二值合法性」到「连续相容性」——在空间内部做判别",
+    "n_lines": 73,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": true,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up18/FREEZE18.md",
+    "title": "第十八轮：真正改生成/采样路径 —— bridge 引导解码的可证伪检验",
+    "n_lines": 73,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": true,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up19/FREEZE19.md",
+    "title": "第十九轮：真正\"生成未见但合法组合\"——提议-验收式组合构造",
+    "n_lines": 81,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up2/FREEZE2.md",
+    "title": "第二轮变强：验收口径（开工前冻结）",
+    "n_lines": 21,
+    "has_criteria": true,
+    "has_redline": false,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up20/FREEZE20.md",
+    "title": "第二十轮：把\"结构合法\"与\"语言概率\"在**接受决策**上统一（联合门控）",
+    "n_lines": 94,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up21/FREEZE21.md",
+    "title": "第二十一轮：E1 同构的闭式可学习分布式表示——最后一块拼图的正面检验",
+    "n_lines": 85,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": true,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up22/FREEZE22.md",
+    "title": "第二十二轮：总收口——回归保护、统一账本、主干同步",
+    "n_lines": 64,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": true,
+    "has_freeze_metric": false
+   },
+   {
+    "path": "speak/power_up23/FREEZE23.md",
+    "title": "第二十三轮：用户显式拍板「放宽红线做真训练」——最小梯度语言模型",
+    "n_lines": 73,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up3/FREEZE3.md",
+    "title": "第三轮变强：验收口径（开工前冻结）",
+    "n_lines": 30,
+    "has_criteria": true,
+    "has_redline": false,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up4/FREEZE4.md",
+    "title": "第四轮变强：验收口径（开工前冻结）",
+    "n_lines": 30,
+    "has_criteria": true,
+    "has_redline": false,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up5/FREEZE5.md",
+    "title": "第五轮变强：验收口径（开工前冻结）",
+    "n_lines": 33,
+    "has_criteria": true,
+    "has_redline": false,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up6/FREEZE6.md",
+    "title": "第六轮：纯净轴成因分解 + 组合泛化测试（开工前冻结）",
+    "n_lines": 41,
+    "has_criteria": true,
+    "has_redline": false,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up7/FREEZE7.md",
+    "title": "第七轮：换范式第一步——解析可组合性（开工前冻结）",
+    "n_lines": 41,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up8/FREEZE8.md",
+    "title": "第八轮：降纯度换全面性能，同时兼顾便宜（开工前冻结）",
+    "n_lines": 53,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   },
+   {
+    "path": "speak/power_up9/FREEZE9.md",
+    "title": "第九轮：全面档内部再优化 + 端到端可用化（开工前冻结）",
+    "n_lines": 45,
+    "has_criteria": true,
+    "has_redline": true,
+    "has_passing_empty": false,
+    "has_freeze_metric": true
+   }
+  ],
+  "config_sha256": [
+   "speak/disruptive/evidence/config_sha256.txt",
+   "speak/power_up/evidence/config_sha256.txt",
+   "speak/power_up10/evidence/config_sha256.txt",
+   "speak/power_up11/evidence/config_sha256.txt",
+   "speak/power_up12/evidence/config_sha256.txt",
+   "speak/power_up13/evidence/config_sha256.txt",
+   "speak/power_up14/evidence/config_sha256.txt",
+   "speak/power_up15/evidence/config_sha256.txt",
+   "speak/power_up16/evidence/config_sha256.txt",
+   "speak/power_up17/evidence/config_sha256.txt",
+   "speak/power_up18/evidence/config_sha256.txt",
+   "speak/power_up19/evidence/config_sha256.txt",
+   "speak/power_up2/evidence/config_sha256.txt",
+   "speak/power_up20/evidence/config_sha256.txt",
+   "speak/power_up21/evidence/config_sha256.txt",
+   "speak/power_up22/evidence/config_sha256.txt",
+   "speak/power_up23/evidence/config_sha256.txt",
+   "speak/power_up3/evidence/config_sha256.txt",
+   "speak/power_up4/evidence/config_sha256.txt",
+   "speak/power_up5/evidence/config_sha256.txt",
+   "speak/power_up6/evidence/config_sha256.txt",
+   "speak/power_up7/evidence/config_sha256.txt",
+   "speak/power_up8/evidence/config_sha256.txt",
+   "speak/power_up9/evidence/config_sha256.txt"
+  ],
+  "stage_dirs": {
+   "(root)": {
+    "py": 4,
+    "json": 0,
+    "md": 2,
+    "freeze": null,
+    "sha256": null
+   },
+   "disruptive": {
+    "py": 1,
+    "json": 5,
+    "md": 0,
+    "freeze": null,
+    "sha256": "speak/disruptive/evidence/config_sha256.txt"
+   },
+   "evidence": {
+    "py": 0,
+    "json": 3,
+    "md": 0,
+    "freeze": null,
+    "sha256": null
+   },
+   "power_up": {
+    "py": 3,
+    "json": 3,
+    "md": 1,
+    "freeze": "speak/power_up/FREEZE.md",
+    "sha256": "speak/power_up/evidence/config_sha256.txt"
+   },
+   "power_up10": {
+    "py": 4,
+    "json": 2,
+    "md": 1,
+    "freeze": "speak/power_up10/FREEZE10.md",
+    "sha256": "speak/power_up10/evidence/config_sha256.txt"
+   },
+   "power_up11": {
+    "py": 2,
+    "json": 2,
+    "md": 1,
+    "freeze": "speak/power_up11/FREEZE11.md",
+    "sha256": "speak/power_up11/evidence/config_sha256.txt"
+   },
+   "power_up12": {
+    "py": 4,
+    "json": 4,
+    "md": 1,
+    "freeze": "speak/power_up12/FREEZE12.md",
+    "sha256": "speak/power_up12/evidence/config_sha256.txt"
+   },
+   "power_up13": {
+    "py": 4,
+    "json": 4,
+    "md": 1,
+    "freeze": "speak/power_up13/FREEZE13.md",
+    "sha256": "speak/power_up13/evidence/config_sha256.txt"
+   },
+   "power_up14": {
+    "py": 5,
+    "json": 4,
+    "md": 1,
+    "freeze": "speak/power_up14/FREEZE14.md",
+    "sha256": "speak/power_up14/evidence/config_sha256.txt"
+   },
+   "power_up15": {
+    "py": 2,
+    "json": 2,
+    "md": 1,
+    "freeze": "speak/power_up15/FREEZE15.md",
+    "sha256": "speak/power_up15/evidence/config_sha256.txt"
+   },
+   "power_up16": {
+    "py": 3,
+    "json": 4,
+    "md": 1,
+    "freeze": "speak/power_up16/FREEZE16.md",
+    "sha256": "speak/power_up16/evidence/config_sha256.txt"
+   },
+   "power_up17": {
+    "py": 3,
+    "json": 4,
+    "md": 1,
+    "freeze": "speak/power_up17/FREEZE17.md",
+    "sha256": "speak/power_up17/evidence/config_sha256.txt"
+   },
+   "power_up18": {
+    "py": 4,
+    "json": 4,
+    "md": 1,
+    "freeze": "speak/power_up18/FREEZE18.md",
+    "sha256": "speak/power_up18/evidence/config_sha256.txt"
+   },
+   "power_up19": {
+    "py": 3,
+    "json": 3,
+    "md": 1,
+    "freeze": "speak/power_up19/FREEZE19.md",
+    "sha256": "speak/power_up19/evidence/config_sha256.txt"
+   },
+   "power_up2": {
+    "py": 6,
+    "json": 6,
+    "md": 1,
+    "freeze": "speak/power_up2/FREEZE2.md",
+    "sha256": "speak/power_up2/evidence/config_sha256.txt"
+   },
+   "power_up20": {
+    "py": 3,
+    "json": 3,
+    "md": 1,
+    "freeze": "speak/power_up20/FREEZE20.md",
+    "sha256": "speak/power_up20/evidence/config_sha256.txt"
+   },
+   "power_up21": {
+    "py": 5,
+    "json": 5,
+    "md": 1,
+    "freeze": "speak/power_up21/FREEZE21.md",
+    "sha256": "speak/power_up21/evidence/config_sha256.txt"
+   },
+   "power_up22": {
+    "py": 3,
+    "json": 3,
+    "md": 1,
+    "freeze": "speak/power_up22/FREEZE22.md",
+    "sha256": "speak/power_up22/evidence/config_sha256.txt"
+   },
+   "power_up23": {
+    "py": 6,
+    "json": 6,
+    "md": 1,
+    "freeze": "speak/power_up23/FREEZE23.md",
+    "sha256": "speak/power_up23/evidence/config_sha256.txt"
+   },
+   "power_up3": {
+    "py": 6,
+    "json": 4,
+    "md": 1,
+    "freeze": "speak/power_up3/FREEZE3.md",
+    "sha256": "speak/power_up3/evidence/config_sha256.txt"
+   },
+   "power_up4": {
+    "py": 4,
+    "json": 3,
+    "md": 1,
+    "freeze": "speak/power_up4/FREEZE4.md",
+    "sha256": "speak/power_up4/evidence/config_sha256.txt"
+   },
+   "power_up5": {
+    "py": 4,
+    "json": 5,
+    "md": 1,
+    "freeze": "speak/power_up5/FREEZE5.md",
+    "sha256": "speak/power_up5/evidence/config_sha256.txt"
+   },
+   "power_up6": {
+    "py": 2,
+    "json": 2,
+    "md": 1,
+    "freeze": "speak/power_up6/FREEZE6.md",
+    "sha256": "speak/power_up6/evidence/config_sha256.txt"
+   },
+   "power_up7": {
+    "py": 3,
+    "json": 3,
+    "md": 1,
+    "freeze": "speak/power_up7/FREEZE7.md",
+    "sha256": "speak/power_up7/evidence/config_sha256.txt"
+   },
+   "power_up8": {
+    "py": 2,
+    "json": 2,
+    "md": 1,
+    "freeze": "speak/power_up8/FREEZE8.md",
+    "sha256": "speak/power_up8/evidence/config_sha256.txt"
+   },
+   "power_up9": {
+    "py": 3,
+    "json": 2,
+    "md": 1,
+    "freeze": "speak/power_up9/FREEZE9.md",
+    "sha256": "speak/power_up9/evidence/config_sha256.txt"
+   }
+  },
+  "n_freeze_with_sha256": 23,
+  "by_ext": {
+   "md": 25,
+   "json": 88,
+   "txt": 24,
+   "py": 89
+  }
+ },
+ "verdict_chain": {
+  "title": "speak 主线 23 轮结论链",
+  "method": "read-only commit subjects + FREEZE titles; annotations are text registrations, NOT capability judgements",
+  "n_commits": 25,
+  "n_key_turns": 6,
+  "key_turns": {
+   "68f9205": "r1: 零 unk 字节表示",
+   "a26b1d4": "r10: 100M 态免预训练实例，明确「容量买不到什么」",
+   "b5073bb": "r16: 首次换范式尝试，解析分布类失败",
+   "1ff63f9": "r21: 边界最终闭环（六路径 passing=[]）",
+   "f484f2d": "r22: 总收口、回归保护、主干同步",
+   "01d5190": "r23: 用户拍板放宽红线；梯度训练同样失败，瓶颈定位语料规模"
+  },
+  "rows": [
+   {
+    "sha": "ef40a16",
+    "date": "2026-12-31",
+    "subject": "feat(speak): the model says its first sentence, G1-G6 PASS",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "2467e0f",
+    "date": "2026-12-31",
+    "subject": "evidence(disruptive): why no pretraining is needed to learn to speak",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "68f9205",
+    "date": "2026-12-31",
+    "subject": "power(speak): zero-unk byte representation, +72.4% ALL on frozen metric",
+    "is_key_turn": true,
+    "annotation": "r1: 零 unk 字节表示"
+   },
+   {
+    "sha": "5016c64",
+    "date": "2026-12-31",
+    "subject": "power2(speak): long-generation axis unblocked, +15.2% hit3, 4.3x faster boot",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "438b10d",
+    "date": "2027-01-01",
+    "subject": "power3(speak): harden evidence, ALL 1.000, long-range coherence 5.8x",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "b201922",
+    "date": "2027-01-01",
+    "subject": "power4(speak): cheap tier target met, quality saturation, shape-coherence frontier",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "2d3879c",
+    "date": "2027-01-01",
+    "subject": "power5(speak): mechanism axis, evidence calibration, 24-sentence long-range extension",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "f4c91b5",
+    "date": "2027-01-01",
+    "subject": "power6(speak): decisive verdict on combinatorial generalization",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "b0fe083",
+    "date": "2027-01-01",
+    "subject": "power7(speak): first paradigm-change step - analytic composability and how it fails",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "1c79540",
+    "date": "2027-01-01",
+    "subject": "power8(speak): trade purity for all-round performance, cheap tier wins on balance",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "e8e44ba",
+    "date": "2027-01-01",
+    "subject": "power9(speak): Pareto improvement of balanced tier + ready-to-run entry point",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "a26b1d4",
+    "date": "2027-01-01",
+    "subject": "power10(speak): a complete ~100M-state pretraining-free instance, and what capacity does NOT buy",
+    "is_key_turn": true,
+    "annotation": "r10: 100M 态免预训练实例，明确「容量买不到什么」"
+   },
+   {
+    "sha": "0fd28e2",
+    "date": "2027-01-01",
+    "subject": "power11(speak): decisive verdict on likelihood-bridge reranking, and why bpc gains cannot transfer",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "c28b1fc",
+    "date": "2027-01-01",
+    "subject": "power12(speak): make it usable - training-stream ngram-driven word repair + ready_final entry point",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "d5ba05e",
+    "date": "2027-01-01",
+    "subject": "power13(speak): training-stream punctuation detok (last usability gap) + 32-group replay verdict",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "7b1966d",
+    "date": "2027-01-01",
+    "subject": "power14(speak): confidence-thresholded symbol detok + falsifiable boundary on high-order rerank",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "3c16b99",
+    "date": "2027-01-01",
+    "subject": "power15(speak): pair-aware quote correction (statistically right, display-rejected) + 128-group long-session stress",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "b5073bb",
+    "date": "2027-01-01",
+    "subject": "power16(speak): first paradigm-change attempt - analytic distributional classes fail, composability saturates, boundary quantified",
+    "is_key_turn": true,
+    "annotation": "r16: 首次换范式尝试，解析分布类失败"
+   },
+   {
+    "sha": "4e832f9",
+    "date": "2027-01-01",
+    "subject": "power17(speak): continuous compatibility wins discrimination but hits a rerank breakpoint",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "cef6b18",
+    "date": "2027-01-01",
+    "subject": "power18(speak): actually change the sampler path - fully mirrored internal-vs-generation reversal",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "89bc041",
+    "date": "2027-01-01",
+    "subject": "power19(speak): explicitly constructs unseen-but-legal combos - mechanism works, quality fully degrades, boundary closed",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "1120bad",
+    "date": "2027-01-01",
+    "subject": "power20(speak): unify structural legality with linguistic probability via a joint gate - zero-sum frontier, no sweet spot",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "1ff63f9",
+    "date": "2027-01-01",
+    "subject": "power21(speak): E1-isomorphic closed-form learnable distributed representation - boundary finally closed",
+    "is_key_turn": true,
+    "annotation": "r21: 边界最终闭环（六路径 passing=[]）"
+   },
+   {
+    "sha": "f484f2d",
+    "date": "2027-01-01",
+    "subject": "final22(speak): consolidation - regression guard, unified U ledger, main sync",
+    "is_key_turn": true,
+    "annotation": "r22: 总收口、回归保护、主干同步"
+   },
+   {
+    "sha": "01d5190",
+    "date": "2027-01-01",
+    "subject": "power23(speak): user-approved red-line relaxation - gradient training ALSO fails, bottleneck localized to corpus scale",
+    "is_key_turn": true,
+    "annotation": "r23: 用户拍板放宽红线；梯度训练同样失败，瓶颈定位语料规模"
+   }
+  ]
+ },
+ "shared_base": {
+  "title": "speak 主线共享底座",
+  "method": "AST import edges only; NO module import/execution",
+  "n_speak_py": 89,
+  "n_parsed": 89,
+  "n_registered_targets": 1,
+  "n_edges": 26,
+  "top_targets": [
+   {
+    "module": "easy_adapt",
+    "n": 26
+   }
+  ],
+  "rows": [
+   {
+    "module": "easy_adapt",
+    "path": "easycore/easy_adapt.py",
+    "n_consumers": 26,
+    "consumers": [
+     "speak/power_up10/cfg100m.py",
+     "speak/power_up10/ready100m.py",
+     "speak/power_up11/bridge11.py",
+     "speak/power_up11/corr11.py",
+     "speak/power_up12/ngram_repair.py",
+     "speak/power_up12/ready_final.py",
+     "speak/power_up12/repair12.py",
+     "speak/power_up13/detok13.py",
+     "speak/power_up13/ready_final2.py",
+     "speak/power_up14/confirm14.py",
+     "speak/power_up14/power14.py",
+     "speak/power_up14/ready_final3.py",
+     "speak/power_up14/sym14.py",
+     "speak/power_up15/pair15.py",
+     "speak/power_up16/rerank16.py",
+     "speak/power_up17/rerank17.py",
+     "speak/power_up18/decode_bridge18.py",
+     "speak/power_up18/power18.py",
+     "speak/power_up19/decode_compose19.py",
+     "speak/power_up19/power19.py",
+     "speak/power_up20/decode_joint20.py",
+     "speak/power_up20/power20.py",
+     "speak/power_up21/decode_ridge21.py",
+     "speak/power_up21/power21.py",
+     "speak/power_up23/decode_learned23.py",
+     "speak/power_up23/power23.py"
+    ]
+   }
+  ]
+ },
+ "cross_lineage": {
+  "title": "三条独立证据链的天花板结论对账",
+  "method": "text registration of already-landed conclusions; parallel display only, NO cross-proof",
+  "disclaimer": "Independent chains do NOT prove each other: different metrics (prequential bpc vs G1-G6 speech vs read-only audits), different corpora, different frozen criteria.",
+  "chains": [
+   {
+    "name": "feat/easy-reservoir",
+    "metric": "字符级 prequential bpc（英文 pydoc / Python 源码）",
+    "driver": "免预训练在线计数 + 分层回退 + 定容哈希槽",
+    "ceiling": "16k 增益 0.25 → 65k 收窄到 0.10~0.12，计数基线随样本追上（天花板效应）；后由 deep/apex 变长上下文打破",
+    "evidence": "evidence/real_text_eval.json"
+   },
+   {
+    "name": "main :: speak/power_up1..23",
+    "metric": "G1-G6 成句 / 32 组 prompt×seed / held-out 连贯性",
+    "driver": "Easy.predict() 分布 + 提议-验收链路",
+    "ceiling": "r21 六条换范式路径 passing=[] 边界闭环；r23 用户拍板放宽红线做梯度训练，仍失败，瓶颈定位到语料规模（40000 token 训练流）",
+    "evidence": "speak/power_up23/FREEZE23.md"
+   },
+   {
+    "name": "feat/sgc-revival（本分支）",
+    "metric": "只读审计断言数 / 登记覆盖 / 证据可复现性",
+    "driver": "AST + 元数据 + 证据对账",
+    "ceiling": "不产能力数字；明确 20 个仓库内缺失模块名、35 份仓库外证据不可重演、契约统计判据「可在此核对 0 份」",
+    "evidence": "evidence/revival_dev_round6.json"
+   }
+  ],
+  "shared_mechanism": "easycore/easy_adapt.py 的 Easy 类同时被 feat/easy-reservoir 与 speak 主线引用",
+  "convergent_reading": "两条能力线在「同一份小规模训练流上，免预训练解析/计数类机制的收益有明确天花板」上方向一致；一条指出计数基线追上，一条指出语料规模瓶颈",
+  "divergent_reading": "本分支是审计线，口径不同，不参与能力印证；easy-reservoir 后续用变长上下文继续压低 bpc，而 speak 主线在换范式路径全部失败后收口"
+ },
+ "checks": {
+  "SPEAK_TREE_PRESENT": true,
+  "COMMIT_CHAIN_COMPLETE": true,
+  "FREEZE_CHAIN_COMPLETE": true,
+  "FREEZE_ALL_READABLE": true,
+  "STAGE_DIRS_ACCOUNTED": true,
+  "VERDICT_TURNS_REGISTERED": true,
+  "SHARED_BASE_FOUND": true,
+  "CROSS_CHAIN_HONEST": true,
+  "READ_ONLY_SCOPE": true
+ },
+ "ALL_PASS": true
+}

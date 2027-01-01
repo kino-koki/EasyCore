@@ -46,7 +46,10 @@ SELF_EXCLUDED = {'python -m easycore.entry_health',
 BOOTSTRAP_EXCLUDED = {'python -m easycore.reproduce',
                       'python -m easycore.reproduce --plan',
                       'python -m easycore.orphan_ledger',
-                      'python -m easycore.orphan_ledger --review'}
+                      'python -m easycore.orphan_ledger --review',
+                      'python -m easycore.speak_lineage',
+                      'python -m easycore.speak_lineage --timeline',
+                      'python -m easycore.speak_lineage --lineage'}
 # 重型入口：--verify-cap 会跑训练/评测（实测 >300s 未完成），
 # 不在「只读自检」范围内，如实标 SLOW_EXCLUDED 而非假装通过。
 SLOW_EXCLUDED = {'python -m easycore --verify-cap'}
@@ -79,7 +82,10 @@ ACCEPTANCE = {'python -m easycore --verify',
               'python -m easycore.reproduce',
               'python -m easycore.reproduce --plan',
               'python -m easycore.orphan_ledger',
-              'python -m easycore.orphan_ledger --review'}
+              'python -m easycore.orphan_ledger --review',
+              'python -m easycore.speak_lineage',
+              'python -m easycore.speak_lineage --timeline',
+              'python -m easycore.speak_lineage --lineage'}
 
 __all__ = ['TIMEOUT', 'SELF_EXCLUDED', 'SLOW_EXCLUDED',
            'ACCEPTANCE', 'probe', 'summary',

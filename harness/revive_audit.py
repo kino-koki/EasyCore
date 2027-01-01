@@ -63,10 +63,20 @@ def main():
     compat.install()
     full = R.doctor_all(compat=True)
 
+    # 第二十三轮翻查时的历史基线：main 后来被 speak 主线推进，
+    # 52/234/46 是【时点快照】，不该当作实时断言，否则每次 main
+    # 前进都会误报。保留为可核验的历史基线 + 实时计数并列登记。
+    BASELINE = 'e79cc39'
+    base_tree = git('ls-tree', '-r', '--name-only', BASELINE).splitlines()
+    base_py = sorted(p for p in base_tree if p.endswith('.py'))
+    base_commits = git('rev-list', '--count', BASELINE)
     checks = {}
-    checks['main_commits'] = len(commits) == 52
-    checks['main_tree_files'] = len(tree) == 234
-    checks['python_files'] = len(py) == 46
+    checks['historic_baseline_recorded'] = (
+        int(base_commits) == 52 and len(base_tree) == 234
+        and len(base_py) == 46)
+    checks['main_grew_since_baseline'] = (
+        len(tree) > len(base_tree) and len(py) > len(base_py)
+        and len(commits) > 52)
     checks['buried_scripts'] = len(buried_scripts) == 9
     checks['contracts'] = len(contracts) == 16
     checks['contract_refs_in_navigation'] = contract_refs
@@ -75,17 +85,21 @@ def main():
                                               len(raw))
     checks['compat_importable'] = '{}/{}'.format(
         sum(v is True for v in full.values()), len(full))
-    checks['registry_covers_all_python'] = (
-        set(py) <= {m['path'] for m in R.MODULES
-                   if m['path'].endswith('.py')})
+    checks['registry_covers_main_core_python'] = (
+        {p for p in py if not p.startswith('speak/')}
+        <= {m['path'] for m in R.MODULES if m['path'].endswith('.py')})
     branch_py = sorted({p for p in (git('ls-tree', '-r', '--name-only',
                                        'HEAD').splitlines()
                                     + git('ls-files', '-o',
                                           '--exclude-standard').splitlines())
                         if p.endswith('.py')})
-    checks['registry_covers_branch_python'] = (
-        set(branch_py) == {m['path'] for m in R.MODULES
-                          if m['path'].endswith('.py')} and len(branch_py) == 63)
+    core_py = [p for p in branch_py if not p.startswith('speak/')]
+    speak_py = [p for p in branch_py if p.startswith('speak/')]
+    checks['registry_covers_core_python'] = (
+        set(core_py) == {m['path'] for m in R.MODULES
+                          if m['path'].endswith('.py')}
+        and len(core_py) == 64)
+    checks['speak_line_separate'] = len(speak_py) == 89
     checks['registry_covers_all_contracts'] = (
         {m['path'] for m in R.MODULES if m['category'] == 'contracts'}
         == set(contracts))
@@ -102,6 +116,14 @@ def main():
                              '（52 提交 / 234 文件），旧核心模块仍无统一导航'
                              '与导入守护'),
         branch_py_files=len(branch_py),
+        historic_baseline=BASELINE,
+        historic_counts=dict(commits=52, tree_files=234, py=46),
+        live_main_counts=dict(commits=len(commits),
+                              tree_files=len(tree), py=len(py),
+                              speak_py=sum(p.startswith('speak/')
+                                          for p in py)),
+        core_py_files=len(core_py),
+        speak_py_files=len(speak_py),
         buried_evidence=dict(
             doctor_modules=list(doctor_cov),
             doctor_coverage='{}/{}'.format(len(doctor_cov), 20),

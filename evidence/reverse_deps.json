@@ -3,12 +3,12 @@
  "branch": "feat/sgc-revival",
  "method": "AST import edges only; read-only git show, NO execution, NO branch switch",
  "disclaimer": "An import edge is usage-lineage, not proof of correctness or capability.",
- "n_worktree_py": 63,
- "n_registered_modules": 63,
- "n_edges": 63,
+ "n_worktree_py": 153,
+ "n_registered_modules": 64,
+ "n_edges": 153,
  "n_modules_with_consumers": 20,
  "n_modules_with_lazy_consumers": 12,
- "n_orphans": 39,
+ "n_orphans": 40,
  "n_cross_branch": 24,
  "n_capability_lineage": 5,
  "capability_files": [
@@ -57,7 +57,7 @@
     "easycore/verify_cap.py",
     "easycore/verify_easy.py"
    ],
-   "n_consumers_total": 3
+   "n_consumers_total": 24
   },
   {
    "module": "icsp_free",
@@ -72,13 +72,13 @@
  ],
  "branch_py": {
   "origin/main": {
-   "n_files": 46
+   "n_files": 135
   },
   "origin/feat/easy-reservoir": {
    "n_files": 46
   },
   "origin/feat/sgc-revival": {
-   "n_files": 61
+   "n_files": 63
   }
  },
  "by_category": {
@@ -116,12 +116,12 @@
    "n": 11,
    "consumed": 4,
    "orphan": 7,
-   "consumer_edges": 9
+   "consumer_edges": 30
   },
   "revival_layer": {
-   "n": 17,
+   "n": 18,
    "consumed": 0,
-   "orphan": 17,
+   "orphan": 18,
    "consumer_edges": 0
   },
   "selective_addressing": {
@@ -144,6 +144,11 @@
   }
  },
  "top_hubs": [
+  {
+   "module": "easy_adapt",
+   "n": 24,
+   "category": "reservoir_series"
+  },
   {
    "module": "core_forever12",
    "n": 10,
@@ -178,11 +183,6 @@
    "module": "core_sgc_lm2",
    "n": 3,
    "category": "spectral_core"
-  },
-  {
-   "module": "easy_adapt",
-   "n": 3,
-   "category": "reservoir_series"
   },
   {
    "module": "icsp_free",
@@ -240,6 +240,7 @@
   "harness/run_sgc_neg.py",
   "easycore/sgc_real_cost.py",
   "harness/sgcv6_final_judge.py",
+  "easycore/speak_lineage.py",
   "harness/stat_validation.py",
   "easycore/verify.py",
   "easycore/verify_icsp.py",
@@ -247,6 +248,18 @@
   "easycore/verify_revival.py"
  ],
  "cross_branch_usage": [
+  {
+   "module": "easy_adapt",
+   "path": "easycore/easy_adapt.py",
+   "category": "reservoir_series",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 24
+  },
   {
    "module": "core_forever12",
    "path": "easycore/core_forever12.py",
@@ -323,18 +336,6 @@
    "module": "core_sgc_lm2",
    "path": "easycore/core_sgc_lm2.py",
    "category": "spectral_core",
-   "branches": [
-    "feat/sgc-revival (worktree)",
-    "origin/feat/easy-reservoir",
-    "origin/feat/sgc-revival",
-    "origin/main"
-   ],
-   "n_consumers": 3
-  },
-  {
-   "module": "easy_adapt",
-   "path": "easycore/easy_adapt.py",
-   "category": "reservoir_series",
    "branches": [
     "feat/sgc-revival (worktree)",
     "origin/feat/easy-reservoir",
@@ -530,6 +531,55 @@
  ],
  "rows": [
   {
+   "module": "easy_adapt",
+   "path": "easycore/easy_adapt.py",
+   "category": "reservoir_series",
+   "n_consumers": 24,
+   "n_lazy_consumers": 6,
+   "consumers": [
+    "easycore/verify_cap.py",
+    "easycore/verify_easy.py",
+    "harness/ledger_matrix.py",
+    "speak/power_up10/cfg100m.py",
+    "speak/power_up10/ready100m.py",
+    "speak/power_up11/bridge11.py",
+    "speak/power_up11/corr11.py",
+    "speak/power_up12/ngram_repair.py",
+    "speak/power_up12/ready_final.py",
+    "speak/power_up12/repair12.py",
+    "speak/power_up13/detok13.py",
+    "speak/power_up13/ready_final2.py",
+    "speak/power_up14/confirm14.py",
+    "speak/power_up14/power14.py",
+    "speak/power_up14/ready_final3.py",
+    "speak/power_up14/sym14.py",
+    "speak/power_up15/pair15.py",
+    "speak/power_up16/rerank16.py",
+    "speak/power_up17/rerank17.py",
+    "speak/power_up18/power18.py",
+    "speak/power_up19/power19.py",
+    "speak/power_up20/power20.py",
+    "speak/power_up21/power21.py",
+    "speak/power_up23/power23.py"
+   ],
+   "lazy_consumers": [
+    "easycore/__init__.py",
+    "speak/power_up18/decode_bridge18.py",
+    "speak/power_up19/decode_compose19.py",
+    "speak/power_up20/decode_joint20.py",
+    "speak/power_up21/decode_ridge21.py",
+    "speak/power_up23/decode_learned23.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
    "module": "core_forever12",
    "path": "easycore/core_forever12.py",
    "category": "spectral_core",
@@ -703,29 +753,6 @@
     "harness/run_psi2.py"
    ],
    "lazy_consumers": [],
-   "branches": [
-    "feat/sgc-revival (worktree)",
-    "origin/feat/easy-reservoir",
-    "origin/feat/sgc-revival",
-    "origin/main"
-   ],
-   "n_branches": 4,
-   "is_orphan": false
-  },
-  {
-   "module": "easy_adapt",
-   "path": "easycore/easy_adapt.py",
-   "category": "reservoir_series",
-   "n_consumers": 3,
-   "n_lazy_consumers": 1,
-   "consumers": [
-    "easycore/verify_cap.py",
-    "easycore/verify_easy.py",
-    "harness/ledger_matrix.py"
-   ],
-   "lazy_consumers": [
-    "easycore/__init__.py"
-   ],
    "branches": [
     "feat/sgc-revival (worktree)",
     "origin/feat/easy-reservoir",
@@ -1460,6 +1487,18 @@
    "is_orphan": false
   },
   {
+   "module": "speak_lineage",
+   "path": "easycore/speak_lineage.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
    "module": "stat_validation",
    "path": "harness/stat_validation.py",
    "category": "reservoir_series",
@@ -1521,11 +1560,11 @@
   }
  ],
  "summary": {
-  "n_worktree_py": 63,
-  "n_registered": 63,
+  "n_worktree_py": 153,
+  "n_registered": 64,
   "n_consumed": 20,
   "n_lazy": 12,
-  "n_orphans": 39,
+  "n_orphans": 40,
   "n_cross_branch": 24,
   "n_capability_lineage": 5,
   "capability_lineage": [
@@ -1567,6 +1606,11 @@
   ],
   "top_hubs": [
    {
+    "module": "easy_adapt",
+    "n": 24,
+    "category": "reservoir_series"
+   },
+   {
     "module": "core_forever12",
     "n": 10,
     "category": "spectral_core"
@@ -1590,11 +1634,6 @@
     "module": "run_psi2",
     "n": 6,
     "category": "harness"
-   },
-   {
-    "module": "p22_official_50m",
-    "n": 4,
-    "category": "buried_executable"
    }
   ],
   "by_category": {
@@ -1632,12 +1671,12 @@
     "n": 11,
     "consumed": 4,
     "orphan": 7,
-    "consumer_edges": 9
+    "consumer_edges": 30
    },
    "revival_layer": {
-    "n": 17,
+    "n": 18,
     "consumed": 0,
-    "orphan": 17,
+    "orphan": 18,
     "consumer_edges": 0
    },
    "selective_addressing": {

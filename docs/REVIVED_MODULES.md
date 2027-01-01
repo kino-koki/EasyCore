@@ -260,6 +260,35 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
 
 `main` 既有文件依旧 **0 修改/删除**，口径红线不变。
 
+## 六·补六、合并平行主线（第二十九轮，同分支）
+
+详见 [REVIVAL_DEV_ROUND7.md](REVIVAL_DEV_ROUND7.md)。上一轮遗留的
+`git fetch` pack 损坏，定位为沙盒对新建 pack 的读取限制，改用
+`fetch.unpackLimit=1000000` 强制 loose objects 后同步成功：
+`origin/main` 从 `e79cc39` 推进到 `01d5190`（+25 提交 / +251 文件），
+`git merge origin/main` 零冲突（路径重叠 0），合并后 522 文件 / 86 提交。
+
+新 main 带来一整条平行主线 **`speak/`（power_up1..23，226 文件）**，
+由 `feat/easy-speaks` fast-forward 进 main。本轮新增
+`easycore/speak_lineage.py` 只读审计其谱系、23 轮结论链与共享底座：
+23 FREEZE / 24 配置哈希 / 88 evidence json / 89 py；
+**89 个 speak py 全部可解析，26 条 import 边全指向
+`easycore/easy_adapt.py` 的 Easy 类** —— 与 `reverse_deps` 里
+`easy_adapt` 跃居第一枢纽互相印证。
+
+三条独立证据链（easy-reservoir 的 bpc、speak 的 G1–G6、本分支的
+只读审计）做了**并列对账而非交叉证明**：两条能力线在「小规模训练流上
+免预训练解析/计数机制有明确天花板」方向一致，但尺子、语料、冻结判据
+不同，disclaimer 明写 `Independent chains do NOT prove each other`。
+
+合并让三项旧断言露出真实变化，均按口径修正而非放宽：登记层改覆盖
+**核心区 64 py**（`speak/` 89 py 由新模块单独审计），
+`revive_audit` 拆成两条；`branch_lineage` 的落后项在推送合并后恢复。
+
+登记层 **80 项（64 py + 16 契约）**、导航 **35 个入口**、
+可复现契约 **17 个**、统一验收 ALL_PASS。
+`main` 既有文件依旧 **0 修改/删除**，口径红线不变。
+
 ## 八、当前状态
 
 `python -m easycore.verify_registry` → `ALL_PASS = True (14/14)`；
@@ -271,10 +300,13 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
 原始导入 `14/20` → compat `20/20`、`__init__.doctor()` 覆盖缺口 `6/20`
 被量化、核心 9 项断言仍全过、`origin/main` 既有文件 **0 改动**。
 
-当前轮（第二十八轮）口径：`63/63` 分支 py + `16/16` 契约 =
-**79 项**登记；16 份契约 / 646 行、**32 个 CLI 入口**、
+当前轮（第二十九轮）口径：**核心区 `64/64` py + `16/16` 契约 =
+80 项**登记（`speak/` 89 py 由 `speak_lineage` 单独审计）；
+16 份契约 / 646 行、**35 个 CLI 入口**、
 **20 个仓库内缺失模块名**、**8 个沉睡模块机制真复活**、
 **39 个孤儿（38 个有理由 / 1 个待复核）**、24 个跨分支可见模块、
-**11 个可重生成证据契约 / 4 个归档 / 35 个仓库外**、
-两分支 `MERGE_COMPATIBLE=True`、`9/9 core checks`、
-统一验收 `ALL_PASS = True`（127 项断言）；文档声明过期 0 条，依赖登记漂移 0 条。
+**12 个可重生成证据契约 / 5 个归档 / 35 个仓库外**、
+`speak/` 226 文件 / 25 提交 / 23 FREEZE / 26 条共享底座 import 边、
+合并后仓库 522 文件 / 86 提交、两分支 `MERGE_COMPATIBLE=True`、
+`9/9 core checks`、统一验收 `ALL_PASS = True`；
+文档声明过期 0 条，依赖登记漂移 0 条。

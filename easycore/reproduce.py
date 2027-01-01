@@ -66,7 +66,7 @@ STOCK_SENSITIVE = {
 # 重型自举契约：entry_health 要逐个跑 32 个入口（~230s），
 # verify_revival 读全部证据对账（含本 replay 的落盘结果）。
 # 在 replay 内执行它们既超时又形成收敛环，直接跳过并如实标注。
-HEAVY_BOOTSTRAP = {'entry_health.json', 'revival_dev_round6.json'}
+HEAVY_BOOTSTRAP = {'entry_health.json', 'revival_dev_round7.json'}
 
 GENERATION_CONTRACTS = [
     ('dependency_audit.json', 'python -m easycore.dep_audit --json',
@@ -82,18 +82,20 @@ GENERATION_CONTRACTS = [
      [], 'REPRODUCIBLE_WRITES_SELF', 'main git 历史审计（脚本自写文件）'),
     ('entry_health.json', 'python -m easycore.entry_health --json',
      [], 'REPRODUCIBLE', 'CLI 入口健康度实测，重型 ~216s'),
-    ('revival_dev_round6.json', 'python -m easycore.verify_revival --json',
+    ('revival_dev_round7.json', 'python -m easycore.verify_revival --json',
      ['dependency_audit.json', 'contract_verifiability.json',
       'reverse_deps.json', 'branch_lineage.json', 'entry_health.json',
       'revival_inventory.json', 'reproducibility.json',
-      'orphan_ledger.json'],
+      'orphan_ledger.json', 'speak_lineage.json'],
      'REPRODUCIBLE', '最新一轮统一验收（读全部证据做对账）'),
     ('claim_audit.json', 'python -m easycore.claim_audit --json',
-     ['revival_dev_round6.json'], 'REPRODUCIBLE', '文档声明对账（读最新验收证据）'),
+     ['revival_dev_round7.json'], 'REPRODUCIBLE', '文档声明对账（读最新验收证据）'),
     ('evidence_map.json', 'python -m easycore.evidence_map --json',
      [], 'REPRODUCIBLE', '证据归属图（扫描 evidence 全库存，须最后跑）'),
     ('orphan_ledger.json', 'python -m easycore.orphan_ledger --json',
      ['reverse_deps.json'], 'REPRODUCIBLE', '孤儿模块分类账本（读反向图证据）'),
+    ('speak_lineage.json', 'python -m easycore.speak_lineage --json',
+     [], 'REPRODUCIBLE', 'speak 主线谱系与结论对账'),
     ('reproducibility.json', 'python -m easycore.reproduce --json --replay',
      [], 'REPRODUCIBLE_SELF', '本契约自身的落盘读数（自指，重演跳过）'),
     # 归档：历史轮次读数，禁止重生成
@@ -101,6 +103,7 @@ GENERATION_CONTRACTS = [
     ('revival_dev_round3.json', None, [], 'ARCHIVE', '第二十五轮归档验收'),
     ('revival_dev_round4.json', None, [], 'ARCHIVE', '第二十六轮归档验收'),
     ('revival_dev_round5.json', None, [], 'ARCHIVE', '第二十七轮归档验收'),
+    ('revival_dev_round6.json', None, [], 'ARCHIVE', '第二十八轮归档验收'),
 ]
 
 

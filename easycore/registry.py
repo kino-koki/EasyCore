@@ -269,6 +269,11 @@ MODULES = [
        scope='extended', note='第二十五轮：契约可核验性地图，把判据分为结构型/'
             '统计型/统一口径型，明确统计判据 NOT_VERIFIABLE_HERE；'
             '只读，不判定契约。'),
+    _m('easycore/speak_lineage.py', 'revival_layer', 'critical',
+       ['lineage', 'verdict_chain', 'shared_base', 'cross_lineage', 'checks'],
+       scope='extended', note='第二十九轮：speak 主线（origin/main 合入的 '
+            'power_up1..23）谱系、23 轮结论链与跨主线结论对账；只读 '
+            'git/文本/AST，不执行任何 speak 代码。'),
     _m('easycore/reproduce.py', 'revival_layer', 'critical',
        ['GENERATION_CONTRACTS', 'plan', 'replay', 'audit', 'checks'],
        scope='extended', note='第二十八轮：证据可复现性契约与冷启动重演，'

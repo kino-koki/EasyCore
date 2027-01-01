@@ -58,6 +58,10 @@ ENTRIES = [
     ('python -m easycore.reproduce --plan', '冷启动拓扑计划'),
     ('python -m easycore.orphan_ledger', '孤儿模块分类账本'),
     ('python -m easycore.orphan_ledger --review', '只列待复核孤儿'),
+    ('python -m easycore.speak_lineage', 'speak 主线谱系与结论对账'),
+    ('python -m easycore.speak_lineage --timeline', '23 轮结论链'),
+    ('python -m easycore.speak_lineage --lineage', '谱系明细'),
+
 
 
     ('python harness/revive_audit.py', 'main git 历史审计 + 证据生成'),
@@ -112,7 +116,7 @@ def checks():
     n = nav()
     c = {}
     c['ON_REVIVAL_BRANCH'] = n['branch'] == 'feat/sgc-revival'
-    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 79
+    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 80
     c['BURIAL_SIGNALS_PRESERVED'] = (
         n['burial_signals']['buried_executables'] == 9
         and n['burial_signals']['contract_nav_refs'] == 0)

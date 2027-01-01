@@ -1,9 +1,9 @@
 {
  "title": "EasyCore main git 历史审计与模块复兴清单",
  "branch": "feat/sgc-revival",
- "base": "origin/main @ e79cc39",
+ "base": "origin/main @ 01d5190",
  "history": {
-  "n_commits": 52,
+  "n_commits": 77,
   "commits": [
    {
     "sha": "1aefd73",
@@ -316,9 +316,159 @@
     "date": "2026-12-31",
     "subject": "docs(final): consolidated ledger and full-entry final check",
     "files_changed": 4
+   },
+   {
+    "sha": "ef40a16",
+    "date": "2026-12-31",
+    "subject": "feat(speak): the model says its first sentence, G1-G6 PASS",
+    "files_changed": 10
+   },
+   {
+    "sha": "2467e0f",
+    "date": "2026-12-31",
+    "subject": "evidence(disruptive): why no pretraining is needed to learn to speak",
+    "files_changed": 9
+   },
+   {
+    "sha": "68f9205",
+    "date": "2026-12-31",
+    "subject": "power(speak): zero-unk byte representation, +72.4% ALL on frozen metric",
+    "files_changed": 10
+   },
+   {
+    "sha": "5016c64",
+    "date": "2026-12-31",
+    "subject": "power2(speak): long-generation axis unblocked, +15.2% hit3, 4.3x faster boot",
+    "files_changed": 16
+   },
+   {
+    "sha": "438b10d",
+    "date": "2027-01-01",
+    "subject": "power3(speak): harden evidence, ALL 1.000, long-range coherence 5.8x",
+    "files_changed": 14
+   },
+   {
+    "sha": "b201922",
+    "date": "2027-01-01",
+    "subject": "power4(speak): cheap tier target met, quality saturation, shape-coherence frontier",
+    "files_changed": 11
+   },
+   {
+    "sha": "2d3879c",
+    "date": "2027-01-01",
+    "subject": "power5(speak): mechanism axis, evidence calibration, 24-sentence long-range extension",
+    "files_changed": 13
+   },
+   {
+    "sha": "f4c91b5",
+    "date": "2027-01-01",
+    "subject": "power6(speak): decisive verdict on combinatorial generalization",
+    "files_changed": 8
+   },
+   {
+    "sha": "b0fe083",
+    "date": "2027-01-01",
+    "subject": "power7(speak): first paradigm-change step - analytic composability and how it fails",
+    "files_changed": 10
+   },
+   {
+    "sha": "1c79540",
+    "date": "2027-01-01",
+    "subject": "power8(speak): trade purity for all-round performance, cheap tier wins on balance",
+    "files_changed": 8
+   },
+   {
+    "sha": "e8e44ba",
+    "date": "2027-01-01",
+    "subject": "power9(speak): Pareto improvement of balanced tier + ready-to-run entry point",
+    "files_changed": 9
+   },
+   {
+    "sha": "a26b1d4",
+    "date": "2027-01-01",
+    "subject": "power10(speak): a complete ~100M-state pretraining-free instance, and what capacity does NOT buy",
+    "files_changed": 10
+   },
+   {
+    "sha": "0fd28e2",
+    "date": "2027-01-01",
+    "subject": "power11(speak): decisive verdict on likelihood-bridge reranking, and why bpc gains cannot transfer",
+    "files_changed": 8
+   },
+   {
+    "sha": "c28b1fc",
+    "date": "2027-01-01",
+    "subject": "power12(speak): make it usable - training-stream ngram-driven word repair + ready_final entry point",
+    "files_changed": 12
+   },
+   {
+    "sha": "d5ba05e",
+    "date": "2027-01-01",
+    "subject": "power13(speak): training-stream punctuation detok (last usability gap) + 32-group replay verdict",
+    "files_changed": 12
+   },
+   {
+    "sha": "7b1966d",
+    "date": "2027-01-01",
+    "subject": "power14(speak): confidence-thresholded symbol detok + falsifiable boundary on high-order rerank",
+    "files_changed": 13
+   },
+   {
+    "sha": "3c16b99",
+    "date": "2027-01-01",
+    "subject": "power15(speak): pair-aware quote correction (statistically right, display-rejected) + 128-group long-session stress",
+    "files_changed": 8
+   },
+   {
+    "sha": "b5073bb",
+    "date": "2027-01-01",
+    "subject": "power16(speak): first paradigm-change attempt - analytic distributional classes fail, composability saturates, boundary quantified",
+    "files_changed": 11
+   },
+   {
+    "sha": "4e832f9",
+    "date": "2027-01-01",
+    "subject": "power17(speak): continuous compatibility wins discrimination but hits a rerank breakpoint",
+    "files_changed": 11
+   },
+   {
+    "sha": "cef6b18",
+    "date": "2027-01-01",
+    "subject": "power18(speak): actually change the sampler path - fully mirrored internal-vs-generation reversal",
+    "files_changed": 12
+   },
+   {
+    "sha": "89bc041",
+    "date": "2027-01-01",
+    "subject": "power19(speak): explicitly constructs unseen-but-legal combos - mechanism works, quality fully degrades, boundary closed",
+    "files_changed": 10
+   },
+   {
+    "sha": "1120bad",
+    "date": "2027-01-01",
+    "subject": "power20(speak): unify structural legality with linguistic probability via a joint gate - zero-sum frontier, no sweet spot",
+    "files_changed": 10
+   },
+   {
+    "sha": "1ff63f9",
+    "date": "2027-01-01",
+    "subject": "power21(speak): E1-isomorphic closed-form learnable distributed representation - boundary finally closed",
+    "files_changed": 14
+   },
+   {
+    "sha": "f484f2d",
+    "date": "2027-01-01",
+    "subject": "final22(speak): consolidation - regression guard, unified U ledger, main sync",
+    "files_changed": 10
+   },
+   {
+    "sha": "01d5190",
+    "date": "2027-01-01",
+    "subject": "power23(speak): user-approved red-line relaxation - gradient training ALSO fails, bottleneck localized to corpus scale",
+    "files_changed": 16
    }
   ],
-  "n_tree_files": 234,
+  "n_tree_files": 484,
   "by_dir": {
    "(root)": 4,
    "contracts": 16,
@@ -328,11 +478,27 @@
    "evidence": 120,
    "\"evidence": 29,
    "harness": 12,
+   "speak": 226,
+   "\"speak": 24,
    "tools": 1
   },
   "finding": "前 16 提交里 d5479e0 一次性落盘 76 个文件，其后 15 个几乎全是 docs/evidence 追加；远端 main 后来并行合入 P0–P5 系列至 e79cc39（52 提交 / 234 文件），旧核心模块仍无统一导航与导入守护"
  },
- "branch_py_files": 63,
+ "branch_py_files": 153,
+ "historic_baseline": "e79cc39",
+ "historic_counts": {
+  "commits": 52,
+  "tree_files": 234,
+  "py": 46
+ },
+ "live_main_counts": {
+  "commits": 77,
+  "tree_files": 484,
+  "py": 135,
+  "speak_py": 89
+ },
+ "core_py_files": 64,
+ "speak_py_files": 89,
  "buried_evidence": {
   "doctor_modules": [
    "core_forever12",
@@ -410,11 +576,11 @@
    "harness": 5,
    "buried_executable": 9,
    "reservoir_series": 11,
-   "revival_layer": 17
+   "revival_layer": 18
   },
-  "n_modules": 79,
-  "n_critical": 51,
-  "n_runnable": 65,
+  "n_modules": 80,
+  "n_critical": 52,
+  "n_runnable": 66,
   "n_compat_required": 6,
   "modules": [
    {
@@ -1518,6 +1684,25 @@
     "scope": "extended"
    },
    {
+    "path": "easycore/speak_lineage.py",
+    "category": "revival_layer",
+    "importance": "critical",
+    "symbols": [
+     "lineage",
+     "verdict_chain",
+     "shared_base",
+     "cross_lineage",
+     "checks"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "第二十九轮：speak 主线（origin/main 合入的 power_up1..23）谱系、23 轮结论链与跨主线结论对账；只读 git/文本/AST，不执行任何 speak 代码。",
+    "compat_required": false,
+    "import_error": "",
+    "call_deps": [],
+    "scope": "extended"
+   },
+   {
     "path": "easycore/reproduce.py",
     "category": "revival_layer",
     "importance": "critical",
@@ -1854,17 +2039,17 @@
   }
  },
  "checks": {
-  "main_commits": true,
-  "main_tree_files": true,
-  "python_files": true,
+  "historic_baseline_recorded": true,
+  "main_grew_since_baseline": true,
   "buried_scripts": true,
   "contracts": true,
   "contract_refs_in_navigation": 0,
   "doctor_coverage": "6/20",
   "raw_importable": "14/20",
   "compat_importable": "20/20",
-  "registry_covers_all_python": true,
-  "registry_covers_branch_python": true,
+  "registry_covers_main_core_python": true,
+  "registry_covers_core_python": true,
+  "speak_line_separate": true,
   "registry_covers_all_contracts": true
  },
  "ALL_PASS": true

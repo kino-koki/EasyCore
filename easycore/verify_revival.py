@@ -46,7 +46,7 @@ def _git(*a):
 
 def main():
     if '--json' not in sys.argv:
-        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 28)')
+        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 29)')
 
     # --- 1. 机制真复活 ---------------------------------------------------
     rv = revive.run(verbose=False)
@@ -93,15 +93,22 @@ def main():
                       + _git('ls-files', '-o', '--exclude-standard').splitlines())
           if p.endswith('.py')}
     reg_py = {m['path'] for m in R.MODULES if m['path'].endswith('.py')}
-    check('REGISTRY_COVERS_BRANCH', py == reg_py,
-          '{} py / {} registered'.format(len(py), len(reg_py)))
+    # 合并 origin/main 后 speak/ 是独立主线（89 py），
+    # 由 easycore/speak_lineage.py 单独审计，不塞进核心区登记层。
+    core_py = {p for p in py if not p.startswith('speak/')}
+    speak_py = py - core_py
+    check('REGISTRY_COVERS_CORE_PY', core_py == reg_py,
+          '{} core py / {} registered'.format(len(core_py), len(reg_py)))
+    check('SPEAK_TREE_SEPARATE',
+          len(speak_py) >= 80 and not (speak_py & reg_py),
+          '{} speak py audited separately'.format(len(speak_py)))
     compat.install()
     full = R.doctor_all(compat=True)
     check('COMPAT_FULL_IMPORT',
           sum(v is True for v in full.values()) == 20 and len(full) == 20,
           '20/20 core modules importable')
     check('REGISTRY_EXTENDED',
-          len(R.MODULES) == 79 and inv['n_compat_required'] == 6,
+          len(R.MODULES) == 80 and inv['n_compat_required'] == 6,
           '{} entries / {} compat_required'.format(
               len(R.MODULES), inv['n_compat_required']))
 
@@ -135,6 +142,7 @@ def main():
         'EH': 'entry_health.json',
         'RP': 'reproducibility.json',
         'OL': 'orphan_ledger.json',
+        'SL': 'speak_lineage.json',
     }
     for prefix, fn in AUDIT_EVIDENCE.items():
         p = os.path.join(ROOT, 'evidence', fn)
@@ -164,6 +172,16 @@ def main():
               bl.get('merge_compatible'), bl.get('n_rev_added')))
     rp = DETAILS.get('rp_audit', {})
     ol = DETAILS.get('ol_audit', {})
+    sl = DETAILS.get('sl_audit', {})
+    check('SPEAK_LINEAGE_SUBSTANCE',
+          sl.get('n_speak_files', 0) >= 200
+          and sl.get('n_freeze', 0) >= 23
+          and sl.get('n_shared_edges', 0) >= 20
+          and sl.get('n_key_turns', 0) >= 5,
+          '{} files / {} FREEZE / {} shared edges / {} turns'.format(
+              sl.get('n_speak_files'), sl.get('n_freeze'),
+              sl.get('n_shared_edges'), sl.get('n_key_turns')))
+
     check('REPRODUCIBILITY_SUBSTANCE',
           rp.get('n_reproducible', 0) >= 10
           and rp.get('n_archive', 0) >= 3
@@ -225,7 +243,7 @@ def main():
                                      len(v['checks'])))
 
     out = dict(
-        title='feat/sgc-revival 分支开发统一验收（第二十八轮）',
+        title='feat/sgc-revival 分支开发统一验收（第二十九轮）',
         branch='feat/sgc-revival',
         base=_git('rev-parse', '--short', 'origin/main'),
         synthetic=True,
