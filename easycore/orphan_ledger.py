@@ -53,6 +53,13 @@ EXPLANATIONS = {
 }
 
 
+# __main__.py 真实分派的 flag → 模块（arch5 / arch4 新入口）。
+# 这类入口不是 easycore/verify_*.py 命名，不能靠前缀猜，逐项登记。
+FLAG_MODULE_MAP = {
+    'verify-regret': 'easycore/regret.py',
+    'adapt-shards': 'easycore/shards.py',
+}
+
 def _entry_paths():
     """从 overview.ENTRIES 反推被 CLI 直接调用的文件路径。"""
     paths = set()
@@ -67,7 +74,9 @@ def _entry_paths():
             # `python -m easycore --verify-icsp` 这类 flag 入口由
             # __main__ 分派到 easycore/verify_*.py
             flag = last.lstrip('-')
-            if flag.startswith('verify-'):
+            if flag in FLAG_MODULE_MAP:
+                paths.add(FLAG_MODULE_MAP[flag])
+            elif flag.startswith('verify-'):
                 paths.add('easycore/verify_' +
                           flag[len('verify-'):] + '.py')
             continue

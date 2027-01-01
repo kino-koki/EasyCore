@@ -2,8 +2,8 @@
  "title": "EasyCore 登记依赖自动审计",
  "branch": "feat/sgc-revival",
  "method": "AST-only, read-only; no module execution",
- "n_files": 66,
- "in_repo_module_names": 66,
+ "n_files": 74,
+ "in_repo_module_names": 74,
  "files": [
   {
    "path": "easycore/sgc_numpy_test.py",
@@ -769,7 +769,7 @@
   },
   {
    "path": "easycore/__main__.py",
-   "n_lines": 106,
+   "n_lines": 197,
    "top_imports": [
     "json",
     "sys"
@@ -777,7 +777,8 @@
    "lazy_imports": [
     "easycore",
     "harness",
-    "numpy"
+    "numpy",
+    "os"
    ],
    "path_injections": [],
    "absolute_path_refs": [],
@@ -795,6 +796,7 @@
     "harness": "stdlib_or_pkg",
     "json": "stdlib_or_pkg",
     "numpy": "third_party",
+    "os": "stdlib_or_pkg",
     "sys": "stdlib_or_pkg"
    },
    "missing": [],
@@ -1736,7 +1738,7 @@
   },
   {
    "path": "easycore/easy_adapt.py",
-   "n_lines": 1220,
+   "n_lines": 1484,
    "top_imports": [
     "core_forever12",
     "core_sgc_lm",
@@ -2249,7 +2251,7 @@
   },
   {
    "path": "easycore/registry.py",
-   "n_lines": 452,
+   "n_lines": 476,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2343,7 +2345,7 @@
   },
   {
    "path": "easycore/verify_registry.py",
-   "n_lines": 199,
+   "n_lines": 208,
    "top_imports": [
     "__future__",
     "easycore",
@@ -2582,6 +2584,361 @@
    "is_external": false
   },
   {
+   "path": "easycore/prequential.py",
+   "n_lines": 255,
+   "top_imports": [
+    "easy_adapt",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "time"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "arch_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "easy_adapt": "in_repo",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/regret.py",
+   "n_lines": 146,
+   "top_imports": [
+    "easy_adapt",
+    "math",
+    "numpy"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "arch_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "easy_adapt": "in_repo",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/shards.py",
+   "n_lines": 98,
+   "top_imports": [
+    "concurrent",
+    "easy_adapt",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "prequential",
+    "time"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "arch_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "concurrent": "stdlib_or_pkg",
+    "easy_adapt": "in_repo",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "prequential": "in_repo",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/arch_probe.py",
+   "n_lines": 161,
+   "top_imports": [
+    "easy_adapt",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<computed: os.path.join(ROOT, 'easycore')>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "arch_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "easy_adapt": "in_repo",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/arch_round2.py",
+   "n_lines": 145,
+   "top_imports": [
+    "easy_adapt",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "prequential",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [],
+   "path_injections": [
+    "<expr: ROOT>",
+    "<computed: os.path.join(ROOT, 'easycore')>"
+   ],
+   "absolute_path_refs": [
+    "/data/workspace/_r2_resume.npz"
+   ],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "arch_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "easy_adapt": "in_repo",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "prequential": "in_repo",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": [
+     "/data/workspace/_r2_resume.npz"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "harness/arch_round3.py",
+   "n_lines": 236,
+   "top_imports": [
+    "easy_adapt",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [
+    "easycore"
+   ],
+   "path_injections": [
+    "<expr: ROOT>",
+    "<computed: os.path.join(ROOT, 'easycore')>",
+    "<expr: ROOT>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "arch_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "easy_adapt": "in_repo",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/arch_round4.py",
+   "n_lines": 254,
+   "top_imports": [
+    "easy_adapt",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [
+    "easycore"
+   ],
+   "path_injections": [
+    "<expr: ROOT>",
+    "<computed: os.path.join(ROOT, 'easycore')>"
+   ],
+   "absolute_path_refs": [
+    "/data/workspace/_r4_resume_{}.npz"
+   ],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "arch_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "easy_adapt": "in_repo",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": [
+     "/data/workspace/_r4_resume_{}.npz"
+    ]
+   },
+   "is_external": true
+  },
+  {
+   "path": "harness/arch_round5.py",
+   "n_lines": 240,
+   "top_imports": [
+    "easy_adapt",
+    "easycore",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [
+    "easycore"
+   ],
+   "path_injections": [
+    "<expr: ROOT>",
+    "<computed: os.path.join(ROOT, 'easycore')>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "arch_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "easy_adapt": "in_repo",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
    "path": "easycore/signature_audit.py",
    "n_lines": 254,
    "top_imports": [
@@ -2628,7 +2985,7 @@
   },
   {
    "path": "easycore/crossref.py",
-   "n_lines": 256,
+   "n_lines": 291,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2941,7 +3298,7 @@
   },
   {
    "path": "easycore/claim_audit.py",
-   "n_lines": 339,
+   "n_lines": 340,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2990,7 +3347,7 @@
   },
   {
    "path": "easycore/evidence_map.py",
-   "n_lines": 263,
+   "n_lines": 266,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3074,7 +3431,7 @@
   },
   {
    "path": "easycore/verify_revival.py",
-   "n_lines": 300,
+   "n_lines": 302,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3240,15 +3597,15 @@
  "registry_drift": [],
  "unverified_deps": [],
  "summary": {
-  "n_files": 66,
-  "n_in_repo_names": 66,
+  "n_files": 74,
+  "n_in_repo_names": 74,
   "n_missing_names": 20,
   "n_absolute_injections": 3,
   "n_drift": 0,
   "n_unverified_deps": 0,
   "n_files_with_missing": 11,
-  "n_files_with_lazy_imports": 30,
-  "n_files_with_path_refs": 12,
+  "n_files_with_lazy_imports": 33,
+  "n_files_with_path_refs": 14,
   "n_core_lazy_external": 2,
   "missing_module_counts": {
    "simplcore50m": 6,

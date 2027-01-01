@@ -6,9 +6,9 @@
  "docs": [
   {
    "path": "docs/REVIVED_MODULES.md",
-   "n_lines": 384,
-   "n_bytes": 23262,
-   "n_current_section_lines": 21
+   "n_lines": 401,
+   "n_bytes": 24324,
+   "n_current_section_lines": 22
   },
   {
    "path": "docs/REVIVAL_DEV_ROUND2.md",
@@ -63,23 +63,29 @@
    "n_lines": 88,
    "n_bytes": 4056,
    "n_current_section_lines": 0
+  },
+  {
+   "path": "docs/REVIVAL_DEV_ROUND11.md",
+   "n_lines": 85,
+   "n_bytes": 4125,
+   "n_current_section_lines": 0
   }
  ],
  "truth": {
-  "registry": 82,
-  "branch_py": 66,
+  "registry": 90,
+  "branch_py": 74,
   "contracts": 16,
   "doctor_coverage": 6,
-  "raw_importable": 14,
-  "compat_importable": 20,
+  "raw_importable": 17,
+  "compat_importable": 23,
   "buried_executables": 9,
   "missing_names": 20,
   "cli_entries": 40,
   "revived_modules": 8,
   "core_checks": 9,
-  "acceptance_checks": 160,
+  "acceptance_checks": 161,
   "registry_checks": 14,
-  "evidence_files": 168,
+  "evidence_files": 173,
   "contract_lines": 646,
   "checkable_contracts": 0,
   "gates_missing": 3,
@@ -160,16 +166,16 @@
    "key": "raw_importable",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 14,
-   "truth": 14,
-   "scope": "CURRENT_EXACT",
+   "truth": 17,
+   "scope": "STRUCTURAL_CONSTANT",
    "ok": true
   },
   {
    "key": "compat_importable",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 20,
-   "truth": 20,
-   "scope": "CURRENT_EXACT",
+   "truth": 23,
+   "scope": "STRUCTURAL_CONSTANT",
    "ok": true
   },
   {
@@ -200,7 +206,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 14,
-   "truth": 160,
+   "truth": 161,
    "scope": "STRUCTURAL_CONSTANT",
    "ok": true
   },
@@ -208,7 +214,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 14,
-   "truth": 160,
+   "truth": 161,
    "scope": "STRUCTURAL_CONSTANT",
    "ok": true
   },
@@ -247,17 +253,17 @@
  ],
  "n_current_claims": 12,
  "current_docs": [
-  "docs/REVIVAL_DEV_ROUND10.md",
+  "docs/REVIVAL_DEV_ROUND11.md",
   "docs/REVIVED_MODULES.md"
  ],
- "latest_round_doc": "docs/REVIVAL_DEV_ROUND10.md",
+ "latest_round_doc": "docs/REVIVAL_DEV_ROUND11.md",
  "stale_current_claims": [],
  "historical_snapshots": [
   {
    "key": "registry_entries",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 66,
-   "truth": 82,
+   "truth": 90,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -265,7 +271,7 @@
    "key": "registry_entries",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 66,
-   "truth": 82,
+   "truth": 90,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -289,7 +295,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 18,
-   "truth": 160,
+   "truth": 161,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -297,7 +303,7 @@
    "key": "registry_entries",
    "doc": "docs/REVIVAL_DEV_ROUND2.md",
    "value": 69,
-   "truth": 82,
+   "truth": 90,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -321,15 +327,15 @@
    "key": "compat_importable",
    "doc": "docs/REVIVAL_DEV_ROUND2.md",
    "value": 20,
-   "truth": 20,
+   "truth": 23,
    "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
+   "matches_current": false
   },
   {
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND2.md",
    "value": 18,
-   "truth": 160,
+   "truth": 161,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -361,17 +367,17 @@
    "key": "raw_importable",
    "doc": "docs/REVIVAL_DEV_ROUND3.md",
    "value": 14,
-   "truth": 14,
+   "truth": 17,
    "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
+   "matches_current": false
   },
   {
    "key": "compat_importable",
    "doc": "docs/REVIVAL_DEV_ROUND3.md",
    "value": 20,
-   "truth": 20,
+   "truth": 23,
    "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
+   "matches_current": false
   },
   {
    "key": "cli_entries",
@@ -409,7 +415,7 @@
    "key": "registry_entries",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 72,
-   "truth": 82,
+   "truth": 90,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -417,7 +423,7 @@
    "key": "registry_entries",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 74,
-   "truth": 82,
+   "truth": 90,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -425,7 +431,7 @@
    "key": "branch_py",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 58,
-   "truth": 66,
+   "truth": 74,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -433,7 +439,7 @@
    "key": "branch_py",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 58,
-   "truth": 66,
+   "truth": 74,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -481,17 +487,17 @@
    "key": "raw_importable",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 14,
-   "truth": 14,
+   "truth": 17,
    "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
+   "matches_current": false
   },
   {
    "key": "compat_importable",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 20,
-   "truth": 20,
+   "truth": 23,
    "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
+   "matches_current": false
   },
   {
    "key": "missing_names",
@@ -521,7 +527,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 66,
-   "truth": 160,
+   "truth": 161,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -529,7 +535,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 66,
-   "truth": 160,
+   "truth": 161,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -537,7 +543,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 66,
-   "truth": 160,
+   "truth": 161,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -545,7 +551,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 14,
-   "truth": 160,
+   "truth": 161,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -553,7 +559,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 14,
-   "truth": 160,
+   "truth": 161,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -593,7 +599,7 @@
    "key": "registry_entries",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 77,
-   "truth": 82,
+   "truth": 90,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -601,7 +607,7 @@
    "key": "registry_entries",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 77,
-   "truth": 82,
+   "truth": 90,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -609,7 +615,7 @@
    "key": "branch_py",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 61,
-   "truth": 66,
+   "truth": 74,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -617,7 +623,7 @@
    "key": "branch_py",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 61,
-   "truth": 66,
+   "truth": 74,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -657,17 +663,17 @@
    "key": "raw_importable",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 14,
-   "truth": 14,
+   "truth": 17,
    "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
+   "matches_current": false
   },
   {
    "key": "compat_importable",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 20,
-   "truth": 20,
+   "truth": 23,
    "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
+   "matches_current": false
   },
   {
    "key": "missing_names",
@@ -705,7 +711,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 10,
-   "truth": 160,
+   "truth": 161,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -713,7 +719,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 10,
-   "truth": 160,
+   "truth": 161,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -753,7 +759,7 @@
    "key": "registry_entries",
    "doc": "docs/REVIVAL_DEV_ROUND6.md",
    "value": 79,
-   "truth": 82,
+   "truth": 90,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -761,7 +767,7 @@
    "key": "branch_py",
    "doc": "docs/REVIVAL_DEV_ROUND6.md",
    "value": 63,
-   "truth": 66,
+   "truth": 74,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -769,7 +775,7 @@
    "key": "branch_py",
    "doc": "docs/REVIVAL_DEV_ROUND6.md",
    "value": 63,
-   "truth": 66,
+   "truth": 74,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -809,17 +815,17 @@
    "key": "raw_importable",
    "doc": "docs/REVIVAL_DEV_ROUND6.md",
    "value": 14,
-   "truth": 14,
+   "truth": 17,
    "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
+   "matches_current": false
   },
   {
    "key": "compat_importable",
    "doc": "docs/REVIVAL_DEV_ROUND6.md",
    "value": 20,
-   "truth": 20,
+   "truth": 23,
    "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
+   "matches_current": false
   },
   {
    "key": "missing_names",
@@ -932,14 +938,14 @@
    "doc": "docs/REVIVAL_DEV_ROUND3.md",
    "kind": "evidence_stock_snapshot",
    "value": 151,
-   "current": 168,
+   "current": 173,
    "is_snapshot": true
   },
   {
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "kind": "evidence_stock_snapshot",
    "value": 151,
-   "current": 168,
+   "current": 173,
    "is_snapshot": true
   }
  ],
@@ -1013,6 +1019,11 @@
    "不产",
    "0 修改",
    "只读"
+  ],
+  "docs/REVIVAL_DEV_ROUND11.md": [
+   "不判定契约",
+   "不产",
+   "只读"
   ]
  },
  "claim_key_coverage": {
@@ -1027,20 +1038,20 @@
   "core_checks": 3
  },
  "claim_scope_counts": {
-  "CURRENT_EXACT": 10,
-  "STRUCTURAL_CONSTANT": 2
+  "CURRENT_EXACT": 8,
+  "STRUCTURAL_CONSTANT": 4
  },
- "head": "259cf0b",
+ "head": "fe50539",
  "summary": {
-  "n_docs": 10,
+  "n_docs": 11,
   "n_claim_specs": 12,
   "n_current_claims": 12,
-  "n_exact": 10,
-  "n_structural": 2,
+  "n_exact": 8,
+  "n_structural": 4,
   "n_stale": 0,
   "n_historical": 84,
   "n_point_in_time": 2,
-  "n_docs_with_disclaimer": 10,
+  "n_docs_with_disclaimer": 11,
   "claim_key_coverage": {
    "contracts": 1,
    "raw_importable": 1,

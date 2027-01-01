@@ -4,10 +4,10 @@
  "method": "read-only git/text/AST; NO execution of speak code, NO training, NO contract verdict, NO capability numbers",
  "disclaimer": "Independent chains do NOT prove each other: different metrics (prequential bpc vs G1-G6 speech vs read-only audits), different corpora, different frozen criteria.",
  "base": "e79cc39",
- "main_tip": "c1abb94",
+ "main_tip": "4cc9651",
  "summary": {
   "n_speak_files": 263,
-  "n_commits": 30,
+  "n_commits": 35,
   "n_py": 98,
   "n_evidence_json": 107,
   "n_md": 29,
@@ -37,9 +37,9 @@
   "branch": "feat/sgc-revival",
   "method": "read-only git + text/AST scan; NO import/execute of speak modules",
   "main_base": "e79cc39",
-  "main_tip": "c1abb94",
+  "main_tip": "4cc9651",
   "n_speak_files": 263,
-  "n_commits": 30,
+  "n_commits": 35,
   "n_py": 98,
   "n_evidence_json": 107,
   "n_md": 29,
@@ -196,6 +196,31 @@
     "sha": "c1abb94",
     "date": "2027-01-01",
     "subject": "power27(speak): swapping the SOLVER keeps the 3-task ceiling but yields a new cheap Pareto pole (GDA 860,808 B)"
+   },
+   {
+    "sha": "32d2695",
+    "date": "2027-01-01",
+    "subject": "arch1(easy): decouple vocab size from fixed-capacity slots, opt-in"
+   },
+   {
+    "sha": "6dfde49",
+    "date": "2027-01-01",
+    "subject": "arch2(easy): make 1B-token prequential adaptation runnable on CPU"
+   },
+   {
+    "sha": "4acb25e",
+    "date": "2027-01-01",
+    "subject": "arch3(easy): budgeted addressing pushes the long-stream plateau back"
+   },
+   {
+    "sha": "d3ae388",
+    "date": "2027-01-01",
+    "subject": "arch4(easy): slot-conditional AA reuses dead state, 1e9 sharded on 14 cores"
+   },
+   {
+    "sha": "4cc9651",
+    "date": "2027-01-01",
+    "subject": "arch5(easy): verification closeout; no architecture change"
    }
   ],
   "freeze_docs": [
@@ -726,7 +751,7 @@
  "verdict_chain": {
   "title": "speak 主线 23 轮结论链",
   "method": "read-only commit subjects + FREEZE titles; annotations are text registrations, NOT capability judgements",
-  "n_commits": 30,
+  "n_commits": 35,
   "n_key_turns": 10,
   "key_turns": {
    "68f9205": "r1: 零 unk 字节表示",
@@ -950,6 +975,41 @@
     "subject": "power27(speak): swapping the SOLVER keeps the 3-task ceiling but yields a new cheap Pareto pole (GDA 860,808 B)",
     "is_key_turn": true,
     "annotation": "r27: 对称另一半（固定特征、只换求解器）得到 SOLVER-ALSO-BOUNDED；覆盖上限仍 3、H1 强度闸仍 FAIL，但 GDA 以 860,808 B 拿到便宜-Pareto 新极点（count 0.4965 为历史最高）"
+   },
+   {
+    "sha": "32d2695",
+    "date": "2027-01-01",
+    "subject": "arch1(easy): decouple vocab size from fixed-capacity slots, opt-in",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "6dfde49",
+    "date": "2027-01-01",
+    "subject": "arch2(easy): make 1B-token prequential adaptation runnable on CPU",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "4acb25e",
+    "date": "2027-01-01",
+    "subject": "arch3(easy): budgeted addressing pushes the long-stream plateau back",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "d3ae388",
+    "date": "2027-01-01",
+    "subject": "arch4(easy): slot-conditional AA reuses dead state, 1e9 sharded on 14 cores",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "4cc9651",
+    "date": "2027-01-01",
+    "subject": "arch5(easy): verification closeout; no architecture change",
+    "is_key_turn": false,
+    "annotation": null
    }
   ]
  },

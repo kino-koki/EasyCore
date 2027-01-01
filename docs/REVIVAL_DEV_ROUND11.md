@@ -48,12 +48,23 @@
    `EXTERNAL_RUN_EVIDENCE_REGISTERED` 单独登记这 2 条仓库外引用。
    只读登记，不补文件、不改引用。
 
+### 两个新孤儿的可核验理由
+
+`regret.py` / `shards.py` 被 `orphan_ledger` 判为 `NEEDS_REVIEW`，
+不是放宽阈值，而是查出 `__main__.py` 的真实分派：
+`--verify-regret`（2.0 s，7 条遗憾界断言）与 `--adapt-shards`
+（1B-token 分片，重型）。据此在 `overview.ENTRIES` 登记这两个真实
+入口、`orphan_ledger` 加 `FLAG_MODULE_MAP` 精确映射、
+`entry_health` 把前者纳入验收、后者标 `SLOW_EXCLUDED`。
+`NEEDS_REVIEW` 回到 **1**（仍是 `core_forever7.py`），
+导航入口 40→**42**。
+
 ## 三、合入后的实时读数
 
 | 项 | 值 |
 |---|---:|
 | 登记层 | **90 项（74 py + 16 契约）** |
-| 导航入口 | 40 |
+| 导航入口 | 42 |
 | 跨文档引用 | 135 md / 410 条 / 277 跨区 / 8 个已登记断点 |
 | 可复现契约 | 19（14 可重生成 / 5 归档 / 40 仓库外） |
 | 孤儿 | 42（1 待复核） |

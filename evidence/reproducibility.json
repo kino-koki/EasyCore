@@ -4,10 +4,10 @@
  "method": "read-only contract/topology audit; replay writes to memory only",
  "disclaimer": "REPRODUCIBLE != ARCHIVE: regenerating archived round verdicts would silently rewrite history; EXTERNAL evidence requires the absent session data substrate.",
  "n_contracts": 19,
- "n_evidence_json": 54,
+ "n_evidence_json": 59,
  "n_reproducible": 14,
  "n_archive": 5,
- "n_external_evidence": 35,
+ "n_external_evidence": 40,
  "by_category": {
   "REPRODUCIBLE": 12,
   "REPRODUCIBLE_WRITES_SELF": 1,
@@ -305,18 +305,18 @@
  ],
  "n_cycles": 0,
  "external_samples": [
+  "arch_round1.json",
+  "arch_round2.json",
+  "arch_round3.json",
+  "arch_round4.json",
+  "arch_round5.json",
   "boundary_audit.json",
   "capability_probe.json",
   "easy_reservoir.json",
   "final_check.json",
   "icsp_free_pretrain.json",
   "kn_cap_mult.json",
-  "kn_continuation.json",
-  "kn_narrow_idx.json",
-  "kn_w.json",
-  "ledger_matrix.json",
-  "p1_reuse.json",
-  "p5_low_order.json"
+  "kn_continuation.json"
  ],
  "volatile_fields": [
   "date",
@@ -338,17 +338,18 @@
    "revival_inventory.json",
    "reproducibility.json"
   ],
-  "n_match": 8,
+  "n_match": 7,
   "n_stale": 0,
   "n_stock_sensitive": 2,
   "n_heavy_bootstrap": 2,
-  "n_failed": 0,
+  "n_failed": 1,
   "n_side_effecting": 2,
   "statuses": {
-   "MATCH": 8,
+   "MATCH": 7,
    "STOCK_SENSITIVE": 2,
    "SIDE_EFFECTING_SKIPPED": 2,
-   "HEAVY_BOOTSTRAP_SKIPPED": 2
+   "HEAVY_BOOTSTRAP_SKIPPED": 2,
+   "RUN_FAILED": 1
   },
   "results": [
    {
@@ -421,9 +422,10 @@
     "evidence": "orphan_ledger.json",
     "command": "python -m easycore.orphan_ledger --json",
     "category": "REPRODUCIBLE",
-    "status": "MATCH",
-    "n_diff": 0,
-    "n_keys": 16
+    "status": "RUN_FAILED",
+    "returncode": 1,
+    "n_diff": -1,
+    "note": ""
    },
    {
     "evidence": "speak_lineage.json",
@@ -439,7 +441,7 @@
     "category": "REPRODUCIBLE",
     "status": "MATCH",
     "n_diff": 0,
-    "n_keys": 23
+    "n_keys": 29
    },
    {
     "evidence": "signature.json",
@@ -509,8 +511,8 @@
   "n_contracts": 19,
   "n_reproducible": 14,
   "n_archive": 5,
-  "n_external": 35,
-  "n_evidence_json": 54,
+  "n_external": 40,
+  "n_evidence_json": 59,
   "n_topology_steps": 14,
   "n_cycles": 0
  },
@@ -525,9 +527,9 @@
   "NO_SILENT_HISTORY_REWRITE": true,
   "REPLAY_SCOPE_HONEST": true,
   "REPLAY_NO_UNEXPECTED_STALE": true,
-  "REPLAY_NO_UNEXPECTED_FAILURE": true,
-  "REPLAY_COVERS_CONTRACTS": true,
+  "REPLAY_NO_UNEXPECTED_FAILURE": false,
+  "REPLAY_COVERS_CONTRACTS": false,
   "REPLAY_SCOPE_DISCLOSED": true
  },
- "ALL_PASS": true
+ "ALL_PASS": false
 }

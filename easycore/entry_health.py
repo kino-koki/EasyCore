@@ -55,9 +55,12 @@ BOOTSTRAP_EXCLUDED = {'python -m easycore.reproduce',
                       'python -m easycore.crossref --matrix',
                       'python -m easycore.signature_audit',
                       'python -m easycore.signature_audit --rewrites'}
+
 # 重型入口：--verify-cap 会跑训练/评测（实测 >300s 未完成），
 # 不在「只读自检」范围内，如实标 SLOW_EXCLUDED 而非假装通过。
-SLOW_EXCLUDED = {'python -m easycore --verify-cap'}
+SLOW_EXCLUDED = {'python -m easycore --verify-cap',
+                 # arch2/arch4 的 1B-token 分片适配，重型运行入口
+                 'python -m easycore --adapt-shards'}
 # 诊断型入口：本就该报 rc=1 / FAIL 来暴露原始导入缺口，
 # 把它当 UNHEALTHY 是误判，但也绝不能当作 PASS。
 EXPECTED_DIAGNOSTIC = {'python -m easycore.registry --doctor'}
@@ -66,6 +69,7 @@ EXPECTED_DIAGNOSTIC = {'python -m easycore.registry --doctor'}
 CIRCULAR_EXCLUDED = {'python -m easycore.verify_revival'}
 # 验收型：输出里必须出现 ALL_PASS = True（或 ALL_PASS True）
 ACCEPTANCE = {'python -m easycore --verify',
+              'python -m easycore --verify-regret',
               'python -m easycore --verify-icsp',
               'python -m easycore.verify_registry',
               'python -m easycore.verify_revival',

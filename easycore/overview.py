@@ -30,6 +30,9 @@ ENTRIES = [
     ('python -m easycore --doctor', '核心包 doctor（覆盖 6/20 的缺口证据）'),
     ('python -m easycore --verify', '9 项自包含机制断言'),
     ('python -m easycore --verify-icsp', 'ICSP 零训练模式断言'),
+    ('python -m easycore --verify-regret', 'arch5 遗憾界 7 条可运行断言'),
+    ('python -m easycore --adapt-shards', 'arch4/arch2 1B-token 分片适配（重型）'),
+
     ('python -m easycore --verify-cap', '攻坚系列守护'),
     ('python -m easycore.registry', '66+ 项模块分类清单'),
     ('python -m easycore.registry --doctor', '逐模块导入诊断'),
