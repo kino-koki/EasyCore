@@ -1,0 +1,39 @@
+{
+ "round": "arch7: CI bootstrap / corpus portability",
+ "ci_run": "53140459501",
+ "ci_conclusion_before": "failure @ fast/verify-boundary",
+ "ci_conclusion_after": "to be verified by GitHub Actions",
+ "root_cause": "harness/real_text_eval.py hardcodes /usr/lib/python3.10 system corpus paths (session data底座); missing on runner",
+ "fix": "three-tier corpus resolution: L1 absolute (bitexact), L2 stdlib parallel system texts via sysconfig/numpy, L3 repo texts",
+ "corpus_source_registration": "CORPUS_SOURCE dict + real_text_eval.run() JSON field + CI print step",
+ "attempts": {
+  "repo_fallback_L3": {
+   "verify_boundary": "PASS",
+   "real_eval_light": "PASS",
+   "verify_easy": "ALL_PASS=False",
+   "verify_cap": "ALL_PASS=False",
+   "note": "corpus statistics changed; rejected"
+  },
+  "stdlib_fallback_L2": {
+   "verify_boundary": "PASS (4/4)",
+   "verify_easy": "ALL_PASS=True 38/38",
+   "verify_cap": "ALL_PASS=True",
+   "real_eval_full": "not completed locally (>19min, same slow tier as L1); weekly CI timeout 90min"
+  }
+ },
+ "local_L1_official": {
+  "verify_easy": "38/38 PASS",
+  "numpy": "2.5.5",
+  "p0_bitexact": true
+ },
+ "ci_layering": {
+  "fast": "seconds",
+  "full": "~10min (light real-eval)",
+  "evidence": "weekly/manual, timeout 90min",
+  "json_flag_is_full_tier": true
+ },
+ "boundary": {
+  "architecture_change": false,
+  "claims": "no scale-quality or SOTA claim; L2 guards invariants only, not new official evidence"
+ }
+}

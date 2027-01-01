@@ -1,0 +1,134 @@
+name: EasyCore CI
+
+# 只依赖 numpy；不使用外部语料、不使用 GPU、不下载模型权重。
+# 分层：fast 秒级守护（每次 push/PR）→ full 分钟级判定 → evidence 手动/周度自检。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'   # 周一 04:17 UTC 周度自检
+
+permissions:
+  contents: read
+
+concurrency:
+  group: easycore-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: '1'
+  OPENBLAS_NUM_THREADS: '1'   # 每个 job 单流，避免 BLAS 线程争用
+  MPLBACKEND: 'Agg'
+
+jobs:
+  fast:
+    name: fast guards (秒级)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy>=1.24"
+      - name: doctor
+        run: python -m easycore --doctor
+      # 显式打印 harness 语料三级解析的命中来源（CI 上通常是 L2 stdlib）
+      - name: corpus source
+        run: python -c "from harness.real_text_eval import corpus, CORPUS_SOURCE; corpus('english_prose'); corpus('python_code'); print(CORPUS_SOURCE)"
+      - name: verify (9 项独立机制验证)
+        run: python -m easycore --verify --json
+      - name: verify-icsp (10 项)
+        run: python -m easycore --verify-icsp
+      - name: verify-regret (7 条可运行遗憾界断言)
+        run: python -m easycore --verify-regret --steps 2500
+      - name: verify-boundary (定容/饱和边界 + V>256 自适应列宽)
+        run: python -m easycore --verify-boundary
+      - name: verify-matrix (参数化替代表达)
+        run: python -m easycore --verify-matrix
+      - name: verify-probe (quick 探针格式自检)
+        run: python -m easycore --verify-probe
+
+  full:
+    name: full verdict (分钟级)
+    needs: fast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy>=1.24"
+      - name: verify-easy (38/38)
+        run: python -m easycore --verify-easy --json | tee verify-easy.json
+      - name: verify-cap (opt-in 能力档，约 5 分钟)
+        run: python -m easycore --verify-cap --json | tee verify-cap.json
+      # 注意：--json 会让 real_text_eval 进入 full 档（昂贵扫描），
+      # 轻量档用不带 --json 的人读输出；full 档放在 evidence/nightly。
+      - name: real-eval (真实文本评测，轻量档)
+        run: python -m easycore --real-eval
+      - name: upload verdicts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: easycore-verdicts
+          path: |
+            verify-easy.json
+            verify-cap.json
+          retention-days: 14
+
+  evidence:
+    name: evidence harness 自检 (手动/周度)
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    needs: fast
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy>=1.24"
+      - name: real-eval --json (full 档扫描，慢，仅周度/手动)
+        run: python -m easycore --real-eval --json | tee real-eval-full.json
+      # quick 档只验脚本可运行/格式/逐位等价断言；正式判定用 18 seeds，
+      # 在本地或实机跑 harness/arch_roundN.py（不带 --quick）。
+      # 注意：quick 会临时改写 evidence/*.json，CI 不提交，仅上传为 artifact。
+      - name: verify-stat (quick 统计自检，约 2.5 分钟)
+        run: python -m easycore --verify-stat
+      - name: arch2 quick
+        run: python harness/arch_round2.py --quick
+      - name: arch3 quick
+        run: python harness/arch_round3.py --quick
+      - name: arch4 quick
+        run: python harness/arch_round4.py --quick
+      - name: arch5 quick
+        run: python harness/arch_round5.py --quick
+      - name: machine_bench calibrate (2 workers, 校准脚本可运行)
+        run: python harness/machine_bench.py --calibrate --workers 1,2 --cal-tokens 1000 --out /tmp/machine_bench.json
+      - name: upload self-check evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: easycore-evidence-selfcheck
+          path: |
+            evidence/arch_round2.json
+            evidence/arch_round3.json
+            evidence/arch_round4.json
+            evidence/arch_round5.json
+            real-eval-full.json
+            /tmp/machine_bench.json
+          retention-days: 14
