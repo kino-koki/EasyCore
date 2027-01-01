@@ -1,0 +1,244 @@
+{
+ "round": "arch2: 1B-scale prequential adaptation",
+ "quick": false,
+ "p0_default_bitexact": {
+  "ALL_PASS": true,
+  "bpc": 1.818290541560713,
+  "state_bytes": 305698
+ },
+ "hotpath": [
+  {
+   "readout": "rls",
+   "tok_per_s": 2704.0,
+   "state_bytes": 489320,
+   "days_for_1e9": 4.28,
+   "flushes": null
+  },
+  {
+   "readout": "chunk",
+   "tok_per_s": 2276.1,
+   "state_bytes": 704360,
+   "days_for_1e9": 5.08,
+   "flushes": 11
+  }
+ ],
+ "long_stream": {
+  "n": 200000,
+  "bpc": 3.4746,
+  "accuracy": 0.3743,
+  "uniform_bpc": 8.0,
+  "tok_per_s": 2818.8,
+  "elapsed_s": 71.0,
+  "state_bytes": 489320,
+  "mem2_decays": 2,
+  "max_assoc_count": 3978,
+  "max_mem2_count": 661,
+  "guard": {
+   "verdict": "still_improving",
+   "bpc_tail": [
+    3.3426,
+    3.1207,
+    3.3976,
+    3.3729,
+    3.4017,
+    3.2932
+   ],
+   "bpc_spread": 0.281,
+   "expert_locked": true,
+   "top_expert": "back",
+   "uint16_saturated": false,
+   "windows": 6,
+   "note": "plateau is a ledger fact, not a capability claim"
+  },
+  "windows": [
+   {
+    "seen": 20000,
+    "bpc": 4.2401,
+    "accuracy": 0.3379,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 359,
+    "max_mem2_count": 130,
+    "state_bytes": 489320
+   },
+   {
+    "seen": 40000,
+    "bpc": 3.6315,
+    "accuracy": 0.3725,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 765,
+    "max_mem2_count": 276,
+    "state_bytes": 489320
+   },
+   {
+    "seen": 60000,
+    "bpc": 3.5878,
+    "accuracy": 0.3613,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 1206,
+    "max_mem2_count": 439,
+    "state_bytes": 489320
+   },
+   {
+    "seen": 80000,
+    "bpc": 3.3578,
+    "accuracy": 0.3817,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 1587,
+    "max_mem2_count": 566,
+    "state_bytes": 489320
+   },
+   {
+    "seen": 100000,
+    "bpc": 3.3426,
+    "accuracy": 0.3822,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 1956,
+    "max_mem2_count": 376,
+    "state_bytes": 489320
+   },
+   {
+    "seen": 120000,
+    "bpc": 3.1207,
+    "accuracy": 0.4132,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 2354,
+    "max_mem2_count": 507,
+    "state_bytes": 489320
+   },
+   {
+    "seen": 140000,
+    "bpc": 3.3976,
+    "accuracy": 0.3726,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 2764,
+    "max_mem2_count": 615,
+    "state_bytes": 489320
+   },
+   {
+    "seen": 160000,
+    "bpc": 3.3729,
+    "accuracy": 0.3634,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 3135,
+    "max_mem2_count": 732,
+    "state_bytes": 489320
+   },
+   {
+    "seen": 180000,
+    "bpc": 3.4017,
+    "accuracy": 0.3746,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 3544,
+    "max_mem2_count": 502,
+    "state_bytes": 489320
+   },
+   {
+    "seen": 200000,
+    "bpc": 3.2932,
+    "accuracy": 0.3831,
+    "expert_weights": {
+     "fast": 0.0,
+     "mem": 0.0,
+     "mem2": 0.0,
+     "spec": 0.0,
+     "prior": 0.0,
+     "uniform": 0.0,
+     "back": 1.0
+    },
+    "max_assoc_count": 3978,
+    "max_mem2_count": 661,
+    "state_bytes": 489320
+   }
+  ]
+ },
+ "resume_bitexact": {
+  "EXACT": true,
+  "resume_bpc": 4.8447,
+  "full_bpc": 4.8447,
+  "state_bitexact": true
+ },
+ "projection": {
+  "cpu": "Xeon E5-2690 v4 (14c/28t, DDR4-2400 4ch, AVX2)",
+  "cores": 1,
+  "tok_per_s": 2452.0,
+  "days_for_1e9": 4.72,
+  "note": "linear extrapolation from measured single-stream throughput; multi-core only via independent seed shards"
+ },
+ "boundary": {
+  "readout_note": "chunk mode freezes W inside a chunk (chunk-lag); not bitexact with strict prequential RLS",
+  "cap_note": "'decay' halves counts + compacts linked list on cap (sliding-window forgetting); not bitexact)",
+  "claims": "toy mechanism-level; no scale-quality or SOTA claim"
+ }
+}

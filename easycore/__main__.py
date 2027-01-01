@@ -88,6 +88,46 @@ def main():
         if as_json:
             print(json.dumps(r, indent=1, ensure_ascii=False))
         return 0 if r['ALL_PASS'] else 1
+    if '--adapt-run' in a:
+        # Prequential adaptation on a real byte stream (see docs/EASY_ARCH_ROUND2.md)
+        from easycore.prequential import ByteTokenizer, PrequentialRunner
+        import os
+        import numpy as np
+
+        def opt(name, default=None):
+            return a[a.index(name) + 1] if name in a and a.index(name) + 1 < len(a) else default
+
+        src = opt('--input')
+        V = int(opt('--V', 256))
+        n = int(opt('--tokens', 100000))
+        window = int(opt('--window', max(n // 8, 1)))
+        readout = opt('--readout', 'rls')
+        tok = ByteTokenizer(V=V)
+        if src and os.path.isfile(src):
+            data = open(src, 'rb').read()
+            seq = tok.encode_bytes(data)
+        else:
+            # 无外部语料时用仓库内 README 作可复现的真实文本
+            here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            data = open(os.path.join(here, 'README.md'), 'rb').read()
+            seq = tok.encode_bytes(data)
+        seq = np.resize(seq, n)
+        kw = dict(V=V, vocab_mode=opt('--vocab-mode', 'id'),
+                  readout=readout,
+                  cap_policy=opt('--cap-policy', 'decay' if n > 100000 else 'raise'))
+        if readout == 'chunk':
+            kw['readout_chunk'] = int(opt('--chunk', 256))
+        ck = opt('--resume')
+        r = PrequentialRunner.load(ck, **kw) if ck and os.path.isfile(ck) else PrequentialRunner(**kw)
+        out = r.run(seq, window=window)
+        save = opt('--save')
+        if save:
+            r.save(save)
+        print(json.dumps(dict(summary={k: v for k, v in out.items() if k != 'windows'},
+                             guard=r.saturation_guard(),
+                             windows=out['windows']),
+                        indent=1, ensure_ascii=False))
+        return 0
     if '--easy-demo' in a:
         from easycore import Easy
         from easycore.easy_adapt import bigram_seq
