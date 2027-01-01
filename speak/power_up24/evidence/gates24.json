@@ -1,0 +1,427 @@
+{
+ "mode": "gates24",
+ "summary": {
+  "copy_last": {
+   "T2": {
+    "mean_base": 0.0335,
+    "mean_new": 0.0503,
+    "mean_delta": 0.0169,
+    "ci95": [
+     0.0099,
+     0.0236
+    ],
+    "pos": 16,
+    "neg": 2,
+    "p_sign": 0.0006561279296875,
+    "local_upper": 0.0344,
+    "exceeds_local": true,
+    "acc_short": 0.0375,
+    "acc_long": 0.0632,
+    "p_holm": 0.00721741,
+    "holm_sig": true
+   },
+   "T3": {
+    "unavailable": true,
+    "n_available": 0,
+    "note": "全部/部分 job fail-loud aborted；按预登记不作通过、不参与 Holm"
+   }
+  },
+  "parity": {
+   "T2": {
+    "mean_base": 0.4991,
+    "mean_new": 0.4995,
+    "mean_delta": 0.0004,
+    "ci95": [
+     -0.0168,
+     0.017
+    ],
+    "pos": 12,
+    "neg": 6,
+    "p_sign": 0.1189422607421875,
+    "local_upper": 0.5031,
+    "exceeds_local": false,
+    "acc_short": 0.5035,
+    "acc_long": 0.4955,
+    "p_holm": 1.0,
+    "holm_sig": false
+   },
+   "T3": {
+    "mean_base": 0.4991,
+    "mean_new": 0.4995,
+    "mean_delta": 0.0004,
+    "ci95": [
+     -0.0168,
+     0.017
+    ],
+    "pos": 12,
+    "neg": 6,
+    "p_sign": 0.1189422607421875,
+    "local_upper": 0.5031,
+    "exceeds_local": false,
+    "acc_short": 0.5035,
+    "acc_long": 0.4955,
+    "p_holm": 1.0,
+    "holm_sig": false
+   }
+  },
+  "count": {
+   "T2": {
+    "mean_base": 0.2837,
+    "mean_new": 0.4818,
+    "mean_delta": 0.1981,
+    "ci95": [
+     0.1849,
+     0.2115
+    ],
+    "pos": 18,
+    "neg": 0,
+    "p_sign": 3.814697265625e-06,
+    "local_upper": 0.3875,
+    "exceeds_local": true,
+    "acc_short": 0.2417,
+    "acc_long": 0.7219,
+    "p_holm": 5.722e-05,
+    "holm_sig": true
+   },
+   "T3": {
+    "mean_base": 0.2837,
+    "mean_new": 0.4818,
+    "mean_delta": 0.1981,
+    "ci95": [
+     0.1849,
+     0.2115
+    ],
+    "pos": 18,
+    "neg": 0,
+    "p_sign": 3.814697265625e-06,
+    "local_upper": 0.3875,
+    "exceeds_local": true,
+    "acc_short": 0.2417,
+    "acc_long": 0.7219,
+    "p_holm": 5.722e-05,
+    "holm_sig": true
+   }
+  },
+  "palindrome": {
+   "T2": {
+    "mean_base": 0.4917,
+    "mean_new": 0.4977,
+    "mean_delta": 0.0061,
+    "ci95": [
+     -0.0122,
+     0.0248
+    ],
+    "pos": 11,
+    "neg": 7,
+    "p_sign": 0.2403411865234375,
+    "local_upper": 0.525,
+    "exceeds_local": false,
+    "acc_short": 0.4972,
+    "acc_long": 0.4983,
+    "p_holm": 1.0,
+    "holm_sig": false
+   },
+   "T3": {
+    "mean_base": 0.4917,
+    "mean_new": 0.4977,
+    "mean_delta": 0.0061,
+    "ci95": [
+     -0.0122,
+     0.0248
+    ],
+    "pos": 11,
+    "neg": 7,
+    "p_sign": 0.2403411865234375,
+    "local_upper": 0.525,
+    "exceeds_local": false,
+    "acc_short": 0.4972,
+    "acc_long": 0.4983,
+    "p_holm": 1.0,
+    "holm_sig": false
+   }
+  },
+  "anagram": {
+   "T2": {
+    "mean_base": 0.487,
+    "mean_new": 0.4993,
+    "mean_delta": 0.0123,
+    "ci95": [
+     -0.0078,
+     0.0316
+    ],
+    "pos": 11,
+    "neg": 6,
+    "p_sign": 0.2403411865234375,
+    "local_upper": 0.525,
+    "exceeds_local": false,
+    "acc_short": 0.4993,
+    "acc_long": 0.4993,
+    "p_holm": 1.0,
+    "holm_sig": false
+   },
+   "T3": {
+    "mean_base": 0.487,
+    "mean_new": 0.4993,
+    "mean_delta": 0.0123,
+    "ci95": [
+     -0.0078,
+     0.0316
+    ],
+    "pos": 11,
+    "neg": 6,
+    "p_sign": 0.2403411865234375,
+    "local_upper": 0.525,
+    "exceeds_local": false,
+    "acc_short": 0.4993,
+    "acc_long": 0.4993,
+    "p_holm": 1.0,
+    "holm_sig": false
+   }
+  },
+  "bracket": {
+   "T2": {
+    "mean_base": 0.5104,
+    "mean_new": 0.7445,
+    "mean_delta": 0.234,
+    "ci95": [
+     0.2217,
+     0.2464
+    ],
+    "pos": 18,
+    "neg": 0,
+    "p_sign": 3.814697265625e-06,
+    "local_upper": 0.5406,
+    "exceeds_local": true,
+    "acc_short": 0.883,
+    "acc_long": 0.6059,
+    "p_holm": 5.722e-05,
+    "holm_sig": true
+   },
+   "T3": {
+    "mean_base": 0.5104,
+    "mean_new": 0.7445,
+    "mean_delta": 0.234,
+    "ci95": [
+     0.2217,
+     0.2464
+    ],
+    "pos": 18,
+    "neg": 0,
+    "p_sign": 3.814697265625e-06,
+    "local_upper": 0.5406,
+    "exceeds_local": true,
+    "acc_short": 0.883,
+    "acc_long": 0.6059,
+    "p_holm": 5.722e-05,
+    "holm_sig": true
+   }
+  },
+  "add": {
+   "T2": {
+    "mean_base": 0.1028,
+    "mean_new": 0.1026,
+    "mean_delta": -0.0002,
+    "ci95": [
+     -0.0123,
+     0.0121
+    ],
+    "pos": 10,
+    "neg": 8,
+    "p_sign": 0.40726470947265625,
+    "local_upper": 0.1187,
+    "exceeds_local": false,
+    "acc_short": 0.1017,
+    "acc_long": 0.1035,
+    "p_holm": 1.0,
+    "holm_sig": false
+   },
+   "T3": {
+    "mean_base": 0.1028,
+    "mean_new": 0.1026,
+    "mean_delta": -0.0002,
+    "ci95": [
+     -0.0123,
+     0.0121
+    ],
+    "pos": 10,
+    "neg": 8,
+    "p_sign": 0.40726470947265625,
+    "local_upper": 0.1187,
+    "exceeds_local": false,
+    "acc_short": 0.1017,
+    "acc_long": 0.1035,
+    "p_holm": 1.0,
+    "holm_sig": false
+   }
+  },
+  "reverse_last": {
+   "T2": {
+    "mean_base": 0.0375,
+    "mean_new": 0.0347,
+    "mean_delta": -0.0028,
+    "ci95": [
+     -0.0081,
+     0.0026
+    ],
+    "pos": 6,
+    "neg": 10,
+    "p_sign": 0.951873779296875,
+    "local_upper": 0.0375,
+    "exceeds_local": false,
+    "acc_short": 0.0368,
+    "acc_long": 0.0326,
+    "p_holm": 1.0,
+    "holm_sig": false
+   },
+   "T3": {
+    "mean_base": 0.0375,
+    "mean_new": 0.0344,
+    "mean_delta": -0.0031,
+    "ci95": [
+     -0.0085,
+     0.0023
+    ],
+    "pos": 6,
+    "neg": 11,
+    "p_sign": 0.951873779296875,
+    "local_upper": 0.0375,
+    "exceeds_local": false,
+    "acc_short": 0.0368,
+    "acc_long": 0.0319,
+    "p_holm": 1.0,
+    "holm_sig": false
+   }
+  }
+ },
+ "holm": {
+  "('T2', 'count')": 5.722e-05,
+  "('T3', 'count')": 5.722e-05,
+  "('T2', 'bracket')": 5.722e-05,
+  "('T3', 'bracket')": 5.722e-05,
+  "('T2', 'copy_last')": 0.00721741,
+  "('T2', 'parity')": 1.0,
+  "('T3', 'parity')": 1.0,
+  "('T2', 'palindrome')": 1.0,
+  "('T3', 'palindrome')": 1.0,
+  "('T2', 'anagram')": 1.0,
+  "('T3', 'anagram')": 1.0,
+  "('T2', 'add')": 1.0,
+  "('T3', 'add')": 1.0,
+  "('T2', 'reverse_last')": 1.0,
+  "('T3', 'reverse_last')": 1.0
+ },
+ "sig_tasks": {
+  "T2": [
+   "copy_last",
+   "count",
+   "bracket"
+  ],
+  "T3": [
+   "count",
+   "bracket"
+  ]
+ },
+ "G1": true,
+ "G2": true,
+ "G3": false,
+ "G4": true,
+ "H1": {
+  "T2": {
+   "bracket_ci": [
+    0.2217,
+    0.2464
+   ],
+   "copy_last_ci": [
+    0.0099,
+    0.0236
+   ],
+   "bracket_delta": 0.234,
+   "copy_last_delta": 0.0169,
+   "copy_last_unavailable": false,
+   "H1": true
+  },
+  "T3": {
+   "bracket_ci": [
+    0.2217,
+    0.2464
+   ],
+   "copy_last_ci": null,
+   "bracket_delta": 0.234,
+   "copy_last_delta": null,
+   "copy_last_unavailable": true,
+   "H1": false
+  }
+ },
+ "long_shield": {
+  "n_jobs": 288,
+  "aborted": 108,
+  "aborted_rate": 0.375,
+  "errors": [
+   "OverflowError: SparseCnt cap reached: n=8464 C=8464",
+   "MemoryError: T3 budget exceeded: 4000184 > 4000000",
+   "OverflowError: SparseCnt cap reached: n=8464 C=8464",
+   "MemoryError: T3 budget exceeded: 4000184 > 4000000",
+   "OverflowError: SparseCnt cap reached: n=8464 C=8464"
+  ]
+ },
+ "long_shield_diagnostic": {
+  "n_jobs": 96,
+  "aborted": 36,
+  "aborted_by_model": {
+   "C0": 18,
+   "T2": 18
+  },
+  "aborted_tasks": [
+   "add",
+   "copy_last",
+   "reverse_last"
+  ],
+  "non_aborted_pairs": {
+   "parity": {
+    "C0": 0.5031,
+    "T2": 0.5036,
+    "delta": 0.0005
+   },
+   "count": {
+    "C0": 0.2964,
+    "T2": 0.4677,
+    "delta": 0.1713
+   },
+   "palindrome": {
+    "C0": 0.4927,
+    "T2": 0.4953,
+    "delta": 0.0026
+   },
+   "anagram": {
+    "C0": 0.4933,
+    "T2": 0.4849,
+    "delta": -0.0084
+   },
+   "bracket": {
+    "C0": 0.4984,
+    "T2": 0.6271,
+    "delta": 0.1286
+   }
+  },
+  "note": "C0 与 T2 在同一 3 个任务上**同样** fail-loud，证明长屏障触顶是上游 Easy 架构 SparseCnt 固有边界，不是本轮新机制；非触顶组 bracket/count 增益仍在。只读诊断，不参与 G3 判定"
+ },
+ "cheap": {
+  "peak_state_bytes_T3": 3879840,
+  "budget_bytes": 4000000,
+  "within_budget": true,
+  "T2_state_bytes": 1140000,
+  "mean_mix_g": 0.0044,
+  "no_gradient": true,
+  "no_optimizer": true,
+  "no_checkpoint": true,
+  "no_offline_training": true,
+  "no_external_corpus": true,
+  "strictly_prequential": true,
+  "note": "付费允许：不要求 0 B 白得；但 G4 预算 4 MB 为硬闸"
+ },
+ "key_verdict": "NO-BREAKTHROUGH",
+ "n_seeds": 18,
+ "n_jobs": 432,
+ "elapsed_s": 789.4,
+ "note": "纯读 full24/long24 与上游探针；不重跑、不按结果挑参"
+}
