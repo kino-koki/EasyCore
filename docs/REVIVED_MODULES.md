@@ -377,6 +377,24 @@ slot-conditional AA + 1e9 分片、遗憾界 `log K + 2B` 验证收口；
 另单独登记 `evidence/run1e9.json` 这 2 条仓库外引用。
 合入文件旧署名 token 0，署名统一口径未破坏。
 
+## 六·补十二、合入 arch6/7 CI 线（第三十四轮，同分支）
+
+详见 [REVIVAL_DEV_ROUND12.md](REVIVAL_DEV_ROUND12.md)。同步
+`origin/main: 4cc96516 → a7625a83`（arch6 / arch7），零冲突合并：
+把前五轮守护接进 `.github/workflows/ci.yml`、`machine_bench.py`
+把 1e9 实机基准交到目标机器；arch7 修 CI 首次红灯
+（`real_text_eval.py` 写死沙盒绝对路径），改语料可移植，
+产出 `evidence/ci_bootstrap.json`。两轮均明写零架构改动、
+零新能力声明。
+
+本轮先收尾上一轮遗留：把 `--verify-regret` 从 `ACCEPTANCE`
+残留项删掉，真正走 `LINE_PASS`（逐行 PASS 而非 ALL_PASS 汇总）。
+合入后四处漂移仍精确化处理：`machine_bench.py` 登记为
+`arch_series`（90→91 项）；`evidence_map` 加 `ci_series` 组
+（未归类 1→0）；`crossref` 把 `evidence/machine_bench.json`
+加入 9 个已登记断点并同时核验两条仓库外证据；数量硬编码同步。
+合入文件旧署名 token 0，署名统一口径未破坏。
+
 ## 八、当前状态
 
 `python -m easycore.verify_registry` → `ALL_PASS = True (14/14)`；
@@ -388,14 +406,14 @@ slot-conditional AA + 1e9 分片、遗憾界 `log K + 2B` 验证收口；
 原始导入 `14/20` → compat `20/20`、`__init__.doctor()` 覆盖缺口 `6/20`
 被量化、核心 9 项断言仍全过、`origin/main` 既有文件 **0 改动**。
 
-当前轮（第三十三轮）口径：**核心区 `74/74` py + `16/16` 契约 =
-90 项**登记（`speak/` 由 `speak_lineage` 单独审计）；
+当前轮（第三十四轮）口径：**核心区 `75/75` py + `16/16` 契约 =
+91 项**登记（`speak/` 由 `speak_lineage` 单独审计）；
 16 份契约 / 646 行、**42 个 CLI 入口**、
 **20 个仓库内缺失模块名**、**8 个沉睡模块机制真复活**、
-**42 个孤儿（1 个待复核）**、
-**14 个可重生成证据契约 / 5 个归档 / 40 个仓库外**、
-135 md / 410 条跨文档引用 / 8 个已登记历史断点、
-`speak/` 263 文件 / 35 提交 / 27 FREEZE / 26 条共享底座 import 边、
-合并后仓库 592 文件 / 115 提交、两分支 `MERGE_COMPATIBLE=True`、
-`9/9 core checks`、统一验收 **160 项断言 `ALL_PASS = True`**；
+**49 个孤儿（1 个待复核）**、
+**14 个可重生成证据契约 / 5 个归档 / 41 个仓库外**、
+138 md / 436 条跨文档引用 / 9 个已登记历史断点、
+`speak/` 263 文件 / 37 提交 / 27 FREEZE / 26 条共享底座 import 边、
+合并后仓库 598 文件 / 122 提交、两分支 `MERGE_COMPATIBLE=True`、
+`9/9 core checks`、统一验收 **162 项断言 `ALL_PASS = True`**；
 文档声明过期 0 条，依赖登记漂移 0 条，署名旧名残留 0 条。

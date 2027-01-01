@@ -283,6 +283,11 @@ MODULES = [
        ['shard', 'merge', 'verify'],
        note='arch4(easy): 1e9 规模 18 流分片（14 核约 0.4 天）；'
             'slot-conditional AA 复用死状态。'),
+    _m('harness/machine_bench.py', 'arch_series', 'high',
+       ['calibrate', 'run_1e9', 'main'],
+       note='arch6(easy): 实机基准，把 1e9-token 的 0.4~4 天外推区间'
+            '收成真值；产出 evidence/machine_bench.json 与 run1e9.json，'
+            '属目标机器侧运行、仓库外归档。'),
     _m('harness/arch_probe.py', 'arch_series', 'high', ['probe', 'run'],
        note='arch1(easy): 词表与定容槽解耦的架构探针。'),
     _m('harness/arch_round2.py', 'arch_series', 'high', ['run'],

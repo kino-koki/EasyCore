@@ -59,8 +59,11 @@ KNOWN_DANGLING = {
     'docs/../免预训练攻坚_深度研究与决策路线图.md',
     # arch4/arch5 报告引用的 1e9 大运行证据，属仓库外归档读数
     'evidence/run1e9.json',
+    # arch6 machine_bench.py --calibrate 在目标机器产出的基准证据
+    'evidence/machine_bench.json',
 }
 EXTERNAL_RUN_EVIDENCE = 'evidence/run1e9.json'
+EXTERNAL_BENCH_EVIDENCE = 'evidence/machine_bench.json'
 
 __all__ = ['PAT', 'graph', 'summary', 'checks', 'run']
 
@@ -167,7 +170,8 @@ def graph():
         disclaimer=('Text mentions != code import edges; the two are '
                     'registered side by side, never conflated. Dangling '
                     'references (incl. a 仓库外 1e9-run evidence) are '
-                    'reported honestly, NOT repaired.'),
+                    'reported honestly, NOT repaired; 仓库外 1e9-run / '
+                    'machine-bench evidence registered separately.'),
         n_md=len(mds),
         n_refs=len(rows),
         n_dangling_list_items=n_dangling_list_items,
@@ -185,8 +189,11 @@ def graph():
         n_known_dangling=len(KNOWN_DANGLING),
         unknown_dangling=unknown,
         external_run_evidence=EXTERNAL_RUN_EVIDENCE,
+        external_bench_evidence=EXTERNAL_BENCH_EVIDENCE,
         n_external_run_refs=sum(1 for r in rows
             if r['raw'] == EXTERNAL_RUN_EVIDENCE),
+        n_external_bench_refs=sum(1 for r in rows
+            if r['raw'] == EXTERNAL_BENCH_EVIDENCE),
         n_dangling_docs=len(dangling),
         n_dangling_targets=len({x for v in dangling.values() for x in v}),
         n_text_mention_modules=len(text_edges),
@@ -208,6 +215,7 @@ def summary():
         n_known_dangling=g['n_known_dangling'],
         unknown_dangling=g['unknown_dangling'],
         n_external_run_refs=g['n_external_run_refs'],
+        n_external_bench_refs=g['n_external_bench_refs'],
                 n_text_with_code_edges=g['n_text_with_code_edges'],
                 top_text_edges=[(t['module'], t['n_docs'],
                                  t['n_import_consumers'])
@@ -234,7 +242,9 @@ def checks():
         and 'NOT repaired' in g['disclaimer'])
     c['EXTERNAL_RUN_EVIDENCE_REGISTERED'] = (
         EXTERNAL_RUN_EVIDENCE in g['known_dangling']
-        and g['n_external_run_refs'] >= 1)
+        and EXTERNAL_BENCH_EVIDENCE in g['known_dangling']
+        and g['n_external_run_refs'] >= 1
+        and g['n_external_bench_refs'] >= 1)
     c['TEXT_VS_CODE_SEPARATED'] = (
         g['n_text_with_code_edges'] >= 3
         and 'never conflated' in g['disclaimer'])

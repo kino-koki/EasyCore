@@ -49,7 +49,8 @@ DOCS = ['docs/REVIVED_MODULES.md',
         'docs/REVIVAL_DEV_ROUND8.md',
         'docs/REVIVAL_DEV_ROUND9.md',
         'docs/REVIVAL_DEV_ROUND10.md',
-        'docs/REVIVAL_DEV_ROUND11.md']
+        'docs/REVIVAL_DEV_ROUND11.md',
+        'docs/REVIVAL_DEV_ROUND12.md']
 
 # 「当前状态」章节标题：只有这些段落里的声明才与实时读数对账
 CURRENT_HEADINGS = ('当前状态', '当前轮')
@@ -57,7 +58,7 @@ CURRENT_HEADINGS = ('当前状态', '当前轮')
 # 只有【主报告】和【最新一轮报告】的当前状态章节是全局口径；
 # 历史轮次报告里的「当前状态」是那一轮的时点快照，
 # 新报告一落地就会被误判成漂移 —— 必须标为 HISTORICAL_SNAPSHOT。
-LATEST_ROUND_DOC = 'docs/REVIVAL_DEV_ROUND11.md'
+LATEST_ROUND_DOC = 'docs/REVIVAL_DEV_ROUND12.md'
 CURRENT_DOCS = {'docs/REVIVED_MODULES.md', LATEST_ROUND_DOC}
 
 # 结构性常量：文档里的分母/固定口径，不是「当前真值」，
@@ -262,13 +263,20 @@ def checks():
     s = summary()
     t = a['truth']
     c = {}
-    c['ALL_DOCS_PRESENT'] = s['n_docs'] == 11
+    c['ALL_DOCS_PRESENT'] = s['n_docs'] == 12
+    # 归档轮次不得按当前真值判定：上一轮报告必须已从「当前段落」
+    # 集合中移出、仍被全文扫描（作为历史档案保留），且绝不产生
+    # CURRENT_STALE。不依赖某条正则恰好命中快照，避免报告措辞变化
+    # 就误判为「归档轮被重新判定」。
+    prev_round = 'docs/REVIVAL_DEV_ROUND11.md'
+    scanned = {d['path'] for d in a['docs']}
     c['ARCHIVE_ROUNDS_NOT_JUDGED'] = (
         set(a['current_docs']) == {'docs/REVIVED_MODULES.md',
                                   a['latest_round_doc']}
-        and any(h['doc'] == 'docs/REVIVAL_DEV_ROUND10.md'
-                and h['scope'] == 'HISTORICAL_SNAPSHOT'
-                for h in a['historical_snapshots']))
+        and prev_round in scanned
+        and prev_round not in a['current_docs']
+        and not [s for s in a['stale_current_claims']
+                 if s['doc'] not in a['current_docs']])
     c['TRUTH_SOURCES_LIVE'] = (t['registry'] >= 72 and t['branch_py'] >= 56
                               and t['acceptance_checks'] >= 46)
     c['CURRENT_CLAIMS_RECONCILED'] = s['n_stale'] == 0

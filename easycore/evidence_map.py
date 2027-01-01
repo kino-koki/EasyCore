@@ -46,6 +46,8 @@ GROUPS = [
         'signature'))),
     ('cloud_evidence', lambda p: 'cloud_2a90288_evidence' in p),
     ('arch_series', lambda p: p.startswith('arch_round')),
+    ('ci_series', lambda p: p.startswith('ci_bootstrap')),
+
 
     ('p25_series', lambda p: p.startswith('simplcore_sgc_crosscheck/p25')),
     ('p24_series', lambda p: p.startswith('simplcore_sgc_crosscheck/p24')),
@@ -92,6 +94,7 @@ CONTRACT_LINKS = {
 REGISTRY_LINKS = {
     'revival_layer': ['revival_layer'],
     'arch_series': ['arch_series'],
+    'ci_series': ['arch_series'],
     'p_series_audit': ['reservoir_series'],
     'kn_series': ['reservoir_series'],
     'reservoir_series': ['reservoir_series'],
