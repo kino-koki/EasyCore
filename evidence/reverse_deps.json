@@ -1,0 +1,1649 @@
+{
+ "title": "EasyCore 登记模块反向引用图",
+ "branch": "feat/sgc-revival",
+ "method": "AST import edges only; read-only git show, NO execution, NO branch switch",
+ "disclaimer": "An import edge is usage-lineage, not proof of correctness or capability.",
+ "n_worktree_py": 61,
+ "n_registered_modules": 61,
+ "n_edges": 61,
+ "n_modules_with_consumers": 20,
+ "n_modules_with_lazy_consumers": 12,
+ "n_orphans": 37,
+ "n_cross_branch": 24,
+ "n_capability_lineage": 5,
+ "capability_files": [
+  "easycore/easy_adapt.py",
+  "easycore/icsp_free.py",
+  "easycore/verify_cap.py",
+  "easycore/verify_easy.py",
+  "harness/real_text_eval.py"
+ ],
+ "capability_lineage": [
+  {
+   "module": "core_forever12",
+   "path": "easycore/core_forever12.py",
+   "category": "spectral_core",
+   "used_by": [
+    "easycore/easy_adapt.py",
+    "easycore/icsp_free.py"
+   ],
+   "n_consumers_total": 10
+  },
+  {
+   "module": "core_sgc_lm",
+   "path": "easycore/core_sgc_lm.py",
+   "category": "spectral_core",
+   "used_by": [
+    "easycore/easy_adapt.py",
+    "easycore/icsp_free.py"
+   ],
+   "n_consumers_total": 9
+  },
+  {
+   "module": "core_sgc_lm6",
+   "path": "easycore/core_sgc_lm6.py",
+   "category": "spectral_core",
+   "used_by": [
+    "easycore/easy_adapt.py",
+    "easycore/icsp_free.py"
+   ],
+   "n_consumers_total": 7
+  },
+  {
+   "module": "easy_adapt",
+   "path": "easycore/easy_adapt.py",
+   "category": "reservoir_series",
+   "used_by": [
+    "easycore/verify_cap.py",
+    "easycore/verify_easy.py"
+   ],
+   "n_consumers_total": 3
+  },
+  {
+   "module": "icsp_free",
+   "path": "easycore/icsp_free.py",
+   "category": "reservoir_series",
+   "used_by": [
+    "easycore/easy_adapt.py",
+    "easycore/verify_easy.py"
+   ],
+   "n_consumers_total": 3
+  }
+ ],
+ "branch_py": {
+  "origin/main": {
+   "n_files": 46
+  },
+  "origin/feat/easy-reservoir": {
+   "n_files": 46
+  },
+  "origin/feat/sgc-revival": {
+   "n_files": 58
+  }
+ },
+ "by_category": {
+  "audit_cost": {
+   "n": 4,
+   "consumed": 0,
+   "orphan": 1,
+   "consumer_edges": 0
+  },
+  "build_tool": {
+   "n": 1,
+   "consumed": 0,
+   "orphan": 1,
+   "consumer_edges": 0
+  },
+  "buried_executable": {
+   "n": 9,
+   "consumed": 4,
+   "orphan": 5,
+   "consumer_edges": 11
+  },
+  "dual_form": {
+   "n": 3,
+   "consumed": 3,
+   "orphan": 0,
+   "consumer_edges": 4
+  },
+  "harness": {
+   "n": 5,
+   "consumed": 1,
+   "orphan": 4,
+   "consumer_edges": 6
+  },
+  "reservoir_series": {
+   "n": 11,
+   "consumed": 4,
+   "orphan": 7,
+   "consumer_edges": 9
+  },
+  "revival_layer": {
+   "n": 15,
+   "consumed": 0,
+   "orphan": 15,
+   "consumer_edges": 0
+  },
+  "selective_addressing": {
+   "n": 1,
+   "consumed": 1,
+   "orphan": 0,
+   "consumer_edges": 2
+  },
+  "spectral_core": {
+   "n": 9,
+   "consumed": 7,
+   "orphan": 1,
+   "consumer_edges": 38
+  },
+  "verify_entry": {
+   "n": 3,
+   "consumed": 0,
+   "orphan": 3,
+   "consumer_edges": 0
+  }
+ },
+ "top_hubs": [
+  {
+   "module": "core_forever12",
+   "n": 10,
+   "category": "spectral_core"
+  },
+  {
+   "module": "core_sgc_lm",
+   "n": 9,
+   "category": "spectral_core"
+  },
+  {
+   "module": "core_sgc_lm3",
+   "n": 7,
+   "category": "spectral_core"
+  },
+  {
+   "module": "core_sgc_lm6",
+   "n": 7,
+   "category": "spectral_core"
+  },
+  {
+   "module": "run_psi2",
+   "n": 6,
+   "category": "harness"
+  },
+  {
+   "module": "p22_official_50m",
+   "n": 4,
+   "category": "buried_executable"
+  },
+  {
+   "module": "core_sgc_lm2",
+   "n": 3,
+   "category": "spectral_core"
+  },
+  {
+   "module": "easy_adapt",
+   "n": 3,
+   "category": "reservoir_series"
+  },
+  {
+   "module": "icsp_free",
+   "n": 3,
+   "category": "reservoir_series"
+  },
+  {
+   "module": "p23_official",
+   "n": 3,
+   "category": "buried_executable"
+  },
+  {
+   "module": "sgc_superpose",
+   "n": 3,
+   "category": "buried_executable"
+  },
+  {
+   "module": "core_forever13",
+   "n": 2,
+   "category": "selective_addressing"
+  }
+ ],
+ "orphans": [
+  "easycore/__init__.py",
+  "easycore/__main__.py",
+  "harness/analyze_sgc18.py",
+  "harness/boundary_audit.py",
+  "easycore/branch_lineage.py",
+  "tools/build_easycore.py",
+  "harness/capability_probe.py",
+  "easycore/claim_audit.py",
+  "easycore/compat.py",
+  "easycore/contract_audit.py",
+  "easycore/contract_index.py",
+  "easycore/core_forever7.py",
+  "easycore/dep_audit.py",
+  "easycore/entry_health.py",
+  "easycore/evidence_map.py",
+  "harness/final_check.py",
+  "harness/judge_cheap.py",
+  "harness/ledger_matrix.py",
+  "easycore/overview.py",
+  "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py",
+  "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py",
+  "evidence/simplcore_sgc_crosscheck/p25_official.py",
+  "evidence/simplcore_sgc_crosscheck/p25_placebo.py",
+  "harness/real_text_eval.py",
+  "easycore/registry.py",
+  "easycore/reverse_deps.py",
+  "easycore/revive.py",
+  "harness/revive_audit.py",
+  "evidence/simplcore_sgc_crosscheck/run_p22.py",
+  "harness/run_sgc_neg.py",
+  "easycore/sgc_real_cost.py",
+  "harness/sgcv6_final_judge.py",
+  "harness/stat_validation.py",
+  "easycore/verify.py",
+  "easycore/verify_icsp.py",
+  "easycore/verify_registry.py",
+  "easycore/verify_revival.py"
+ ],
+ "cross_branch_usage": [
+  {
+   "module": "core_forever12",
+   "path": "easycore/core_forever12.py",
+   "category": "spectral_core",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 10
+  },
+  {
+   "module": "core_sgc_lm",
+   "path": "easycore/core_sgc_lm.py",
+   "category": "spectral_core",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 9
+  },
+  {
+   "module": "core_sgc_lm3",
+   "path": "easycore/core_sgc_lm3.py",
+   "category": "spectral_core",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 7
+  },
+  {
+   "module": "core_sgc_lm6",
+   "path": "easycore/core_sgc_lm6.py",
+   "category": "spectral_core",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 7
+  },
+  {
+   "module": "run_psi2",
+   "path": "harness/run_psi2.py",
+   "category": "harness",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 6
+  },
+  {
+   "module": "p22_official_50m",
+   "path": "evidence/simplcore_sgc_crosscheck/p22_official_50m.py",
+   "category": "buried_executable",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 4
+  },
+  {
+   "module": "core_sgc_lm2",
+   "path": "easycore/core_sgc_lm2.py",
+   "category": "spectral_core",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 3
+  },
+  {
+   "module": "easy_adapt",
+   "path": "easycore/easy_adapt.py",
+   "category": "reservoir_series",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 3
+  },
+  {
+   "module": "icsp_free",
+   "path": "easycore/icsp_free.py",
+   "category": "reservoir_series",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 3
+  },
+  {
+   "module": "p23_official",
+   "path": "evidence/simplcore_sgc_crosscheck/p23_official.py",
+   "category": "buried_executable",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 3
+  },
+  {
+   "module": "sgc_superpose",
+   "path": "evidence/simplcore_sgc_crosscheck/sgc_superpose.py",
+   "category": "buried_executable",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 3
+  },
+  {
+   "module": "core_forever13",
+   "path": "easycore/core_forever13.py",
+   "category": "selective_addressing",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 2
+  },
+  {
+   "module": "sgc_fft_dual",
+   "path": "easycore/sgc_fft_dual.py",
+   "category": "dual_form",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 2
+  },
+  {
+   "module": "verify_easy",
+   "path": "easycore/verify_easy.py",
+   "category": "reservoir_series",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 2
+  },
+  {
+   "module": "core_sgc_lm7",
+   "path": "easycore/core_sgc_lm7.py",
+   "category": "spectral_core",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 1
+  },
+  {
+   "module": "core_sgc_lm8",
+   "path": "easycore/core_sgc_lm8.py",
+   "category": "spectral_core",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 1
+  },
+  {
+   "module": "p24_official",
+   "path": "evidence/simplcore_sgc_crosscheck/p24_official.py",
+   "category": "buried_executable",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 1
+  },
+  {
+   "module": "sgc_stream_dual",
+   "path": "easycore/sgc_stream_dual.py",
+   "category": "dual_form",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 1
+  },
+  {
+   "module": "sgcv6_verify",
+   "path": "easycore/sgcv6_verify.py",
+   "category": "dual_form",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 1
+  },
+  {
+   "module": "verify_cap",
+   "path": "easycore/verify_cap.py",
+   "category": "reservoir_series",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_consumers": 1
+  },
+  {
+   "module": "sgc_numpy_test",
+   "path": "easycore/sgc_numpy_test.py",
+   "category": "spectral_core",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/sgc-revival"
+   ],
+   "n_consumers": 0
+  },
+  {
+   "module": "sgc_property_audit",
+   "path": "easycore/sgc_property_audit.py",
+   "category": "audit_cost",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/sgc-revival"
+   ],
+   "n_consumers": 0
+  },
+  {
+   "module": "sgcv6_property_audit",
+   "path": "easycore/sgcv6_property_audit.py",
+   "category": "audit_cost",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/sgc-revival"
+   ],
+   "n_consumers": 0
+  },
+  {
+   "module": "sgcv6_real_cost",
+   "path": "easycore/sgcv6_real_cost.py",
+   "category": "audit_cost",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/sgc-revival"
+   ],
+   "n_consumers": 0
+  }
+ ],
+ "rows": [
+  {
+   "module": "core_forever12",
+   "path": "easycore/core_forever12.py",
+   "category": "spectral_core",
+   "n_consumers": 10,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "easycore/core_forever13.py",
+    "easycore/core_sgc_lm.py",
+    "easycore/core_sgc_lm2.py",
+    "easycore/core_sgc_lm3.py",
+    "easycore/core_sgc_lm6.py",
+    "easycore/core_sgc_lm7.py",
+    "easycore/core_sgc_lm8.py",
+    "easycore/easy_adapt.py",
+    "easycore/icsp_free.py",
+    "harness/run_psi2.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "core_sgc_lm",
+   "path": "easycore/core_sgc_lm.py",
+   "category": "spectral_core",
+   "n_consumers": 9,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "easycore/core_sgc_lm2.py",
+    "easycore/core_sgc_lm6.py",
+    "easycore/core_sgc_lm7.py",
+    "easycore/easy_adapt.py",
+    "easycore/icsp_free.py",
+    "easycore/sgc_fft_dual.py",
+    "easycore/sgc_property_audit.py",
+    "easycore/sgcv6_property_audit.py",
+    "harness/run_psi2.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "core_sgc_lm3",
+   "path": "easycore/core_sgc_lm3.py",
+   "category": "spectral_core",
+   "n_consumers": 7,
+   "n_lazy_consumers": 2,
+   "consumers": [
+    "easycore/core_sgc_lm6.py",
+    "easycore/core_sgc_lm8.py",
+    "easycore/sgc_fft_dual.py",
+    "easycore/sgc_property_audit.py",
+    "easycore/sgc_stream_dual.py",
+    "harness/run_psi2.py",
+    "harness/run_sgc_neg.py"
+   ],
+   "lazy_consumers": [
+    "easycore/revive.py",
+    "easycore/sgc_real_cost.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "core_sgc_lm6",
+   "path": "easycore/core_sgc_lm6.py",
+   "category": "spectral_core",
+   "n_consumers": 7,
+   "n_lazy_consumers": 3,
+   "consumers": [
+    "easycore/core_sgc_lm7.py",
+    "easycore/easy_adapt.py",
+    "easycore/icsp_free.py",
+    "easycore/sgcv6_property_audit.py",
+    "easycore/sgcv6_verify.py",
+    "easycore/verify.py",
+    "harness/run_psi2.py"
+   ],
+   "lazy_consumers": [
+    "easycore/revive.py",
+    "easycore/sgcv6_real_cost.py",
+    "harness/run_sgc_neg.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "run_psi2",
+   "path": "harness/run_psi2.py",
+   "category": "harness",
+   "n_consumers": 6,
+   "n_lazy_consumers": 3,
+   "consumers": [
+    "easycore/sgc_fft_dual.py",
+    "easycore/sgc_property_audit.py",
+    "easycore/sgc_stream_dual.py",
+    "easycore/sgcv6_property_audit.py",
+    "easycore/sgcv6_verify.py",
+    "harness/run_sgc_neg.py"
+   ],
+   "lazy_consumers": [
+    "easycore/revive.py",
+    "easycore/sgc_real_cost.py",
+    "easycore/sgcv6_real_cost.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "p22_official_50m",
+   "path": "evidence/simplcore_sgc_crosscheck/p22_official_50m.py",
+   "category": "buried_executable",
+   "n_consumers": 4,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "evidence/simplcore_sgc_crosscheck/p23_official.py",
+    "evidence/simplcore_sgc_crosscheck/p24_official.py",
+    "evidence/simplcore_sgc_crosscheck/p25_official.py",
+    "evidence/simplcore_sgc_crosscheck/run_p22.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "core_sgc_lm2",
+   "path": "easycore/core_sgc_lm2.py",
+   "category": "spectral_core",
+   "n_consumers": 3,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "easycore/core_sgc_lm3.py",
+    "easycore/core_sgc_lm8.py",
+    "harness/run_psi2.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "easy_adapt",
+   "path": "easycore/easy_adapt.py",
+   "category": "reservoir_series",
+   "n_consumers": 3,
+   "n_lazy_consumers": 1,
+   "consumers": [
+    "easycore/verify_cap.py",
+    "easycore/verify_easy.py",
+    "harness/ledger_matrix.py"
+   ],
+   "lazy_consumers": [
+    "easycore/__init__.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "icsp_free",
+   "path": "easycore/icsp_free.py",
+   "category": "reservoir_series",
+   "n_consumers": 3,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "easycore/easy_adapt.py",
+    "easycore/verify_easy.py",
+    "easycore/verify_icsp.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "p23_official",
+   "path": "evidence/simplcore_sgc_crosscheck/p23_official.py",
+   "category": "buried_executable",
+   "n_consumers": 3,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "evidence/simplcore_sgc_crosscheck/p24_official.py",
+    "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py",
+    "evidence/simplcore_sgc_crosscheck/p25_official.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "sgc_superpose",
+   "path": "evidence/simplcore_sgc_crosscheck/sgc_superpose.py",
+   "category": "buried_executable",
+   "n_consumers": 3,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "evidence/simplcore_sgc_crosscheck/p22_official_50m.py",
+    "evidence/simplcore_sgc_crosscheck/p23_official.py",
+    "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "core_forever13",
+   "path": "easycore/core_forever13.py",
+   "category": "selective_addressing",
+   "n_consumers": 2,
+   "n_lazy_consumers": 1,
+   "consumers": [
+    "harness/run_psi2.py",
+    "harness/run_sgc_neg.py"
+   ],
+   "lazy_consumers": [
+    "easycore/revive.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "sgc_fft_dual",
+   "path": "easycore/sgc_fft_dual.py",
+   "category": "dual_form",
+   "n_consumers": 2,
+   "n_lazy_consumers": 2,
+   "consumers": [
+    "easycore/sgc_property_audit.py",
+    "easycore/sgcv6_verify.py"
+   ],
+   "lazy_consumers": [
+    "easycore/revive.py",
+    "easycore/sgc_real_cost.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "verify_easy",
+   "path": "easycore/verify_easy.py",
+   "category": "reservoir_series",
+   "n_consumers": 2,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "harness/final_check.py",
+    "harness/ledger_matrix.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "core_sgc_lm7",
+   "path": "easycore/core_sgc_lm7.py",
+   "category": "spectral_core",
+   "n_consumers": 1,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "harness/run_psi2.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "core_sgc_lm8",
+   "path": "easycore/core_sgc_lm8.py",
+   "category": "spectral_core",
+   "n_consumers": 1,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "harness/run_psi2.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "p24_official",
+   "path": "evidence/simplcore_sgc_crosscheck/p24_official.py",
+   "category": "buried_executable",
+   "n_consumers": 1,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "evidence/simplcore_sgc_crosscheck/p25_official.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "sgc_stream_dual",
+   "path": "easycore/sgc_stream_dual.py",
+   "category": "dual_form",
+   "n_consumers": 1,
+   "n_lazy_consumers": 2,
+   "consumers": [
+    "easycore/sgc_property_audit.py"
+   ],
+   "lazy_consumers": [
+    "easycore/revive.py",
+    "easycore/sgc_real_cost.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "sgcv6_verify",
+   "path": "easycore/sgcv6_verify.py",
+   "category": "dual_form",
+   "n_consumers": 1,
+   "n_lazy_consumers": 2,
+   "consumers": [
+    "easycore/sgcv6_property_audit.py"
+   ],
+   "lazy_consumers": [
+    "easycore/revive.py",
+    "easycore/sgcv6_real_cost.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "verify_cap",
+   "path": "easycore/verify_cap.py",
+   "category": "reservoir_series",
+   "n_consumers": 1,
+   "n_lazy_consumers": 0,
+   "consumers": [
+    "harness/final_check.py"
+   ],
+   "lazy_consumers": [],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/easy-reservoir",
+    "origin/feat/sgc-revival",
+    "origin/main"
+   ],
+   "n_branches": 4,
+   "is_orphan": false
+  },
+  {
+   "module": "__init__",
+   "path": "easycore/__init__.py",
+   "category": "verify_entry",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "__main__",
+   "path": "easycore/__main__.py",
+   "category": "verify_entry",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "analyze_sgc18",
+   "path": "harness/analyze_sgc18.py",
+   "category": "harness",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "boundary_audit",
+   "path": "harness/boundary_audit.py",
+   "category": "reservoir_series",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "branch_lineage",
+   "path": "easycore/branch_lineage.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "build_easycore",
+   "path": "tools/build_easycore.py",
+   "category": "build_tool",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "capability_probe",
+   "path": "harness/capability_probe.py",
+   "category": "reservoir_series",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "claim_audit",
+   "path": "easycore/claim_audit.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "compat",
+   "path": "easycore/compat.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "contract_audit",
+   "path": "easycore/contract_audit.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "contract_index",
+   "path": "easycore/contract_index.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "core_forever7",
+   "path": "easycore/core_forever7.py",
+   "category": "spectral_core",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "dep_audit",
+   "path": "easycore/dep_audit.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "entry_health",
+   "path": "easycore/entry_health.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "evidence_map",
+   "path": "easycore/evidence_map.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "final_check",
+   "path": "harness/final_check.py",
+   "category": "reservoir_series",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "judge_cheap",
+   "path": "harness/judge_cheap.py",
+   "category": "harness",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "ledger_matrix",
+   "path": "harness/ledger_matrix.py",
+   "category": "reservoir_series",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "overview",
+   "path": "easycore/overview.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "p25_backend_evidence",
+   "path": "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py",
+   "category": "buried_executable",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "p25_cheap_guards",
+   "path": "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py",
+   "category": "buried_executable",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "p25_official",
+   "path": "evidence/simplcore_sgc_crosscheck/p25_official.py",
+   "category": "buried_executable",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "p25_placebo",
+   "path": "evidence/simplcore_sgc_crosscheck/p25_placebo.py",
+   "category": "buried_executable",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "real_text_eval",
+   "path": "harness/real_text_eval.py",
+   "category": "reservoir_series",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "registry",
+   "path": "easycore/registry.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "reverse_deps",
+   "path": "easycore/reverse_deps.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "revive",
+   "path": "easycore/revive.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "revive_audit",
+   "path": "harness/revive_audit.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "run_p22",
+   "path": "evidence/simplcore_sgc_crosscheck/run_p22.py",
+   "category": "buried_executable",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "run_sgc_neg",
+   "path": "harness/run_sgc_neg.py",
+   "category": "harness",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "sgc_numpy_test",
+   "path": "easycore/sgc_numpy_test.py",
+   "category": "spectral_core",
+   "n_consumers": 0,
+   "n_lazy_consumers": 1,
+   "consumers": [],
+   "lazy_consumers": [
+    "easycore/revive.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/sgc-revival"
+   ],
+   "n_branches": 2,
+   "is_orphan": false
+  },
+  {
+   "module": "sgc_property_audit",
+   "path": "easycore/sgc_property_audit.py",
+   "category": "audit_cost",
+   "n_consumers": 0,
+   "n_lazy_consumers": 1,
+   "consumers": [],
+   "lazy_consumers": [
+    "easycore/revive.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/sgc-revival"
+   ],
+   "n_branches": 2,
+   "is_orphan": false
+  },
+  {
+   "module": "sgc_real_cost",
+   "path": "easycore/sgc_real_cost.py",
+   "category": "audit_cost",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "sgcv6_final_judge",
+   "path": "harness/sgcv6_final_judge.py",
+   "category": "harness",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "sgcv6_property_audit",
+   "path": "easycore/sgcv6_property_audit.py",
+   "category": "audit_cost",
+   "n_consumers": 0,
+   "n_lazy_consumers": 1,
+   "consumers": [],
+   "lazy_consumers": [
+    "easycore/revive.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/sgc-revival"
+   ],
+   "n_branches": 2,
+   "is_orphan": false
+  },
+  {
+   "module": "sgcv6_real_cost",
+   "path": "easycore/sgcv6_real_cost.py",
+   "category": "audit_cost",
+   "n_consumers": 0,
+   "n_lazy_consumers": 1,
+   "consumers": [],
+   "lazy_consumers": [
+    "easycore/revive.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/sgc-revival"
+   ],
+   "n_branches": 2,
+   "is_orphan": false
+  },
+  {
+   "module": "stat_validation",
+   "path": "harness/stat_validation.py",
+   "category": "reservoir_series",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "verify",
+   "path": "easycore/verify.py",
+   "category": "verify_entry",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "verify_icsp",
+   "path": "easycore/verify_icsp.py",
+   "category": "reservoir_series",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "verify_registry",
+   "path": "easycore/verify_registry.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "verify_revival",
+   "path": "easycore/verify_revival.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  }
+ ],
+ "summary": {
+  "n_worktree_py": 61,
+  "n_registered": 61,
+  "n_consumed": 20,
+  "n_lazy": 12,
+  "n_orphans": 37,
+  "n_cross_branch": 24,
+  "n_capability_lineage": 5,
+  "capability_lineage": [
+   [
+    "core_forever12",
+    [
+     "easycore/easy_adapt.py",
+     "easycore/icsp_free.py"
+    ]
+   ],
+   [
+    "core_sgc_lm",
+    [
+     "easycore/easy_adapt.py",
+     "easycore/icsp_free.py"
+    ]
+   ],
+   [
+    "core_sgc_lm6",
+    [
+     "easycore/easy_adapt.py",
+     "easycore/icsp_free.py"
+    ]
+   ],
+   [
+    "easy_adapt",
+    [
+     "easycore/verify_cap.py",
+     "easycore/verify_easy.py"
+    ]
+   ],
+   [
+    "icsp_free",
+    [
+     "easycore/easy_adapt.py",
+     "easycore/verify_easy.py"
+    ]
+   ]
+  ],
+  "top_hubs": [
+   {
+    "module": "core_forever12",
+    "n": 10,
+    "category": "spectral_core"
+   },
+   {
+    "module": "core_sgc_lm",
+    "n": 9,
+    "category": "spectral_core"
+   },
+   {
+    "module": "core_sgc_lm3",
+    "n": 7,
+    "category": "spectral_core"
+   },
+   {
+    "module": "core_sgc_lm6",
+    "n": 7,
+    "category": "spectral_core"
+   },
+   {
+    "module": "run_psi2",
+    "n": 6,
+    "category": "harness"
+   },
+   {
+    "module": "p22_official_50m",
+    "n": 4,
+    "category": "buried_executable"
+   }
+  ],
+  "by_category": {
+   "audit_cost": {
+    "n": 4,
+    "consumed": 0,
+    "orphan": 1,
+    "consumer_edges": 0
+   },
+   "build_tool": {
+    "n": 1,
+    "consumed": 0,
+    "orphan": 1,
+    "consumer_edges": 0
+   },
+   "buried_executable": {
+    "n": 9,
+    "consumed": 4,
+    "orphan": 5,
+    "consumer_edges": 11
+   },
+   "dual_form": {
+    "n": 3,
+    "consumed": 3,
+    "orphan": 0,
+    "consumer_edges": 4
+   },
+   "harness": {
+    "n": 5,
+    "consumed": 1,
+    "orphan": 4,
+    "consumer_edges": 6
+   },
+   "reservoir_series": {
+    "n": 11,
+    "consumed": 4,
+    "orphan": 7,
+    "consumer_edges": 9
+   },
+   "revival_layer": {
+    "n": 15,
+    "consumed": 0,
+    "orphan": 15,
+    "consumer_edges": 0
+   },
+   "selective_addressing": {
+    "n": 1,
+    "consumed": 1,
+    "orphan": 0,
+    "consumer_edges": 2
+   },
+   "spectral_core": {
+    "n": 9,
+    "consumed": 7,
+    "orphan": 1,
+    "consumer_edges": 38
+   },
+   "verify_entry": {
+    "n": 3,
+    "consumed": 0,
+    "orphan": 3,
+    "consumer_edges": 0
+   }
+  }
+ },
+ "checks": {
+  "ALL_PY_PARSED": true,
+  "ALL_REGISTERED_COVERED": true,
+  "REVERSE_GRAPH_NONEMPTY": true,
+  "LAZY_EDGES_SEPARATED": true,
+  "ORPHANS_ACCOUNTED": true,
+  "CAPABILITY_LINEAGE_FOUND": true,
+  "CROSS_BRANCH_LINKED": true,
+  "BRANCHES_READ_ONLY": true,
+  "NO_EXECUTION": true
+ },
+ "ALL_PASS": true
+}

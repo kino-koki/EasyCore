@@ -46,7 +46,7 @@ def _git(*a):
 
 def main():
     if '--json' not in sys.argv:
-        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 26)')
+        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 27)')
 
     # --- 1. 机制真复活 ---------------------------------------------------
     rv = revive.run(verbose=False)
@@ -101,7 +101,7 @@ def main():
           sum(v is True for v in full.values()) == 20 and len(full) == 20,
           '20/20 core modules importable')
     check('REGISTRY_EXTENDED',
-          len(R.MODULES) == 74 and inv['n_compat_required'] == 6,
+          len(R.MODULES) == 77 and inv['n_compat_required'] == 6,
           '{} entries / {} compat_required'.format(
               len(R.MODULES), inv['n_compat_required']))
 
@@ -125,6 +125,47 @@ def main():
           '{} files / {} groups / {} crossdir links'.format(
               ems['n_files'], ems['n_groups'], ems['n_crossdir_links']))
     DETAILS['evidence_map'] = ems
+
+    # --- 3.6 第二十七轮：跨分支/反向引用/入口健康（证据对账） -----------
+    # 这三项审计本身耗时较长（分支谱系 ~40s、入口实测 ~270s），
+    # 统一验收读其落盘证据的 checks 展开，避免把重型审计再跑一遍。
+    AUDIT_EVIDENCE = {
+        'RD': 'reverse_deps.json',
+        'BL': 'branch_lineage.json',
+        'EH': 'entry_health.json',
+    }
+    for prefix, fn in AUDIT_EVIDENCE.items():
+        p = os.path.join(ROOT, 'evidence', fn)
+        ok = os.path.isfile(p)
+        ev = json.load(open(p, encoding='utf-8')) if ok else {}
+        check('{}_EVIDENCE_PRESENT'.format(prefix),
+              ok and ev.get('ALL_PASS') is True,
+              fn)
+        for k, v in (ev.get('checks') or {}).items():
+            check('{}_{}'.format(prefix, k), v)
+        DETAILS[prefix.lower() + '_audit'] = ev.get('summary', {})
+    rd = DETAILS.get('rd_audit', {})
+    bl = DETAILS.get('bl_audit', {})
+    eh = DETAILS.get('eh_audit', {})
+    check('REVERSE_DEPS_SUBSTANCE',
+          rd.get('n_capability_lineage', 0) >= 3
+          and rd.get('n_cross_branch', 0) >= 8
+          and rd.get('n_orphans', 0) >= 20,
+          '{} capability-lineage / {} cross-branch / {} orphans'.format(
+              rd.get('n_capability_lineage'), rd.get('n_cross_branch'),
+              rd.get('n_orphans')))
+    check('BRANCH_LINEAGE_SUBSTANCE',
+          bl.get('merge_compatible') is True
+          and bl.get('n_added_overlap') == 0
+          and bl.get('n_rev_added', 0) >= 20,
+          'merge_compatible={}, rev added {}'.format(
+              bl.get('merge_compatible'), bl.get('n_rev_added')))
+    check('ENTRY_HEALTH_SUBSTANCE',
+          eh.get('n_executed', 0) >= 20 and eh.get('n_unhealthy', 0) == 0
+          and eh.get('n_excluded', 0) >= 3,
+          '{} executed / {} unhealthy / {} excluded'.format(
+              eh.get('n_executed'), eh.get('n_unhealthy'),
+              eh.get('n_excluded')))
 
     # --- 4. 第二十五轮：依赖审计 / 契约可核验性 / 统一导航 ---------------
     for k, v in DA.checks().items():
@@ -165,7 +206,7 @@ def main():
                                      len(v['checks'])))
 
     out = dict(
-        title='feat/sgc-revival 分支开发统一验收（第二十六轮）',
+        title='feat/sgc-revival 分支开发统一验收（第二十七轮）',
         branch='feat/sgc-revival',
         base=_git('rev-parse', '--short', 'origin/main'),
         synthetic=True,

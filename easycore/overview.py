@@ -48,6 +48,13 @@ ENTRIES = [
     ('python -m easycore.evidence_map --groups', '机制层级分组明细'),
     ('python -m easycore.verify_revival', '分支开发统一验收'),
     ('python -m easycore.overview', '本导航卡'),
+    ('python -m easycore.reverse_deps', '登记模块反向引用图'),
+    ('python -m easycore.reverse_deps --orphans', '列出无消费者孤儿'),
+    ('python -m easycore.branch_lineage', '分支谱系与可合并性'),
+    ('python -m easycore.branch_lineage --timeline', '独有提交时间线'),
+    ('python -m easycore.entry_health', 'CLI 入口健康度实测'),
+    ('python -m easycore.entry_health --all', '逐条入口健康明细'),
+
     ('python harness/revive_audit.py', 'main git 历史审计 + 证据生成'),
 ]
 
@@ -100,7 +107,7 @@ def checks():
     n = nav()
     c = {}
     c['ON_REVIVAL_BRANCH'] = n['branch'] == 'feat/sgc-revival'
-    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 74
+    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 77
     c['BURIAL_SIGNALS_PRESERVED'] = (
         n['burial_signals']['buried_executables'] == 9
         and n['burial_signals']['contract_nav_refs'] == 0)

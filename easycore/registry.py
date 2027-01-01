@@ -269,6 +269,19 @@ MODULES = [
        scope='extended', note='第二十五轮：契约可核验性地图，把判据分为结构型/'
             '统计型/统一口径型，明确统计判据 NOT_VERIFIABLE_HERE；'
             '只读，不判定契约。'),
+    _m('easycore/reverse_deps.py', 'revival_layer', 'critical',
+       ['graph', 'summary', 'checks'],
+       scope='extended', note='第二十七轮：登记模块反向引用图（谁用了复活机制），'
+            'AST import 边 + 只读 git cat-file 批量跨分支核对；发现能力主线直接复用。'),
+    _m('easycore/branch_lineage.py', 'revival_layer', 'critical',
+       ['lineage', 'summary', 'checks'],
+       scope='extended', note='第二十七轮：分支谱系与可合并性审计，'
+            '只读 git；证明两分支足迹互补（能力支纯修改 / 复兴支纯新增）、'
+            '路径重叠 0。'),
+    _m('easycore/entry_health.py', 'revival_layer', 'critical',
+       ['probe', 'summary', 'checks'],
+       scope='extended', note='第二十七轮：CLI 入口健康度实测，隔离子进程逐条'
+            '执行全部导航入口，把「存在」升级成「能跑」；自身排除避免递归。'),
     _m('easycore/claim_audit.py', 'revival_layer', 'critical',
        ['CLAIM_SPECS', 'truth', 'audit', 'summary', 'checks'],
        scope='extended', note='第二十六轮：文档声明自动对账，只核对「当前状态」'

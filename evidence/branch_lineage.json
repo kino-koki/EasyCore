@@ -1,0 +1,301 @@
+{
+ "title": "EasyCore 分支谱系与可合并性审计",
+ "branch": "feat/sgc-revival",
+ "method": "read-only git commands; NO merge/rebase/checkout/push",
+ "disclaimer": "Path-level conflict surface only; empty overlap does NOT prove semantic compatibility.",
+ "common_base": "e79cc398",
+ "main_tip": {
+  "sha": "e79cc39",
+  "date": "2026-12-31",
+  "subject": "docs(final): consolidated ledger and full-entry final check",
+  "n_commits": 52,
+  "n_files": 234
+ },
+ "tips": {
+  "origin/main": {
+   "sha": "e79cc39",
+   "date": "2026-12-31",
+   "subject": "docs(final): consolidated ledger and full-entry final check",
+   "n_commits": 52,
+   "n_files": 234
+  },
+  "origin/feat/easy-reservoir": {
+   "sha": "59f6617",
+   "date": "2027-01-01",
+   "subject": "feat(easy): order-9 presets apex9 / apex9_eff; zero-state low_mult=1.5 gain",
+   "n_commits": 58,
+   "n_files": 234
+  },
+  "origin/feat/sgc-revival": {
+   "sha": "7af848c",
+   "date": "2027-01-01",
+   "subject": "feat(revival): reconcile doc claims, map evidence provenance, 66-check acceptance",
+   "n_commits": 58,
+   "n_files": 258
+  }
+ },
+ "branches": {
+  "origin/feat/easy-reservoir": {
+   "base": "e79cc398",
+   "n_ahead": 6,
+   "n_behind": 0,
+   "n_unique_commits": 6,
+   "n_merge_commits": 2,
+   "commits": [
+    {
+     "sha": "14d1ad1",
+     "date": "2026-12-31",
+     "subject": "feat(easy): apex_eff capability-state frontier; register round-19 short-screen overfit",
+     "is_merge": false
+    },
+    {
+     "sha": "2bf680b",
+     "date": "2026-12-31",
+     "subject": "Merge remote-tracking branch 'origin/feat/easy-reservoir' into feat/easy-reservoir",
+     "is_merge": true
+    },
+    {
+     "sha": "e54ac34",
+     "date": "2026-12-31",
+     "subject": "feat(easy): joint kn_w_low default for apex/apex_eff; refresh round-19 evidence",
+     "is_merge": false
+    },
+    {
+     "sha": "39e9305",
+     "date": "2026-12-31",
+     "subject": "Merge remote-tracking branch 'origin/feat/easy-reservoir' into feat/easy-reservoir",
+     "is_merge": true
+    },
+    {
+     "sha": "da981a4",
+     "date": "2027-01-01",
+     "subject": "feat(easy): order-8 capability presets apex8 / apex8_eff; reject three zero-state KN variants",
+     "is_merge": false
+    },
+    {
+     "sha": "59f6617",
+     "date": "2027-01-01",
+     "subject": "feat(easy): order-9 presets apex9 / apex9_eff; zero-state low_mult=1.5 gain",
+     "is_merge": false
+    }
+   ],
+   "diff": {
+    "status_count": {
+     "M": 7
+    },
+    "n_changed": 7
+   },
+   "changed": [
+    "README.md",
+    "docs/EASY_RESERVOIR.md",
+    "easycore/easy_adapt.py",
+    "easycore/verify_easy.py",
+    "evidence/easy_reservoir.json",
+    "evidence/real_text_eval.json",
+    "harness/real_text_eval.py"
+   ],
+   "changed_by_dir": {
+    "(root)": 1,
+    "docs": 1,
+    "easycore": 2,
+    "evidence": 2,
+    "harness": 1
+   },
+   "added": [],
+   "modified": [
+    "README.md",
+    "docs/EASY_RESERVOIR.md",
+    "easycore/easy_adapt.py",
+    "easycore/verify_easy.py",
+    "evidence/easy_reservoir.json",
+    "evidence/real_text_eval.json",
+    "harness/real_text_eval.py"
+   ],
+   "deleted": [],
+   "added_by_dir": {}
+  },
+  "origin/feat/sgc-revival": {
+   "base": "e79cc398",
+   "n_ahead": 6,
+   "n_behind": 0,
+   "n_unique_commits": 6,
+   "n_merge_commits": 1,
+   "commits": [
+    {
+     "sha": "67dad8f",
+     "date": "2027-01-01",
+     "subject": "feat(revival): audit main history, register 51 buried modules, portable compat layer",
+     "is_merge": false
+    },
+    {
+     "sha": "9b535f3",
+     "date": "2027-01-01",
+     "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
+     "is_merge": true
+    },
+    {
+     "sha": "91f6c8c",
+     "date": "2027-01-01",
+     "subject": "feat(revival): merge latest main cleanly, extend registry to 66 entries",
+     "is_merge": false
+    },
+    {
+     "sha": "4bb5b8f",
+     "date": "2027-01-01",
+     "subject": "feat(revival): truly revive 8 buried mechanisms, index 16 contracts, 18-check acceptance",
+     "is_merge": false
+    },
+    {
+     "sha": "45aaf62",
+     "date": "2027-01-01",
+     "subject": "feat(revival): AST-verify registry deps, contract verifiability map, unified overview",
+     "is_merge": false
+    },
+    {
+     "sha": "7af848c",
+     "date": "2027-01-01",
+     "subject": "feat(revival): reconcile doc claims, map evidence provenance, 66-check acceptance",
+     "is_merge": false
+    }
+   ],
+   "diff": {
+    "status_count": {
+     "A": 24
+    },
+    "n_changed": 24
+   },
+   "changed": [
+    "docs/REVIVAL_DEV_ROUND2.md",
+    "docs/REVIVAL_DEV_ROUND3.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVED_MODULES.md",
+    "easycore/claim_audit.py",
+    "easycore/compat.py",
+    "easycore/contract_audit.py",
+    "easycore/contract_index.py",
+    "easycore/dep_audit.py",
+    "easycore/evidence_map.py",
+    "easycore/overview.py",
+    "easycore/registry.py",
+    "easycore/revive.py",
+    "easycore/verify_registry.py",
+    "easycore/verify_revival.py",
+    "evidence/claim_audit.json",
+    "evidence/contract_verifiability.json",
+    "evidence/dependency_audit.json",
+    "evidence/evidence_map.json",
+    "evidence/revival_dev_round2.json",
+    "evidence/revival_dev_round3.json",
+    "evidence/revival_dev_round4.json",
+    "evidence/revival_inventory.json",
+    "harness/revive_audit.py"
+   ],
+   "changed_by_dir": {
+    "docs": 4,
+    "easycore": 11,
+    "evidence": 8,
+    "harness": 1
+   },
+   "added": [
+    "docs/REVIVAL_DEV_ROUND2.md",
+    "docs/REVIVAL_DEV_ROUND3.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVED_MODULES.md",
+    "easycore/claim_audit.py",
+    "easycore/compat.py",
+    "easycore/contract_audit.py",
+    "easycore/contract_index.py",
+    "easycore/dep_audit.py",
+    "easycore/evidence_map.py",
+    "easycore/overview.py",
+    "easycore/registry.py",
+    "easycore/revive.py",
+    "easycore/verify_registry.py",
+    "easycore/verify_revival.py",
+    "evidence/claim_audit.json",
+    "evidence/contract_verifiability.json",
+    "evidence/dependency_audit.json",
+    "evidence/evidence_map.json",
+    "evidence/revival_dev_round2.json",
+    "evidence/revival_dev_round3.json",
+    "evidence/revival_dev_round4.json",
+    "evidence/revival_inventory.json",
+    "harness/revive_audit.py"
+   ],
+   "modified": [],
+   "deleted": [],
+   "added_by_dir": {
+    "docs": 4,
+    "easycore": 11,
+    "evidence": 8,
+    "harness": 1
+   }
+  }
+ },
+ "overlap": {
+  "added_paths": [],
+  "modified_paths": [],
+  "added_vs_modified": [],
+  "n_added_overlap": 0,
+  "n_modified_overlap": 0,
+  "n_cross": 0
+ },
+ "merge_compatible": true,
+ "cap_added_n": 0,
+ "rev_added_n": 24,
+ "n_cap_changed": 7,
+ "n_rev_changed": 24,
+ "summary": {
+  "common_base": "e79cc398",
+  "main_tip": "e79cc39",
+  "caps": {
+   "origin/main": {
+    "sha": "e79cc39",
+    "n_files": 234,
+    "n_commits": 52
+   },
+   "origin/feat/easy-reservoir": {
+    "sha": "59f6617",
+    "n_files": 234,
+    "n_commits": 58
+   },
+   "origin/feat/sgc-revival": {
+    "sha": "7af848c",
+    "n_files": 258,
+    "n_commits": 58
+   }
+  },
+  "n_cap_added": 0,
+  "n_rev_added": 24,
+  "n_added_overlap": 0,
+  "n_modified_overlap": 0,
+  "n_cross": 0,
+  "merge_compatible": true,
+  "n_cap_changed": 7,
+  "n_rev_changed": 24,
+  "cap_dirs": {
+   "(root)": 1,
+   "docs": 1,
+   "easycore": 2,
+   "evidence": 2,
+   "harness": 1
+  },
+  "rev_dirs": {
+   "docs": 4,
+   "easycore": 11,
+   "evidence": 8,
+   "harness": 1
+  }
+ },
+ "checks": {
+  "COMMON_BASE_SHARED": true,
+  "BOTH_AHEAD_CLEAN": true,
+  "NO_PATH_OVERLAP": true,
+  "MERGE_COMPATIBLE": true,
+  "COMPLEMENTARY_FOOTPRINTS": true,
+  "TIMELINE_COMPLETE": true,
+  "MAIN_UNTOUCHED_BY_THIS_BRANCH": true,
+  "READ_ONLY": true
+ },
+ "ALL_PASS": true
+}

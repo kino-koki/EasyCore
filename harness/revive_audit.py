@@ -85,7 +85,7 @@ def main():
                         if p.endswith('.py')})
     checks['registry_covers_branch_python'] = (
         set(branch_py) == {m['path'] for m in R.MODULES
-                          if m['path'].endswith('.py')} and len(branch_py) == 58)
+                          if m['path'].endswith('.py')} and len(branch_py) == 61)
     checks['registry_covers_all_contracts'] = (
         {m['path'] for m in R.MODULES if m['category'] == 'contracts'}
         == set(contracts))

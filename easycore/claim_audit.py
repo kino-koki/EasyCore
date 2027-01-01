@@ -42,10 +42,17 @@ ROOT = R.ROOT
 DOCS = ['docs/REVIVED_MODULES.md',
         'docs/REVIVAL_DEV_ROUND2.md',
         'docs/REVIVAL_DEV_ROUND3.md',
-        'docs/REVIVAL_DEV_ROUND4.md']
+        'docs/REVIVAL_DEV_ROUND4.md',
+        'docs/REVIVAL_DEV_ROUND5.md']
 
 # 「当前状态」章节标题：只有这些段落里的声明才与实时读数对账
 CURRENT_HEADINGS = ('当前状态', '当前轮')
+
+# 只有【主报告】和【最新一轮报告】的当前状态章节是全局口径；
+# 历史轮次报告里的「当前状态」是那一轮的时点快照，
+# 新报告一落地就会被误判成漂移 —— 必须标为 HISTORICAL_SNAPSHOT。
+LATEST_ROUND_DOC = 'docs/REVIVAL_DEV_ROUND5.md'
+CURRENT_DOCS = {'docs/REVIVED_MODULES.md', LATEST_ROUND_DOC}
 
 # 结构性常量：文档里的分母/固定口径，不是「当前真值」，
 # 但也不是漂移（20=包内模块数、16=契约数、9=核心断言 …）
@@ -162,7 +169,7 @@ def audit():
         if not os.path.isfile(p):
             continue
         text = open(p, encoding='utf-8').read()
-        cur = _current_sections(text)
+        cur = _current_sections(text) if d in CURRENT_DOCS else ''
         docs.append(dict(path=d, n_lines=len(text.splitlines()),
                          n_bytes=os.path.getsize(p),
                          n_current_section_lines=len(cur.splitlines())))
@@ -210,6 +217,8 @@ def audit():
                      in CLAIM_SPECS],
         current_claims=claims,
         n_current_claims=len(claims),
+        current_docs=sorted(CURRENT_DOCS),
+        latest_round_doc=LATEST_ROUND_DOC,
         stale_current_claims=stale,
         historical_snapshots=historical,
         n_historical_snapshots=len(historical),
@@ -247,7 +256,13 @@ def checks():
     s = summary()
     t = a['truth']
     c = {}
-    c['ALL_DOCS_PRESENT'] = s['n_docs'] == 4
+    c['ALL_DOCS_PRESENT'] = s['n_docs'] == 5
+    c['ARCHIVE_ROUNDS_NOT_JUDGED'] = (
+        set(a['current_docs']) == {'docs/REVIVED_MODULES.md',
+                                  a['latest_round_doc']}
+        and any(h['doc'] == 'docs/REVIVAL_DEV_ROUND4.md'
+                and h['scope'] == 'HISTORICAL_SNAPSHOT'
+                for h in a['historical_snapshots']))
     c['TRUTH_SOURCES_LIVE'] = (t['registry'] >= 72 and t['branch_py'] >= 56
                               and t['acceptance_checks'] >= 46)
     c['CURRENT_CLAIMS_RECONCILED'] = s['n_stale'] == 0
