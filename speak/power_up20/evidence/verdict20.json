@@ -1,0 +1,205 @@
+{
+ "mode": "verdict20",
+ "frontier": [
+  {
+   "name": "baseline",
+   "tau": null,
+   "n_accept": 0.0,
+   "verify_lp": null,
+   "novel_comp": 0.0853,
+   "d_novel": 0.0,
+   "d_novel_ci": [
+    0.0,
+    0.0
+   ],
+   "ALL": 1.0,
+   "full": 0.5958,
+   "d_full": 0.0,
+   "d_full_ci": [
+    0.0,
+    0.0
+   ],
+   "pure": 0.0144,
+   "U": 0.8355
+  },
+  {
+   "name": "split_no_gate",
+   "tau": null,
+   "n_accept": 0.2421875,
+   "verify_lp": -5.9514,
+   "novel_comp": 0.0842,
+   "d_novel": -0.0011,
+   "d_novel_ci": [
+    -0.0315,
+    0.0237
+   ],
+   "ALL": 1.0,
+   "full": 0.5934,
+   "d_full": -0.0024,
+   "d_full_ci": [
+    -0.0579,
+    0.0471
+   ],
+   "pure": 0.0044,
+   "U": 0.8243
+  },
+  {
+   "name": "tau_m3",
+   "tau": -3.0,
+   "n_accept": 0.076171875,
+   "verify_lp": -2.2189,
+   "novel_comp": 0.0789,
+   "d_novel": -0.0064,
+   "d_novel_ci": [
+    -0.0312,
+    0.0115
+   ],
+   "ALL": 1.0,
+   "full": 0.5788,
+   "d_full": -0.017,
+   "d_full_ci": [
+    -0.065,
+    0.0223
+   ],
+   "pure": 0.0078,
+   "U": 0.824
+  },
+  {
+   "name": "tau_m25",
+   "tau": -2.5,
+   "n_accept": 0.044921875,
+   "verify_lp": -1.7939,
+   "novel_comp": 0.089,
+   "d_novel": 0.0037,
+   "d_novel_ci": [
+    0.0,
+    0.0112
+   ],
+   "ALL": 1.0,
+   "full": 0.5686,
+   "d_full": -0.0272,
+   "d_full_ci": [
+    -0.0712,
+    0.0
+   ],
+   "pure": 0.0113,
+   "U": 0.825
+  },
+  {
+   "name": "tau_m2",
+   "tau": -2.0,
+   "n_accept": 0.025390625,
+   "verify_lp": -1.4919,
+   "novel_comp": 0.089,
+   "d_novel": 0.0037,
+   "d_novel_ci": [
+    0.0,
+    0.0112
+   ],
+   "ALL": 1.0,
+   "full": 0.5686,
+   "d_full": -0.0272,
+   "d_full_ci": [
+    -0.0712,
+    0.0
+   ],
+   "pure": 0.0113,
+   "U": 0.825
+  },
+  {
+   "name": "tau_m15",
+   "tau": -1.5,
+   "n_accept": 0.0078125,
+   "verify_lp": -0.9807,
+   "novel_comp": 0.0853,
+   "d_novel": 0.0,
+   "d_novel_ci": [
+    0.0,
+    0.0
+   ],
+   "ALL": 1.0,
+   "full": 0.5958,
+   "d_full": 0.0,
+   "d_full_ci": [
+    0.0,
+    0.0
+   ],
+   "pure": 0.0144,
+   "U": 0.8355
+  }
+ ],
+ "acceptance_correlations": {
+  "full": 0.417,
+  "U": -0.4645,
+  "novel_comp": -0.3081,
+  "pure": -0.9205
+ },
+ "correlation_note": "n=5 档方向性诊断，不作显著性宣称",
+ "zero_sum_tangency": {
+  "novel_ci_lower": 0.0,
+  "full_ci_upper": 0.0,
+  "note": "τ* 处 novel 的 CI 下界与 full 的 CI 上界恰好都为 0，前沿相切而非有甜点"
+ },
+ "tau_m15_equals_baseline": true,
+ "downstream_paths": {
+  "r17_rerank": {
+   "note": "判别信号作重排项 w_br",
+   "breakpoint": "判别强度 ↔ 增益秩反转",
+   "passing": []
+  },
+  "r18_sampler_bias": {
+   "note": "判别信号作词首字节加法偏置 λ",
+   "breakpoint": "内部似然 ↔ 生成质量完全镜像反转",
+   "passing": [],
+   "star_ALL": 0.875
+  },
+  "r19_compose": {
+   "note": "显式构造未见合法组合",
+   "breakpoint": "机制成立 ↔ 质量全退化",
+   "passing": [],
+   "d_novel": 0.0464,
+   "ALL": 0.875
+  },
+  "r20_joint_gate": {
+   "note": "结构闸 × 模型概率门控（接受决策上统一）",
+   "breakpoint": "构造 ↔ 质量零和前沿，无甜点",
+   "passing": [],
+   "star_d_novel": 0.0037,
+   "star_d_full": -0.0272,
+   "ALL_star": 1.0
+  }
+ },
+ "paradigm_route": {
+  "r16": {
+   "space": 235913,
+   "real": 305,
+   "density": 0.001293,
+   "class_auc": 0.5219,
+   "t1_pass": false
+  },
+  "r17": {
+   "bridge_auc": 0.6984,
+   "t1_pass": true,
+   "t2_passing": []
+  },
+  "r18": {
+   "internal_lambda": 4.0,
+   "t1_pass": false
+  },
+  "r19": {
+   "key_verdict": "MECHANISM-WORKS-QUALITY-FAILS",
+   "mechanism": true,
+   "t1_pass": false
+  },
+  "r20": {
+   "key_verdict": "GATE-REMOVES-CONSTRUCTION",
+   "tau_star": -2.5,
+   "rng_mode": "split",
+   "star_mechanism": false,
+   "star_gain": false,
+   "t1_pass": false
+  }
+ },
+ "conclusion": "把\"结构合法\"与\"语言概率\"在**接受决策**上统一，在干净单变量（split_rng）下仍无甜点：τ 从 None 收紧到 -1.5，接受率 0.24→0.01/decode，质量单调回升到与基线逐位相同，而 novel_comp 从未显著超过基线；τ*=-2.5 处 novel 的 CI 下界与 full 的 CI 上界恰好同为 0，是零和前沿相切。另发现重排本身已是隐式语言概率门：split_no_gate 每 decode 强制 emit 0.24 次，选中串 novel_comp 却不升反微降（-0.0011），构造出的未见组合被冻结重排自动筛掉。五条路径全失败，边界最终精确化为：结构合法性与语言概率在这套 toy 机制层系统里是零和的，统一二者需要**可学习的分布式表示**（即放预训练红线），而不是任何解析门控、判别、偏置或构造机制。",
+ "note": "纯读第二十轮与各前序证据；不重跑、不引用新的评估集信息"
+}
