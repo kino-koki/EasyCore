@@ -1,0 +1,210 @@
+{
+ "mode": "verdict19",
+ "mechanism_vs_quality": [
+  {
+   "p_prop": 0.0,
+   "novel_comp": 0.0853,
+   "d_novel_comp": 0.0,
+   "d_novel_ci": [
+    0.0,
+    0.0
+   ],
+   "ALL": 1.0,
+   "full": 0.5958,
+   "d_full": 0.0,
+   "d_full_ci": [
+    0.0,
+    0.0
+   ],
+   "pure": 0.0144,
+   "U": 0.8356,
+   "n_prop": 0.0,
+   "n_accept": 0.0,
+   "verify_lp": null
+  },
+  {
+   "p_prop": 0.1,
+   "novel_comp": 0.0884,
+   "d_novel_comp": 0.0031,
+   "d_novel_ci": [
+    -0.0338,
+    0.0394
+   ],
+   "ALL": 0.9375,
+   "full": 0.5013,
+   "d_full": -0.0945,
+   "d_full_ci": [
+    -0.1995,
+    0.012
+   ],
+   "pure": 0.0045,
+   "U": 0.7809,
+   "n_prop": 0.3359375,
+   "n_accept": 0.060546875,
+   "verify_lp": -1.8656
+  },
+  {
+   "p_prop": 0.25,
+   "novel_comp": 0.101,
+   "d_novel_comp": 0.0157,
+   "d_novel_ci": [
+    -0.0226,
+    0.0528
+   ],
+   "ALL": 0.9062,
+   "full": 0.5426,
+   "d_full": -0.0532,
+   "d_full_ci": [
+    -0.1574,
+    0.0546
+   ],
+   "pure": 0.0098,
+   "U": 0.7887,
+   "n_prop": 0.775390625,
+   "n_accept": 0.1171875,
+   "verify_lp": -2.115
+  },
+  {
+   "p_prop": 0.5,
+   "novel_comp": 0.1317,
+   "d_novel_comp": 0.0464,
+   "d_novel_ci": [
+    0.0135,
+    0.0815
+   ],
+   "ALL": 0.875,
+   "full": 0.5012,
+   "d_full": -0.0946,
+   "d_full_ci": [
+    -0.2097,
+    0.0208
+   ],
+   "pure": 0.0131,
+   "U": 0.7718,
+   "n_prop": 1.703125,
+   "n_accept": 0.26171875,
+   "verify_lp": -3.3499
+  },
+  {
+   "p_prop": 1.0,
+   "novel_comp": 0.1241,
+   "d_novel_comp": 0.0388,
+   "d_novel_ci": [
+    -0.0044,
+    0.0818
+   ],
+   "ALL": 0.8125,
+   "full": 0.4602,
+   "d_full": -0.1356,
+   "d_full_ci": [
+    -0.2267,
+    -0.0439
+   ],
+   "pure": 0.0074,
+   "U": 0.7347,
+   "n_prop": 3.33203125,
+   "n_accept": 0.5234375,
+   "verify_lp": -2.5882
+  }
+ ],
+ "mechanism_strongest": {
+  "p_prop": 0.5,
+  "d_novel_comp": 0.0464,
+  "ci": [
+   0.0135,
+   0.0815
+  ]
+ },
+ "verify_logp_correlations": {
+  "ALL_exact": 0.5409,
+  "full": 0.2976,
+  "pure": -0.8211,
+  "novel_comp": -0.9393,
+  "U": 0.337
+ },
+ "verify_note": "跨 p_prop 档 n=4 的方向性诊断，不作显著性宣称",
+ "downstream_paths": {
+  "r17_rerank": {
+   "note": "判别信号作重排项 w_br",
+   "breakpoint": "判别强度 ↔ 增益秩反转",
+   "weak": {
+    "param": "w=0.05",
+    "ALL": 1.0,
+    "d_full": 0.0134,
+    "d_full_ci": [
+     0.0,
+     0.0402
+    ]
+   },
+   "strong": {
+    "param": "w=0.6",
+    "ALL": 0.9375,
+    "d_full": 0.0414
+   },
+   "passing": []
+  },
+  "r18_sampler_bias": {
+   "note": "判别信号作词首字节加法偏置 λ",
+   "breakpoint": "训练似然准则 ↔ 生成质量方向反转（完全镜像）",
+   "strong": {
+    "param": "λ=4.0 (内部最优)",
+    "ALL": 0.875,
+    "d_full": -0.072
+   },
+   "passing": []
+  },
+  "r19_compose": {
+   "note": "显式构造未见合法组合（提议-验收）",
+   "breakpoint": "机制成立 ↔ 质量全退化",
+   "mechanism": {
+    "param": "p=0.50",
+    "d_novel_comp": 0.0464,
+    "d_novel_ci": [
+     0.0135,
+     0.0815
+    ]
+   },
+   "quality": {
+    "ALL": 0.875,
+    "d_full": -0.0946,
+    "pure": 0.0131,
+    "U": 0.7718
+   },
+   "passing": []
+  }
+ },
+ "paradigm_route": {
+  "r16": {
+   "space": 235913,
+   "real": 305,
+   "density": 0.001293,
+   "class_auc": 0.5219,
+   "t1_pass": false
+  },
+  "r17": {
+   "bridge_auc": 0.6984,
+   "bridge_ci": [
+    0.6712,
+    0.7246
+   ],
+   "t1_pass": true,
+   "t2_passing": []
+  },
+  "r18": {
+   "bitexact": true,
+   "bitexact_field_note": "r18 原字段为 gate dict，此处规范化为 bool，未回改上轮文件",
+   "internal_lambda": 4.0,
+   "mirrored": true,
+   "t1_pass": false
+  },
+  "r19": {
+   "bitexact": true,
+   "mechanism_established": true,
+   "generation_pass": false,
+   "key_verdict": "MECHANISM-WORKS-QUALITY-FAILS",
+   "t1_pass": false
+  }
+ },
+ "conclusion": "预登记关键判决命中 MECHANISM-WORKS-QUALITY-FAILS：显式构造未见但合法组合确实成立（p=0.50 时 Δnovel_comp +0.0464，CI 下界 > 0，相对基线 +54%），但冻结判据下 ALL 1.000→0.875、full 0.5958→0.5012、pure 从未超基线、U 0.8356→0.7718，passing=[]。验收 logP 随构造强度变负，说明模型自身分布不认可这些\"结构合法\"的组合。连同 r17 重排、r18 采样偏置，判别信号的三条下游路径与显式构造全部失败：合法空间内判别 ≠ 生成质量，构造出未见组合 ≠ 语言质量。边界精确化为：缺少的是把\"结构合法\"与\"语言概率\"统一起来的表示，而不是任何单一判别、偏置或构造机制。",
+ "note": "纯读第十九轮与各前序证据；不重跑、不引用新的评估集信息"
+}

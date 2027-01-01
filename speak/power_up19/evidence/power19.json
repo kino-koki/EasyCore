@@ -1,0 +1,240 @@
+{
+ "mode": "power19",
+ "p_props": [
+  0.0,
+  0.1,
+  0.25,
+  0.5,
+  1.0
+ ],
+ "lam": 4.0,
+ "lam_source": "select18.json (training-stream internal, r18)",
+ "setup": {
+  "boot_s": 43.1,
+  "state_model": 5505544,
+  "composer_bytes": 20544,
+  "n_cands": 16,
+  "n_groups": 32
+ },
+ "grid": [
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9871,
+   "full_ci": [
+    0.5181,
+    0.6719
+   ],
+   "union": 232,
+   "U": 0.8356,
+   "p_prop": 0.0,
+   "pool_wall_s": 54.8,
+   "mech": {
+    "n_prop": 0.0,
+    "n_accept": 0.0,
+    "mean_verify_logp": null
+   },
+   "novel_comp": 0.0853,
+   "ALL_exact": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "d_full": 0.0,
+   "d_full_ci": [
+    0.0,
+    0.0
+   ],
+   "d_pure": 0.0,
+   "d_pure_ci": [
+    0.0,
+    0.0
+   ],
+   "d_novel_comp": 0.0,
+   "d_novel_comp_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9375,
+   "full": 0.5013,
+   "pure": 0.0045,
+   "unk": 0.0,
+   "div": 0.9924,
+   "full_ci": [
+    0.4306,
+    0.5718
+   ],
+   "union": 254,
+   "U": 0.7809,
+   "p_prop": 0.1,
+   "pool_wall_s": 53.8,
+   "mech": {
+    "n_prop": 0.3359375,
+    "n_accept": 0.060546875,
+    "mean_verify_logp": -1.8656
+   },
+   "novel_comp": 0.0884,
+   "ALL_exact": 0.9375,
+   "g1": 0.9688,
+   "g2": 0.9688,
+   "g3": 1.0,
+   "g4": 0.9688,
+   "d_full": -0.0945,
+   "d_full_ci": [
+    -0.1995,
+    0.012
+   ],
+   "d_pure": -0.01,
+   "d_pure_ci": [
+    -0.0245,
+    0.0039
+   ],
+   "d_novel_comp": 0.0031,
+   "d_novel_comp_ci": [
+    -0.0338,
+    0.0394
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9062,
+   "full": 0.5426,
+   "pure": 0.0098,
+   "unk": 0.0,
+   "div": 0.9938,
+   "full_ci": [
+    0.4686,
+    0.6191
+   ],
+   "union": 260,
+   "U": 0.7887,
+   "p_prop": 0.25,
+   "pool_wall_s": 55.6,
+   "mech": {
+    "n_prop": 0.775390625,
+    "n_accept": 0.1171875,
+    "mean_verify_logp": -2.115
+   },
+   "novel_comp": 0.101,
+   "ALL_exact": 0.9062,
+   "g1": 1.0,
+   "g2": 0.9375,
+   "g3": 1.0,
+   "g4": 0.9375,
+   "d_full": -0.0532,
+   "d_full_ci": [
+    -0.1574,
+    0.0546
+   ],
+   "d_pure": -0.0046,
+   "d_pure_ci": [
+    -0.0209,
+    0.0108
+   ],
+   "d_novel_comp": 0.0157,
+   "d_novel_comp_ci": [
+    -0.0226,
+    0.0528
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.875,
+   "full": 0.5012,
+   "pure": 0.0131,
+   "unk": 0.0,
+   "div": 0.9961,
+   "full_ci": [
+    0.4235,
+    0.5819
+   ],
+   "union": 269,
+   "U": 0.7718,
+   "p_prop": 0.5,
+   "pool_wall_s": 56.5,
+   "mech": {
+    "n_prop": 1.703125,
+    "n_accept": 0.26171875,
+    "mean_verify_logp": -3.3499
+   },
+   "novel_comp": 0.1317,
+   "ALL_exact": 0.875,
+   "g1": 0.9375,
+   "g2": 0.9688,
+   "g3": 1.0,
+   "g4": 0.9688,
+   "d_full": -0.0946,
+   "d_full_ci": [
+    -0.2097,
+    0.0208
+   ],
+   "d_pure": -0.0013,
+   "d_pure_ci": [
+    -0.0185,
+    0.0166
+   ],
+   "d_novel_comp": 0.0464,
+   "d_novel_comp_ci": [
+    0.0135,
+    0.0815
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.8125,
+   "full": 0.4602,
+   "pure": 0.0074,
+   "unk": 0.0,
+   "div": 0.9865,
+   "full_ci": [
+    0.3966,
+    0.5227
+   ],
+   "union": 274,
+   "U": 0.7347,
+   "p_prop": 1.0,
+   "pool_wall_s": 56.3,
+   "mech": {
+    "n_prop": 3.33203125,
+    "n_accept": 0.5234375,
+    "mean_verify_logp": -2.5882
+   },
+   "novel_comp": 0.1241,
+   "ALL_exact": 0.8125,
+   "g1": 0.9688,
+   "g2": 0.9375,
+   "g3": 1.0,
+   "g4": 0.9062,
+   "d_full": -0.1356,
+   "d_full_ci": [
+    -0.2267,
+    -0.0439
+   ],
+   "d_pure": -0.007,
+   "d_pure_ci": [
+    -0.0158,
+    -0.0007
+   ],
+   "d_novel_comp": 0.0388,
+   "d_novel_comp_ci": [
+    -0.0044,
+    0.0818
+   ]
+  }
+ ],
+ "passing": [],
+ "t1_criteria": {
+  "bitexact_gate": true,
+  "mechanism_established": true,
+  "generation_pass": false
+ },
+ "note": "唯一变量是 p_prop；λ 由训练流内部验证固定；重排/修复/detok/判据全部冻结；配对 bootstrap 10000；novel_comp 只引用训练流 train3/bigram",
+ "t1_pass": false,
+ "key_verdict": "MECHANISM-WORKS-QUALITY-FAILS"
+}
