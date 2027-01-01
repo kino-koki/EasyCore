@@ -1,0 +1,303 @@
+{
+ "mode": "pair15",
+ "quote_rules": {
+  "rules": {
+   "n_quotes": 2826,
+   "n_pairs": 1413,
+   "isolated": 0,
+   "open_prev": "space_before",
+   "open_next": "no_space_after",
+   "close_prev": "no_space_before",
+   "close_next": "space_after",
+   "open_prev_agree": 0.9335,
+   "open_prev_counts": [
+    1319,
+    94
+   ],
+   "open_next_agree": 0.9986,
+   "open_next_counts": [
+    2,
+    1400
+   ],
+   "close_prev_agree": 0.9971,
+   "close_prev_counts": [
+    4,
+    1398
+   ],
+   "close_next_agree": 0.7608,
+   "close_next_counts": [
+    1075,
+    338
+   ]
+  },
+  "state_bytes": 184,
+  "note": "训练流按出现顺序配对引号，分别统计开/闭边界；纠正单符号多数投票把开/闭混在一起的错误；不引用评估集"
+ },
+ "sym_rules": {
+  "rules": {
+   "close:,": {
+    "space": 1,
+    "nonspace": 1171,
+    "rule": "no_space_before",
+    "agree": 0.9991
+   },
+   "close:.": {
+    "space": 51,
+    "nonspace": 1718,
+    "rule": "no_space_before",
+    "agree": 0.9712
+   },
+   "close:!": {
+    "space": 8,
+    "nonspace": 18,
+    "rule": "no_space_before",
+    "agree": 0.6923
+   },
+   "close:?": {
+    "space": 0,
+    "nonspace": 8,
+    "rule": "no_space_before",
+    "agree": 1.0
+   },
+   "close:;": {
+    "space": 0,
+    "nonspace": 102,
+    "rule": "no_space_before",
+    "agree": 1.0
+   },
+   "close::": {
+    "space": 122,
+    "nonspace": 512,
+    "rule": "no_space_before",
+    "agree": 0.8076
+   },
+   "close:)": {
+    "space": 3,
+    "nonspace": 804,
+    "rule": "no_space_before",
+    "agree": 0.9963
+   },
+   "close:]": {
+    "space": 5,
+    "nonspace": 168,
+    "rule": "no_space_before",
+    "agree": 0.9711
+   },
+   "close:}": {
+    "space": 1,
+    "nonspace": 29,
+    "rule": "no_space_before",
+    "agree": 0.9667
+   },
+   "open:(": {
+    "space": 2,
+    "nonspace": 805,
+    "rule": "no_space_after",
+    "agree": 0.9975
+   },
+   "open:[": {
+    "space": 5,
+    "nonspace": 166,
+    "rule": "no_space_after",
+    "agree": 0.9708
+   },
+   "open:{": {
+    "space": 0,
+    "nonspace": 30,
+    "rule": "no_space_after",
+    "agree": 1.0
+   },
+   "sym:*": {
+    "prev_space": 447,
+    "prev_nonspace": 1127,
+    "rule_before": "no_space_before",
+    "agree_before": 0.716,
+    "next_space": 372,
+    "next_nonspace": 1202,
+    "rule_after": "no_space_after",
+    "agree_after": 0.7637
+   },
+   "sym:_": {
+    "prev_space": 10,
+    "prev_nonspace": 1680,
+    "rule_before": "no_space_before",
+    "agree_before": 0.9941,
+    "next_space": 14,
+    "next_nonspace": 1676,
+    "rule_after": "no_space_after",
+    "agree_after": 0.9917
+   },
+   "sym:-": {
+    "prev_space": 39,
+    "prev_nonspace": 462,
+    "rule_before": "no_space_before",
+    "agree_before": 0.9222,
+    "next_space": 45,
+    "next_nonspace": 456,
+    "rule_after": "no_space_after",
+    "agree_after": 0.9102
+   },
+   "sym:=": {
+    "prev_space": 106,
+    "prev_nonspace": 809,
+    "rule_before": "no_space_before",
+    "agree_before": 0.8842,
+    "next_space": 247,
+    "next_nonspace": 668,
+    "rule_after": "no_space_after",
+    "agree_after": 0.7301
+   },
+   "sym:/": {
+    "prev_space": 0,
+    "prev_nonspace": 42,
+    "rule_before": "no_space_before",
+    "agree_before": 1.0,
+    "next_space": 0,
+    "next_nonspace": 42,
+    "rule_after": "no_space_after",
+    "agree_after": 1.0
+   },
+   "sym:\"": {
+    "prev_space": 1323,
+    "prev_nonspace": 1503,
+    "rule_before": "no_space_before",
+    "agree_before": 0.5318,
+    "next_space": 1077,
+    "next_nonspace": 1749,
+    "rule_after": "no_space_after",
+    "agree_after": 0.6189
+   }
+  },
+  "state_bytes": 831,
+  "note": "训练流原文多数投票；标点规则继承第十三轮；不引用评估集、不硬编码文案；引号配对未做"
+ },
+ "cfg_rerank": {
+  "n_cands": 16,
+  "w_copy": 0.6,
+  "w_end": 0.08,
+  "w_unk": 0.25,
+  "w_bi": 0.2,
+  "w_4": 0.0,
+  "w_len": 0.0
+ },
+ "setup": {
+  "boot_s": 24.0,
+  "pool_wall_s": 65.0,
+  "state_model": 5505544
+ },
+ "results": {
+  "punct13": {
+   "mode": "punct13",
+   "n": 32,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g4": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "punct": 1.0,
+   "sym": 0.5863,
+   "quote": 0.9375,
+   "spaces": 9.06,
+   "retok": 1.0
+  },
+  "thr07": {
+   "mode": "thr07",
+   "n": 32,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g4": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "punct": 1.0,
+   "sym": 0.7033,
+   "quote": 0.9375,
+   "spaces": 8.31,
+   "retok": 1.0
+  },
+  "pair": {
+   "mode": "pair",
+   "n": 32,
+   "ALL": 1.0,
+   "g1": 1.0,
+   "g4": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "punct": 0.9766,
+   "sym": 0.7082,
+   "quote": 0.875,
+   "spaces": 8.22,
+   "retok": 1.0
+  },
+  "full": {
+   "mode": "full",
+   "n": 32,
+   "ALL": 0.9688,
+   "g1": 1.0,
+   "g4": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "punct": 1.0,
+   "sym": 1.0,
+   "quote": 0.9375,
+   "spaces": 7.31,
+   "retok": 1.0
+  }
+ },
+ "bitexact_pair_vs_thr07": true,
+ "text_samples": [
+  {
+   "prompt": "the namespace for a ",
+   "thr07": "actions are pressing. However, it is executable.",
+   "pair": "actions are pressing. However, it is executable.",
+   "full": "actions are pressing. However, it is executable."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "thr07": "do formal arguments and \" not \" nor \" cls.",
+   "pair": "do formal arguments and \"not\" nor \" cls.",
+   "full": "do formal arguments and\"not\"nor\"cls."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "thr07": "commonly a including definitions a difference first items of the \" caller abs.",
+   "pair": "commonly a including definitions a difference first items of the \" caller abs.",
+   "full": "commonly a including definitions a difference first items of the\"caller abs."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "thr07": "difference of this is last as the decide.",
+   "pair": "difference of this is last as the decide.",
+   "full": "difference of this is last as the decide."
+  },
+  {
+   "prompt": "special in the context ",
+   "thr07": "many value is reraise. The evaluates.",
+   "pair": "many value is reraise. The evaluates.",
+   "full": "many value is reraise. The evaluates."
+  },
+  {
+   "prompt": "special in the context ",
+   "thr07": "of a coroutine conditional assignment notations, \" a.",
+   "pair": "of a coroutine conditional assignment notations, \" a.",
+   "full": "of a coroutine conditional assignment notations,\"a."
+  }
+ ],
+ "reference_round14": {
+  "thr07": {
+   "ALL": 1.0,
+   "full": 0.5958,
+   "sym": 0.7033,
+   "bitexact": true
+  },
+  "full": {
+   "ALL": 0.9688,
+   "sym": 1.0,
+   "bitexact": false
+  }
+ },
+ "note": "引号规则只由训练流配对统计给出；判据一字未改；引号配对不做开闭语义匹配，只按顺序奇偶；孤立末引号保守前后留空格"
+}
