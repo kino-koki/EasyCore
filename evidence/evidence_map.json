@@ -4,7 +4,7 @@
  "method": "filename/path rules only; NO file content read, NO conclusion parsed, NO contract verdict",
  "disclaimer": "Grouping and links are naming-lineage, not proof: a file in a group does NOT certify the linked contract.",
  "n_files": 166,
- "n_bytes": 1757754,
+ "n_bytes": 1757987,
  "by_ext": {
   "md": 18,
   "json": 139,
@@ -61,7 +61,7 @@
   {
    "group": "revival_layer",
    "n_files": 17,
-   "n_bytes": 458875,
+   "n_bytes": 459108,
    "exts": {
     "json": 17
    },
@@ -407,7 +407,7 @@
   {
    "path": "evidence/branch_lineage.json",
    "rel": "branch_lineage.json",
-   "bytes": 10345,
+   "bytes": 10737,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -449,7 +449,7 @@
   {
    "path": "evidence/entry_health.json",
    "rel": "entry_health.json",
-   "bytes": 14200,
+   "bytes": 14123,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -540,7 +540,7 @@
   {
    "path": "evidence/reproducibility.json",
    "rel": "reproducibility.json",
-   "bytes": 12966,
+   "bytes": 12918,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -589,14 +589,14 @@
   {
    "path": "evidence/revival_dev_round7.json",
    "rel": "revival_dev_round7.json",
-   "bytes": 31377,
+   "bytes": 31345,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/revival_inventory.json",
    "rel": "revival_inventory.json",
-   "bytes": 59237,
+   "bytes": 59235,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -1555,7 +1555,7 @@
  ],
  "summary": {
   "n_files": 166,
-  "n_bytes": 1757754,
+  "n_bytes": 1757987,
   "n_groups": 18,
   "n_unclassified": 0,
   "n_contract_links": 16,

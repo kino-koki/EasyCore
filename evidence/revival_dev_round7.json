@@ -156,7 +156,7 @@
   "ALL_PASS": true,
   "n_checks": 8,
   "n_modules_verified": 8,
-  "elapsed_s": 0.22
+  "elapsed_s": 0.3
  },
  "contract_index": {
   "n_contracts": 16,
@@ -295,19 +295,19 @@
   "RD_CROSS_BRANCH_LINKED": true,
   "RD_BRANCHES_READ_ONLY": true,
   "RD_NO_EXECUTION": true,
-  "BL_EVIDENCE_PRESENT": false,
+  "BL_EVIDENCE_PRESENT": true,
   "BL_DIVERGENCE_ACCOUNTED": true,
-  "BL_REV_SYNCED_AHEAD": false,
+  "BL_REV_SYNCED_AHEAD": true,
   "BL_NO_PATH_OVERLAP": true,
   "BL_MERGE_COMPATIBLE": true,
   "BL_COMPLEMENTARY_FOOTPRINTS": true,
   "BL_TIMELINE_COMPLETE": true,
   "BL_MAIN_FILES_DISJOINT": true,
-  "BL_MAIN_UNTOUCHED_BY_THIS_BRANCH": false,
+  "BL_MAIN_UNTOUCHED_BY_THIS_BRANCH": true,
   "BL_READ_ONLY": true,
-  "EH_EVIDENCE_PRESENT": false,
-  "EH_ALL_EXECUTED_HEALTHY": false,
-  "EH_ALL_ACCEPTANCE_PASS": false,
+  "EH_EVIDENCE_PRESENT": true,
+  "EH_ALL_EXECUTED_HEALTHY": true,
+  "EH_ALL_ACCEPTANCE_PASS": true,
   "EH_ALL_INFORMATIONAL_OK": true,
   "EH_NO_TRACEBACK": true,
   "EH_NO_TIMEOUT": true,
@@ -318,7 +318,7 @@
   "EH_CIRCULAR_EXCLUSION_HONEST": true,
   "EH_SLOW_EXCLUSION_HONEST": true,
   "EH_READ_ONLY_SCOPE": true,
-  "RP_EVIDENCE_PRESENT": false,
+  "RP_EVIDENCE_PRESENT": true,
   "RP_CONTRACTS_UNIQUE": true,
   "RP_ALL_CONTRACT_FILES_EXIST": true,
   "RP_ALL_COMMANDS_EXIST": true,
@@ -329,8 +329,8 @@
   "RP_NO_SILENT_HISTORY_REWRITE": true,
   "RP_REPLAY_SCOPE_HONEST": true,
   "RP_REPLAY_NO_UNEXPECTED_STALE": true,
-  "RP_REPLAY_NO_UNEXPECTED_FAILURE": false,
-  "RP_REPLAY_COVERS_CONTRACTS": false,
+  "RP_REPLAY_NO_UNEXPECTED_FAILURE": true,
+  "RP_REPLAY_COVERS_CONTRACTS": true,
   "RP_REPLAY_SCOPE_DISCLOSED": true,
   "OL_EVIDENCE_PRESENT": true,
   "OL_REVERSE_EVIDENCE_PRESENT": true,
@@ -356,7 +356,7 @@
   "SPEAK_LINEAGE_SUBSTANCE": true,
   "REPRODUCIBILITY_SUBSTANCE": true,
   "ORPHAN_LEDGER_SUBSTANCE": true,
-  "ENTRY_HEALTH_SUBSTANCE": false,
+  "ENTRY_HEALTH_SUBSTANCE": true,
   "DEPAUDIT_ALL_FILES_PARSE": true,
   "DEPAUDIT_NO_REGISTRY_DRIFT": true,
   "DEPAUDIT_NO_UNVERIFIED_DEPS": true,
@@ -398,7 +398,7 @@
   "REVIVE_DICTIONARY_CONSTRUCTIBLE": "",
   "REVIVE_AUDIT_MODULES_LIVE": "",
   "REVIVE_SYNTHETIC_HONEST": "disclaimer explicitly forbids capability claims",
-  "REVIVE_ALL_MODULES": "8 modules / 8 checks / 0.22s",
+  "REVIVE_ALL_MODULES": "8 modules / 8 checks / 0.3s",
   "CONTRACT_INDEX_COMPLETE": "16 contracts / 646 lines / 37972 B",
   "CONTRACT_INDEX_CRITERIA": "gradcheck=14 CI95=4 bootstrap=3",
   "CONTRACT_INDEX_QUERYABLE": "find(\"bootstrap\")=3, by_axis(\"bpc\")=15",
@@ -523,7 +523,7 @@
   "EVMAP_SUBSTANCE": "166 files / 18 groups / 8 crossdir links",
   "evidence_map": {
    "n_files": 166,
-   "n_bytes": 1757754,
+   "n_bytes": 1757987,
    "n_groups": 18,
    "n_unclassified": 0,
    "n_contract_links": 16,
@@ -718,7 +718,7 @@
   "BL_MAIN_UNTOUCHED_BY_THIS_BRANCH": "",
   "BL_READ_ONLY": "",
   "bl_audit": {
-   "common_base": "b6f03ded",
+   "common_base": "2bee433c",
    "main_tip": "2bee433",
    "caps": {
     "origin/main": {
@@ -732,23 +732,23 @@
      "n_commits": 58
     },
     "origin/feat/sgc-revival": {
-     "sha": "530f91c",
-     "n_files": 527,
-     "n_commits": 90
+     "sha": "f3ed245",
+     "n_files": 538,
+     "n_commits": 93
     }
    },
    "n_cap_added": 0,
-   "n_rev_added": 42,
+   "n_rev_added": 43,
    "n_added_overlap": 0,
    "n_modified_overlap": 0,
    "n_cross": 0,
    "merge_compatible": true,
    "cap_behind": 27,
-   "rev_behind": 1,
+   "rev_behind": 0,
    "cap_base": "e79cc398",
-   "rev_base": "b6f03ded",
+   "rev_base": "2bee433c",
    "n_cap_changed": 7,
-   "n_rev_changed": 42,
+   "n_rev_changed": 43,
    "cap_dirs": {
     "(root)": 1,
     "docs": 1,
@@ -757,7 +757,7 @@
     "harness": 1
    },
    "rev_dirs": {
-    "docs": 7,
+    "docs": 8,
     "easycore": 17,
     "evidence": 17,
     "harness": 1
@@ -779,34 +779,33 @@
   "eh_audit": {
    "n_entries": 35,
    "n_executed": 24,
-   "n_healthy": 21,
-   "n_unhealthy": 3,
+   "n_healthy": 24,
+   "n_unhealthy": 0,
    "n_excluded": 11,
    "n_acceptance": 24,
    "n_informational": 10,
    "n_diagnostic": 1,
    "statuses": {
-    "OK": 20,
+    "OK": 23,
     "SLOW_EXCLUDED": 1,
     "DIAGNOSTIC_EXPECTED": 1,
     "CIRCULAR_EXCLUDED": 1,
-    "UNHEALTHY": 3,
     "SELF_EXCLUDED": 2,
     "BOOTSTRAP_EXCLUDED": 7
    },
-   "total_elapsed_s": 267.81,
+   "total_elapsed_s": 283.62,
    "slowest": [
     {
-     "cmd": "python harness/revive_audit.py",
-     "elapsed_s": 56.75
+     "cmd": "python -m easycore.branch_lineage",
+     "elapsed_s": 56.64
     },
     {
      "cmd": "python -m easycore.branch_lineage --timeline",
-     "elapsed_s": 51.35
+     "elapsed_s": 56.62
     },
     {
-     "cmd": "python -m easycore.branch_lineage",
-     "elapsed_s": 49.83
+     "cmd": "python harness/revive_audit.py",
+     "elapsed_s": 47.4
     }
    ]
   },
@@ -896,11 +895,11 @@
    }
   },
   "REVERSE_DEPS_SUBSTANCE": "5 capability-lineage / 24 cross-branch / 40 orphans",
-  "BRANCH_LINEAGE_SUBSTANCE": "merge_compatible=True, rev added 42",
+  "BRANCH_LINEAGE_SUBSTANCE": "merge_compatible=True, rev added 43",
   "SPEAK_LINEAGE_SUBSTANCE": "236 files / 24 FREEZE / 26 shared edges / 7 turns",
   "REPRODUCIBILITY_SUBSTANCE": "12 reproducible / 5 archive / 35 external",
   "ORPHAN_LEDGER_SUBSTANCE": "40 orphans / 1 needs_review / 7 reasons",
-  "ENTRY_HEALTH_SUBSTANCE": "24 executed / 3 unhealthy / 11 excluded",
+  "ENTRY_HEALTH_SUBSTANCE": "24 executed / 0 unhealthy / 11 excluded",
   "DEPAUDIT_ALL_FILES_PARSE": "",
   "DEPAUDIT_NO_REGISTRY_DRIFT": "",
   "DEPAUDIT_NO_UNVERIFIED_DEPS": "",
@@ -979,7 +978,7 @@
   "overview": {
    "title": "EasyCore 仓库统一导航",
    "branch": "feat/sgc-revival",
-   "head": "10850a6",
+   "head": "f3ed245",
    "base_main": "2bee433",
    "registry": {
     "n_modules": 80,
@@ -1234,9 +1233,9 @@
    ],
    "red_line": "Synthetic stand-in corpus via numpy.default_rng; these readings certify mechanism identities and structural properties ONLY, not experimental reproduction, not capability numbers, not contract verdicts."
   },
-  "MAIN_FILES_UNTOUCHED": "42 added / 0 modified-deleted vs origin/main",
+  "MAIN_FILES_UNTOUCHED": "43 added / 0 modified-deleted vs origin/main",
   "CORE_VERIFY_UNCHANGED": "9/9 core checks"
  },
- "ALL_PASS": false,
+ "ALL_PASS": true,
  "n_checks": 140
 }

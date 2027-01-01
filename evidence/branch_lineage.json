@@ -3,7 +3,7 @@
  "branch": "feat/sgc-revival",
  "method": "read-only git commands; NO merge/rebase/checkout/push",
  "disclaimer": "Path-level conflict surface only; empty overlap does NOT prove semantic compatibility.",
- "common_base": "b6f03ded",
+ "common_base": "2bee433c",
  "main_tip": {
   "sha": "2bee433",
   "date": "2027-01-01",
@@ -27,17 +27,17 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "530f91c",
+   "sha": "f3ed245",
    "date": "2027-01-01",
-   "subject": "feat(revival): reconcile merge-exposed assertions, finalize speak lineage evidence",
-   "n_commits": 90,
-   "n_files": 527
+   "subject": "feat(revival): ingest r24 verdict turn and cross-line boundary link",
+   "n_commits": 93,
+   "n_files": 538
   }
  },
  "branches": {
   "origin/feat/easy-reservoir": {
    "base": "e79cc398",
-   "common_base": "b6f03ded",
+   "common_base": "2bee433c",
    "n_ahead": 6,
    "n_behind": 27,
    "n_unique_commits": 6,
@@ -116,12 +116,12 @@
    "added_by_dir": {}
   },
   "origin/feat/sgc-revival": {
-   "base": "b6f03ded",
-   "common_base": "b6f03ded",
-   "n_ahead": 12,
-   "n_behind": 1,
-   "n_unique_commits": 12,
-   "n_merge_commits": 3,
+   "base": "2bee433c",
+   "common_base": "2bee433c",
+   "n_ahead": 14,
+   "n_behind": 0,
+   "n_unique_commits": 14,
+   "n_merge_commits": 4,
    "commits": [
     {
      "sha": "67dad8f",
@@ -194,13 +194,25 @@
      "date": "2027-01-01",
      "subject": "feat(revival): reconcile merge-exposed assertions, finalize speak lineage evidence",
      "is_merge": false
+    },
+    {
+     "sha": "10850a6",
+     "date": "2027-01-01",
+     "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
+     "is_merge": true
+    },
+    {
+     "sha": "f3ed245",
+     "date": "2027-01-01",
+     "subject": "feat(revival): ingest r24 verdict turn and cross-line boundary link",
+     "is_merge": false
     }
    ],
    "diff": {
     "status_count": {
-     "A": 42
+     "A": 43
     },
-    "n_changed": 42
+    "n_changed": 43
    },
    "changed": [
     "docs/REVIVAL_DEV_ROUND2.md",
@@ -209,6 +221,7 @@
     "docs/REVIVAL_DEV_ROUND5.md",
     "docs/REVIVAL_DEV_ROUND6.md",
     "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND8.md",
     "docs/REVIVED_MODULES.md",
     "easycore/branch_lineage.py",
     "easycore/claim_audit.py",
@@ -247,7 +260,7 @@
     "harness/revive_audit.py"
    ],
    "changed_by_dir": {
-    "docs": 7,
+    "docs": 8,
     "easycore": 17,
     "evidence": 17,
     "harness": 1
@@ -259,6 +272,7 @@
     "docs/REVIVAL_DEV_ROUND5.md",
     "docs/REVIVAL_DEV_ROUND6.md",
     "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND8.md",
     "docs/REVIVED_MODULES.md",
     "easycore/branch_lineage.py",
     "easycore/claim_audit.py",
@@ -299,7 +313,7 @@
    "modified": [],
    "deleted": [],
    "added_by_dir": {
-    "docs": 7,
+    "docs": 8,
     "easycore": 17,
     "evidence": 17,
     "harness": 1
@@ -316,11 +330,11 @@
  },
  "merge_compatible": true,
  "cap_added_n": 0,
- "rev_added_n": 42,
+ "rev_added_n": 43,
  "n_cap_changed": 7,
- "n_rev_changed": 42,
+ "n_rev_changed": 43,
  "summary": {
-  "common_base": "b6f03ded",
+  "common_base": "2bee433c",
   "main_tip": "2bee433",
   "caps": {
    "origin/main": {
@@ -334,23 +348,23 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "530f91c",
-    "n_files": 527,
-    "n_commits": 90
+    "sha": "f3ed245",
+    "n_files": 538,
+    "n_commits": 93
    }
   },
   "n_cap_added": 0,
-  "n_rev_added": 42,
+  "n_rev_added": 43,
   "n_added_overlap": 0,
   "n_modified_overlap": 0,
   "n_cross": 0,
   "merge_compatible": true,
   "cap_behind": 27,
-  "rev_behind": 1,
+  "rev_behind": 0,
   "cap_base": "e79cc398",
-  "rev_base": "b6f03ded",
+  "rev_base": "2bee433c",
   "n_cap_changed": 7,
-  "n_rev_changed": 42,
+  "n_rev_changed": 43,
   "cap_dirs": {
    "(root)": 1,
    "docs": 1,
@@ -359,7 +373,7 @@
    "harness": 1
   },
   "rev_dirs": {
-   "docs": 7,
+   "docs": 8,
    "easycore": 17,
    "evidence": 17,
    "harness": 1
@@ -367,14 +381,14 @@
  },
  "checks": {
   "DIVERGENCE_ACCOUNTED": true,
-  "REV_SYNCED_AHEAD": false,
+  "REV_SYNCED_AHEAD": true,
   "NO_PATH_OVERLAP": true,
   "MERGE_COMPATIBLE": true,
   "COMPLEMENTARY_FOOTPRINTS": true,
   "TIMELINE_COMPLETE": true,
   "MAIN_FILES_DISJOINT": true,
-  "MAIN_UNTOUCHED_BY_THIS_BRANCH": false,
+  "MAIN_UNTOUCHED_BY_THIS_BRANCH": true,
   "READ_ONLY": true
  },
- "ALL_PASS": false
+ "ALL_PASS": true
 }
