@@ -132,21 +132,39 @@ def pure_signature_rewrite(paths):
     还原成 `kino-koki` 后，与 origin/main 版本逐位一致。
     """
     out = {}
+    cur_map = {p: _read(p) for p in paths}
+    # 一次 cat-file --batch 取回全部 origin/main 版本；逐文件 git show
+    # 在中文路径 + 47 文件下会把 branch_lineage 拖过 90s 入口超时。
+    if not paths:
+        return out
+    proc = subprocess.Popen(
+        ['git', '-c', 'safe.directory=' + ROOT,
+         '-c', 'core.quotePath=false', 'cat-file', '--batch'],
+        cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL)
+    feed = ''.join('{}:{}\n'.format(MAIN, p) for p in paths)
+    raw, _ = proc.communicate(feed.encode('utf-8'))
+    pos = 0
+    bases = {}
     for p in paths:
-        cur = _read(p)
-        if cur is None:
-            out[p] = False
+        nl = raw.find(b'\n', pos)
+        if nl < 0:
+            break
+        header = raw[pos:nl].decode('utf-8', 'replace')
+        pos = nl + 1
+        if ' missing' in header:
             continue
         try:
-            base = subprocess.check_output(
-                ['git', '-c', 'safe.directory=' + ROOT,
-                 '-c', 'core.quotePath=false', 'show',
-                 '{}:{}'.format(MAIN, p)],
-                cwd=ROOT, text=True, stderr=subprocess.DEVNULL)
-        except subprocess.CalledProcessError:
-            out[p] = False
-            continue
-        out[p] = (NEW_PAT.sub(OLD, cur) == base)
+            size = int(header.split()[2])
+        except (IndexError, ValueError):
+            break
+        bases[p] = raw[pos:pos + size].decode('utf-8', 'replace')
+        pos += size + 1
+    for p in paths:
+        cur = cur_map.get(p)
+        base = bases.get(p)
+        out[p] = (cur is not None and base is not None
+                  and NEW_PAT.sub(OLD, cur) == base)
     return out
 
 

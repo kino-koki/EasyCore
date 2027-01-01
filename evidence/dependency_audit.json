@@ -2851,7 +2851,7 @@
   },
   {
    "path": "easycore/branch_lineage.py",
-   "n_lines": 267,
+   "n_lines": 291,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2861,7 +2861,9 @@
     "subprocess",
     "sys"
    ],
-   "lazy_imports": [],
+   "lazy_imports": [
+    "easycore"
+   ],
    "path_injections": [],
    "absolute_path_refs": [],
    "has_absolute_path_injection": false,
@@ -3245,7 +3247,7 @@
   "n_drift": 0,
   "n_unverified_deps": 0,
   "n_files_with_missing": 11,
-  "n_files_with_lazy_imports": 29,
+  "n_files_with_lazy_imports": 30,
   "n_files_with_path_refs": 12,
   "n_core_lazy_external": 2,
   "missing_module_counts": {

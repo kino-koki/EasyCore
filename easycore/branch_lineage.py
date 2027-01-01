@@ -88,14 +88,16 @@ def lineage():
     bases = {b: _git('merge-base', MAIN, b) for b in (CAP, REV)}
     branches = {}
     for b in (CAP, REV):
-        ahead = _lines('log', '--format=%h|%ad|%s', '--date=short',
+        # 一次 log 带 %p 拿全部 parents；逐 commit 起 rev-list 子进程
+        # 在 30+ commits 下会把本模块拖过 90s 入口超时。
+        ahead = _lines('log', '--format=%h|%p|%ad|%s', '--date=short',
                        '{}..{}'.format(MAIN, b))
         commits = []
         for ln in ahead:
-            h, d, s = ln.split('|', 2)
-            parents = _lines('rev-list', '--parents', '-n', '1', h)
-            is_merge = len(parents[0].split()) > 2 if parents else False
-            commits.append(dict(sha=h, date=d, subject=s, is_merge=is_merge))
+            h, par, d, subj = ln.split('|', 3)
+            is_merge = len(par.split()) > 1
+            commits.append(dict(sha=h, date=d, subject=subj,
+                                is_merge=is_merge))
         commits.reverse()
         df = _diff(bases[b], b)   # 各分支用自己的 merge-base
         branches[b] = dict(

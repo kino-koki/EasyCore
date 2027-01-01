@@ -338,16 +338,15 @@
    "revival_inventory.json",
    "reproducibility.json"
   ],
-  "n_match": 7,
+  "n_match": 8,
   "n_stale": 0,
   "n_stock_sensitive": 2,
   "n_heavy_bootstrap": 2,
-  "n_failed": 1,
+  "n_failed": 0,
   "n_side_effecting": 2,
   "statuses": {
-   "MATCH": 7,
+   "MATCH": 8,
    "STOCK_SENSITIVE": 2,
-   "RUN_FAILED": 1,
    "SIDE_EFFECTING_SKIPPED": 2,
    "HEAVY_BOOTSTRAP_SKIPPED": 2
   },
@@ -387,10 +386,9 @@
     "evidence": "branch_lineage.json",
     "command": "python -m easycore.branch_lineage --json",
     "category": "REPRODUCIBLE",
-    "status": "RUN_FAILED",
-    "returncode": 1,
-    "n_diff": -1,
-    "note": ""
+    "status": "MATCH",
+    "n_diff": 0,
+    "n_keys": 19
    },
    {
     "evidence": "revival_inventory.json",
@@ -527,9 +525,9 @@
   "NO_SILENT_HISTORY_REWRITE": true,
   "REPLAY_SCOPE_HONEST": true,
   "REPLAY_NO_UNEXPECTED_STALE": true,
-  "REPLAY_NO_UNEXPECTED_FAILURE": false,
-  "REPLAY_COVERS_CONTRACTS": false,
+  "REPLAY_NO_UNEXPECTED_FAILURE": true,
+  "REPLAY_COVERS_CONTRACTS": true,
   "REPLAY_SCOPE_DISCLOSED": true
  },
- "ALL_PASS": false
+ "ALL_PASS": true
 }
