@@ -2583,7 +2583,7 @@
   },
   {
    "path": "easycore/signature_audit.py",
-   "n_lines": 236,
+   "n_lines": 254,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2851,7 +2851,7 @@
   },
   {
    "path": "easycore/branch_lineage.py",
-   "n_lines": 291,
+   "n_lines": 293,
    "top_imports": [
     "__future__",
     "argparse",

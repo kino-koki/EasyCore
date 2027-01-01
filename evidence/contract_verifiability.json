@@ -729,7 +729,7 @@
  ],
  "evidence_stock": {
   "n_files": 168,
-  "n_bytes": 1897392,
+  "n_bytes": 1891381,
   "by_group": {
    "(root)": 55,
    "simplcore_sgc_crosscheck": 113

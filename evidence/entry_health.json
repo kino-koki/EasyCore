@@ -5,8 +5,8 @@
  "disclaimer": "Only read-only audit/self-check entries are executed; NO training, NO 50M scripts, NO session harness, NO contract verdict, NO capability numbers. Heavy non-read-only entries (--verify-cap, >300s) are listed but explicitly SLOW_EXCLUDED, not counted as passing. verify_revival is CIRCULAR_EXCLUDED because it consumes this report; probing it here would be self-referential. Repro/orphan entries are BOOTSTRAP_EXCLUDED: they would re-trigger the whole evidence chain.",
  "n_entries": 40,
  "n_executed": 24,
- "n_healthy": 22,
- "n_unhealthy": 2,
+ "n_healthy": 24,
+ "n_unhealthy": 0,
  "n_excluded": 16,
  "n_acceptance": 24,
  "n_informational": 15,
@@ -17,35 +17,34 @@
   "DIAGNOSTIC": 1
  },
  "statuses": {
-  "OK": 21,
+  "OK": 23,
   "SLOW_EXCLUDED": 1,
   "DIAGNOSTIC_EXPECTED": 1,
   "CIRCULAR_EXCLUDED": 1,
-  "UNHEALTHY": 2,
   "SELF_EXCLUDED": 2,
   "BOOTSTRAP_EXCLUDED": 12
  },
- "total_elapsed_s": 368.28,
+ "total_elapsed_s": 246.09,
  "slowest": [
   {
    "cmd": "python -m easycore.branch_lineage --timeline",
-   "elapsed_s": 90.1
-  },
-  {
-   "cmd": "python -m easycore.branch_lineage",
-   "elapsed_s": 90.09
+   "elapsed_s": 45.72
   },
   {
    "cmd": "python harness/revive_audit.py",
-   "elapsed_s": 61.15
+   "elapsed_s": 45.54
   },
   {
-   "cmd": "python -m easycore.verify_registry",
-   "elapsed_s": 24.44
+   "cmd": "python -m easycore.branch_lineage",
+   "elapsed_s": 41.27
   },
   {
    "cmd": "python -m easycore.reverse_deps",
-   "elapsed_s": 23.45
+   "elapsed_s": 24.68
+  },
+  {
+   "cmd": "python -m easycore.reverse_deps --orphans",
+   "elapsed_s": 23.54
   }
  ],
  "rows": [
@@ -56,7 +55,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.23,
+   "elapsed_s": 0.26,
    "n_lines": 7,
    "n_bytes": 236,
    "has_all_pass": false,
@@ -72,7 +71,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 1.17,
+   "elapsed_s": 1.09,
    "n_lines": 16,
    "n_bytes": 561,
    "has_all_pass": true,
@@ -88,7 +87,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.68,
+   "elapsed_s": 0.78,
    "n_lines": 12,
    "n_bytes": 646,
    "has_all_pass": true,
@@ -128,7 +127,7 @@
    "status": "DIAGNOSTIC_EXPECTED",
    "healthy": true,
    "returncode": 1,
-   "elapsed_s": 0.24,
+   "elapsed_s": 0.21,
    "n_lines": 113,
    "n_bytes": 5793,
    "has_all_pass": false,
@@ -144,7 +143,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 24.44,
+   "elapsed_s": 8.56,
    "n_lines": 17,
    "n_bytes": 1483,
    "has_all_pass": true,
@@ -160,9 +159,9 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.44,
+   "elapsed_s": 0.48,
    "n_lines": 16,
-   "n_bytes": 625,
+   "n_bytes": 626,
    "has_all_pass": true,
    "has_fail": false,
    "has_traceback": false,
@@ -192,7 +191,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.15,
+   "elapsed_s": 0.14,
    "n_lines": 4,
    "n_bytes": 307,
    "has_all_pass": false,
@@ -208,7 +207,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.15,
+   "elapsed_s": 0.17,
    "n_lines": 16,
    "n_bytes": 1410,
    "has_all_pass": false,
@@ -224,7 +223,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 1.94,
+   "elapsed_s": 1.76,
    "n_lines": 16,
    "n_bytes": 856,
    "has_all_pass": true,
@@ -240,7 +239,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 1.87,
+   "elapsed_s": 1.9,
    "n_lines": 38,
    "n_bytes": 1484,
    "has_all_pass": true,
@@ -256,7 +255,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 3.42,
+   "elapsed_s": 3.43,
    "n_lines": 13,
    "n_bytes": 528,
    "has_all_pass": true,
@@ -272,7 +271,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 3.26,
+   "elapsed_s": 3.38,
    "n_lines": 23,
    "n_bytes": 1007,
    "has_all_pass": true,
@@ -288,7 +287,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 16.86,
+   "elapsed_s": 17.04,
    "n_lines": 14,
    "n_bytes": 604,
    "has_all_pass": true,
@@ -304,7 +303,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 16.63,
+   "elapsed_s": 16.82,
    "n_lines": 28,
    "n_bytes": 1933,
    "has_all_pass": true,
@@ -320,7 +319,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.61,
+   "elapsed_s": 0.49,
    "n_lines": 12,
    "n_bytes": 480,
    "has_all_pass": true,
@@ -336,7 +335,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.52,
+   "elapsed_s": 0.6,
    "n_lines": 32,
    "n_bytes": 2221,
    "has_all_pass": true,
@@ -360,7 +359,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 8.26,
+   "elapsed_s": 7.94,
    "n_lines": 7,
    "n_bytes": 533,
    "has_all_pass": true,
@@ -376,7 +375,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 23.45,
+   "elapsed_s": 24.68,
    "n_lines": 14,
    "n_bytes": 667,
    "has_all_pass": true,
@@ -392,7 +391,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 22.33,
+   "elapsed_s": 23.54,
    "n_lines": 58,
    "n_bytes": 1990,
    "has_all_pass": true,
@@ -405,33 +404,33 @@
    "cmd": "python -m easycore.branch_lineage",
    "desc": "分支谱系与可合并性",
    "kind": "ACCEPTANCE",
-   "status": "UNHEALTHY",
-   "healthy": false,
-   "returncode": -9,
-   "elapsed_s": 90.09,
-   "n_lines": 0,
-   "n_bytes": 0,
-   "has_all_pass": false,
-   "has_fail": true,
+   "status": "OK",
+   "healthy": true,
+   "returncode": 0,
+   "elapsed_s": 41.27,
+   "n_lines": 17,
+   "n_bytes": 889,
+   "has_all_pass": true,
+   "has_fail": false,
    "has_traceback": false,
-   "timed_out": true,
-   "tail": "TIMEOUT after 90s"
+   "timed_out": false,
+   "tail": "ALL_PASS = True"
   },
   {
    "cmd": "python -m easycore.branch_lineage --timeline",
    "desc": "独有提交时间线",
    "kind": "ACCEPTANCE",
-   "status": "UNHEALTHY",
-   "healthy": false,
-   "returncode": -9,
-   "elapsed_s": 90.1,
-   "n_lines": 0,
-   "n_bytes": 0,
-   "has_all_pass": false,
-   "has_fail": true,
+   "status": "OK",
+   "healthy": true,
+   "returncode": 0,
+   "elapsed_s": 45.72,
+   "n_lines": 53,
+   "n_bytes": 4028,
+   "has_all_pass": true,
+   "has_fail": false,
    "has_traceback": false,
-   "timed_out": true,
-   "tail": "TIMEOUT after 90s"
+   "timed_out": false,
+   "tail": "   259cf0b 2027-01-01 perf(revival): batch signature verification and commit-parent lookup"
   },
   {
    "cmd": "python -m easycore.entry_health",
@@ -552,7 +551,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 61.15,
+   "elapsed_s": 45.54,
    "n_lines": 14,
    "n_bytes": 578,
    "has_all_pass": true,
@@ -565,43 +564,42 @@
  "summary": {
   "n_entries": 40,
   "n_executed": 24,
-  "n_healthy": 22,
-  "n_unhealthy": 2,
+  "n_healthy": 24,
+  "n_unhealthy": 0,
   "n_excluded": 16,
   "n_acceptance": 24,
   "n_informational": 15,
   "n_diagnostic": 1,
   "statuses": {
-   "OK": 21,
+   "OK": 23,
    "SLOW_EXCLUDED": 1,
    "DIAGNOSTIC_EXPECTED": 1,
    "CIRCULAR_EXCLUDED": 1,
-   "UNHEALTHY": 2,
    "SELF_EXCLUDED": 2,
    "BOOTSTRAP_EXCLUDED": 12
   },
-  "total_elapsed_s": 366.99,
+  "total_elapsed_s": 256.79,
   "slowest": [
    {
+    "cmd": "python harness/revive_audit.py",
+    "elapsed_s": 58.03
+   },
+   {
     "cmd": "python -m easycore.branch_lineage --timeline",
-    "elapsed_s": 90.1
+    "elapsed_s": 41.92
    },
    {
     "cmd": "python -m easycore.branch_lineage",
-    "elapsed_s": 90.09
-   },
-   {
-    "cmd": "python harness/revive_audit.py",
-    "elapsed_s": 61.68
+    "elapsed_s": 40.79
    }
   ]
  },
  "checks": {
-  "ALL_EXECUTED_HEALTHY": false,
-  "ALL_ACCEPTANCE_PASS": false,
+  "ALL_EXECUTED_HEALTHY": true,
+  "ALL_ACCEPTANCE_PASS": true,
   "ALL_INFORMATIONAL_OK": true,
   "NO_TRACEBACK": true,
-  "NO_TIMEOUT": false,
+  "NO_TIMEOUT": true,
   "ENTRIES_COVERED": true,
   "SELF_EXCLUSION_HONEST": true,
   "DIAGNOSTIC_REPORTS_GAP": true,
@@ -610,5 +608,5 @@
   "SLOW_EXCLUSION_HONEST": true,
   "READ_ONLY_SCOPE": true
  },
- "ALL_PASS": false
+ "ALL_PASS": true
 }

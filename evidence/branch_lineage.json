@@ -27,10 +27,10 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "1a6cf0b",
+   "sha": "259cf0b",
    "date": "2027-01-01",
-   "subject": "fix(revival): make branch lineage signature-aware and quotePath-safe",
-   "n_commits": 107,
+   "subject": "perf(revival): batch signature verification and commit-parent lookup",
+   "n_commits": 108,
    "n_files": 574
   }
  },
@@ -118,9 +118,9 @@
   "origin/feat/sgc-revival": {
    "base": "c1abb949",
    "common_base": "c1abb949",
-   "n_ahead": 25,
+   "n_ahead": 26,
    "n_behind": 0,
-   "n_unique_commits": 25,
+   "n_unique_commits": 26,
    "n_merge_commits": 7,
    "commits": [
     {
@@ -271,6 +271,12 @@
      "sha": "1a6cf0b",
      "date": "2027-01-01",
      "subject": "fix(revival): make branch lineage signature-aware and quotePath-safe",
+     "is_merge": false
+    },
+    {
+     "sha": "259cf0b",
+     "date": "2027-01-01",
+     "subject": "perf(revival): batch signature verification and commit-parent lookup",
      "is_merge": false
     }
    ],
@@ -579,9 +585,9 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "1a6cf0b",
+    "sha": "259cf0b",
     "n_files": 574,
-    "n_commits": 107
+    "n_commits": 108
    }
   },
   "n_cap_added": 0,
