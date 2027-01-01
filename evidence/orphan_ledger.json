@@ -1,0 +1,512 @@
+{
+ "title": "EasyCore 孤儿模块分类账本",
+ "branch": "feat/sgc-revival",
+ "method": "read-only evidence reconciliation of reverse_deps.json against live registry/overview; NO graph re-run",
+ "disclaimer": "No-consumer is NOT dead code: CLI/subprocess/audit modules do not appear in import graphs. NEEDS_REVIEW entries are reported honestly, never whitened or deleted.",
+ "n_orphans": 39,
+ "n_registered": 79,
+ "n_cli_entries": 32,
+ "by_reason": {
+  "AUDIT_MODULE": {
+   "n": 1,
+   "samples": [
+    "easycore/compat.py"
+   ]
+  },
+  "BUILD_TOOL": {
+   "n": 1,
+   "samples": [
+    "tools/build_easycore.py"
+   ]
+  },
+  "BURIED_EXECUTABLE": {
+   "n": 5,
+   "samples": [
+    "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py",
+    "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py",
+    "evidence/simplcore_sgc_crosscheck/p25_official.py",
+    "evidence/simplcore_sgc_crosscheck/p25_placebo.py",
+    "evidence/simplcore_sgc_crosscheck/run_p22.py"
+   ]
+  },
+  "CLI_ENTRY": {
+   "n": 20,
+   "samples": [
+    "easycore/__init__.py",
+    "easycore/__main__.py",
+    "easycore/branch_lineage.py",
+    "easycore/claim_audit.py",
+    "easycore/contract_audit.py",
+    "easycore/contract_index.py"
+   ]
+  },
+  "EXTERNAL_SUBSTRATE": {
+   "n": 5,
+   "samples": [
+    "easycore/sgc_real_cost.py",
+    "harness/analyze_sgc18.py",
+    "harness/judge_cheap.py",
+    "harness/run_sgc_neg.py",
+    "harness/sgcv6_final_judge.py"
+   ]
+  },
+  "NEEDS_REVIEW": {
+   "n": 1,
+   "samples": [
+    "easycore/core_forever7.py"
+   ]
+  },
+  "SELF_CONTAINED_SCRIPT": {
+   "n": 6,
+   "samples": [
+    "harness/boundary_audit.py",
+    "harness/capability_probe.py",
+    "harness/final_check.py",
+    "harness/ledger_matrix.py",
+    "harness/real_text_eval.py",
+    "harness/stat_validation.py"
+   ]
+  }
+ },
+ "reason_counts": {
+  "CLI_ENTRY": 20,
+  "AUDIT_MODULE": 1,
+  "NEEDS_REVIEW": 1,
+  "EXTERNAL_SUBSTRATE": 5,
+  "BURIED_EXECUTABLE": 5,
+  "SELF_CONTAINED_SCRIPT": 6,
+  "BUILD_TOOL": 1
+ },
+ "needs_review": [
+  "easycore/core_forever7.py"
+ ],
+ "n_needs_review": 1,
+ "explanation_definitions": {
+  "CLI_ENTRY": "由导航入口以子进程直接调用，不经过 import",
+  "EXTERNAL_SUBSTRATE": "依赖仓库外会话数据底座 / subprocess，仓库内无消费者属预期",
+  "AUDIT_MODULE": "extended 审计模块，入口调用而非被 import 消费",
+  "BURIED_EXECUTABLE": "evidence 下的 50M/交叉核验脚本，靠外部底座运行",
+  "BUILD_TOOL": "tools 构建工具，由构建流程而非 import 调用",
+  "SELF_CONTAINED_SCRIPT": "harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import",
+  "NEEDS_REVIEW": "无以上任一理由，如实登记待复核，不洗白不删除"
+ },
+ "rows": [
+  {
+   "path": "easycore/__init__.py",
+   "category": "verify_entry",
+   "scope": "core",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": false
+  },
+  {
+   "path": "easycore/__main__.py",
+   "category": "verify_entry",
+   "scope": "core",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": false
+  },
+  {
+   "path": "easycore/branch_lineage.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/claim_audit.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/compat.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "AUDIT_MODULE",
+   "explanation": "extended 审计模块，入口调用而非被 import 消费",
+   "in_cli_entries": false
+  },
+  {
+   "path": "easycore/contract_audit.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/contract_index.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/core_forever7.py",
+   "category": "spectral_core",
+   "scope": "core",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "NEEDS_REVIEW",
+   "explanation": "无以上任一理由，如实登记待复核，不洗白不删除",
+   "in_cli_entries": false
+  },
+  {
+   "path": "easycore/dep_audit.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/entry_health.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/evidence_map.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/orphan_ledger.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/overview.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/registry.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/reproduce.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/reverse_deps.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/revive.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/sgc_real_cost.py",
+   "category": "audit_cost",
+   "scope": "core",
+   "external_deps": false,
+   "call_deps": true,
+   "reason": "EXTERNAL_SUBSTRATE",
+   "explanation": "依赖仓库外会话数据底座 / subprocess，仓库内无消费者属预期",
+   "in_cli_entries": false
+  },
+  {
+   "path": "easycore/verify.py",
+   "category": "verify_entry",
+   "scope": "core",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": false
+  },
+  {
+   "path": "easycore/verify_icsp.py",
+   "category": "reservoir_series",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/verify_registry.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "easycore/verify_revival.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py",
+   "category": "buried_executable",
+   "scope": "core",
+   "external_deps": true,
+   "call_deps": false,
+   "reason": "BURIED_EXECUTABLE",
+   "explanation": "evidence 下的 50M/交叉核验脚本，靠外部底座运行",
+   "in_cli_entries": false
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py",
+   "category": "buried_executable",
+   "scope": "core",
+   "external_deps": true,
+   "call_deps": false,
+   "reason": "BURIED_EXECUTABLE",
+   "explanation": "evidence 下的 50M/交叉核验脚本，靠外部底座运行",
+   "in_cli_entries": false
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_official.py",
+   "category": "buried_executable",
+   "scope": "core",
+   "external_deps": true,
+   "call_deps": false,
+   "reason": "BURIED_EXECUTABLE",
+   "explanation": "evidence 下的 50M/交叉核验脚本，靠外部底座运行",
+   "in_cli_entries": false
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_placebo.py",
+   "category": "buried_executable",
+   "scope": "core",
+   "external_deps": true,
+   "call_deps": false,
+   "reason": "BURIED_EXECUTABLE",
+   "explanation": "evidence 下的 50M/交叉核验脚本，靠外部底座运行",
+   "in_cli_entries": false
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/run_p22.py",
+   "category": "buried_executable",
+   "scope": "core",
+   "external_deps": true,
+   "call_deps": false,
+   "reason": "BURIED_EXECUTABLE",
+   "explanation": "evidence 下的 50M/交叉核验脚本，靠外部底座运行",
+   "in_cli_entries": false
+  },
+  {
+   "path": "harness/analyze_sgc18.py",
+   "category": "harness",
+   "scope": "core",
+   "external_deps": true,
+   "call_deps": false,
+   "reason": "EXTERNAL_SUBSTRATE",
+   "explanation": "依赖仓库外会话数据底座 / subprocess，仓库内无消费者属预期",
+   "in_cli_entries": false
+  },
+  {
+   "path": "harness/boundary_audit.py",
+   "category": "reservoir_series",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "SELF_CONTAINED_SCRIPT",
+   "explanation": "harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import",
+   "in_cli_entries": false
+  },
+  {
+   "path": "harness/capability_probe.py",
+   "category": "reservoir_series",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "SELF_CONTAINED_SCRIPT",
+   "explanation": "harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import",
+   "in_cli_entries": false
+  },
+  {
+   "path": "harness/final_check.py",
+   "category": "reservoir_series",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "SELF_CONTAINED_SCRIPT",
+   "explanation": "harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import",
+   "in_cli_entries": false
+  },
+  {
+   "path": "harness/judge_cheap.py",
+   "category": "harness",
+   "scope": "core",
+   "external_deps": true,
+   "call_deps": false,
+   "reason": "EXTERNAL_SUBSTRATE",
+   "explanation": "依赖仓库外会话数据底座 / subprocess，仓库内无消费者属预期",
+   "in_cli_entries": false
+  },
+  {
+   "path": "harness/ledger_matrix.py",
+   "category": "reservoir_series",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "SELF_CONTAINED_SCRIPT",
+   "explanation": "harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import",
+   "in_cli_entries": false
+  },
+  {
+   "path": "harness/real_text_eval.py",
+   "category": "reservoir_series",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "SELF_CONTAINED_SCRIPT",
+   "explanation": "harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import",
+   "in_cli_entries": false
+  },
+  {
+   "path": "harness/revive_audit.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
+  },
+  {
+   "path": "harness/run_sgc_neg.py",
+   "category": "harness",
+   "scope": "core",
+   "external_deps": true,
+   "call_deps": false,
+   "reason": "EXTERNAL_SUBSTRATE",
+   "explanation": "依赖仓库外会话数据底座 / subprocess，仓库内无消费者属预期",
+   "in_cli_entries": false
+  },
+  {
+   "path": "harness/sgcv6_final_judge.py",
+   "category": "harness",
+   "scope": "core",
+   "external_deps": true,
+   "call_deps": false,
+   "reason": "EXTERNAL_SUBSTRATE",
+   "explanation": "依赖仓库外会话数据底座 / subprocess，仓库内无消费者属预期",
+   "in_cli_entries": false
+  },
+  {
+   "path": "harness/stat_validation.py",
+   "category": "reservoir_series",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "SELF_CONTAINED_SCRIPT",
+   "explanation": "harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import",
+   "in_cli_entries": false
+  },
+  {
+   "path": "tools/build_easycore.py",
+   "category": "build_tool",
+   "scope": "core",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "BUILD_TOOL",
+   "explanation": "tools 构建工具，由构建流程而非 import 调用",
+   "in_cli_entries": false
+  }
+ ],
+ "summary": {
+  "n_orphans": 39,
+  "n_needs_review": 1,
+  "reason_counts": {
+   "CLI_ENTRY": 20,
+   "AUDIT_MODULE": 1,
+   "NEEDS_REVIEW": 1,
+   "EXTERNAL_SUBSTRATE": 5,
+   "BURIED_EXECUTABLE": 5,
+   "SELF_CONTAINED_SCRIPT": 6,
+   "BUILD_TOOL": 1
+  },
+  "needs_review": [
+   "easycore/core_forever7.py"
+  ]
+ },
+ "checks": {
+  "REVERSE_EVIDENCE_PRESENT": true,
+  "ALL_ORPHANS_CLASSIFIED": true,
+  "NO_UNLABELLED_REASON": true,
+  "CLI_ENTRIES_RECOGNIZED": true,
+  "EXTERNAL_SUBSTRATE_RECOGNIZED": true,
+  "REASON_TAXONOMY_COVERED": true,
+  "NEEDS_REVIEW_BOUNDED_AND_HONEST": true,
+  "NO_ORPHAN_DELETED": true
+ },
+ "ALL_PASS": true
+}

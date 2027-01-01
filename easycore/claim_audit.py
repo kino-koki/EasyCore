@@ -43,7 +43,8 @@ DOCS = ['docs/REVIVED_MODULES.md',
         'docs/REVIVAL_DEV_ROUND2.md',
         'docs/REVIVAL_DEV_ROUND3.md',
         'docs/REVIVAL_DEV_ROUND4.md',
-        'docs/REVIVAL_DEV_ROUND5.md']
+        'docs/REVIVAL_DEV_ROUND5.md',
+        'docs/REVIVAL_DEV_ROUND6.md']
 
 # 「当前状态」章节标题：只有这些段落里的声明才与实时读数对账
 CURRENT_HEADINGS = ('当前状态', '当前轮')
@@ -51,7 +52,7 @@ CURRENT_HEADINGS = ('当前状态', '当前轮')
 # 只有【主报告】和【最新一轮报告】的当前状态章节是全局口径；
 # 历史轮次报告里的「当前状态」是那一轮的时点快照，
 # 新报告一落地就会被误判成漂移 —— 必须标为 HISTORICAL_SNAPSHOT。
-LATEST_ROUND_DOC = 'docs/REVIVAL_DEV_ROUND5.md'
+LATEST_ROUND_DOC = 'docs/REVIVAL_DEV_ROUND6.md'
 CURRENT_DOCS = {'docs/REVIVED_MODULES.md', LATEST_ROUND_DOC}
 
 # 结构性常量：文档里的分母/固定口径，不是「当前真值」，
@@ -230,7 +231,7 @@ def audit():
 
 
 def _git(*a):
-    return subprocess.check_output(['git'] + list(a), cwd=ROOT,
+    return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT] + list(a), cwd=ROOT,
                                    text=True).strip()
 
 
@@ -256,11 +257,11 @@ def checks():
     s = summary()
     t = a['truth']
     c = {}
-    c['ALL_DOCS_PRESENT'] = s['n_docs'] == 5
+    c['ALL_DOCS_PRESENT'] = s['n_docs'] == 6
     c['ARCHIVE_ROUNDS_NOT_JUDGED'] = (
         set(a['current_docs']) == {'docs/REVIVED_MODULES.md',
                                   a['latest_round_doc']}
-        and any(h['doc'] == 'docs/REVIVAL_DEV_ROUND4.md'
+        and any(h['doc'] == 'docs/REVIVAL_DEV_ROUND5.md'
                 and h['scope'] == 'HISTORICAL_SNAPSHOT'
                 for h in a['historical_snapshots']))
     c['TRUTH_SOURCES_LIVE'] = (t['registry'] >= 72 and t['branch_py'] >= 56

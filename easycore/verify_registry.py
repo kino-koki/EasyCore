@@ -33,7 +33,7 @@ def check(name, ok, detail=''):
 
 
 def _git(*args):
-    return subprocess.check_output(['git'] + list(args), cwd=ROOT,
+    return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT] + list(args), cwd=ROOT,
                                    text=True).strip()
 
 

@@ -1,0 +1,446 @@
+{
+ "title": "EasyCore 证据可复现性契约",
+ "branch": "feat/sgc-revival",
+ "method": "read-only contract/topology audit; replay writes to memory only",
+ "disclaimer": "REPRODUCIBLE != ARCHIVE: regenerating archived round verdicts would silently rewrite history; EXTERNAL evidence requires the absent session data substrate.",
+ "n_contracts": 15,
+ "n_evidence_json": 50,
+ "n_reproducible": 11,
+ "n_archive": 4,
+ "n_external_evidence": 35,
+ "by_category": {
+  "REPRODUCIBLE": 9,
+  "REPRODUCIBLE_WRITES_SELF": 1,
+  "REPRODUCIBLE_SELF": 1,
+  "ARCHIVE": 4
+ },
+ "contracts": [
+  {
+   "evidence": "dependency_audit.json",
+   "command": "python -m easycore.dep_audit --json",
+   "depends_on": [],
+   "category": "REPRODUCIBLE",
+   "note": "登记依赖 AST 审计"
+  },
+  {
+   "evidence": "contract_verifiability.json",
+   "command": "python -m easycore.contract_audit --json",
+   "depends_on": [
+    "dependency_audit.json"
+   ],
+   "category": "REPRODUCIBLE",
+   "note": "契约可核验性地图"
+  },
+  {
+   "evidence": "reverse_deps.json",
+   "command": "python -m easycore.reverse_deps --json",
+   "depends_on": [],
+   "category": "REPRODUCIBLE",
+   "note": "登记模块反向引用图"
+  },
+  {
+   "evidence": "branch_lineage.json",
+   "command": "python -m easycore.branch_lineage --json",
+   "depends_on": [],
+   "category": "REPRODUCIBLE",
+   "note": "分支谱系与可合并性"
+  },
+  {
+   "evidence": "revival_inventory.json",
+   "command": "python harness/revive_audit.py",
+   "depends_on": [],
+   "category": "REPRODUCIBLE_WRITES_SELF",
+   "note": "main git 历史审计（脚本自写文件）"
+  },
+  {
+   "evidence": "entry_health.json",
+   "command": "python -m easycore.entry_health --json",
+   "depends_on": [],
+   "category": "REPRODUCIBLE",
+   "note": "CLI 入口健康度实测，重型 ~216s"
+  },
+  {
+   "evidence": "revival_dev_round6.json",
+   "command": "python -m easycore.verify_revival --json",
+   "depends_on": [
+    "dependency_audit.json",
+    "contract_verifiability.json",
+    "reverse_deps.json",
+    "branch_lineage.json",
+    "entry_health.json",
+    "revival_inventory.json",
+    "reproducibility.json",
+    "orphan_ledger.json"
+   ],
+   "category": "REPRODUCIBLE",
+   "note": "最新一轮统一验收（读全部证据做对账）"
+  },
+  {
+   "evidence": "claim_audit.json",
+   "command": "python -m easycore.claim_audit --json",
+   "depends_on": [
+    "revival_dev_round6.json"
+   ],
+   "category": "REPRODUCIBLE",
+   "note": "文档声明对账（读最新验收证据）"
+  },
+  {
+   "evidence": "evidence_map.json",
+   "command": "python -m easycore.evidence_map --json",
+   "depends_on": [],
+   "category": "REPRODUCIBLE",
+   "note": "证据归属图（扫描 evidence 全库存，须最后跑）"
+  },
+  {
+   "evidence": "orphan_ledger.json",
+   "command": "python -m easycore.orphan_ledger --json",
+   "depends_on": [
+    "reverse_deps.json"
+   ],
+   "category": "REPRODUCIBLE",
+   "note": "孤儿模块分类账本（读反向图证据）"
+  },
+  {
+   "evidence": "reproducibility.json",
+   "command": "python -m easycore.reproduce --json --replay",
+   "depends_on": [],
+   "category": "REPRODUCIBLE_SELF",
+   "note": "本契约自身的落盘读数（自指，重演跳过）"
+  },
+  {
+   "evidence": "revival_dev_round2.json",
+   "command": null,
+   "depends_on": [],
+   "category": "ARCHIVE",
+   "note": "第二十四轮归档验收"
+  },
+  {
+   "evidence": "revival_dev_round3.json",
+   "command": null,
+   "depends_on": [],
+   "category": "ARCHIVE",
+   "note": "第二十五轮归档验收"
+  },
+  {
+   "evidence": "revival_dev_round4.json",
+   "command": null,
+   "depends_on": [],
+   "category": "ARCHIVE",
+   "note": "第二十六轮归档验收"
+  },
+  {
+   "evidence": "revival_dev_round5.json",
+   "command": null,
+   "depends_on": [],
+   "category": "ARCHIVE",
+   "note": "第二十七轮归档验收"
+  }
+ ],
+ "topology": [
+  {
+   "kind": "GENERATE",
+   "evidence": "dependency_audit.json",
+   "command": "python -m easycore.dep_audit --json",
+   "category": "REPRODUCIBLE",
+   "depends_on": [],
+   "note": "登记依赖 AST 审计"
+  },
+  {
+   "kind": "GENERATE",
+   "evidence": "contract_verifiability.json",
+   "command": "python -m easycore.contract_audit --json",
+   "category": "REPRODUCIBLE",
+   "depends_on": [
+    "dependency_audit.json"
+   ],
+   "note": "契约可核验性地图"
+  },
+  {
+   "kind": "GENERATE",
+   "evidence": "reverse_deps.json",
+   "command": "python -m easycore.reverse_deps --json",
+   "category": "REPRODUCIBLE",
+   "depends_on": [],
+   "note": "登记模块反向引用图"
+  },
+  {
+   "kind": "GENERATE",
+   "evidence": "branch_lineage.json",
+   "command": "python -m easycore.branch_lineage --json",
+   "category": "REPRODUCIBLE",
+   "depends_on": [],
+   "note": "分支谱系与可合并性"
+  },
+  {
+   "kind": "GENERATE",
+   "evidence": "revival_inventory.json",
+   "command": "python harness/revive_audit.py",
+   "category": "REPRODUCIBLE_WRITES_SELF",
+   "depends_on": [],
+   "note": "main git 历史审计（脚本自写文件）"
+  },
+  {
+   "kind": "GENERATE",
+   "evidence": "entry_health.json",
+   "command": "python -m easycore.entry_health --json",
+   "category": "REPRODUCIBLE",
+   "depends_on": [],
+   "note": "CLI 入口健康度实测，重型 ~216s"
+  },
+  {
+   "kind": "GENERATE",
+   "evidence": "reproducibility.json",
+   "command": "python -m easycore.reproduce --json --replay",
+   "category": "REPRODUCIBLE_SELF",
+   "depends_on": [],
+   "note": "本契约自身的落盘读数（自指，重演跳过）"
+  },
+  {
+   "kind": "GENERATE",
+   "evidence": "orphan_ledger.json",
+   "command": "python -m easycore.orphan_ledger --json",
+   "category": "REPRODUCIBLE",
+   "depends_on": [
+    "reverse_deps.json"
+   ],
+   "note": "孤儿模块分类账本（读反向图证据）"
+  },
+  {
+   "kind": "GENERATE",
+   "evidence": "revival_dev_round6.json",
+   "command": "python -m easycore.verify_revival --json",
+   "category": "REPRODUCIBLE",
+   "depends_on": [
+    "dependency_audit.json",
+    "contract_verifiability.json",
+    "reverse_deps.json",
+    "branch_lineage.json",
+    "entry_health.json",
+    "revival_inventory.json",
+    "reproducibility.json",
+    "orphan_ledger.json"
+   ],
+   "note": "最新一轮统一验收（读全部证据做对账）"
+  },
+  {
+   "kind": "GENERATE",
+   "evidence": "claim_audit.json",
+   "command": "python -m easycore.claim_audit --json",
+   "category": "REPRODUCIBLE",
+   "depends_on": [
+    "revival_dev_round6.json"
+   ],
+   "note": "文档声明对账（读最新验收证据）"
+  },
+  {
+   "kind": "GENERATE",
+   "evidence": "evidence_map.json",
+   "command": "python -m easycore.evidence_map --json",
+   "category": "REPRODUCIBLE",
+   "depends_on": [],
+   "note": "证据归属图（扫描 evidence 全库存，须最后跑）"
+  }
+ ],
+ "n_cycles": 0,
+ "external_samples": [
+  "boundary_audit.json",
+  "capability_probe.json",
+  "easy_reservoir.json",
+  "final_check.json",
+  "icsp_free_pretrain.json",
+  "kn_cap_mult.json",
+  "kn_continuation.json",
+  "kn_narrow_idx.json",
+  "kn_w.json",
+  "ledger_matrix.json",
+  "p1_reuse.json",
+  "p5_low_order.json"
+ ],
+ "volatile_fields": [
+  "date",
+  "elapsed_s",
+  "generated_at",
+  "head",
+  "run_at",
+  "slowest",
+  "timestamp",
+  "total_elapsed_s"
+ ],
+ "replay": {
+  "title": "EasyCore 证据冷启动重演",
+  "branch": "feat/sgc-revival",
+  "method": "regenerate into memory, structural diff ignoring volatile fields; NO evidence file overwritten",
+  "disclaimer": "Stock-counting evidence naturally changes as new evidence files land; such diffs are labelled STOCK_SENSITIVE, not STALE. Heavy bootstrap entries are skipped, not counted as passing.",
+  "n_steps": 11,
+  "self_referential_notes": [
+   "revival_inventory.json",
+   "reproducibility.json"
+  ],
+  "n_match": 5,
+  "n_stale": 0,
+  "n_stock_sensitive": 2,
+  "n_heavy_bootstrap": 2,
+  "n_failed": 0,
+  "n_side_effecting": 2,
+  "statuses": {
+   "MATCH": 5,
+   "STOCK_SENSITIVE": 2,
+   "SIDE_EFFECTING_SKIPPED": 2,
+   "HEAVY_BOOTSTRAP_SKIPPED": 2
+  },
+  "results": [
+   {
+    "evidence": "dependency_audit.json",
+    "command": "python -m easycore.dep_audit --json",
+    "category": "REPRODUCIBLE",
+    "status": "MATCH",
+    "n_diff": 0,
+    "n_keys": 14
+   },
+   {
+    "evidence": "contract_verifiability.json",
+    "command": "python -m easycore.contract_audit --json",
+    "category": "REPRODUCIBLE",
+    "status": "STOCK_SENSITIVE",
+    "n_diff": 1,
+    "diff_keys": [
+     "evidence_stock"
+    ],
+    "unexpected_diff_keys": [],
+    "stock_sensitive_fields": [
+     "evidence_stock",
+     "summary"
+    ]
+   },
+   {
+    "evidence": "reverse_deps.json",
+    "command": "python -m easycore.reverse_deps --json",
+    "category": "REPRODUCIBLE",
+    "status": "MATCH",
+    "n_diff": 0,
+    "n_keys": 23
+   },
+   {
+    "evidence": "branch_lineage.json",
+    "command": "python -m easycore.branch_lineage --json",
+    "category": "REPRODUCIBLE",
+    "status": "MATCH",
+    "n_diff": 0,
+    "n_keys": 17
+   },
+   {
+    "evidence": "revival_inventory.json",
+    "command": "python harness/revive_audit.py",
+    "category": "REPRODUCIBLE_WRITES_SELF",
+    "status": "SIDE_EFFECTING_SKIPPED",
+    "returncode": 0,
+    "n_diff": 0,
+    "note": "script writes evidence/ directly; not replayed into temp dir"
+   },
+   {
+    "evidence": "entry_health.json",
+    "command": "python -m easycore.entry_health --json",
+    "category": "REPRODUCIBLE",
+    "status": "HEAVY_BOOTSTRAP_SKIPPED",
+    "returncode": null,
+    "n_diff": 0,
+    "note": "heavy entry (>200s) plus converges on this replay result; skipped in replay, produced by the standalone generation chain"
+   },
+   {
+    "evidence": "reproducibility.json",
+    "command": "python -m easycore.reproduce --json --replay",
+    "category": "REPRODUCIBLE_SELF",
+    "status": "SIDE_EFFECTING_SKIPPED",
+    "returncode": null,
+    "n_diff": 0,
+    "note": "self-referential contract; executing it would recurse into replay, skipped"
+   },
+   {
+    "evidence": "orphan_ledger.json",
+    "command": "python -m easycore.orphan_ledger --json",
+    "category": "REPRODUCIBLE",
+    "status": "MATCH",
+    "n_diff": 0,
+    "n_keys": 16
+   },
+   {
+    "evidence": "revival_dev_round6.json",
+    "command": "python -m easycore.verify_revival --json",
+    "category": "REPRODUCIBLE",
+    "status": "HEAVY_BOOTSTRAP_SKIPPED",
+    "returncode": null,
+    "n_diff": 0,
+    "note": "heavy entry (>200s) plus converges on this replay result; skipped in replay, produced by the standalone generation chain"
+   },
+   {
+    "evidence": "claim_audit.json",
+    "command": "python -m easycore.claim_audit --json",
+    "category": "REPRODUCIBLE",
+    "status": "MATCH",
+    "n_diff": 0,
+    "n_keys": 21
+   },
+   {
+    "evidence": "evidence_map.json",
+    "command": "python -m easycore.evidence_map --json",
+    "category": "REPRODUCIBLE",
+    "status": "STOCK_SENSITIVE",
+    "n_diff": 4,
+    "diff_keys": [
+     "files",
+     "groups",
+     "n_bytes",
+     "summary"
+    ],
+    "unexpected_diff_keys": [],
+    "stock_sensitive_fields": [
+     "by_ext",
+     "files",
+     "groups",
+     "n_bytes",
+     "n_files",
+     "summary"
+    ]
+   }
+  ],
+  "scope_notes": {
+   "stock_sensitive": [
+    "contract_verifiability.json",
+    "dependency_audit.json",
+    "evidence_map.json"
+   ],
+   "heavy_bootstrap": [
+    "entry_health.json",
+    "revival_dev_round6.json"
+   ],
+   "self_referential": [
+    "reproducibility.json"
+   ]
+  }
+ },
+ "summary": {
+  "n_contracts": 15,
+  "n_reproducible": 11,
+  "n_archive": 4,
+  "n_external": 35,
+  "n_evidence_json": 50,
+  "n_topology_steps": 11,
+  "n_cycles": 0
+ },
+ "checks": {
+  "CONTRACTS_UNIQUE": true,
+  "ALL_CONTRACT_FILES_EXIST": true,
+  "ALL_COMMANDS_EXIST": true,
+  "ARCHIVE_HAS_NO_COMMAND": true,
+  "REPRODUCIBLE_HAS_COMMAND": true,
+  "TOPOLOGY_COMPLETE": true,
+  "EXTERNAL_EVIDENCE_RECOGNIZED": true,
+  "NO_SILENT_HISTORY_REWRITE": true,
+  "REPLAY_SCOPE_HONEST": true,
+  "REPLAY_NO_UNEXPECTED_STALE": true,
+  "REPLAY_NO_UNEXPECTED_FAILURE": true,
+  "REPLAY_COVERS_CONTRACTS": true,
+  "REPLAY_SCOPE_DISCLOSED": true
+ },
+ "ALL_PASS": true
+}

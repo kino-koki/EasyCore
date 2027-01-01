@@ -3,11 +3,11 @@
  "branch": "feat/sgc-revival",
  "method": "filename/path rules only; NO file content read, NO conclusion parsed, NO contract verdict",
  "disclaimer": "Grouping and links are naming-lineage, not proof: a file in a group does NOT certify the linked contract.",
- "n_files": 161,
- "n_bytes": 1615263,
+ "n_files": 164,
+ "n_bytes": 1681120,
  "by_ext": {
   "md": 18,
-  "json": 134,
+  "json": 137,
   "py": 9
  },
  "n_groups": 18,
@@ -100,6 +100,25 @@
    ]
   },
   {
+   "group": "revival_layer",
+   "n_files": 15,
+   "n_bytes": 382241,
+   "exts": {
+    "json": 15
+   },
+   "samples": [
+    "evidence/branch_lineage.json",
+    "evidence/claim_audit.json",
+    "evidence/contract_verifiability.json",
+    "evidence/dependency_audit.json",
+    "evidence/entry_health.json"
+   ],
+   "contract_links": [],
+   "registry_links": [
+    "revival_layer"
+   ]
+  },
+  {
    "group": "cloud_evidence",
    "n_files": 13,
    "n_bytes": 74074,
@@ -116,25 +135,6 @@
    ],
    "contract_links": [],
    "registry_links": []
-  },
-  {
-   "group": "revival_layer",
-   "n_files": 12,
-   "n_bytes": 316384,
-   "exts": {
-    "json": 12
-   },
-   "samples": [
-    "evidence/branch_lineage.json",
-    "evidence/claim_audit.json",
-    "evidence/contract_verifiability.json",
-    "evidence/dependency_audit.json",
-    "evidence/entry_health.json"
-   ],
-   "contract_links": [],
-   "registry_links": [
-    "revival_layer"
-   ]
   },
   {
    "group": "p24_series",
@@ -407,7 +407,7 @@
   {
    "path": "evidence/branch_lineage.json",
    "rel": "branch_lineage.json",
-   "bytes": 7675,
+   "bytes": 8429,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -421,7 +421,7 @@
   {
    "path": "evidence/claim_audit.json",
    "rel": "claim_audit.json",
-   "bytes": 16435,
+   "bytes": 19859,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -435,7 +435,7 @@
   {
    "path": "evidence/dependency_audit.json",
    "rel": "dependency_audit.json",
-   "bytes": 65221,
+   "bytes": 67105,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -449,14 +449,14 @@
   {
    "path": "evidence/entry_health.json",
    "rel": "entry_health.json",
-   "bytes": 12574,
+   "bytes": 13539,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/evidence_map.json",
    "rel": "evidence_map.json",
-   "bytes": 40642,
+   "bytes": 41099,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -510,6 +510,13 @@
    "group": "p_series_audit"
   },
   {
+   "path": "evidence/orphan_ledger.json",
+   "rel": "orphan_ledger.json",
+   "bytes": 15099,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
    "path": "evidence/p1_reuse.json",
    "rel": "p1_reuse.json",
    "bytes": 7989,
@@ -531,9 +538,16 @@
    "group": "reservoir_series"
   },
   {
+   "path": "evidence/reproducibility.json",
+   "rel": "reproducibility.json",
+   "bytes": 12083,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
    "path": "evidence/reverse_deps.json",
    "rel": "reverse_deps.json",
-   "bytes": 36251,
+   "bytes": 36827,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -561,14 +575,21 @@
   {
    "path": "evidence/revival_dev_round5.json",
    "rel": "revival_dev_round5.json",
-   "bytes": 26643,
+   "bytes": 26641,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
+   "path": "evidence/revival_dev_round6.json",
+   "rel": "revival_dev_round6.json",
+   "bytes": 29590,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/revival_inventory.json",
    "rel": "revival_inventory.json",
-   "bytes": 52121,
+   "bytes": 53148,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -1519,8 +1540,8 @@
   }
  ],
  "summary": {
-  "n_files": 161,
-  "n_bytes": 1615263,
+  "n_files": 164,
+  "n_bytes": 1681120,
   "n_groups": 18,
   "n_unclassified": 0,
   "n_contract_links": 16,
@@ -1528,7 +1549,7 @@
   "n_registry_links": 19,
   "by_ext": {
    "md": 18,
-   "json": 134,
+   "json": 137,
    "py": 9
   },
   "largest_groups": [
@@ -1549,8 +1570,8 @@
     15
    ],
    [
-    "cloud_evidence",
-    13
+    "revival_layer",
+    15
    ]
   ]
  },

@@ -41,6 +41,12 @@ TIMEOUT = 90
 # 任何 entry_health 变体都排除，避免 probe 嵌套 probe（指数级）
 SELF_EXCLUDED = {'python -m easycore.entry_health',
                  'python -m easycore.entry_health --all'}
+# 自举环入口：探测它们会触发证据重演/对账嵌套（reproduce 会再跑
+# 全部入口，orphan_ledger 会读反向图证据），不是"自身"但也必须排除。
+BOOTSTRAP_EXCLUDED = {'python -m easycore.reproduce',
+                      'python -m easycore.reproduce --plan',
+                      'python -m easycore.orphan_ledger',
+                      'python -m easycore.orphan_ledger --review'}
 # 重型入口：--verify-cap 会跑训练/评测（实测 >300s 未完成），
 # 不在「只读自检」范围内，如实标 SLOW_EXCLUDED 而非假装通过。
 SLOW_EXCLUDED = {'python -m easycore --verify-cap'}
@@ -69,7 +75,11 @@ ACCEPTANCE = {'python -m easycore --verify',
               'python -m easycore.branch_lineage',
               'python -m easycore.branch_lineage --timeline',
               'python -m easycore.entry_health',
-              'python -m easycore.entry_health --all'}
+              'python -m easycore.entry_health --all',
+              'python -m easycore.reproduce',
+              'python -m easycore.reproduce --plan',
+              'python -m easycore.orphan_ledger',
+              'python -m easycore.orphan_ledger --review'}
 
 __all__ = ['TIMEOUT', 'SELF_EXCLUDED', 'SLOW_EXCLUDED',
            'ACCEPTANCE', 'probe', 'summary',
@@ -120,10 +130,13 @@ def probe():
         else:
             kind = 'INFORMATIONAL'
         if (cmd in SELF_EXCLUDED or cmd in SLOW_EXCLUDED
-                or cmd in CIRCULAR_EXCLUDED):
+                or cmd in CIRCULAR_EXCLUDED
+                or cmd in BOOTSTRAP_EXCLUDED):
             status = ('SELF_EXCLUDED' if cmd in SELF_EXCLUDED
                       else ('SLOW_EXCLUDED' if cmd in SLOW_EXCLUDED
-                            else 'CIRCULAR_EXCLUDED'))
+                            else ('CIRCULAR_EXCLUDED'
+                                  if cmd in CIRCULAR_EXCLUDED
+                                  else 'BOOTSTRAP_EXCLUDED')))
             rows.append(dict(cmd=cmd, desc=desc, kind=kind,
                              status=status, healthy=None,
                              elapsed_s=0.0))
@@ -152,7 +165,9 @@ def probe():
                     'are listed but explicitly SLOW_EXCLUDED, not '
                     'counted as passing. verify_revival is '
                     'CIRCULAR_EXCLUDED because it consumes this '
-                    'report; probing it here would be self-referential.'),
+                    'report; probing it here would be self-referential. '
+                    'Repro/orphan entries are BOOTSTRAP_EXCLUDED: '
+                    'they would re-trigger the whole evidence chain.'),
         n_entries=len(rows),
         n_executed=sum(r['healthy'] is not None for r in rows),
         n_healthy=sum(r['healthy'] is True for r in rows),
@@ -209,6 +224,10 @@ def _checks_from(p):
         and all(r['status'] == 'DIAGNOSTIC_EXPECTED'
                 for r in p['rows']
                 if r['kind'] == 'DIAGNOSTIC'))
+    c['BOOTSTRAP_EXCLUSION_HONEST'] = (
+        p['statuses'].get('BOOTSTRAP_EXCLUDED', 0)
+        == len(BOOTSTRAP_EXCLUDED)
+        and 'BOOTSTRAP_EXCLUDED' in p['disclaimer'])
     c['CIRCULAR_EXCLUSION_HONEST'] = (
         p['statuses'].get('CIRCULAR_EXCLUDED', 0)
         == len(CIRCULAR_EXCLUDED)

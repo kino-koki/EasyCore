@@ -27,11 +27,11 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "7af848c",
+   "sha": "3ea5b3d",
    "date": "2027-01-01",
-   "subject": "feat(revival): reconcile doc claims, map evidence provenance, 66-check acceptance",
-   "n_commits": 58,
-   "n_files": 258
+   "subject": "feat(revival): reverse-dep graph, branch lineage, live CLI health, 101-check acceptance",
+   "n_commits": 59,
+   "n_files": 266
   }
  },
  "branches": {
@@ -116,9 +116,9 @@
   },
   "origin/feat/sgc-revival": {
    "base": "e79cc398",
-   "n_ahead": 6,
+   "n_ahead": 7,
    "n_behind": 0,
-   "n_unique_commits": 6,
+   "n_unique_commits": 7,
    "n_merge_commits": 1,
    "commits": [
     {
@@ -156,78 +156,100 @@
      "date": "2027-01-01",
      "subject": "feat(revival): reconcile doc claims, map evidence provenance, 66-check acceptance",
      "is_merge": false
+    },
+    {
+     "sha": "3ea5b3d",
+     "date": "2027-01-01",
+     "subject": "feat(revival): reverse-dep graph, branch lineage, live CLI health, 101-check acceptance",
+     "is_merge": false
     }
    ],
    "diff": {
     "status_count": {
-     "A": 24
+     "A": 32
     },
-    "n_changed": 24
+    "n_changed": 32
    },
    "changed": [
     "docs/REVIVAL_DEV_ROUND2.md",
     "docs/REVIVAL_DEV_ROUND3.md",
     "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
     "docs/REVIVED_MODULES.md",
+    "easycore/branch_lineage.py",
     "easycore/claim_audit.py",
     "easycore/compat.py",
     "easycore/contract_audit.py",
     "easycore/contract_index.py",
     "easycore/dep_audit.py",
+    "easycore/entry_health.py",
     "easycore/evidence_map.py",
     "easycore/overview.py",
     "easycore/registry.py",
+    "easycore/reverse_deps.py",
     "easycore/revive.py",
     "easycore/verify_registry.py",
     "easycore/verify_revival.py",
+    "evidence/branch_lineage.json",
     "evidence/claim_audit.json",
     "evidence/contract_verifiability.json",
     "evidence/dependency_audit.json",
+    "evidence/entry_health.json",
     "evidence/evidence_map.json",
+    "evidence/reverse_deps.json",
     "evidence/revival_dev_round2.json",
     "evidence/revival_dev_round3.json",
     "evidence/revival_dev_round4.json",
+    "evidence/revival_dev_round5.json",
     "evidence/revival_inventory.json",
     "harness/revive_audit.py"
    ],
    "changed_by_dir": {
-    "docs": 4,
-    "easycore": 11,
-    "evidence": 8,
+    "docs": 5,
+    "easycore": 14,
+    "evidence": 12,
     "harness": 1
    },
    "added": [
     "docs/REVIVAL_DEV_ROUND2.md",
     "docs/REVIVAL_DEV_ROUND3.md",
     "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
     "docs/REVIVED_MODULES.md",
+    "easycore/branch_lineage.py",
     "easycore/claim_audit.py",
     "easycore/compat.py",
     "easycore/contract_audit.py",
     "easycore/contract_index.py",
     "easycore/dep_audit.py",
+    "easycore/entry_health.py",
     "easycore/evidence_map.py",
     "easycore/overview.py",
     "easycore/registry.py",
+    "easycore/reverse_deps.py",
     "easycore/revive.py",
     "easycore/verify_registry.py",
     "easycore/verify_revival.py",
+    "evidence/branch_lineage.json",
     "evidence/claim_audit.json",
     "evidence/contract_verifiability.json",
     "evidence/dependency_audit.json",
+    "evidence/entry_health.json",
     "evidence/evidence_map.json",
+    "evidence/reverse_deps.json",
     "evidence/revival_dev_round2.json",
     "evidence/revival_dev_round3.json",
     "evidence/revival_dev_round4.json",
+    "evidence/revival_dev_round5.json",
     "evidence/revival_inventory.json",
     "harness/revive_audit.py"
    ],
    "modified": [],
    "deleted": [],
    "added_by_dir": {
-    "docs": 4,
-    "easycore": 11,
-    "evidence": 8,
+    "docs": 5,
+    "easycore": 14,
+    "evidence": 12,
     "harness": 1
    }
   }
@@ -242,9 +264,9 @@
  },
  "merge_compatible": true,
  "cap_added_n": 0,
- "rev_added_n": 24,
+ "rev_added_n": 32,
  "n_cap_changed": 7,
- "n_rev_changed": 24,
+ "n_rev_changed": 32,
  "summary": {
   "common_base": "e79cc398",
   "main_tip": "e79cc39",
@@ -260,19 +282,19 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "7af848c",
-    "n_files": 258,
-    "n_commits": 58
+    "sha": "3ea5b3d",
+    "n_files": 266,
+    "n_commits": 59
    }
   },
   "n_cap_added": 0,
-  "n_rev_added": 24,
+  "n_rev_added": 32,
   "n_added_overlap": 0,
   "n_modified_overlap": 0,
   "n_cross": 0,
   "merge_compatible": true,
   "n_cap_changed": 7,
-  "n_rev_changed": 24,
+  "n_rev_changed": 32,
   "cap_dirs": {
    "(root)": 1,
    "docs": 1,
@@ -281,9 +303,9 @@
    "harness": 1
   },
   "rev_dirs": {
-   "docs": 4,
-   "easycore": 11,
-   "evidence": 8,
+   "docs": 5,
+   "easycore": 14,
+   "evidence": 12,
    "harness": 1
   }
  },

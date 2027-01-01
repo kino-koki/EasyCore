@@ -41,7 +41,8 @@ GROUPS = [
     ('revival_layer', lambda p: any(p.startswith(x) for x in (
         'revival_', 'dependency_audit', 'contract_verifiability',
         'claim_audit', 'evidence_map', 'reverse_deps',
-        'branch_lineage', 'entry_health'))),
+        'branch_lineage', 'entry_health', 'orphan_ledger',
+        'reproducibility'))),
     ('cloud_evidence', lambda p: 'cloud_2a90288_evidence' in p),
     ('p25_series', lambda p: p.startswith('simplcore_sgc_crosscheck/p25')),
     ('p24_series', lambda p: p.startswith('simplcore_sgc_crosscheck/p24')),

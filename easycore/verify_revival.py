@@ -40,13 +40,13 @@ def check(name, ok, detail=''):
 
 
 def _git(*a):
-    return subprocess.check_output(['git'] + list(a), cwd=ROOT,
+    return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT] + list(a), cwd=ROOT,
                                    text=True).strip()
 
 
 def main():
     if '--json' not in sys.argv:
-        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 27)')
+        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 28)')
 
     # --- 1. 机制真复活 ---------------------------------------------------
     rv = revive.run(verbose=False)
@@ -101,7 +101,7 @@ def main():
           sum(v is True for v in full.values()) == 20 and len(full) == 20,
           '20/20 core modules importable')
     check('REGISTRY_EXTENDED',
-          len(R.MODULES) == 77 and inv['n_compat_required'] == 6,
+          len(R.MODULES) == 79 and inv['n_compat_required'] == 6,
           '{} entries / {} compat_required'.format(
               len(R.MODULES), inv['n_compat_required']))
 
@@ -133,6 +133,8 @@ def main():
         'RD': 'reverse_deps.json',
         'BL': 'branch_lineage.json',
         'EH': 'entry_health.json',
+        'RP': 'reproducibility.json',
+        'OL': 'orphan_ledger.json',
     }
     for prefix, fn in AUDIT_EVIDENCE.items():
         p = os.path.join(ROOT, 'evidence', fn)
@@ -160,6 +162,23 @@ def main():
           and bl.get('n_rev_added', 0) >= 20,
           'merge_compatible={}, rev added {}'.format(
               bl.get('merge_compatible'), bl.get('n_rev_added')))
+    rp = DETAILS.get('rp_audit', {})
+    ol = DETAILS.get('ol_audit', {})
+    check('REPRODUCIBILITY_SUBSTANCE',
+          rp.get('n_reproducible', 0) >= 10
+          and rp.get('n_archive', 0) >= 3
+          and rp.get('n_external', 0) >= 30,
+          '{} reproducible / {} archive / {} external'.format(
+              rp.get('n_reproducible'), rp.get('n_archive'),
+              rp.get('n_external')))
+    check('ORPHAN_LEDGER_SUBSTANCE',
+          ol.get('n_needs_review', 99) <= 2
+          and ol.get('n_orphans', 0) >= 30
+          and len(ol.get('reason_counts', {})) >= 5,
+          '{} orphans / {} needs_review / {} reasons'.format(
+              ol.get('n_orphans'), ol.get('n_needs_review'),
+              len(ol.get('reason_counts', {}))))
+
     check('ENTRY_HEALTH_SUBSTANCE',
           eh.get('n_executed', 0) >= 20 and eh.get('n_unhealthy', 0) == 0
           and eh.get('n_excluded', 0) >= 3,
@@ -206,7 +225,7 @@ def main():
                                      len(v['checks'])))
 
     out = dict(
-        title='feat/sgc-revival 分支开发统一验收（第二十七轮）',
+        title='feat/sgc-revival 分支开发统一验收（第二十八轮）',
         branch='feat/sgc-revival',
         base=_git('rev-parse', '--short', 'origin/main'),
         synthetic=True,

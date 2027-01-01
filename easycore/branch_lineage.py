@@ -43,7 +43,7 @@ __all__ = ['BRANCHES', 'lineage', 'summary', 'checks', 'run']
 
 
 def _git(*a):
-    return subprocess.check_output(['git'] + list(a), cwd=ROOT,
+    return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT] + list(a), cwd=ROOT,
                                    text=True, stderr=subprocess.DEVNULL).strip()
 
 

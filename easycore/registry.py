@@ -269,6 +269,14 @@ MODULES = [
        scope='extended', note='第二十五轮：契约可核验性地图，把判据分为结构型/'
             '统计型/统一口径型，明确统计判据 NOT_VERIFIABLE_HERE；'
             '只读，不判定契约。'),
+    _m('easycore/reproduce.py', 'revival_layer', 'critical',
+       ['GENERATION_CONTRACTS', 'plan', 'replay', 'audit', 'checks'],
+       scope='extended', note='第二十八轮：证据可复现性契约与冷启动重演，'
+            '区分可重生成/归档/仓库外三类证据，只读重演并结构化比对。'),
+    _m('easycore/orphan_ledger.py', 'revival_layer', 'critical',
+       ['EXPLANATIONS', 'ledger', 'summary', 'checks'],
+       scope='extended', note='第二十八轮：孤儿模块分类账本，给无 import '
+            '消费者者一个可核验理由，NEEDS_REVIEW 如实保留不洗白。'),
     _m('easycore/reverse_deps.py', 'revival_layer', 'critical',
        ['graph', 'summary', 'checks'],
        scope='extended', note='第二十七轮：登记模块反向引用图（谁用了复活机制），'

@@ -3,12 +3,12 @@
  "branch": "feat/sgc-revival",
  "method": "AST import edges only; read-only git show, NO execution, NO branch switch",
  "disclaimer": "An import edge is usage-lineage, not proof of correctness or capability.",
- "n_worktree_py": 61,
- "n_registered_modules": 61,
- "n_edges": 61,
+ "n_worktree_py": 63,
+ "n_registered_modules": 63,
+ "n_edges": 63,
  "n_modules_with_consumers": 20,
  "n_modules_with_lazy_consumers": 12,
- "n_orphans": 37,
+ "n_orphans": 39,
  "n_cross_branch": 24,
  "n_capability_lineage": 5,
  "capability_files": [
@@ -78,7 +78,7 @@
    "n_files": 46
   },
   "origin/feat/sgc-revival": {
-   "n_files": 58
+   "n_files": 61
   }
  },
  "by_category": {
@@ -119,9 +119,9 @@
    "consumer_edges": 9
   },
   "revival_layer": {
-   "n": 15,
+   "n": 17,
    "consumed": 0,
-   "orphan": 15,
+   "orphan": 17,
    "consumer_edges": 0
   },
   "selective_addressing": {
@@ -224,6 +224,7 @@
   "harness/final_check.py",
   "harness/judge_cheap.py",
   "harness/ledger_matrix.py",
+  "easycore/orphan_ledger.py",
   "easycore/overview.py",
   "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py",
   "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py",
@@ -231,6 +232,7 @@
   "evidence/simplcore_sgc_crosscheck/p25_placebo.py",
   "harness/real_text_eval.py",
   "easycore/registry.py",
+  "easycore/reproduce.py",
   "easycore/reverse_deps.py",
   "easycore/revive.py",
   "harness/revive_audit.py",
@@ -1198,6 +1200,18 @@
    "is_orphan": true
   },
   {
+   "module": "orphan_ledger",
+   "path": "easycore/orphan_ledger.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
    "module": "overview",
    "path": "easycore/overview.py",
    "category": "revival_layer",
@@ -1272,6 +1286,18 @@
   {
    "module": "registry",
    "path": "easycore/registry.py",
+   "category": "revival_layer",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "reproduce",
+   "path": "easycore/reproduce.py",
    "category": "revival_layer",
    "n_consumers": 0,
    "n_lazy_consumers": 0,
@@ -1495,11 +1521,11 @@
   }
  ],
  "summary": {
-  "n_worktree_py": 61,
-  "n_registered": 61,
+  "n_worktree_py": 63,
+  "n_registered": 63,
   "n_consumed": 20,
   "n_lazy": 12,
-  "n_orphans": 37,
+  "n_orphans": 39,
   "n_cross_branch": 24,
   "n_capability_lineage": 5,
   "capability_lineage": [
@@ -1609,9 +1635,9 @@
     "consumer_edges": 9
    },
    "revival_layer": {
-    "n": 15,
+    "n": 17,
     "consumed": 0,
-    "orphan": 15,
+    "orphan": 17,
     "consumer_edges": 0
    },
    "selective_addressing": {

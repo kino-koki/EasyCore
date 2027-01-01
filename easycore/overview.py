@@ -54,6 +54,11 @@ ENTRIES = [
     ('python -m easycore.branch_lineage --timeline', '独有提交时间线'),
     ('python -m easycore.entry_health', 'CLI 入口健康度实测'),
     ('python -m easycore.entry_health --all', '逐条入口健康明细'),
+    ('python -m easycore.reproduce', '证据可复现性契约'),
+    ('python -m easycore.reproduce --plan', '冷启动拓扑计划'),
+    ('python -m easycore.orphan_ledger', '孤儿模块分类账本'),
+    ('python -m easycore.orphan_ledger --review', '只列待复核孤儿'),
+
 
     ('python harness/revive_audit.py', 'main git 历史审计 + 证据生成'),
 ]
@@ -62,7 +67,7 @@ __all__ = ['ENTRIES', 'nav', 'checks', 'run']
 
 
 def _git(*a):
-    return subprocess.check_output(['git'] + list(a), cwd=ROOT,
+    return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT] + list(a), cwd=ROOT,
                                    text=True).strip()
 
 
@@ -107,7 +112,7 @@ def checks():
     n = nav()
     c = {}
     c['ON_REVIVAL_BRANCH'] = n['branch'] == 'feat/sgc-revival'
-    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 77
+    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 79
     c['BURIAL_SIGNALS_PRESERVED'] = (
         n['burial_signals']['buried_executables'] == 9
         and n['burial_signals']['contract_nav_refs'] == 0)

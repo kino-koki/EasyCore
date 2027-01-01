@@ -243,10 +243,27 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
 
 `main` 既有文件依旧 **0 修改/删除**，口径红线不变。
 
+## 六·补五、可复现性与孤儿处置（第二十八轮，同分支）
+
+详见 [REVIVAL_DEV_ROUND6.md](REVIVAL_DEV_ROUND6.md)。把最后两个口子
+闭环：
+
+- `easycore/reproduce.py`：15 个证据生成契约、11 步冷启动拓扑、0 环；
+  明确区分 **11 个可重生成 / 4 个归档 / 35 个仓库外证据**，
+  归档证据一律无生成命令（重生成会静默改写历史）；
+  内存重演 + 结构化 diff，不覆盖任何落盘证据；
+- `easycore/orphan_ledger.py`：39 个孤儿里 **38 个有可核验理由**
+  （CLI 入口、自包含脚本、外部底座、埋没脚本等），
+  唯一 `core_forever7.py` 如实留 `NEEDS_REVIEW`，不洗白不删除；
+- `verify_revival.py` 继续采用证据对账；登记层 **79 项
+  （63 py + 16 契约）**、导航 **32 个入口**、统一验收 ALL_PASS。
+
+`main` 既有文件依旧 **0 修改/删除**，口径红线不变。
+
 ## 八、当前状态
 
 `python -m easycore.verify_registry` → `ALL_PASS = True (14/14)`；
-`python -m easycore.verify_revival` → `ALL_PASS = True`（101 项断言）。
+`python -m easycore.verify_revival` → `ALL_PASS = True`。
 
 整合轮口径（历史快照，不改写）：
 `50/50` 分支 py 文件（含 `46/46` 最新 main py）与 `16/16` 契约登记齐全、
@@ -254,9 +271,10 @@ python harness/revive_audit.py             # git 历史审计 + 证据生成
 原始导入 `14/20` → compat `20/20`、`__init__.doctor()` 覆盖缺口 `6/20`
 被量化、核心 9 项断言仍全过、`origin/main` 既有文件 **0 改动**。
 
-当前轮（第二十七轮）口径：`61/61` 分支 py + `16/16` 契约 =
-**77 项**登记；16 份契约 / 646 行、**28 个 CLI 入口**（25 实测）、
+当前轮（第二十八轮）口径：`63/63` 分支 py + `16/16` 契约 =
+**79 项**登记；16 份契约 / 646 行、**32 个 CLI 入口**、
 **20 个仓库内缺失模块名**、**8 个沉睡模块机制真复活**、
-34 个孤儿模块、24 个跨分支可见模块、两分支 `MERGE_COMPATIBLE=True`、
-`9/9 core checks`、**101 项断言全过**；文档声明过期 0 条，
-依赖登记漂移 0 条。
+**39 个孤儿（38 个有理由 / 1 个待复核）**、24 个跨分支可见模块、
+**11 个可重生成证据契约 / 4 个归档 / 35 个仓库外**、
+两分支 `MERGE_COMPATIBLE=True`、`9/9 core checks`、
+统一验收 `ALL_PASS = True`（127 项断言）；文档声明过期 0 条，依赖登记漂移 0 条。

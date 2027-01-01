@@ -25,7 +25,7 @@ from easycore import registry as R  # noqa: E402
 
 
 def git(*a):
-    return subprocess.check_output(['git'] + list(a), cwd=ROOT, text=True).strip()
+    return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT] + list(a), cwd=ROOT, text=True).strip()
 
 
 def main():
@@ -85,7 +85,7 @@ def main():
                         if p.endswith('.py')})
     checks['registry_covers_branch_python'] = (
         set(branch_py) == {m['path'] for m in R.MODULES
-                          if m['path'].endswith('.py')} and len(branch_py) == 61)
+                          if m['path'].endswith('.py')} and len(branch_py) == 63)
     checks['registry_covers_all_contracts'] = (
         {m['path'] for m in R.MODULES if m['category'] == 'contracts'}
         == set(contracts))

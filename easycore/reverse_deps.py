@@ -48,7 +48,7 @@ __all__ = ['graph', 'summary', 'checks', 'run']
 
 def _git(*a):
     try:
-        return subprocess.check_output(['git'] + list(a), cwd=ROOT,
+        return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT] + list(a), cwd=ROOT,
                                        text=True, stderr=subprocess.DEVNULL)
     except subprocess.CalledProcessError:
         return ''
@@ -107,7 +107,8 @@ def _branch_py(branch):
     try:
         # 必须按字节解析：cat-file 的 size 是字节数，源码含中文 UTF-8，
         # 用 text=True 会让字符偏移与字节偏移错位，只解出第一个文件。
-        raw = subprocess.run(['git', 'cat-file', '--batch'], cwd=ROOT,
+        raw = subprocess.run(['git', '-c', 'safe.directory=' + ROOT,
+                                 'cat-file', '--batch'], cwd=ROOT,
                              input=inp, capture_output=True,
                              check=True).stdout
     except subprocess.CalledProcessError:
