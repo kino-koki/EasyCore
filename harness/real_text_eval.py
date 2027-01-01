@@ -68,21 +68,92 @@ CODE_FILES = ['/usr/lib/python3.10/_pydecimal.py',
               '/usr/lib/python3.10/email/_header_value_parser.py']
 ALPHAS = (0.01, 0.05, 0.1, 0.5, 1.0)
 
+# 架构第六轮：CI / clone 可复现回退（三级解析，无语料副本、不联网）。
+# 原语料是会话沙盒里的系统绝对路径（README 已注明 harness 依赖「数据底座」），
+# GitHub Actions runner 上没有这些文件，导致 --verify-boundary / --verify-easy /
+# --verify-cap / --real-eval 在 CI 直接 FileNotFoundError。
+# L1 原绝对路径（本地正式 evidence 口径，逐位不变）
+# L2 活跃解释器 stdlib 里的**同类系统真实文本**：pydoc_data/topics.py、
+#    _pydecimal.py / argparse.py / email/_header_value_parser.py /
+#    numpy/ma/core.py，由 sysconfig / numpy.__file__ 解析，无硬编码版本号
+# L3 仓库内既有真实文本（README.md 与 easycore/*.py 源码），仅在前两级
+#    都缺失时启用（例如极简容器）
+# CORPUS_SOURCE 显式登记来源，避免把回退读数误当系统语料的正式 evidence。
+# EASYCORE_FORCE_STDLIB_CORPUS=1 / EASYCORE_FORCE_REPO_CORPUS=1 可本地复现。
+import sysconfig
+import glob as _glob
+
+_FORCE_STDLIB = os.environ.get('EASYCORE_FORCE_STDLIB_CORPUS', '') == '1'
+_FORCE_REPO = os.environ.get('EASYCORE_FORCE_REPO_CORPUS', '') == '1'
+CORPUS_SOURCE = {}
+_STDLIB = sysconfig.get_paths()['stdlib']
+
+
+def _stdlib_prose():
+    p = os.path.join(_STDLIB, 'pydoc_data', 'topics.py')
+    if not os.path.isfile(p):
+        return None
+    src = open(p, encoding='utf-8', errors='ignore').read()
+    prose = [n.value for n in ast.walk(ast.parse(src))
+             if isinstance(n, ast.Constant)
+             and isinstance(n.value, str) and len(n.value) > 200]
+    return re.sub(r'[ \t]+', ' ', '\n\n'.join(prose))
+
+
+def _stdlib_code():
+    ps = [os.path.join(_STDLIB, '_pydecimal.py'),
+          os.path.join(_STDLIB, 'argparse.py'),
+          os.path.join(os.path.dirname(np.__file__), 'ma', 'core.py'),
+          os.path.join(_STDLIB, 'email', '_header_value_parser.py')]
+    ps = [p for p in ps if os.path.isfile(p)]
+    if not ps:
+        return None
+    return '\n'.join(open(p, encoding='utf-8', errors='ignore').read()
+                     for p in ps)
+
+
+def _repo_prose():
+    p = os.path.join(_ROOT, 'README.md')
+    return open(p, encoding='utf-8', errors='ignore').read()
+
+
+def _repo_code():
+    ps = sorted(_glob.glob(os.path.join(_ROOT, 'easycore', '*.py')))
+    return '\n'.join(open(p, encoding='utf-8', errors='ignore').read()
+                     for p in ps)
+
 
 def corpus(which):
-    """返回 (字符 id 序列, 词表大小)；语料取自系统真实文件。"""
+    """返回字符文本；三级解析，来源登记在 CORPUS_SOURCE。"""
     if which == 'english_prose':
-        src = open(PYDOC, encoding='utf-8', errors='ignore').read()
-        prose = [n.value for n in ast.walk(ast.parse(src))
-                 if isinstance(n, ast.Constant)
-                 and isinstance(n.value, str) and len(n.value) > 200]
-        text = re.sub(r'[ \t]+', ' ', '\n\n'.join(prose))
-    elif which == 'python_code':
-        text = '\n'.join(open(p, encoding='utf-8', errors='ignore').read()
-                         for p in CODE_FILES if os.path.exists(p))
-    else:
-        raise ValueError(which)
-    return text
+        if os.path.isfile(PYDOC) and not (_FORCE_REPO or _FORCE_STDLIB):
+            src = open(PYDOC, encoding='utf-8', errors='ignore').read()
+            prose = [n.value for n in ast.walk(ast.parse(src))
+                     if isinstance(n, ast.Constant)
+                     and isinstance(n.value, str) and len(n.value) > 200]
+            CORPUS_SOURCE[which] = PYDOC
+            return re.sub(r'[ \t]+', ' ', '\n\n'.join(prose))
+        if not _FORCE_REPO:
+            text = _stdlib_prose()
+            if text is not None:
+                CORPUS_SOURCE[which] = 'stdlib:pydoc_data/topics.py'
+                return text
+        CORPUS_SOURCE[which] = 'repo:README.md (fallback L3)'
+        return re.sub(r'[ \t]+', ' ', _repo_prose())
+    if which == 'python_code':
+        existing = [p for p in CODE_FILES if os.path.isfile(p)]
+        if existing and not (_FORCE_REPO or _FORCE_STDLIB):
+            CORPUS_SOURCE[which] = 'system:{} files'.format(len(existing))
+            return '\n'.join(open(p, encoding='utf-8', errors='ignore').read()
+                             for p in existing)
+        if not _FORCE_REPO:
+            text = _stdlib_code()
+            if text is not None:
+                CORPUS_SOURCE[which] = 'stdlib:4 python files'
+                return text
+        CORPUS_SOURCE[which] = 'repo:easycore/*.py (fallback L3)'
+        return _repo_code()
+    raise ValueError(which)
 
 
 def encode(text, L):
@@ -1159,6 +1230,8 @@ def evaluate_deep():
 
 def run(verbose=True):
     r = evaluate(L=8192 if '--quick' in sys.argv else 16384)
+    # 架构第六轮：显式登记语料来源，CI/stdlib 回退读数不与正式 evidence 混淆
+    r['corpus_source'] = dict(CORPUS_SOURCE)
     full = ('--full' in sys.argv or '--json' in sys.argv
             or '--real-eval-json' in sys.argv
             or '--deep-arch-scan' in sys.argv)

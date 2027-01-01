@@ -67,7 +67,7 @@ uint16 饱和仍登记为 SILENT。属 CLI 守护口径修正，不改模型。
 `full = ('--full' in sys.argv or '--json' in sys.argv or ...)`，
 所以带上它会切进**昂贵扫描档**，本地实测 >12 分钟仍未结束，
 比轻量档慢一个数量级。已把 full 档挪到周度/手动 job 并设
-`timeout-minutes: 45`，`full` job 只跑轻量档。
+`timeout-minutes: 90`（见 `docs/EASY_ARCH_ROUND7.md`），`full` job 只跑轻量档。
 
 所以每次 push 的 `full` 约 10 分钟，`fast` 秒级，慢统计与 full 扫描
 自检不拖 PR。

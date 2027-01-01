@@ -38,6 +38,9 @@ jobs:
           python -m pip install "numpy>=1.24"
       - name: doctor
         run: python -m easycore --doctor
+      # 显式打印 harness 语料三级解析的命中来源（CI 上通常是 L2 stdlib）
+      - name: corpus source
+        run: python -c "from harness.real_text_eval import corpus, CORPUS_SOURCE; corpus('english_prose'); corpus('python_code'); print(CORPUS_SOURCE)"
       - name: verify (9 项独立机制验证)
         run: python -m easycore --verify --json
       - name: verify-icsp (10 项)
@@ -88,7 +91,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     needs: fast
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
