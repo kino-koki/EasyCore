@@ -2583,7 +2583,7 @@
   },
   {
    "path": "easycore/signature_audit.py",
-   "n_lines": 230,
+   "n_lines": 236,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2628,7 +2628,7 @@
   },
   {
    "path": "easycore/crossref.py",
-   "n_lines": 235,
+   "n_lines": 256,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2673,7 +2673,7 @@
   },
   {
    "path": "easycore/speak_lineage.py",
-   "n_lines": 398,
+   "n_lines": 404,
    "top_imports": [
     "__future__",
     "argparse",

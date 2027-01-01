@@ -6,20 +6,27 @@
  "old_signature": "kino-koki",
  "new_signature": "kino-kino",
  "rewrite_rule": "署名语义旧名 → kino-kino；kino-koki/xxx 仓库路径/URL 原样保留",
- "excluded_self": "evidence/signature.json",
- "n_tree_files": 563,
+ "excluded_meta": [
+  "easycore/signature_audit.py",
+  "evidence/signature.json"
+ ],
+ "n_tree_files": 572,
  "n_residual_old": 0,
- "n_new_signature_lines": 82,
- "n_new_signature_files": 47,
- "n_path_ref_lines": 19,
- "n_path_refs": 34,
- "n_path_ref_files": 24,
+ "n_new_signature_lines": 90,
+ "n_new_signature_files": 53,
+ "n_path_ref_lines": 22,
+ "n_path_refs": 37,
+ "n_path_ref_files": 26,
  "new_signature_files": [
   "LICENSE",
   "README.md",
+  "docs/REVIVAL_DEV_ROUND10.md",
   "docs/REVIVED_MODULES.md",
   "docs/SGC_P25预注册.md",
   "easycore/registry.py",
+  "evidence/branch_lineage.json",
+  "evidence/revival_dev_round7.json",
+  "evidence/revival_inventory.json",
   "evidence/simplcore_sgc_crosscheck/P25_剩余项实证报告.md",
   "evidence/simplcore_sgc_crosscheck/SGC_P25预注册.md",
   "speak/power_up10/FREEZE10.md",
@@ -56,6 +63,8 @@
   "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
   "speak/power_up26/FREEZE26.md",
   "speak/power_up26/第二十六轮报告_换特征机制与求解范式边界.md",
+  "speak/power_up27/FREEZE27.md",
+  "speak/power_up27/第二十七轮报告_换求解范式与便宜Pareto新极点.md",
   "speak/power_up7/FREEZE7.md",
   "speak/power_up7/第七轮报告_换范式第一步的失败方式.md",
   "speak/power_up8/FREEZE8.md",
@@ -66,11 +75,13 @@
  "path_ref_files": [
   "README.md",
   "docs/KN_CONTINUATION.md",
+  "docs/REVIVAL_DEV_ROUND10.md",
   "docs/REVIVED_MODULES.md",
   "docs/SGC_P25预注册.md",
   "easycore/__init__.py",
   "easycore/registry.py",
   "easycore/sgc_numpy_test.py",
+  "evidence/revival_inventory.json",
   "evidence/sgc_numpy_results.json",
   "evidence/simplcore_sgc_crosscheck/P25_剩余项实证报告.md",
   "evidence/simplcore_sgc_crosscheck/SGC_P25预注册.md",
@@ -92,13 +103,13 @@
  "residual": [],
  "by_zone": {
   "(root)": 2,
-  "docs": 2,
+  "docs": 3,
   "easycore": 1,
-  "evidence": 2,
-  "speak": 40
+  "evidence": 5,
+  "speak": 42
  },
  "main_diff": {
-  "n_modified": 45,
+  "n_modified": 47,
   "unexplained": []
  },
  "checks": {
@@ -115,20 +126,20 @@
  "summary": {
   "old_signature": "kino-koki",
   "new_signature": "kino-kino",
-  "n_tree_files": 563,
+  "n_tree_files": 572,
   "n_residual_old": 0,
-  "n_new_signature_files": 47,
-  "n_new_signature_lines": 82,
-  "n_path_refs": 34,
-  "n_path_ref_files": 24,
-  "n_modified": 45,
+  "n_new_signature_files": 53,
+  "n_new_signature_lines": 90,
+  "n_path_refs": 37,
+  "n_path_ref_files": 26,
+  "n_modified": 47,
   "n_unexplained": 0,
   "by_zone": {
    "(root)": 2,
-   "docs": 2,
+   "docs": 3,
    "easycore": 1,
-   "evidence": 2,
-   "speak": 40
+   "evidence": 5,
+   "speak": 42
   }
  }
 }

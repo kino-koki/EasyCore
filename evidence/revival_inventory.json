@@ -1,9 +1,9 @@
 {
  "title": "EasyCore main git 历史审计与模块复兴清单",
  "branch": "feat/sgc-revival",
- "base": "origin/main @ 58e8942",
+ "base": "origin/main @ c1abb94",
  "history": {
-  "n_commits": 81,
+  "n_commits": 82,
   "commits": [
    {
     "sha": "1aefd73",
@@ -490,9 +490,15 @@
     "date": "2027-01-01",
     "subject": "power26(speak): swapping feature/memory mechanism FALSIFIED - ceiling is the solver paradigm, not feature engineering",
     "files_changed": 9
+   },
+   {
+    "sha": "c1abb94",
+    "date": "2027-01-01",
+    "subject": "power27(speak): swapping the SOLVER keeps the 3-task ceiling but yields a new cheap Pareto pole (GDA 860,808 B)",
+    "files_changed": 9
    }
   ],
-  "n_tree_files": 517,
+  "n_tree_files": 525,
   "by_dir": {
    "(root)": 4,
    "contracts": 16,
@@ -502,13 +508,13 @@
    "evidence": 120,
    "\"evidence": 29,
    "harness": 12,
-   "speak": 256,
-   "\"speak": 27,
+   "speak": 263,
+   "\"speak": 28,
    "tools": 1
   },
   "finding": "前 16 提交里 d5479e0 一次性落盘 76 个文件，其后 15 个几乎全是 docs/evidence 追加；远端 main 后来并行合入 P0–P5 系列至 e79cc39（52 提交 / 234 文件），旧核心模块仍无统一导航与导入守护"
  },
- "branch_py_files": 162,
+ "branch_py_files": 164,
  "historic_baseline": "e79cc39",
  "historic_counts": {
   "commits": 52,
@@ -516,13 +522,13 @@
   "py": 46
  },
  "live_main_counts": {
-  "commits": 81,
-  "tree_files": 517,
-  "py": 142,
-  "speak_py": 96
+  "commits": 82,
+  "tree_files": 525,
+  "py": 144,
+  "speak_py": 98
  },
  "core_py_files": 66,
- "speak_py_files": 96,
+ "speak_py_files": 98,
  "buried_evidence": {
   "doctor_modules": [
    "core_forever12",

@@ -43,8 +43,10 @@ __all__ = ['BRANCHES', 'lineage', 'summary', 'checks', 'run']
 
 
 def _git(*a):
-    return subprocess.check_output(['git', '-c', 'safe.directory=' + ROOT] + list(a), cwd=ROOT,
-                                   text=True, stderr=subprocess.DEVNULL).strip()
+    return subprocess.check_output(
+        ['git', '-c', 'safe.directory=' + ROOT,
+         '-c', 'core.quotePath=false'] + list(a), cwd=ROOT,
+        text=True, stderr=subprocess.DEVNULL).strip()
 
 
 def _lines(*a):
@@ -121,10 +123,18 @@ def lineage():
     overlap_added = sorted(cap_added & rev_added)
     overlap_mod = sorted(cap_mod & rev_mod)
     cross = sorted((cap_added & rev_mod) | (rev_added & cap_mod))
+    # 用户授权的署名统一让 rev 侧出现 47 个 M 文件，其中 README.md
+    # 与 cap 侧修改路径重叠。逐文件核验「只含署名 token 改写」后
+    # 登记为授权例外，不算实质冲突；任何其它改动仍判冲突。
+    from easycore import signature_audit as SA
+    sig_ok = SA.pure_signature_rewrite(branches[REV]['modified'])
+    sig_only_mod = sorted(q for q, v in sig_ok.items() if v)
+    substantive = [q for q in overlap_mod if not sig_ok.get(q, False)]
+    overlap_sig_only = not substantive
     return dict(
         title='EasyCore 分支谱系与可合并性审计',
         branch='feat/sgc-revival',
-        method='read-only git commands; NO merge/rebase/checkout/push',
+        method='read-only git commands (core.quotePath=false); signature-only exceptions verified per file; NO merge/rebase/checkout/push',
         disclaimer=('Path-level conflict surface only; empty overlap does '
                     'NOT prove semantic compatibility.'),
         common_base=base[:8],
@@ -136,9 +146,16 @@ def lineage():
                      added_vs_modified=cross,
                      n_added_overlap=len(overlap_added),
                      n_modified_overlap=len(overlap_mod),
+                     n_signature_only_overlap=(
+                         len(overlap_mod) - len(substantive)),
+                     n_substantive_modified_overlap=len(substantive),
+                     substantive_modified_paths=substantive,
                      n_cross=len(cross)),
-        merge_compatible=(not overlap_added and not overlap_mod
-                          and not cross),
+        signature_only_modified=sig_only_mod,
+        rev_all_modified_signature_only=(
+            len(sig_only_mod) == len(branches[REV]['modified'])),
+        merge_compatible=(not overlap_added and not cross
+                          and overlap_sig_only),
         cap_added_n=len(cap_added), rev_added_n=len(rev_added),
         n_cap_changed=len(branches[CAP]['changed']),
         n_rev_changed=len(branches[REV]['changed']))
@@ -155,6 +172,11 @@ def summary():
                 n_rev_added=L['rev_added_n'],
                 n_added_overlap=L['overlap']['n_added_overlap'],
                 n_modified_overlap=L['overlap']['n_modified_overlap'],
+                n_signature_only_overlap=L['overlap']['n_signature_only_overlap'],
+                n_substantive_modified_overlap=(
+                    L['overlap']['n_substantive_modified_overlap']),
+                rev_all_modified_signature_only=(
+                    L['rev_all_modified_signature_only']),
                 n_cross=L['overlap']['n_cross'],
                 merge_compatible=L['merge_compatible'],
                 cap_behind=L['branches'][CAP]['n_behind'],
@@ -184,9 +206,9 @@ def checks():
         and L['branches'][REV]['n_ahead'] >= 1
         and L['branches'][CAP]['n_ahead'] >= 1
         and L['branches'][CAP]['n_behind'] >= 1)
-    c['NO_PATH_OVERLAP'] = (
-        s['n_added_overlap'] == 0 and s['n_modified_overlap'] == 0
-        and s['n_cross'] == 0)
+    c['NO_SUBSTANTIVE_PATH_OVERLAP'] = (
+        s['n_added_overlap'] == 0 and s['n_cross'] == 0
+        and s['n_substantive_modified_overlap'] == 0)
     c['MERGE_COMPATIBLE'] = s['merge_compatible'] is True
     changed_cap = set(L['branches'][CAP]['changed'])
     changed_rev = set(L['branches'][REV]['changed'])
@@ -194,9 +216,11 @@ def checks():
         sum(s['cap_dirs'].values()) == s['n_cap_changed']
         and sum(s['rev_dirs'].values()) == s['n_rev_changed']
         and s['n_rev_added'] >= 20 and s['n_cap_changed'] >= 4
-        and not (changed_cap & changed_rev)
+        and all(p in set(L['signature_only_modified'])
+                for p in (changed_cap & changed_rev))
         and set(L['branches'][CAP]['diff']['status_count']) <= {'M'}
-        and set(L['branches'][REV]['diff']['status_count']) <= {'A'})
+        and set(L['branches'][REV]['diff']['status_count']) <= {'A', 'M'}
+        and L['rev_all_modified_signature_only'] is True)
 
     c['TIMELINE_COMPLETE'] = all(
         b['n_unique_commits'] == len(b['commits'])

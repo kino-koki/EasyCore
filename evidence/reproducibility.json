@@ -338,19 +338,18 @@
    "revival_inventory.json",
    "reproducibility.json"
   ],
-  "n_match": 6,
-  "n_stale": 1,
+  "n_match": 7,
+  "n_stale": 0,
   "n_stock_sensitive": 2,
   "n_heavy_bootstrap": 2,
   "n_failed": 1,
   "n_side_effecting": 2,
   "statuses": {
-   "MATCH": 6,
+   "MATCH": 7,
    "STOCK_SENSITIVE": 2,
-   "SIDE_EFFECTING_SKIPPED": 2,
-   "HEAVY_BOOTSTRAP_SKIPPED": 2,
    "RUN_FAILED": 1,
-   "STALE": 1
+   "SIDE_EFFECTING_SKIPPED": 2,
+   "HEAVY_BOOTSTRAP_SKIPPED": 2
   },
   "results": [
    {
@@ -388,9 +387,10 @@
     "evidence": "branch_lineage.json",
     "command": "python -m easycore.branch_lineage --json",
     "category": "REPRODUCIBLE",
-    "status": "MATCH",
-    "n_diff": 0,
-    "n_keys": 17
+    "status": "RUN_FAILED",
+    "returncode": 1,
+    "n_diff": -1,
+    "note": ""
    },
    {
     "evidence": "revival_inventory.json",
@@ -439,43 +439,17 @@
     "evidence": "crossref.json",
     "command": "python -m easycore.crossref --json",
     "category": "REPRODUCIBLE",
-    "status": "RUN_FAILED",
-    "returncode": 1,
-    "n_diff": -1,
-    "note": ""
+    "status": "MATCH",
+    "n_diff": 0,
+    "n_keys": 23
    },
    {
     "evidence": "signature.json",
     "command": "python -m easycore.signature_audit --json",
     "category": "REPRODUCIBLE",
-    "status": "STALE",
-    "n_diff": 9,
-    "diff_keys": [
-     "by_zone",
-     "n_new_signature_files",
-     "n_new_signature_lines",
-     "n_path_ref_files",
-     "n_path_ref_lines",
-     "n_path_refs",
-     "new_signature_files",
-     "path_ref_files",
-     "summary"
-    ],
-    "unexpected_diff_keys": [
-     "summary"
-    ],
-    "stock_sensitive_fields": [
-     "by_zone",
-     "main_diff",
-     "n_new_signature_files",
-     "n_new_signature_lines",
-     "n_path_ref_files",
-     "n_path_ref_lines",
-     "n_path_refs",
-     "n_tree_files",
-     "new_signature_files",
-     "path_ref_files"
-    ]
+    "status": "MATCH",
+    "n_diff": 0,
+    "n_keys": 23
    },
    {
     "evidence": "revival_dev_round7.json",
@@ -552,7 +526,7 @@
   "EXTERNAL_EVIDENCE_RECOGNIZED": true,
   "NO_SILENT_HISTORY_REWRITE": true,
   "REPLAY_SCOPE_HONEST": true,
-  "REPLAY_NO_UNEXPECTED_STALE": false,
+  "REPLAY_NO_UNEXPECTED_STALE": true,
   "REPLAY_NO_UNEXPECTED_FAILURE": false,
   "REPLAY_COVERS_CONTRACTS": false,
   "REPLAY_SCOPE_DISCLOSED": true
