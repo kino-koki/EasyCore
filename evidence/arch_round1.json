@@ -1,0 +1,178 @@
+{
+ "round": "arch1: vocab/slot decoupling",
+ "p0_default_bitexact": {
+  "ALL_PASS": true,
+  "checks": {
+   "bpc": true,
+   "accuracy": true,
+   "state_bytes": true,
+   "lp_head": true,
+   "bpc256": true,
+   "state256": true
+  },
+  "bpc": 1.818290541560713,
+  "state_bytes": 305698,
+  "diagnostics_vocab_mode": "id",
+  "diagnostics_addr_slots": 65
+ },
+ "state_scaling": [
+  {
+   "V": 65,
+   "id": {
+    "state_bytes": 305698,
+    "mem": 8450,
+    "mem2": 135728,
+    "ridge": 142800,
+    "slots": 65,
+    "mem2_slots": 4225,
+    "init_s": 0.0009
+   },
+   "hash": {
+    "state_bytes": 301376,
+    "mem": 8320,
+    "mem2": 131600,
+    "ridge": 142800,
+    "slots": 64,
+    "mem2_slots": 4096,
+    "init_s": 0.0005
+   }
+  },
+  {
+   "V": 256,
+   "id": {
+    "state_bytes": 2565992,
+    "mem": 131072,
+    "mem2": 2099208,
+    "ridge": 303240,
+    "slots": 256,
+    "mem2_slots": 65536,
+    "init_s": 0.0008
+   },
+   "hash": {
+    "state_bytes": 489320,
+    "mem": 32768,
+    "mem2": 133128,
+    "ridge": 303240,
+    "slots": 64,
+    "mem2_slots": 4096,
+    "init_s": 0.0007
+   }
+  },
+  {
+   "V": 300,
+   "id": {
+    "state_bytes": 3798248,
+    "mem": 180000,
+    "mem2": 3242408,
+    "ridge": 340200,
+    "slots": 300,
+    "mem2_slots": 90000,
+    "init_s": 0.0016
+   },
+   "hash": {
+    "state_bytes": 549000,
+    "mem": 38400,
+    "mem2": 149864,
+    "ridge": 340200,
+    "slots": 64,
+    "mem2_slots": 4096,
+    "init_s": 0.001
+   }
+  },
+  {
+   "V": 1024,
+   "id": {
+    "state_bytes": 40890216,
+    "mem": 2097152,
+    "mem2": 37756936,
+    "ridge": 948360,
+    "slots": 1024,
+    "mem2_slots": 1048576,
+    "init_s": 0.0234
+   },
+   "hash": {
+    "state_bytes": 1261416,
+    "mem": 131072,
+    "mem2": 155656,
+    "ridge": 948360,
+    "slots": 64,
+    "mem2_slots": 4096,
+    "init_s": 0.0026
+   }
+  },
+  {
+   "V": 4096,
+   "id": {
+    "state_bytes": 641404776,
+    "mem": 33554432,
+    "mem2": 604012552,
+    "ridge": 3528840,
+    "slots": 4096,
+    "mem2_slots": 16777216,
+    "init_s": 0.3646
+   },
+   "hash": {
+    "state_bytes": 4284264,
+    "mem": 524288,
+    "mem2": 180232,
+    "ridge": 3528840,
+    "slots": 64,
+    "mem2_slots": 4096,
+    "init_s": 0.0163
+   }
+  }
+ ],
+ "capability_hash": [
+  {
+   "V": 65,
+   "n": 1200,
+   "bpc": 2.1048,
+   "accuracy": 0.4817,
+   "uniform_bpc": 6.0224,
+   "gain_over_uniform": 3.9176,
+   "state_bytes": 301376,
+   "tok_per_s": 2763.9,
+   "ms_per_step": 0.362,
+   "addr_collision": 1.015625
+  },
+  {
+   "V": 300,
+   "n": 1200,
+   "bpc": 5.7183,
+   "accuracy": 0.2108,
+   "uniform_bpc": 8.2288,
+   "gain_over_uniform": 2.5105,
+   "state_bytes": 549000,
+   "tok_per_s": 2197.5,
+   "ms_per_step": 0.455,
+   "addr_collision": 4.6875
+  },
+  {
+   "V": 1024,
+   "n": 1200,
+   "bpc": 8.8265,
+   "accuracy": 0.1383,
+   "uniform_bpc": 10.0,
+   "gain_over_uniform": 1.1735,
+   "state_bytes": 1261416,
+   "tok_per_s": 1499.6,
+   "ms_per_step": 0.667,
+   "addr_collision": 16.0
+  }
+ ],
+ "score_reuse": {
+  "L": 2000,
+  "new_s": 0.693,
+  "old_s": 0.981,
+  "speedup": 1.415,
+  "same_predict_value": true,
+  "bpc": 1.818290541560713
+ },
+ "boundary": {
+  "J": 64,
+  "DEEP_S3": 16384,
+  "DEEP_S4": 32768,
+  "sgc_addr_note": "SGC _addr clips to J-1 when V>J; hash mode uses tok%J",
+  "claims": "toy mechanism-level only; no scale-quality or SOTA claim"
+ }
+}

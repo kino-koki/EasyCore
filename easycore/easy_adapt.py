@@ -117,18 +117,29 @@ class SparseCnt:
     """精确链表式稀疏计数表（第十三轮）。
 
     每行（槽）一条链表，节点存 ``(col=token, val=count)``，全局节点池容量
-    ``C = KLOCAL·S`` 由架构常数解析给出、**与 L 和 |V| 都无关**（col 为
-    uint8，要求 V ≤ 256）。只存实际出现过的 (槽, token) 对，**不丢任何
-    计数**，因此与密集表逐步逐位等价；定容上限 C 由
-    ``sparse_cap_guard`` 断言逐设定守护。读出按链表 O(行内非零数) 填充
-    O(V) 临时向量，不新增常驻状态。
+    ``C = KLOCAL·S`` 由架构常数解析给出、**与 L 和 |V| 都无关**。只存实际
+    出现过的 (槽, token) 对，**不丢任何计数**，因此与密集表逐步逐位等价；
+    定容上限 C 由 ``sparse_cap_guard`` 断言逐设定守护。读出按链表
+    O(行内非零数) 填充 O(V) 临时向量，不新增常驻状态。
+
+    架构第一轮：列宽按 |V| 自适应（≤256 仍是 uint8，与既有档逐位等价；
+    ≤65536 用 uint16，更大用 uint32）。原先 ``V>256`` 直接抛错，把词表
+    上限钉死在 256，是接真实 tokenizer 的第一道硬墙；列宽由 |V| 解析
+    给出，非拟合超参，状态账本按实际 dtype 计入。
     """
 
     def __init__(self, S, V, dtype=np.uint16, cap_mult=KLOCAL,
-                 idx='int32'):
+                 idx='int32', on_cap='raise'):
         self.S, self.V = int(S), int(V)
-        if self.V > 256:
-            raise ValueError('SparseCnt requires V <= 256 (uint8 columns)')
+        # 架构第二轮：长流（1e9 token 级）下节点池必然触顶。默认 'raise'
+        # 保持既有档的 fail-loud 语义逐位不变；'decay' 为 opt-in 长流档，
+        # 触顶时按解析因子 1/2 衰减全部计数并压缩链表、丢弃归零节点，
+        # 不新增分配、不随 L 增长。诚实登记：这引入「滑动窗口式遗忘」，
+        # 不是逐位等价，也不宣称不丢计数（boundary_audit 的 SILENT
+        # saturation 语义在此显式化为受控衰减）。
+        self.on_cap = on_cap
+        self.col_dt = (np.uint8 if self.V <= 256 else
+                       np.uint16 if self.V <= 65536 else np.uint32)
         self.C = int(cap_mult * self.S)
         self.dt = np.dtype(dtype)
         # 攻坚 F（opt-in）：节点/槽指针位宽。'auto' 时若 C < 65535，
@@ -137,7 +148,7 @@ class SparseCnt:
         self.idx_dt = (np.uint16 if idx == 'auto' and self.C < 65535
                        else np.int32)
         self.END = 65535 if self.idx_dt == np.uint16 else -1
-        self.col = np.zeros(self.C, np.uint8)
+        self.col = np.zeros(self.C, self.col_dt)
         self.val = np.zeros(self.C, self.dt)
         self.nxt = np.full(self.C, self.END, self.idx_dt)
         self.head = np.full(self.S, self.END, self.idx_dt)
@@ -172,8 +183,13 @@ class SparseCnt:
                 return
             last = i; i = int(self.nxt[i])
         if self.n >= self.C:
-            raise OverflowError('SparseCnt cap reached: n={} C={}'.format(
-                self.n, self.C))
+            if self.on_cap != 'decay':
+                raise OverflowError('SparseCnt cap reached: n={} C={}'.format(
+                    self.n, self.C))
+            self.decay_halve()
+            # 衰减后若仍无空位（极端：所有节点计数都 >=2），由下一次 add
+            # 再衰减；此处重新走插入路径，不丢当前样本。
+            return self.add(s, t, w)
         j = self.n; self.n += 1
         self.col[j] = t
         self.val[j] = w
@@ -182,6 +198,39 @@ class SparseCnt:
             self.head[int(s)] = j
         else:
             self.nxt[last] = j
+
+    def decay_halve(self):
+        """触顶衰减：计数整体减半 + 链表压缩（定容、零新增分配）。
+
+        整数计数用 ``//=2`` 后丢弃归零节点；浮点加权口径用 ``*=0.5``
+        且不丢节点（避免改变 surprise 加权对照的数值语义）。压缩后
+        ``head`` 重映射到新节点编号，END 哨兵与位宽不变。
+        """
+        self.decays = int(getattr(self, 'decays', 0)) + 1
+        if self.dt.kind == 'f':
+            self.val[:self.n] *= 0.5
+            return
+        self.val[:self.n] //= 2
+        new_col = np.zeros(self.C, self.col_dt)
+        new_val = np.zeros(self.C, self.dt)
+        new_nxt = np.full(self.C, self.END, self.idx_dt)
+        new_head = np.full(self.S, self.END, self.idx_dt)
+        k = 0
+        for s in range(self.S):
+            i, last = int(self.head[s]), -1
+            while i != self.END:
+                if int(self.val[i]) > 0:
+                    new_col[k] = self.col[i]
+                    new_val[k] = self.val[i]
+                    if last == -1:
+                        new_head[s] = k
+                    else:
+                        new_nxt[last] = k
+                    last = k
+                    k += 1
+                i = int(self.nxt[i])
+        self.col, self.val, self.nxt, self.head = new_col, new_val, new_nxt, new_head
+        self.n = k
 
     def row(self, s, out):
         out[:] = 0.0
@@ -223,7 +272,8 @@ class DeepBackoff:
     """
 
     def __init__(self, V, mem, mem2, scale=1, order=4, low_mult=1.0,
-                 ctx=None, cap_mult=KLOCAL, idx='int32', kn_w='off'):
+                 ctx=None, cap_mult=KLOCAL, idx='int32', kn_w='off',
+                 on_cap='raise'):
         self.V = int(V)
         self.mem, self.mem2 = mem, mem2
         self.kn = 'off'            # opt-in 接续计数读出口径（由 Easy 注入）
@@ -248,7 +298,7 @@ class DeepBackoff:
         # 只要 C >= nnz 链表就是逐位等价（触顶即抛 OverflowError，fail-loud）。
         self.cap_mult = float(cap_mult)
         self.Z = [SparseCnt(ss, self.V, np.uint16,
-                            cap_mult=self.cap_mult, idx=idx)
+                            cap_mult=self.cap_mult, idx=idx, on_cap=on_cap)
                   for ss in self.S]
         self.Z3, self.Z4 = self.Z[0], self.Z[1]   # 兼容既有诊断入口
         self.DCAP = int(np.iinfo(np.uint16).max)
@@ -400,13 +450,20 @@ class SpectralReservoir:
         self.ce = self.coef * self.l2inv[:, None]
         self.feed = self._block.feed
         self.beta = self._block.beta
+        # 架构第二轮：缓存 _addr 的 ks 判定。默认 ks=None 时 _addr 就是
+        # np.clip(x,0,J-1)，逐 token 走 numpy 的 clip/astype/包装层是热路径
+        # 大头（profiling 占 absorb 近 1/4）；此处解析展开，逐位等价。
+        self._ks = getattr(self._block, 'ks', None)
         # 常驻谱态账（fp64，与 L 无关）
         self.state_bytes = int(
             (2 * M * D + (KLOCAL - 1) * D + J * H + self.V) * 8)
 
     def addr(self, tok):
         """EasyCore 自身 _addr：keysep 关闭时 token id 直接截断到 J 槽。"""
-        return int(self._block._addr(np.array([[int(tok)]]))[0, 0])
+        t = int(tok)
+        if self._ks is None:
+            return min(max(t, 0), J - 1)
+        return int(self._block._addr(np.array([[t]]))[0, 0])
 
     def init(self):
         return dict(y1=np.zeros((M, D), np.float64),
@@ -436,9 +493,12 @@ class SpectralReservoir:
         prev_addr = self.addr(st['prev'])
         cur_addr = self.addr(tok)
         orr = st['Z'][cur_addr].copy()
-        ZC = np.zeros((J, H), np.float64)
-        ZC[prev_addr] = u[:H]
-        Z = st['Z'] * (1.0 - np.eye(J)[prev_addr][:, None]) + ZC
+        # 架构第二轮：ZC 只在 prev_addr 一行非零，故
+        #   Z = st['Z'] * (1 - eye(J)[prev_addr][:,None]) + ZC
+        # 等价于「复制后把该行整体替换为 u[:H]」。省掉每步构造 (J,J)
+        # 单位阵与 (J,H) 广播乘，逐位等价（含原式的 +0.0 不改变位模式）。
+        Z = st['Z'].copy()
+        Z[prev_addr] = u[:H]
 
         F = long + loc + self.feed * u
         F = F.copy()
@@ -492,6 +552,66 @@ class OnlineRidge:
                                Phi.T @ Y)
 
 
+class ChunkedRidge:
+    """架构第二轮：分块闭式快权重（Mesa / MesaNet 式充分统计量，opt-in）。
+
+    与 ``OnlineRidge`` 的 RLS 逐样本递推不同，这里只累积两个充分统计量
+
+        G = Σ γ·φφᵀ  (P,P)      B = Σ γ·φ·onehot(y)ᵀ  (P,V)
+
+    每 ``chunk`` 步解一次 ``W = (G + ridge·I)^{-1} B``，然后按 ``decay``
+    衰减 G/B（有效窗口 ≈ chunk/(1−decay)）。这是「对截至块末的加权
+    最小二乘解到最优」，与 MesaNet 的分块并行 / 上下文内回归同构；
+    与 DeltaNet 式单步在线梯度不同，也与 RLS 的逐步精确解不同。
+
+    **如实登记的代价**：块内 W 冻结（chunk-lag），故不宣称与严格
+    prequential 的 RLS 逐位等价；默认 ``readout='rls'`` 保持既有档不变。
+    零梯度、零优化器、零 checkpoint（模型权重意义）、无离线预训练。
+    状态 O(P² + P·V)，与 L 和槽数无关。
+    """
+
+    def __init__(self, V, P_dim=P, ridge=1.0, chunk=256, decay=0.5):
+        self.V, self.P = int(V), int(P_dim)
+        self.ridge, self.chunk, self.decay = float(ridge), int(chunk), float(decay)
+        self.G = np.zeros((self.P, self.P), np.float64)
+        self.B = np.zeros((self.P, self.V), np.float64)
+        self.W = np.zeros((self.P, self.V), np.float64)
+        self.n = 0                      # 块内样本数
+        self.flushes = 0               # 已解次数（诊断用）
+        self._eye = np.eye(self.P, dtype=np.float64) * self.ridge
+
+    @property
+    def state_bytes(self):
+        return int((self.G.size + self.B.size + self.W.size) * 8)
+
+    def read(self, phi):
+        return self.W.T @ phi
+
+    def update(self, phi, tok, gain=1.0):
+        # gain 在 RLS 口径里是 surprise 门控；分块口径下按同一语义作为
+        # 样本权重（默认恒 1.0，逐位等价部件不变）。
+        g = float(gain)
+        self.G += g * np.outer(phi, phi)
+        self.B[:, int(tok)] += g * phi
+        self.n += 1
+        if self.n >= self.chunk:
+            self.flush()
+
+    def flush(self):
+        """块末解一次并衰减；解析给出，无拟合超参、无验证集。"""
+        if self.n == 0:
+            return
+        self.W = np.linalg.solve(self.G + self._eye, self.B)
+        self.G *= self.decay
+        self.B *= self.decay
+        self.n = 0
+        self.flushes += 1
+
+    def closed_form(self, Phi, Y):
+        return np.linalg.solve(Phi.T @ Phi + self.ridge * np.eye(self.P),
+                               Phi.T @ Y)
+
+
 class AssocMemory:
     """定容软联想记忆：J 槽固定，Modern Hopfield 式归一化读出 + surprise 门控写入。
 
@@ -500,12 +620,17 @@ class AssocMemory:
     **不是** (L,L) 成对打分矩阵，也不随 L 增长。
     """
 
-    def __init__(self, V, J_slots=J, K_dim=D, beta_hop=12.0, surprise='on',
+    def __init__(self, V, J_slots=None, K_dim=D, beta_hop=12.0, surprise='on',
                  en=None):
         # 键维度用 D（冻结词表的 token 方向）而非 H=8：随机高斯的 D 维单位
         # 向量两两近正交，65 个 token 的键不再串槽。定容表形态、_addr 地址
         # 与 Hopfield 归一化读出不变，只换键表示。
-        self.V, self.J, self.H = int(V), int(V), int(K_dim)
+        # 架构第一轮：原先 J_slots 是死参数（被 int(V) 覆盖），隐含假设
+        # 「槽数 = 词表大小」，使状态含 2V² 字节。None 保持既有档逐位不变；
+        # 显式给定时槽数与 |V| 解耦，状态降为 O(V)。
+        self.V = int(V)
+        self.J = int(V) if J_slots is None else int(J_slots)
+        self.H = int(K_dim)
         self.beta_hop = float(beta_hop)
         self.surprise = surprise
         # 解析平滑：恰好一个均匀虚拟样本（由 |V| 推出，不是拟合超参）
@@ -610,7 +735,8 @@ class ContextMemory:
 
     def __init__(self, V, J_root=J, K_dim=D, beta_hop=32.0,
                  surprise='off', enabled=True, en=None,
-                 cap_mult=KLOCAL, idx='int32'):
+                 cap_mult=KLOCAL, idx='int32', key_ids=None,
+                 on_cap='raise'):
         self.V = int(V)
         self.J_root = int(J_root)
         self.enabled = bool(enabled)
@@ -627,19 +753,28 @@ class ContextMemory:
         # 仅在软读出对照（slot=None）时按需生成。主路径传 slot，
         # 因此这 J²·2D·8 字节常驻状态被完全省掉且逐位无影响。
         self.en = en
+        # 架构第一轮：软读出对照（slot=None）需要「槽 → 代表 token id」的
+        # 解析映射。默认 arange(J_root)，与既有档逐位等价；定容地址模式下
+        # 由 Easy 传入确定性哈希的逆映射，保证 _keys 与主路径查询键一致。
+        # arch3：加 %V 的解析取模，保证 J_root > V（如小词表 + hash 档）
+        # 时软读出对照不越界；J_root == V 的默认档逐位不变。
+        self.key_ids = ((np.arange(self.J_root, dtype=np.int64) % self.V)
+                        if key_ids is None
+                        else np.asarray(key_ids, np.int64))
         # surprise='off'（默认）时写入权重恒为 1.0，计数是整数：
         # uint16 与 float64 累加 1.0 在 < 2^53 范围内逐位等价（且 < 65535
         # 时 uint16 饱和不适用），状态从 8C 降到 2C。surprise='on' 的
         # 加权对照口径则保留 float64，不改动任何数值。
         cnt_dt = np.float64 if self.surprise == 'on' else np.uint16
         self.Zval = SparseCnt(self.J, self.V, cnt_dt,
-                             cap_mult=cap_mult, idx=idx)
+                             cap_mult=cap_mult, idx=idx, on_cap=on_cap)
         self._buf = np.zeros(self.V)
 
     def _keys(self):
         """按需解析生成 (J², 2D) 键矩阵；只读冻结方向，不占常驻状态。"""
         a2, a1 = np.divmod(np.arange(self.J), self.J_root)
-        return np.concatenate([self.en[a2], self.en[a1]], axis=1)
+        return np.concatenate([self.en[self.key_ids[a2]],
+                               self.en[self.key_ids[a1]]], axis=1)
 
     @property
     def state_bytes(self):
@@ -721,9 +856,52 @@ class Easy:
         cfg = dict(PRESETS[preset])
         cfg.update(kw)
         self.V, self.preset, self.cfg = int(V), preset, cfg
+        # ---- 架构第一轮：词表与定容槽解耦（opt-in，默认逐位不变） ----
+        # 既有实现把「token id」直接当槽号：AssocMemory 有 V 槽、
+        # ContextMemory 有 V² 槽，故常驻状态含 O(V²) 项；SGC 的 _addr
+        # 在 V>J 时还是 clip 到 J-1（地址空间塌缩）。'hash' 档把槽号改为
+        # tok % J：沿用 SGC 选择性寻址器 Z(J,H) 的 J=64 定容表口径与
+        # DeepBackoff 已有的哈希槽范式，槽数由架构常数解析给出、与 |V|
+        # 无关，状态从 O(V²) 降为 O(V)。串槽代价如实登记，不宣称无损。
+        # 架构第三轮：'budget' 档把槽数从架构常数 J 或词表大小 V 中解放，
+        # 由 slot_budget 解析给出；双哈希 (t·DEEP_P + (t>>8)·c) % slots
+        # 降低单哈希的结构性冲突（DEEP_P=131 是 DeepBackoff 既有与槽数
+        # 互质的质数底数，c 同族解析常数，不是拟合超参）。'id'/'hash'
+        # 两档逐位不变。槽数 = min(slot_budget, V) 时退化为精确 id 表。
+        self.vocab_mode = cfg.get('vocab_mode', 'id')
+        if self.vocab_mode not in ('id', 'hash', 'budget'):
+            raise ValueError("vocab_mode must be 'id', 'hash' or 'budget'")
+        if self.vocab_mode == 'id':
+            self.addr_slots = self.V
+        elif self.vocab_mode == 'hash':
+            self.addr_slots = int(J)
+        else:
+            self.addr_slots = min(int(cfg.get('slot_budget', 256)), self.V)
+        # 架构第三轮：特征层 opt-in（p27 指出覆盖天花板在 FEATURE /
+        # SUPERVISION-CRITERION 层，不在 solver 层）。给读出特征追加一块
+        # 前驱 token 地址的 one-hot，让线性闭式读出能直接分辨上下文槽；
+        # 属于 feature 变更而非 solver 变更。默认 'off' 逐位不变。
+        self.feature_mode = cfg.get('feature_mode', 'off')
+        if self.feature_mode not in ('off', 'addr_onehot'):
+            raise ValueError("feature_mode must be 'off' or 'addr_onehot'")
+        self.P_eff = P + (self.addr_slots
+                          if self.feature_mode == 'addr_onehot' else 0)
         self.res = SpectralReservoir(V=self.V, seed=seed)
-        self.ridge = OnlineRidge(self.V, ridge=cfg['ridge'], forget=cfg['forget'])
-        self.mem = AssocMemory(self.V, beta_hop=cfg['beta_hop'],
+        # 架构第二轮：读出范式 opt-in。'rls' = 既有精确递归岭回归（默认，
+        # 逐位不变）；'chunk' = 分块闭式 Mesa 式充分统计量（可并行/可长流，
+        # 但块内 W 冻结，不宣称逐位等价，见 ChunkedRidge 文档）。
+        self.readout = cfg.get('readout', 'rls')
+        if self.readout not in ('rls', 'chunk'):
+            raise ValueError("readout must be 'rls' or 'chunk'")
+        self.ridge = (ChunkedRidge(self.V, P_dim=self.P_eff,
+                                   ridge=cfg['ridge'],
+                                   chunk=cfg.get('readout_chunk', 256),
+                                   decay=cfg.get('readout_decay', 0.5))
+                      if self.readout == 'chunk' else
+                      OnlineRidge(self.V, P_dim=self.P_eff,
+                                  ridge=cfg['ridge'], forget=cfg['forget']))
+        self.mem = AssocMemory(self.V, J_slots=self.addr_slots,
+                               beta_hop=cfg['beta_hop'],
                                surprise=cfg['surprise'],
                                en=self.res.En)
         # 二阶上下文表：让免预训练架构能学 (t-2,t-1)→t 的二阶统计。
@@ -742,21 +920,45 @@ class Easy:
             cfg.setdefault('kn_w', 'on')
             cfg.setdefault('narrow_idx', 'on')
         self.idx_mode = 'auto' if cfg.get('narrow_idx', 'off') == 'on' else 'int32'
+        # 架构第二轮：长流触顶策略。'raise'（默认）= 既有 fail-loud 语义，
+        # 逐位不变；'decay' = 定容表触顶时解析衰减 1/2 + 压缩链表，使
+        # 1e9 token 级运行不再崩溃（代价：滑动窗口式遗忘，非逐位等价）。
+        self.cap_policy = cfg.get('cap_policy', 'raise')
+        if self.cap_policy not in ('raise', 'decay'):
+            raise ValueError("cap_policy must be 'raise' or 'decay'")
         # 攻坚 P5（opt-in）：N1+ 回退权重的低阶作用域，默认 off 逐位不变
         self.kn_w_low = cfg.get('kn_w_low', 'off')
         self.mem2 = ContextMemory(
-            self.V, J_root=cfg.get('j2_root', self.V),
+            self.V, J_root=cfg.get('j2_root', self.addr_slots),
             beta_hop=cfg.get('beta_hop2', 32.0),
             surprise=cfg['surprise'],
             enabled=(cfg.get('order2', 'on') == 'on'),
-            en=self.res.En, cap_mult=self.cap_mult_mem2, idx=self.idx_mode)
+            en=self.res.En, cap_mult=self.cap_mult_mem2, idx=self.idx_mode,
+            on_cap=self.cap_policy)
         # 对照开关：对 delta rule 也做 surprise 门控（文献负结果，默认关闭）
         self.surprise_ridge = cfg.get('surprise_ridge', 'off')
+        # 架构第三轮：监督准则 opt-in（p27 结论「天花板在 FEATURE /
+        # SUPERVISION-CRITERION 层」的另一半）。'all' = 既有逐步更新，
+        # 逐位不变；'surprise' = 只在聚合预测器对数损失超过解析基线
+        # log|V| 的位置更新快权重（s 已在 observe 内按 prequential 算出，
+        # 无未来信息、无标签泄漏、无拟合阈值）。不改专家数 K、不改状态账本。
+        self.supervise = cfg.get('supervise', 'all')
+        if self.supervise not in ('all', 'surprise'):
+            raise ValueError("supervise must be 'all' or 'surprise'")
         # 预测聚合：'experts' = anytime 在线专家聚合（默认，带遗憾界）；
         # 'analytic' = 上一轮解析可学度门，作为对照保留
         self.gate = cfg.get('gate', 'experts')
         if self.gate not in ('experts', 'analytic'):
             raise ValueError("gate must be 'experts' or 'analytic'")
+        # 架构第四轮：slot_acc / slot_n 自 reset 起每步都在累加，却从未被
+        # _weights 读取 —— 注释宣称的「上下文条件化专家聚合」实际是死状态。
+        # gate_mode='slot' 用当前地址槽的局部累积损失（经验贝叶斯收缩到
+        # 全局均值，收缩强度 = K，由专家数解析给出）参与 η=1 聚合，
+        # 使不同上下文可选不同专家，且零新增常驻状态、不动任何账本。
+        # 'global'（默认）= 既有全局 AA，逐位不变。
+        self.gate_mode = cfg.get('gate_mode', 'global')
+        if self.gate_mode not in ('global', 'slot'):
+            raise ValueError("gate_mode must be 'global' or 'slot'")
         # 两个显式可关的解析组件（默认开启以换取短任务能力）：
         # share=0 且 evidence='off' 时严格退化为 η=1 的 1-mixable AA，
         # 可用作「常数遗憾界 log K」的组件级守护参照。
@@ -798,6 +1000,9 @@ class Easy:
                          if self.deep_mode in ('ultra', 'apex')
                          else None)
         self.K = 9 if self.deep_on else 7
+        # 收缩强度由专家数 K 解析给出（默认），不是拟合超参；可显式覆盖
+        # 作对照。slot_n=0 时局部账本直接退回全局均值，逐位等价。
+        self.slot_shrink = float(cfg.get('slot_shrink', self.K))
         self.DEEP_FAMS = ('base', 'steep') if self.deep_on else ()
         self.EXPERTS = (('fast', 'mem', 'mem2', 'spec', 'prior',
                          'uniform', 'back', 'deep',
@@ -815,7 +1020,8 @@ class Easy:
                             ctx=self.deep_ctx,
                             cap_mult=self.cap_mult,
                             idx=self.idx_mode,
-                            kn_w=cfg.get('kn_w', 'off'))
+                            kn_w=cfg.get('kn_w', 'off'),
+                            on_cap=self.cap_policy)
                      if self.deep_on else None)
         # 攻坚开关：'on' 时把分层回退的最低阶分布换成接续计数，
         # 不改专家数 K、不改状态账本、不改浓度/阶数/槽数，默认 off。
@@ -856,9 +1062,22 @@ class Easy:
         self._gate_override = None       # 机制层消融用，正常推理恒为 None
         self.reset()
 
+    def addr_of(self, tok):
+        """槽号 / 代表 token：'id' 恒等、'hash' 取 J 定容地址（既有档逐位不变）。
+
+        'budget' 用确定性双哈希，降低单哈希把高位字节整段折叠到同槽的
+        结构性冲突；常数取自 DeepBackoff 的解析质数底数，不拟合数据。
+        """
+        t = int(tok)
+        if self.vocab_mode == 'id':
+            return t
+        if self.vocab_mode == 'hash':
+            return t % int(J)
+        return (t * DEEP_P + (t >> 8) * (DEEP_P // 2 + 1)) % self.addr_slots
+
     def reset(self):
         self.st = self.res.init()
-        self.phi = np.zeros(P, np.float64)
+        self.phi = np.zeros(self.P_eff, np.float64)
         self._buf2 = np.zeros(self.V)
         self.prev_slot = 0
         self.prev_tok, self.prev2_tok = 0, 0   # 二阶上下文的两个前驱 token
@@ -881,7 +1100,7 @@ class Easy:
         """常驻状态总账（fp64 字节），与 L、|V| 中的 L 无关。"""
         return int(self.res.state_bytes + self.ridge.state_bytes
                    + self.mem.state_bytes + self.mem2.state_bytes
-                   + P * 8 + self.K * 8 + self.mem.J * self.K * 8 + self.mem.J * 8
+                   + self.P_eff * 8 + self.K * 8 + self.mem.J * self.K * 8 + self.mem.J * 8
                    + self.n_sleep * 8 + self.n_sleep * 8
                    + self.K * 8 + 2 * 8
                    + (self.deep.state_bytes if self.deep_on else 0))
@@ -901,12 +1120,11 @@ class Easy:
                                     axis=0).astype(np.float64))
             _p_low = (_nc + 0.5) / (_nc.sum() + 0.5 * self.V)
         fast = _lognorm(math.log(self.V) * self.ridge.read(self.phi))
+        a1, a2 = self.addr_of(self.prev_tok), self.addr_of(self.prev2_tok)
         mem, self._whop, self._ev = self.mem.read(
-            self.phi[D + H:2 * D + H], slot=self.prev_tok, return_w=True)
-        key2 = np.concatenate([self.res.En[self.prev2_tok],
-                               self.res.En[self.prev_tok]])
-        slot2 = ContextMemory.slot_of(self.prev_tok, self.prev2_tok,
-                                      self.mem2.J_root)
+            self.phi[D + H:2 * D + H], slot=a1, return_w=True)
+        key2 = np.concatenate([self.res.En[a2], self.res.En[a1]])
+        slot2 = ContextMemory.slot_of(a1, a2, self.mem2.J_root)
         mem2, self._whop2, self._ev2 = self.mem2.read(
             key2, slot=slot2, return_w=True)
         spec = _lognorm(math.sqrt(D) * self._spec_scale())
@@ -927,20 +1145,18 @@ class Easy:
             p0 = _p_low
         else:
             p0 = (counts + 1.0) / (counts.sum() + a0)
-        z1 = self.mem.Zval[self.prev_tok]
+        z1 = self.mem.Zval[a1]
         p1b = (z1 + a0 * p0) / (z1.sum() + a0)
         z2 = self.mem2.Zval.row(slot2, self._buf2)
         p2b = (z2 + KLOCAL * p1b) / (z2.sum() + KLOCAL)
         back = np.log(p2b + 1e-12)
         if self.deep_on:
-            slot2_d = ContextMemory.slot_of(self.prev_tok,
-                                          self.prev2_tok,
-                                          self.mem2.J_root)
+            slot2_d = ContextMemory.slot_of(a1, a2, self.mem2.J_root)
             deep, self._deep_slots = self.deep.read(
-                counts, self.prev_tok, slot2_d, fam='base',
+                counts, a1, slot2_d, fam='base',
                 ncont=_nc, p_low=_p_low, kn_w_low=self.kn_w_low)
             steep, _ = self.deep.read(
-                counts, self.prev_tok, slot2_d, fam='steep',
+                counts, a1, slot2_d, fam='steep',
                 ncont=_nc, p_low=_p_low, kn_w_low=self.kn_w_low)
             return (fast, mem, mem2, spec, prior, uniform,
                     back, deep, steep)
@@ -961,6 +1177,30 @@ class Easy:
         w = [base * kf / den, base * km / den, 0.0,
              c, 1.0 - alpha, 0.0, 0.0]
         return np.array(w + [0.0] * (self.K - 7))
+
+    def _loss_ledger(self):
+        """参与 η=1 聚合的专家累积损失账本（arch4）。
+
+        'global' 返回既有 ``self.acc``，逐位不变；'slot' 返回当前地址槽
+        的条件累积损失，经验贝叶斯收缩到全局均值后再乘 t 搬回累积尺度：
+
+            eff = (slot_acc[s] + K·(acc/t)) / (slot_n[s] + K)
+
+        收缩强度 K 由专家数解析给出（``slot_shrink`` 可覆盖作对照），
+        slot_n=0 时退回全局均值。仍是 AA / Hedge 形式，只是把 loss 向量
+        换成上下文条件版本；局部遗憾界与全局同阶，不改 K、不改状态账本、
+        不动 observe 的任何账本（checkpoint/resume 天然兼容）。
+        """
+        if self.gate_mode == 'global':
+            return self.acc
+        t = max(self.t, 1)
+        gm = self.acc / t
+        s = self.addr_of(self.prev_tok)
+        n = float(self.slot_n[s])
+        if n <= 0.0:
+            return gm * t
+        eff = (self.slot_acc[s] + self.slot_shrink * gm) / (n + self.slot_shrink)
+        return eff * t
 
     def _weights(self, comps=None):
         """各读出臂的归一权重，和为 1；零梯度、零拟合超参、严格因果。
@@ -988,6 +1228,7 @@ class Easy:
             return self._analytic_weights(
                 comps if comps is not None else self._components())
         K, ui = self.K, 5   # uniform 恒在索引 5
+        L = self._loss_ledger()   # arch4：全局或槽条件账本
         # 先判定哪些 sleeping 专家醒着：只有「结构证据 > 阈值」且
         # 「曾醒过（有独立累积损失）」的才参与本步聚合。
         evs = (float(getattr(self, '_ev', 0.0)),
@@ -1001,13 +1242,13 @@ class Easy:
             # 搬到全局尺度后为 acc.min() + delta − log V（log V 是解析的
             # 启动信任额度，须靠真实预测表现挣回，预测错即被因果否决）。
             delta = self.sacc[awake] - self.awake_acc.min()
-            scaled = self.acc.min() + delta - self.sleep_bonus
+            scaled = L.min() + delta - self.sleep_bonus
         else:
             # 默认 startup 口径：独立累积损失直接参与 η=1 聚合。
             # 只在醒着位置累计 ⇒ 等效损失天然低于 t 步常醒专家 ⇒ 启动优势；
             # 预测错则独立累积损失上升、被因果否决，不需要任何折算常数。
             scaled = self.sacc[awake]
-        z = np.concatenate([-self.acc, -scaled])
+        z = np.concatenate([-L, -scaled])
         w_all = np.exp(_lognorm(z))
         w = w_all[:K].copy()
         # 醒着的 sleeping 专家与对应记忆臂同预测，份额并入该臂；
@@ -1017,7 +1258,7 @@ class Easy:
         w /= w.sum()
         # 安全兜底份额（只给均匀专家）
         n = max(self.t, 1)
-        D = float(self.acc[ui] - self.acc.min())
+        D = float(L[ui] - L.min())
         q = max(0.0, min(1.0,
                          D / (n * math.log(self.V))
                          - math.sqrt(math.log(K) / (2.0 * n))))
@@ -1071,9 +1312,18 @@ class Easy:
     def _surprise(self, logits, tok):
         return float(_lognorm(logits)[int(tok)] * -1.0)
 
-    def observe(self, tok):
-        """prequential 单步：先读后写，严格因果。返回预测 tok 的 log-概率。"""
-        lp, parts = self.predict(return_parts=True)
+    def observe(self, tok, parts=None):
+        """prequential 单步：先读后写，严格因果。返回预测 tok 的 log-概率。
+
+        架构第一轮：``parts`` 由 ``score`` 传入本步已算好的
+        ``(lp, (comps, w))``，避免 score 先 predict 再让 observe 内部
+        重算一遍 _components（严格同值、逐位等价，单步省一次完整读出）。
+        外部直接调用 observe 时 parts=None，行为与既有档完全一致。
+        """
+        if parts is None:
+            lp, parts = self.predict(return_parts=True)
+        else:
+            lp, parts = parts
         comps, w = parts
         s = -float(lp[int(tok)])           # surprise = 聚合预测器的对数损失
         # 0) 在线专家聚合：用本步各专家各自的真实对数损失更新累积账本
@@ -1098,22 +1348,31 @@ class Easy:
         # 1) 在线快权重：样本 (phi_{t-1}, tok_t)，精确递归岭回归
         #    默认无 surprise 门控：delta rule 自带误差项，门控会重复计数（负结果对照）
         gain = min(2.0, s / math.log(self.V)) if self.surprise_ridge == 'on' else 1.0
-        self.ridge.update(self.phi, tok, gain=gain)
+        if self.supervise == 'all' or (self.supervise == 'surprise'
+                                       and s > math.log(self.V)):
+            self.ridge.update(self.phi, tok, gain=gain)
         # 2) 定容联想记忆：以 SGC _addr(前驱) 为槽，surprise 门控写入
         key = self.phi[D + H:2 * D + H]
-        self.mem.write(self.prev_tok, key, tok, s, self.V)
+        a1, a2 = self.addr_of(self.prev_tok), self.addr_of(self.prev2_tok)
+        self.mem.write(a1, key, tok, s, self.V)
         # 2b) 二阶上下文表：同一已观测样本 (ctx=(t-2,t-1) → tok_t)，
         #     槽号/键由两个前驱 token 的 addr 与冻结词表方向解析给出
-        a1, a2 = self.prev_tok, self.prev2_tok
         slot2 = ContextMemory.slot_of(a1, a2, self.mem2.J_root)
-        key2 = np.concatenate([self.res.En[self.prev2_tok],
-                               self.res.En[self.prev_tok]])
+        key2 = np.concatenate([self.res.En[a2], self.res.En[a1]])
         self.mem2.write(slot2, key2, tok, s, self.V)
         # 2c) 变长分层回退表：与 predict 同一批槽号，严格因果
         if self.deep_on:
             self.deep.observe(tok, self._deep_slots)
         # 3) 吸收 tok_t，推进 SGC 谱态（算子原样）
         self.phi, self.spec, self.st, aux = self.res.absorb(self.st, tok)
+        if self.feature_mode == 'addr_onehot':
+            # feature 层增量（arch3）：把刚吸收的 tok_t 地址做成 one-hot
+            # 拼到读出特征末尾。严格因果（只含已观测的 tok_t），前缀
+            # 105 维与既有档逐位一致，故 _spec_scale / mem.read 的 query
+            # 切片不受影响；仅快权重读出的 P_eff 维整体改变。
+            oh = np.zeros(self.addr_slots, np.float64)
+            oh[self.addr_of(tok)] = 1.0
+            self.phi = np.concatenate([self.phi, oh])
         self.prev2_tok, self.prev_tok = self.prev_tok, int(tok)
         self.prev_slot = self.res.addr(tok)
         self.n += 1
@@ -1124,14 +1383,14 @@ class Easy:
         seq = np.asarray(seq, np.int64)
         lps, hits, Phis, Ys = [], [], [], []
         for tok in seq:
-            lg = self.predict()
+            lg, parts = self.predict(return_parts=True)
             lp = _lognorm(lg)
             lps.append(lp[int(tok)])
             hits.append(int(np.argmax(lp) == int(tok)))
             if collect:
                 Phis.append(self.phi.copy())
                 Ys.append(_onehot(tok, self.V))
-            self.observe(tok)
+            self.observe(tok, parts=(lg, parts))
         out = dict(bpc=float(-np.mean(lps) / math.log(2.0)),
                    accuracy=float(np.mean(hits)),
                    n=int(len(seq)), state_bytes=self.state_bytes)
@@ -1144,6 +1403,11 @@ class Easy:
         """架构诊断包：状态账本、门恒等式、零梯度纯度、确定性。"""
         return dict(brand='EasyCore/Easy', preset=self.preset, V=self.V,
                     D=D, M=M, J=J, H=H, P=P,
+                    vocab_mode=self.vocab_mode, addr_slots=self.addr_slots,
+                    readout=self.readout, cap_policy=self.cap_policy,
+                    feature_mode=self.feature_mode, P_eff=self.P_eff,
+                    slot_budget=self.addr_slots, gate_mode=self.gate_mode,
+                    slot_shrink=self.slot_shrink,
                     gate=self.gate, K=self.K, share=self.share_rate, deep=self.deep_mode,
                     evidence_gate=self.evidence, sleep_scale=self.sleep_scale,
                     n_sleep=self.n_sleep,

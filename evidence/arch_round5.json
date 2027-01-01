@@ -1,0 +1,494 @@
+{
+ "round": "arch5: verification closeout (no architecture change)",
+ "quick": false,
+ "p0_default_bitexact": {
+  "ALL_PASS": true,
+  "bpc": 1.818290541560713,
+  "state_bytes": 305698
+ },
+ "regret": {
+  "global": {
+   "ALL_PASS": true,
+   "checks": {
+    "W_IS_SOFTMAX": true,
+    "TELESCOPE_EXACT": true,
+    "HEDGE_PROXY": true,
+    "LIPSCHITZ": true,
+    "MIX_BOUND": true,
+    "GLOBAL_IS_EXACT": true,
+    "MIX_LE_WL": true
+   },
+   "n": 2500,
+   "K": 9,
+   "gate_mode": "global",
+   "logK": 2.197225,
+   "B": 0.0,
+   "max_dev": 0.0,
+   "max_w_dev": 0.0,
+   "sum_lhatmix": 8224.415097,
+   "telescope_rhs": 8224.415097,
+   "hedge_proxy_regret": 2.197225,
+   "mix_regret": 2.197225,
+   "bound_logK_2B": 2.197235,
+   "sum_wl": 8227.936742,
+   "sum_wlhat": 8227.936742,
+   "sum_lmix": 8224.415097,
+   "best_expert_loss": 8222.217872,
+   "best_expert": "deep_steep",
+   "bound_tightness": "tight (standard Hedge logK)",
+   "note": "global: B=0 -> standard Hedge logK; slot: 2B is the MEASURED shrinkage-bias cost, i.e. conditional aggregation trades the tight regret guarantee for empirical gain"
+  },
+  "slot": {
+   "ALL_PASS": true,
+   "checks": {
+    "W_IS_SOFTMAX": true,
+    "TELESCOPE_EXACT": true,
+    "HEDGE_PROXY": true,
+    "LIPSCHITZ": true,
+    "MIX_BOUND": true,
+    "GLOBAL_IS_EXACT": true,
+    "MIX_LE_WL": true
+   },
+   "n": 2500,
+   "K": 9,
+   "gate_mode": "slot",
+   "logK": 2.197225,
+   "B": 2620099.833723,
+   "max_dev": 6520.056392,
+   "max_w_dev": 1e-12,
+   "sum_lhatmix": 9518.049451,
+   "telescope_rhs": 9518.049451,
+   "hedge_proxy_regret": 2.197225,
+   "mix_regret": -42.343042,
+   "bound_logK_2B": 5240201.86468,
+   "sum_wl": 8183.88259,
+   "sum_wlhat": 231888.5871,
+   "sum_lmix": 8179.87483,
+   "best_expert_loss": 8222.217872,
+   "best_expert": "deep_steep",
+   "bound_tightness": "trivial: 2B >> logK, no tight regret guarantee",
+   "note": "global: B=0 -> standard Hedge logK; slot: 2B is the MEASURED shrinkage-bias cost, i.e. conditional aggregation trades the tight regret guarantee for empirical gain"
+  },
+  "ALL_PASS": true,
+  "slot_off": {
+   "ALL_PASS": true,
+   "checks": {
+    "W_IS_SOFTMAX": true,
+    "TELESCOPE_EXACT": true,
+    "HEDGE_PROXY": true,
+    "LIPSCHITZ": true,
+    "MIX_BOUND": true,
+    "GLOBAL_IS_EXACT": true,
+    "MIX_LE_WL": true
+   },
+   "n": 2500,
+   "K": 7,
+   "gate_mode": "slot",
+   "logK": 1.94591,
+   "B": 2805009.324621,
+   "max_dev": 7045.410292,
+   "max_w_dev": 0.0,
+   "sum_lhatmix": 9627.417877,
+   "telescope_rhs": 9627.417877,
+   "hedge_proxy_regret": 1.94591,
+   "mix_regret": -114.781964,
+   "bound_logK_2B": 5610020.595162,
+   "sum_wl": 8512.617257,
+   "sum_wlhat": 401514.45478,
+   "sum_lmix": 8508.508361,
+   "best_expert_loss": 8623.290325,
+   "best_expert": "back",
+   "bound_tightness": "trivial: 2B >> logK, no tight regret guarantee",
+   "note": "global: B=0 -> standard Hedge logK; slot: 2B is the MEASURED shrinkage-bias cost, i.e. conditional aggregation trades the tight regret guarantee for empirical gain"
+  }
+ },
+ "transfer": {
+  "paired_diffs": {
+   "pair0_SIMPLCORE_SGC_NATIVE_TRAINING_CROSSCHECK.md": {
+    "A": "docs/EASY_RESERVOIR.md",
+    "B": "docs/SIMPLCORE_SGC_NATIVE_TRAINING_CROSSCHECK.md",
+    "mean": -0.5343,
+    "ci": [
+     -0.6058,
+     -0.4601
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "warm_mean": 4.6673,
+    "cold_mean": 5.2016,
+    "holm_sig": true
+   },
+   "pair1_P2_CAPABILITY_PROBE.md": {
+    "A": "docs/SGC_最新口径总纲.md",
+    "B": "docs/P2_CAPABILITY_PROBE.md",
+    "mean": -0.3772,
+    "ci": [
+     -0.5201,
+     -0.2324
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "warm_mean": 4.6731,
+    "cold_mean": 5.0503,
+    "holm_sig": true
+   },
+   "pair2_README.md": {
+    "A": "docs/攻坚总账.md",
+    "B": "README.md",
+    "mean": -0.5441,
+    "ci": [
+     -0.6542,
+     -0.4305
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "warm_mean": 4.6593,
+    "cold_mean": 5.2034,
+    "holm_sig": true
+   }
+  },
+  "elapsed_s": 138.5,
+  "rows": {
+   "0_0": {
+    "warm": 4.8069,
+    "cold": 5.48,
+    "gain": 0.6731
+   },
+   "0_1": {
+    "warm": 4.8262,
+    "cold": 5.5733,
+    "gain": 0.7471
+   },
+   "0_2": {
+    "warm": 4.7279,
+    "cold": 5.1302,
+    "gain": 0.4023
+   },
+   "0_3": {
+    "warm": 4.5979,
+    "cold": 4.9835,
+    "gain": 0.3856
+   },
+   "0_4": {
+    "warm": 4.4331,
+    "cold": 5.0352,
+    "gain": 0.6021
+   },
+   "0_5": {
+    "warm": 4.8785,
+    "cold": 5.5022,
+    "gain": 0.6237
+   },
+   "0_6": {
+    "warm": 4.5856,
+    "cold": 4.9268,
+    "gain": 0.3412
+   },
+   "0_7": {
+    "warm": 4.7682,
+    "cold": 5.4346,
+    "gain": 0.6664
+   },
+   "0_8": {
+    "warm": 4.3804,
+    "cold": 4.9424,
+    "gain": 0.562
+   },
+   "0_9": {
+    "warm": 4.6743,
+    "cold": 5.2296,
+    "gain": 0.5553
+   },
+   "0_10": {
+    "warm": 4.6126,
+    "cold": 4.8192,
+    "gain": 0.2066
+   },
+   "0_11": {
+    "warm": 4.7624,
+    "cold": 5.3244,
+    "gain": 0.562
+   },
+   "0_12": {
+    "warm": 4.8828,
+    "cold": 5.5784,
+    "gain": 0.6956
+   },
+   "0_13": {
+    "warm": 4.5786,
+    "cold": 5.3945,
+    "gain": 0.8159
+   },
+   "0_14": {
+    "warm": 4.5821,
+    "cold": 4.9787,
+    "gain": 0.3966
+   },
+   "0_15": {
+    "warm": 4.7742,
+    "cold": 5.2949,
+    "gain": 0.5207
+   },
+   "0_16": {
+    "warm": 4.6563,
+    "cold": 4.9649,
+    "gain": 0.3086
+   },
+   "0_17": {
+    "warm": 4.4837,
+    "cold": 5.0358,
+    "gain": 0.5521
+   },
+   "1_0": {
+    "warm": 4.6658,
+    "cold": 5.4581,
+    "gain": 0.7923
+   },
+   "1_1": {
+    "warm": 4.466,
+    "cold": 4.37,
+    "gain": -0.096
+   },
+   "1_2": {
+    "warm": 4.6014,
+    "cold": 5.4159,
+    "gain": 0.8145
+   },
+   "1_3": {
+    "warm": 4.6347,
+    "cold": 5.3822,
+    "gain": 0.7475
+   },
+   "1_4": {
+    "warm": 4.6996,
+    "cold": 5.2873,
+    "gain": 0.5877
+   },
+   "1_5": {
+    "warm": 4.5533,
+    "cold": 4.9535,
+    "gain": 0.4002
+   },
+   "1_6": {
+    "warm": 4.4352,
+    "cold": 4.3896,
+    "gain": -0.0456
+   },
+   "1_7": {
+    "warm": 4.9161,
+    "cold": 5.3475,
+    "gain": 0.4314
+   },
+   "1_8": {
+    "warm": 4.672,
+    "cold": 5.3091,
+    "gain": 0.6371
+   },
+   "1_9": {
+    "warm": 4.4028,
+    "cold": 4.4747,
+    "gain": 0.0719
+   },
+   "1_10": {
+    "warm": 4.673,
+    "cold": 5.3251,
+    "gain": 0.6521
+   },
+   "1_11": {
+    "warm": 4.844,
+    "cold": 4.9596,
+    "gain": 0.1156
+   },
+   "1_12": {
+    "warm": 4.6746,
+    "cold": 4.9069,
+    "gain": 0.2323
+   },
+   "1_13": {
+    "warm": 4.8019,
+    "cold": 5.3052,
+    "gain": 0.5033
+   },
+   "1_14": {
+    "warm": 4.8665,
+    "cold": 4.991,
+    "gain": 0.1245
+   },
+   "1_15": {
+    "warm": 4.8688,
+    "cold": 5.3202,
+    "gain": 0.4514
+   },
+   "1_16": {
+    "warm": 4.6979,
+    "cold": 4.4919,
+    "gain": -0.206
+   },
+   "1_17": {
+    "warm": 4.642,
+    "cold": 5.2181,
+    "gain": 0.5761
+   },
+   "2_0": {
+    "warm": 4.5317,
+    "cold": 5.3295,
+    "gain": 0.7978
+   },
+   "2_1": {
+    "warm": 4.9914,
+    "cold": 5.4745,
+    "gain": 0.4831
+   },
+   "2_2": {
+    "warm": 4.6817,
+    "cold": 5.6272,
+    "gain": 0.9455
+   },
+   "2_3": {
+    "warm": 4.414,
+    "cold": 4.6019,
+    "gain": 0.1879
+   },
+   "2_4": {
+    "warm": 4.5769,
+    "cold": 5.2773,
+    "gain": 0.7004
+   },
+   "2_5": {
+    "warm": 4.6817,
+    "cold": 5.27,
+    "gain": 0.5883
+   },
+   "2_6": {
+    "warm": 4.8559,
+    "cold": 5.1951,
+    "gain": 0.3392
+   },
+   "2_7": {
+    "warm": 4.5743,
+    "cold": 5.333,
+    "gain": 0.7587
+   },
+   "2_8": {
+    "warm": 4.5888,
+    "cold": 5.2086,
+    "gain": 0.6198
+   },
+   "2_9": {
+    "warm": 4.8757,
+    "cold": 5.3198,
+    "gain": 0.4441
+   },
+   "2_10": {
+    "warm": 4.3602,
+    "cold": 4.6766,
+    "gain": 0.3164
+   },
+   "2_11": {
+    "warm": 4.8875,
+    "cold": 5.759,
+    "gain": 0.8715
+   },
+   "2_12": {
+    "warm": 4.6411,
+    "cold": 4.6267,
+    "gain": -0.0144
+   },
+   "2_13": {
+    "warm": 4.5685,
+    "cold": 5.365,
+    "gain": 0.7965
+   },
+   "2_14": {
+    "warm": 4.628,
+    "cold": 5.1208,
+    "gain": 0.4928
+   },
+   "2_15": {
+    "warm": 4.5815,
+    "cold": 5.1771,
+    "gain": 0.5956
+   },
+   "2_16": {
+    "warm": 4.8961,
+    "cold": 5.2939,
+    "gain": 0.3978
+   },
+   "2_17": {
+    "warm": 4.5319,
+    "cold": 5.0049,
+    "gain": 0.473
+   }
+  },
+  "preregistered": {
+   "seeds": 18,
+   "pairs": [
+    [
+     "docs/EASY_RESERVOIR.md",
+     "docs/SIMPLCORE_SGC_NATIVE_TRAINING_CROSSCHECK.md"
+    ],
+    [
+     "docs/SGC_最新口径总纲.md",
+     "docs/P2_CAPABILITY_PROBE.md"
+    ],
+    [
+     "docs/攻坚总账.md",
+     "README.md"
+    ]
+   ],
+   "L_ADAPT": 2500,
+   "L_EVAL": 1500,
+   "boot": 10000,
+   "ci_seed": 1234,
+   "cfg": {
+    "V": 256,
+    "vocab_mode": "budget",
+    "slot_budget": 256,
+    "gate_mode": "slot",
+    "deep": "on",
+    "cap_policy": "decay"
+   },
+   "note": "no offline train/test split: both arms are strictly prequential"
+  }
+ },
+ "scaling": {
+  "measurements": {
+   "workers_1": {
+    "workers": 1,
+    "wall_s": 8.41,
+    "aggregate_tok_per_s": 2139.5,
+    "speedup_vs_single": 0.99,
+    "bpc_mean": 4.7417,
+    "throughput_per_worker": 2139.5
+   },
+   "workers_2": {
+    "workers": 2,
+    "wall_s": 6.94,
+    "aggregate_tok_per_s": 2595.0,
+    "speedup_vs_single": 1.97,
+    "bpc_mean": 4.7417,
+    "throughput_per_worker": 1297.5
+   },
+   "workers_3": {
+    "workers": 3,
+    "wall_s": 7.04,
+    "aggregate_tok_per_s": 2557.4,
+    "speedup_vs_single": 2.65,
+    "bpc_mean": 4.7417,
+    "throughput_per_worker": 852.5
+   }
+  },
+  "linear_slope_per_core": 209.0,
+  "linear_r2": 0.683,
+  "extrapolation_14cores_tok_per_s": 2925.3,
+  "extrapolation_1e9_days": 3.96,
+  "note": "sandbox has 3 logical cores; 14-core number is a fitted linear extrapolation, NOT a measurement; real E5-2690 v4 is memory-bandwidth-bound (76.8 GB/s)"
+ },
+ "boundary": {
+  "result": "architecture untouched; three open accounts closed: runnable regret bound, independent-doc transfer verdict, measured scaling curve",
+  "claims": "toy mechanism-level; no scale-quality or SOTA claim"
+ }
+}

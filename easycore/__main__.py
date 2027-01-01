@@ -88,6 +88,97 @@ def main():
         if as_json:
             print(json.dumps(r, indent=1, ensure_ascii=False))
         return 0 if r['ALL_PASS'] else 1
+    if '--adapt-run' in a:
+        # Prequential adaptation on a real byte stream (see docs/EASY_ARCH_ROUND2.md)
+        from easycore.prequential import ByteTokenizer, PrequentialRunner
+        import os
+        import numpy as np
+
+        def opt(name, default=None):
+            return a[a.index(name) + 1] if name in a and a.index(name) + 1 < len(a) else default
+
+        src = opt('--input')
+        V = int(opt('--V', 256))
+        n = int(opt('--tokens', 100000))
+        window = int(opt('--window', max(n // 8, 1)))
+        readout = opt('--readout', 'rls')
+        tok = ByteTokenizer(V=V)
+        if src and os.path.isfile(src):
+            data = open(src, 'rb').read()
+            seq = tok.encode_bytes(data)
+        else:
+            # 无外部语料时用仓库内 README 作可复现的真实文本
+            here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            data = open(os.path.join(here, 'README.md'), 'rb').read()
+            seq = tok.encode_bytes(data)
+        seq = np.resize(seq, n)
+        kw = dict(V=V, vocab_mode=opt('--vocab-mode', 'id'),
+                  readout=readout,
+                  cap_policy=opt('--cap-policy', 'decay' if n > 100000 else 'raise'),
+                  feature_mode=opt('--feature-mode', 'off'),
+                  supervise=opt('--supervise', 'all'),
+                  gate_mode=opt('--gate-mode', 'global'),
+                  deep=opt('--deep', 'off'))
+        if kw['vocab_mode'] == 'budget':
+            kw['slot_budget'] = int(opt('--slot-budget', 256))
+        if readout == 'chunk':
+            kw['readout_chunk'] = int(opt('--chunk', 256))
+        ck = opt('--resume')
+        r = PrequentialRunner.load(ck, **kw) if ck and os.path.isfile(ck) else PrequentialRunner(**kw)
+        out = r.run(seq, window=window)
+        save = opt('--save')
+        if save:
+            r.save(save)
+        print(json.dumps(dict(summary={k: v for k, v in out.items() if k != 'windows'},
+                             guard=r.saturation_guard(),
+                             windows=out['windows']),
+                        indent=1, ensure_ascii=False))
+        return 0
+    if '--adapt-shards' in a:
+        from easycore.shards import run_shards
+
+        def so(name, default=None):
+            return (a[a.index(name) + 1]
+                    if name in a and a.index(name) + 1 < len(a) else default)
+
+        sV = int(so('--V', 256))
+        cfg = dict(V=sV, vocab_mode=so('--vocab-mode', 'budget'),
+                   slot_budget=int(so('--slot-budget', 256)),
+                   readout=so('--readout', 'rls'),
+                   cap_policy=so('--cap-policy', 'decay'),
+                   gate_mode=so('--gate-mode', 'slot'),
+                   deep=so('--deep', 'on'))
+        agg = run_shards(
+            cfg, shard_tokens=int(so('--shard-tokens', 20000)),
+            n_shards=int(so('--shards', 18)), window=int(so('--window', 5000)),
+            workers=int(so('--workers', 14)), corpus=so('--input'),
+            out_dir=so('--out-dir'), resume='--resume' in a)
+        out = so('--out')
+        if out:
+            json.dump(agg, open(out, 'w', encoding='utf-8'),
+                      indent=1, ensure_ascii=False)
+        print(json.dumps({k: v for k, v in agg.items() if k != 'shards'},
+                        indent=1, ensure_ascii=False))
+        return 0
+    if '--verify-regret' in a:
+        from easycore.regret import suite
+        import os
+        import numpy as np
+
+        def ro(name, default=None):
+            return (a[a.index(name) + 1]
+                    if name in a and a.index(name) + 1 < len(a) else default)
+
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        seq = np.frombuffer(open(os.path.join(here, 'README.md'), 'rb').read(),
+                            dtype=np.uint8).astype(np.int64)[:int(ro('--steps', 2500))]
+        cfg = dict(V=int(ro('--V', 256)), vocab_mode='budget',
+                   slot_budget=256, gate_mode='slot',
+                   deep=ro('--deep', 'on'), cap_policy='decay')
+        r = suite(seq, cfg, verbose=not ('--json' in a))
+        if '--json' in a:
+            print(json.dumps(r, indent=1, ensure_ascii=False))
+        return 0 if r['ALL_PASS'] else 1
     if '--easy-demo' in a:
         from easycore import Easy
         from easycore.easy_adapt import bigram_seq
