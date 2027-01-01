@@ -1,0 +1,252 @@
+{
+ "mode": "confirm25",
+ "n_seeds": 18,
+ "confirm_jobs": 288,
+ "confirm_elapsed_s": 546.9,
+ "B415_vs_C0": {
+  "copy_last": {
+   "mean_base": 0.0335,
+   "mean_new": 0.0406,
+   "mean_delta": 0.0071,
+   "ci95": [
+    0.0019,
+    0.0123
+   ],
+   "pos": 11,
+   "p_sign": 0.2403411865234375,
+   "local_upper": 0.0344,
+   "exceeds_local": true,
+   "p_holm": 0.72102356,
+   "holm_sig": false
+  },
+  "parity": {
+   "mean_base": 0.4991,
+   "mean_new": 0.5068,
+   "mean_delta": 0.0077,
+   "ci95": [
+    -0.0133,
+    0.0281
+   ],
+   "pos": 12,
+   "p_sign": 0.1189422607421875,
+   "local_upper": 0.5031,
+   "exceeds_local": true,
+   "p_holm": 0.47576904,
+   "holm_sig": false
+  },
+  "count": {
+   "mean_base": 0.2837,
+   "mean_new": 0.458,
+   "mean_delta": 0.1743,
+   "ci95": [
+    0.1594,
+    0.1891
+   ],
+   "pos": 18,
+   "p_sign": 3.814697265625e-06,
+   "local_upper": 0.3875,
+   "exceeds_local": true,
+   "p_holm": 3.052e-05,
+   "holm_sig": true
+  },
+  "palindrome": {
+   "mean_base": 0.4917,
+   "mean_new": 0.5045,
+   "mean_delta": 0.0128,
+   "ci95": [
+    -0.0056,
+    0.0318
+   ],
+   "pos": 13,
+   "p_sign": 0.048126220703125,
+   "local_upper": 0.525,
+   "exceeds_local": false,
+   "p_holm": 0.2406311,
+   "holm_sig": false
+  },
+  "anagram": {
+   "mean_base": 0.487,
+   "mean_new": 0.5111,
+   "mean_delta": 0.0241,
+   "ci95": [
+    0.0019,
+    0.045
+   ],
+   "pos": 14,
+   "p_sign": 0.01544189453125,
+   "local_upper": 0.525,
+   "exceeds_local": false,
+   "p_holm": 0.09265137,
+   "holm_sig": false
+  },
+  "bracket": {
+   "mean_base": 0.5104,
+   "mean_new": 0.8641,
+   "mean_delta": 0.3537,
+   "ci95": [
+    0.3427,
+    0.3651
+   ],
+   "pos": 18,
+   "p_sign": 3.814697265625e-06,
+   "local_upper": 0.5406,
+   "exceeds_local": true,
+   "p_holm": 3.052e-05,
+   "holm_sig": true
+  },
+  "add": {
+   "mean_base": 0.1028,
+   "mean_new": 0.099,
+   "mean_delta": -0.0038,
+   "ci95": [
+    -0.0142,
+    0.0071
+   ],
+   "pos": 9,
+   "p_sign": 0.5927352905273438,
+   "local_upper": 0.1187,
+   "exceeds_local": false,
+   "p_holm": 1.0,
+   "holm_sig": false
+  },
+  "reverse_last": {
+   "mean_base": 0.0375,
+   "mean_new": 0.0319,
+   "mean_delta": -0.0055,
+   "ci95": [
+    -0.0104,
+    -0.0005
+   ],
+   "pos": 4,
+   "p_sign": 0.9962310791015625,
+   "local_upper": 0.0375,
+   "exceeds_local": false,
+   "p_holm": 1.0,
+   "holm_sig": false
+  }
+ },
+ "sig_tasks": [
+  "count",
+  "bracket"
+ ],
+ "B415_minus_B231": {
+  "copy_last": {
+   "B231": 0.0503,
+   "B415": 0.0406,
+   "delta": -0.0097,
+   "ci95": [
+    -0.016,
+    -0.0033
+   ],
+   "pos": 5
+  },
+  "parity": {
+   "B231": 0.4995,
+   "B415": 0.5068,
+   "delta": 0.0073,
+   "ci95": [
+    -0.0043,
+    0.0189
+   ],
+   "pos": 12
+  },
+  "count": {
+   "B231": 0.4818,
+   "B415": 0.458,
+   "delta": -0.0238,
+   "ci95": [
+    -0.0307,
+    -0.0162
+   ],
+   "pos": 1
+  },
+  "palindrome": {
+   "B231": 0.4977,
+   "B415": 0.5045,
+   "delta": 0.0068,
+   "ci95": [
+    -0.0043,
+    0.0173
+   ],
+   "pos": 12
+  },
+  "anagram": {
+   "B231": 0.4993,
+   "B415": 0.5111,
+   "delta": 0.0118,
+   "ci95": [
+    -0.0,
+    0.0243
+   ],
+   "pos": 11
+  },
+  "bracket": {
+   "B231": 0.7445,
+   "B415": 0.8641,
+   "delta": 0.1196,
+   "ci95": [
+    0.1095,
+    0.1292
+   ],
+   "pos": 18
+  },
+  "add": {
+   "B231": 0.1026,
+   "B415": 0.099,
+   "delta": -0.0037,
+   "ci95": [
+    -0.0136,
+    0.0061
+   ],
+   "pos": 8
+  },
+  "reverse_last": {
+   "B231": 0.0347,
+   "B415": 0.0319,
+   "delta": -0.0028,
+   "ci95": [
+    -0.0066,
+    0.0012
+   ],
+   "pos": 4
+  }
+ },
+ "B599_edge": {
+  "n_jobs": 108,
+  "elapsed_s": 240.3,
+  "comparison": {
+   "bracket": {
+    "B231": 0.7445,
+    "B599": 0.9246,
+    "delta": 0.1802,
+    "ci95": [
+     0.1694,
+     0.1908
+    ],
+    "pos": 18
+   },
+   "count": {
+    "B231": 0.4818,
+    "B599": 0.4545,
+    "delta": -0.0273,
+    "ci95": [
+     -0.0373,
+     -0.0137
+    ],
+    "pos": 1
+   },
+   "copy_last": {
+    "B231": 0.0503,
+    "B599": 0.0679,
+    "delta": 0.0175,
+    "ci95": [
+     0.0085,
+     0.0267
+    ],
+    "pos": 13
+   }
+  },
+  "aborted": 0
+ },
+ "note": "纯读 confirm25/edge1825 与 r24 full24；18-seed 同口径复核，不重跑、不按结果挑参"
+}
