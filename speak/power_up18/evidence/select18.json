@@ -1,0 +1,36 @@
+{
+ "mode": "select18",
+ "lambdas": [
+  0.0,
+  0.5,
+  1.0,
+  2.0,
+  4.0
+ ],
+ "rows": [
+  {
+   "lam": 0.0,
+   "mean_logprob": -5.521461
+  },
+  {
+   "lam": 0.5,
+   "mean_logprob": -5.492637
+  },
+  {
+   "lam": 1.0,
+   "mean_logprob": -5.463865
+  },
+  {
+   "lam": 2.0,
+   "mean_logprob": -5.406507
+  },
+  {
+   "lam": 4.0,
+   "mean_logprob": -5.29294
+  }
+ ],
+ "selected_lambda": 4.0,
+ "internal_n": 7272,
+ "vocab_size": 250,
+ "note": "λ 完全由训练流内部 held-out 的 bridge 偏置条件似然选定；评估集信息未参与；q(c) ∝ exp(λ·bridge(a,b,c))"
+}

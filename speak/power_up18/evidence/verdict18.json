@@ -1,0 +1,163 @@
+{
+ "mode": "verdict18",
+ "internal_vs_generation": [
+  {
+   "lam": 0.0,
+   "internal_logP": -5.521461,
+   "gen_ALL": 1.0,
+   "gen_full": 0.5958,
+   "gen_pure": 0.0144,
+   "gen_U": 0.8334,
+   "d_full": 0.0,
+   "d_full_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "lam": 0.5,
+   "internal_logP": -5.492637,
+   "gen_ALL": 1.0,
+   "gen_full": 0.5983,
+   "gen_pure": 0.011,
+   "gen_U": 0.8304,
+   "d_full": 0.0025,
+   "d_full_ci": [
+    -0.031,
+    0.0439
+   ]
+  },
+  {
+   "lam": 1.0,
+   "internal_logP": -5.463865,
+   "gen_ALL": 0.9688,
+   "gen_full": 0.602,
+   "gen_pure": 0.0078,
+   "gen_U": 0.8182,
+   "d_full": 0.0062,
+   "d_full_ci": [
+    -0.0463,
+    0.0621
+   ]
+  },
+  {
+   "lam": 2.0,
+   "internal_logP": -5.406507,
+   "gen_ALL": 0.9375,
+   "gen_full": 0.605,
+   "gen_pure": 0.0078,
+   "gen_U": 0.809,
+   "d_full": 0.0092,
+   "d_full_ci": [
+    -0.0651,
+    0.0861
+   ]
+  },
+  {
+   "lam": 4.0,
+   "internal_logP": -5.29294,
+   "gen_ALL": 0.875,
+   "gen_full": 0.5238,
+   "gen_pure": 0.0022,
+   "gen_U": 0.7628,
+   "d_full": -0.072,
+   "d_full_ci": [
+    -0.1715,
+    0.0286
+   ]
+  }
+ ],
+ "internal_rank": [
+  4.0,
+  2.0,
+  1.0,
+  0.5,
+  0.0
+ ],
+ "generation_rank": [
+  0.0,
+  0.5,
+  1.0,
+  2.0,
+  4.0
+ ],
+ "internal_optimal_is_generation_worst": true,
+ "sampler_vs_rerank": {
+  "rerank_path": {
+   "note": "第十七轮：bridge 作重排项 w_br",
+   "weak_platform": {
+    "w": 0.05,
+    "ALL": 1.0,
+    "d_full": 0.0134,
+    "d_full_ci": [
+     0.0,
+     0.0402
+    ],
+    "d_pure": 0.0
+   },
+   "strong": {
+    "w": 0.6,
+    "ALL": 0.9375,
+    "d_full": 0.0414,
+    "d_full_ci": [
+     -0.017,
+     0.1026
+    ]
+   },
+   "passing": []
+  },
+  "sampler_path": {
+   "note": "第十八轮：bridge 作词首字节解码偏置 λ",
+   "weak": {
+    "lam": 0.5,
+    "ALL": 1.0,
+    "d_full": 0.0025,
+    "d_full_ci": [
+     -0.031,
+     0.0439
+    ],
+    "d_pure": -0.0035
+   },
+   "internal_selected": {
+    "lam": 4.0,
+    "ALL": 0.875,
+    "d_full": -0.072,
+    "d_full_ci": [
+     -0.1715,
+     0.0286
+    ],
+    "d_pure": -0.0122
+   },
+   "passing": []
+  }
+ },
+ "paradigm_route": {
+  "round16": {
+   "space": 235913,
+   "real_phrases": 305,
+   "density": 0.001293,
+   "class_auc": 0.5219,
+   "t1_pass": false
+  },
+  "round17": {
+   "bridge_auc": 0.6983991835776566,
+   "bridge_ci": [
+    0.6712,
+    0.7246
+   ],
+   "bridge_vs_comp": 0.0789,
+   "t1_pass": true,
+   "t2_passing": []
+  },
+  "round18": {
+   "bitexact_gate": true,
+   "selected_lambda": 4.0,
+   "t1_pass": false,
+   "passing": [],
+   "star_ALL": 0.875,
+   "star_d_full": -0.072
+  }
+ },
+ "conclusion": "改采样路径与改重排路径都失败，但失败方式不同：重排是判别/增益秩反转，采样是**训练流内部似然最优的 λ恰是生成判定最差档**（单调反转）。bridge 作为判别信号（AUC 0.6984）成立，但把它注入任何下游路径都会把分布拉向「与已见局部统计相容」，牺牲形态与 pure。三块拼图合起来把「换范式」精确化为：需要的是能生成未见合法组合的表示/采样机制，而不是更强的判别信号或更强的偏置幅度。",
+ "note": "纯读 power18/select18/gate18 与第十七、十六轮证据；不重跑、不引用新的评估集信息"
+}

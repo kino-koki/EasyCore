@@ -1,0 +1,11 @@
+{
+ "mode": "decode_bridge18_gate",
+ "bridge_state_bytes": 20544,
+ "n_vocab": 251,
+ "n_firstbyte": 251,
+ "bitexact": {
+  "n": 24,
+  "mismatches": 0,
+  "bitexact": true
+ }
+}
