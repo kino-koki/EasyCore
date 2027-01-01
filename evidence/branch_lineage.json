@@ -5,19 +5,19 @@
  "disclaimer": "Path-level conflict surface only; empty overlap does NOT prove semantic compatibility.",
  "common_base": "82ba9294",
  "main_tip": {
-  "sha": "82ba929",
+  "sha": "58e8942",
   "date": "2027-01-01",
-  "subject": "power25(speak): capacity ladder - paying buys structural DEPTH, not general capability; parity 6-seed signal falsified at 18 seeds",
-  "n_commits": 80,
-  "n_files": 509
+  "subject": "power26(speak): swapping feature/memory mechanism FALSIFIED - ceiling is the solver paradigm, not feature engineering",
+  "n_commits": 81,
+  "n_files": 517
  },
  "tips": {
   "origin/main": {
-   "sha": "82ba929",
+   "sha": "58e8942",
    "date": "2027-01-01",
-   "subject": "power25(speak): capacity ladder - paying buys structural DEPTH, not general capability; parity 6-seed signal falsified at 18 seeds",
-   "n_commits": 80,
-   "n_files": 509
+   "subject": "power26(speak): swapping feature/memory mechanism FALSIFIED - ceiling is the solver paradigm, not feature engineering",
+   "n_commits": 81,
+   "n_files": 517
   },
   "origin/feat/easy-reservoir": {
    "sha": "59f6617",
@@ -27,11 +27,11 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "f5eb799",
+   "sha": "7644340",
    "date": "2027-01-01",
-   "subject": "feat(revival): ingest r25 capacity-ladder verdict turn",
-   "n_commits": 97,
-   "n_files": 552
+   "subject": "feat(revival): cross-document reference graph, quotePath fix, dangling-reference audit",
+   "n_commits": 98,
+   "n_files": 555
   }
  },
  "branches": {
@@ -39,7 +39,7 @@
    "base": "e79cc398",
    "common_base": "82ba9294",
    "n_ahead": 6,
-   "n_behind": 28,
+   "n_behind": 29,
    "n_unique_commits": 6,
    "n_merge_commits": 2,
    "commits": [
@@ -118,9 +118,9 @@
   "origin/feat/sgc-revival": {
    "base": "82ba9294",
    "common_base": "82ba9294",
-   "n_ahead": 17,
-   "n_behind": 0,
-   "n_unique_commits": 17,
+   "n_ahead": 18,
+   "n_behind": 1,
+   "n_unique_commits": 18,
    "n_merge_commits": 5,
    "commits": [
     {
@@ -224,13 +224,19 @@
      "date": "2027-01-01",
      "subject": "feat(revival): ingest r25 capacity-ladder verdict turn",
      "is_merge": false
+    },
+    {
+     "sha": "7644340",
+     "date": "2027-01-01",
+     "subject": "feat(revival): cross-document reference graph, quotePath fix, dangling-reference audit",
+     "is_merge": false
     }
    ],
    "diff": {
     "status_count": {
-     "A": 43
+     "A": 46
     },
-    "n_changed": 43
+    "n_changed": 46
    },
    "changed": [
     "docs/REVIVAL_DEV_ROUND2.md",
@@ -240,12 +246,14 @@
     "docs/REVIVAL_DEV_ROUND6.md",
     "docs/REVIVAL_DEV_ROUND7.md",
     "docs/REVIVAL_DEV_ROUND8.md",
+    "docs/REVIVAL_DEV_ROUND9.md",
     "docs/REVIVED_MODULES.md",
     "easycore/branch_lineage.py",
     "easycore/claim_audit.py",
     "easycore/compat.py",
     "easycore/contract_audit.py",
     "easycore/contract_index.py",
+    "easycore/crossref.py",
     "easycore/dep_audit.py",
     "easycore/entry_health.py",
     "easycore/evidence_map.py",
@@ -261,6 +269,7 @@
     "evidence/branch_lineage.json",
     "evidence/claim_audit.json",
     "evidence/contract_verifiability.json",
+    "evidence/crossref.json",
     "evidence/dependency_audit.json",
     "evidence/entry_health.json",
     "evidence/evidence_map.json",
@@ -278,9 +287,9 @@
     "harness/revive_audit.py"
    ],
    "changed_by_dir": {
-    "docs": 8,
-    "easycore": 17,
-    "evidence": 17,
+    "docs": 9,
+    "easycore": 18,
+    "evidence": 18,
     "harness": 1
    },
    "added": [
@@ -291,12 +300,14 @@
     "docs/REVIVAL_DEV_ROUND6.md",
     "docs/REVIVAL_DEV_ROUND7.md",
     "docs/REVIVAL_DEV_ROUND8.md",
+    "docs/REVIVAL_DEV_ROUND9.md",
     "docs/REVIVED_MODULES.md",
     "easycore/branch_lineage.py",
     "easycore/claim_audit.py",
     "easycore/compat.py",
     "easycore/contract_audit.py",
     "easycore/contract_index.py",
+    "easycore/crossref.py",
     "easycore/dep_audit.py",
     "easycore/entry_health.py",
     "easycore/evidence_map.py",
@@ -312,6 +323,7 @@
     "evidence/branch_lineage.json",
     "evidence/claim_audit.json",
     "evidence/contract_verifiability.json",
+    "evidence/crossref.json",
     "evidence/dependency_audit.json",
     "evidence/entry_health.json",
     "evidence/evidence_map.json",
@@ -331,9 +343,9 @@
    "modified": [],
    "deleted": [],
    "added_by_dir": {
-    "docs": 8,
-    "easycore": 17,
-    "evidence": 17,
+    "docs": 9,
+    "easycore": 18,
+    "evidence": 18,
     "harness": 1
    }
   }
@@ -348,17 +360,17 @@
  },
  "merge_compatible": true,
  "cap_added_n": 0,
- "rev_added_n": 43,
+ "rev_added_n": 46,
  "n_cap_changed": 7,
- "n_rev_changed": 43,
+ "n_rev_changed": 46,
  "summary": {
   "common_base": "82ba9294",
-  "main_tip": "82ba929",
+  "main_tip": "58e8942",
   "caps": {
    "origin/main": {
-    "sha": "82ba929",
-    "n_files": 509,
-    "n_commits": 80
+    "sha": "58e8942",
+    "n_files": 517,
+    "n_commits": 81
    },
    "origin/feat/easy-reservoir": {
     "sha": "59f6617",
@@ -366,23 +378,23 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "f5eb799",
-    "n_files": 552,
-    "n_commits": 97
+    "sha": "7644340",
+    "n_files": 555,
+    "n_commits": 98
    }
   },
   "n_cap_added": 0,
-  "n_rev_added": 43,
+  "n_rev_added": 46,
   "n_added_overlap": 0,
   "n_modified_overlap": 0,
   "n_cross": 0,
   "merge_compatible": true,
-  "cap_behind": 28,
-  "rev_behind": 0,
+  "cap_behind": 29,
+  "rev_behind": 1,
   "cap_base": "e79cc398",
   "rev_base": "82ba9294",
   "n_cap_changed": 7,
-  "n_rev_changed": 43,
+  "n_rev_changed": 46,
   "cap_dirs": {
    "(root)": 1,
    "docs": 1,
@@ -391,22 +403,22 @@
    "harness": 1
   },
   "rev_dirs": {
-   "docs": 8,
-   "easycore": 17,
-   "evidence": 17,
+   "docs": 9,
+   "easycore": 18,
+   "evidence": 18,
    "harness": 1
   }
  },
  "checks": {
   "DIVERGENCE_ACCOUNTED": true,
-  "REV_SYNCED_AHEAD": true,
+  "REV_SYNCED_AHEAD": false,
   "NO_PATH_OVERLAP": true,
   "MERGE_COMPATIBLE": true,
   "COMPLEMENTARY_FOOTPRINTS": true,
   "TIMELINE_COMPLETE": true,
   "MAIN_FILES_DISJOINT": true,
-  "MAIN_UNTOUCHED_BY_THIS_BRANCH": true,
+  "MAIN_UNTOUCHED_BY_THIS_BRANCH": false,
   "READ_ONLY": true
  },
- "ALL_PASS": true
+ "ALL_PASS": false
 }

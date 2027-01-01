@@ -1,9 +1,9 @@
 {
  "title": "EasyCore main git 历史审计与模块复兴清单",
  "branch": "feat/sgc-revival",
- "base": "origin/main @ 82ba929",
+ "base": "origin/main @ 58e8942",
  "history": {
-  "n_commits": 80,
+  "n_commits": 81,
   "commits": [
    {
     "sha": "1aefd73",
@@ -484,9 +484,15 @@
     "date": "2027-01-01",
     "subject": "power25(speak): capacity ladder - paying buys structural DEPTH, not general capability; parity 6-seed signal falsified at 18 seeds",
     "files_changed": 15
+   },
+   {
+    "sha": "58e8942",
+    "date": "2027-01-01",
+    "subject": "power26(speak): swapping feature/memory mechanism FALSIFIED - ceiling is the solver paradigm, not feature engineering",
+    "files_changed": 9
    }
   ],
-  "n_tree_files": 509,
+  "n_tree_files": 517,
   "by_dir": {
    "(root)": 4,
    "contracts": 16,
@@ -496,13 +502,13 @@
    "evidence": 120,
    "\"evidence": 29,
    "harness": 12,
-   "speak": 249,
-   "\"speak": 26,
+   "speak": 256,
+   "\"speak": 27,
    "tools": 1
   },
   "finding": "前 16 提交里 d5479e0 一次性落盘 76 个文件，其后 15 个几乎全是 docs/evidence 追加；远端 main 后来并行合入 P0–P5 系列至 e79cc39（52 提交 / 234 文件），旧核心模块仍无统一导航与导入守护"
  },
- "branch_py_files": 159,
+ "branch_py_files": 161,
  "historic_baseline": "e79cc39",
  "historic_counts": {
   "commits": 52,
@@ -510,13 +516,13 @@
   "py": 46
  },
  "live_main_counts": {
-  "commits": 80,
-  "tree_files": 509,
-  "py": 140,
-  "speak_py": 94
+  "commits": 81,
+  "tree_files": 517,
+  "py": 142,
+  "speak_py": 96
  },
  "core_py_files": 65,
- "speak_py_files": 94,
+ "speak_py_files": 96,
  "buried_evidence": {
   "doctor_modules": [
    "core_forever12",

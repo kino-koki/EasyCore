@@ -3,53 +3,53 @@
  "branch": "feat/sgc-revival",
  "method": "read-only text scan of HEAD .md files; two-resolution (repo-root then document-relative); NO import/execution",
  "disclaimer": "Text mentions != code import edges; the two are registered side by side, never conflated. Dangling references are reported honestly, NOT repaired.",
- "n_md": 124,
- "n_refs": 371,
+ "n_md": 127,
+ "n_refs": 395,
  "status_counts": {
-  "ROOT_RESOLVED": 272,
-  "DANGLING": 13,
-  "RELATIVE_RESOLVED": 86
+  "ROOT_RESOLVED": 287,
+  "DANGLING": 19,
+  "RELATIVE_RESOLVED": 89
  },
  "by_src_zone": {
-  "(root)": 76,
-  "docs": 201,
+  "(root)": 77,
+  "docs": 221,
   "evidence": 4,
-  "speak": 90
+  "speak": 93
  },
  "by_target_zone": {
-  "docs": 47,
-  "evidence": 75,
-  "harness": 18,
-  "easycore": 105,
+  "docs": 53,
+  "evidence": 79,
+  "harness": 19,
+  "easycore": 114,
   "tools": 3,
-  "speak": 123
+  "speak": 127
  },
- "n_cross_zone": 250,
+ "n_cross_zone": 263,
  "matrix": [
   {
    "src": "docs",
    "target": "easycore",
-   "n": 99
+   "n": 109
   },
   {
    "src": "speak",
    "target": "speak",
-   "n": 89
+   "n": 92
   },
   {
    "src": "docs",
    "target": "evidence",
-   "n": 58
+   "n": 59
   },
   {
    "src": "(root)",
    "target": "speak",
-   "n": 33
+   "n": 34
   },
   {
    "src": "docs",
    "target": "docs",
-   "n": 19
+   "n": 21
   },
   {
    "src": "(root)",
@@ -59,7 +59,7 @@
   {
    "src": "docs",
    "target": "harness",
-   "n": 16
+   "n": 17
   },
   {
    "src": "(root)",
@@ -103,8 +103,14 @@
    "evidence/long_bitexact.json",
    "evidence/word_count.json"
   ],
-  "docs/REVIVED_MODULES.md": [
-   "easycore/crossref.py"
+  "docs/REVIVAL_DEV_ROUND9.md": [
+   "docs/MULTISCALE_MEMORY.md",
+   "docs/SGC_CORE.md",
+   "docs/SGC_FAMILY.md",
+   "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "evidence/long_bitexact.json",
+   "evidence/word_count.json",
+   "evidence/xxx.json"
   ],
   "docs/SGC_P25预注册.md": [
    "docs/cloud_train/CLOUD_FAST_REPORT.md"
@@ -134,7 +140,7 @@
   {
    "module": "verify",
    "path": "easycore/verify.py",
-   "n_docs": 30,
+   "n_docs": 31,
    "docs": [
     "README.md",
     "docs/EASY_RESERVOIR.md",
@@ -151,7 +157,7 @@
   {
    "module": "registry",
    "path": "easycore/registry.py",
-   "n_docs": 11,
+   "n_docs": 12,
    "docs": [
     "docs/REVIVAL_DEV_ROUND2.md",
     "docs/REVIVAL_DEV_ROUND3.md",
@@ -159,8 +165,8 @@
     "docs/REVIVAL_DEV_ROUND5.md",
     "docs/REVIVAL_DEV_ROUND6.md",
     "docs/REVIVAL_DEV_ROUND7.md",
-    "docs/REVIVED_MODULES.md",
-    "docs/SGC_最新口径总纲.md"
+    "docs/REVIVAL_DEV_ROUND9.md",
+    "docs/REVIVED_MODULES.md"
    ],
    "n_import_consumers": 0,
    "has_code_edges": false
@@ -202,6 +208,40 @@
   {
    "module": "verify_revival",
    "path": "easycore/verify_revival.py",
+   "n_docs": 9,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND2.md",
+    "docs/REVIVAL_DEV_ROUND3.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND8.md",
+    "docs/REVIVAL_DEV_ROUND9.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "capability_probe",
+   "path": "harness/capability_probe.py",
+   "n_docs": 8,
+   "docs": [
+    "README.md",
+    "docs/P2_CAPABILITY_PROBE.md",
+    "docs/攻坚总账.md",
+    "speak/power_up24/FREEZE24.md",
+    "speak/power_up24/第二十四轮报告_付费买能力与H1首次成立.md",
+    "speak/power_up25/FREEZE25.md",
+    "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+    "speak/power_up26/FREEZE26.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "revive_audit",
+   "path": "harness/revive_audit.py",
    "n_docs": 8,
    "docs": [
     "docs/REVIVAL_DEV_ROUND2.md",
@@ -210,39 +250,7 @@
     "docs/REVIVAL_DEV_ROUND5.md",
     "docs/REVIVAL_DEV_ROUND6.md",
     "docs/REVIVAL_DEV_ROUND7.md",
-    "docs/REVIVAL_DEV_ROUND8.md",
-    "docs/REVIVED_MODULES.md"
-   ],
-   "n_import_consumers": 0,
-   "has_code_edges": false
-  },
-  {
-   "module": "capability_probe",
-   "path": "harness/capability_probe.py",
-   "n_docs": 7,
-   "docs": [
-    "README.md",
-    "docs/P2_CAPABILITY_PROBE.md",
-    "docs/攻坚总账.md",
-    "speak/power_up24/FREEZE24.md",
-    "speak/power_up24/第二十四轮报告_付费买能力与H1首次成立.md",
-    "speak/power_up25/FREEZE25.md",
-    "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md"
-   ],
-   "n_import_consumers": 0,
-   "has_code_edges": false
-  },
-  {
-   "module": "revive_audit",
-   "path": "harness/revive_audit.py",
-   "n_docs": 7,
-   "docs": [
-    "docs/REVIVAL_DEV_ROUND2.md",
-    "docs/REVIVAL_DEV_ROUND3.md",
-    "docs/REVIVAL_DEV_ROUND4.md",
-    "docs/REVIVAL_DEV_ROUND5.md",
-    "docs/REVIVAL_DEV_ROUND6.md",
-    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND9.md",
     "docs/REVIVED_MODULES.md"
    ],
    "n_import_consumers": 0,
@@ -251,13 +259,30 @@
   {
    "module": "claim_audit",
    "path": "easycore/claim_audit.py",
-   "n_docs": 6,
+   "n_docs": 7,
    "docs": [
     "docs/REVIVAL_DEV_ROUND4.md",
     "docs/REVIVAL_DEV_ROUND5.md",
     "docs/REVIVAL_DEV_ROUND6.md",
     "docs/REVIVAL_DEV_ROUND7.md",
     "docs/REVIVAL_DEV_ROUND8.md",
+    "docs/REVIVAL_DEV_ROUND9.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "overview",
+   "path": "easycore/overview.py",
+   "n_docs": 7,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND3.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND9.md",
     "docs/REVIVED_MODULES.md"
    ],
    "n_import_consumers": 0,
@@ -294,15 +319,30 @@
    "has_code_edges": true
   },
   {
-   "module": "overview",
-   "path": "easycore/overview.py",
+   "module": "evidence_map",
+   "path": "easycore/evidence_map.py",
    "n_docs": 6,
    "docs": [
-    "docs/REVIVAL_DEV_ROUND3.md",
     "docs/REVIVAL_DEV_ROUND4.md",
     "docs/REVIVAL_DEV_ROUND5.md",
     "docs/REVIVAL_DEV_ROUND6.md",
     "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND9.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "reverse_deps",
+   "path": "easycore/reverse_deps.py",
+   "n_docs": 6,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND8.md",
+    "docs/REVIVAL_DEV_ROUND9.md",
     "docs/REVIVED_MODULES.md"
    ],
    "n_import_consumers": 0,
@@ -338,14 +378,14 @@
    "has_code_edges": false
   },
   {
-   "module": "evidence_map",
-   "path": "easycore/evidence_map.py",
+   "module": "entry_health",
+   "path": "easycore/entry_health.py",
    "n_docs": 5,
    "docs": [
-    "docs/REVIVAL_DEV_ROUND4.md",
     "docs/REVIVAL_DEV_ROUND5.md",
     "docs/REVIVAL_DEV_ROUND6.md",
     "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND9.md",
     "docs/REVIVED_MODULES.md"
    ],
    "n_import_consumers": 0,
@@ -364,20 +404,6 @@
    ],
    "n_import_consumers": 3,
    "has_code_edges": true
-  },
-  {
-   "module": "reverse_deps",
-   "path": "easycore/reverse_deps.py",
-   "n_docs": 5,
-   "docs": [
-    "docs/REVIVAL_DEV_ROUND5.md",
-    "docs/REVIVAL_DEV_ROUND6.md",
-    "docs/REVIVAL_DEV_ROUND7.md",
-    "docs/REVIVAL_DEV_ROUND8.md",
-    "docs/REVIVED_MODULES.md"
-   ],
-   "n_import_consumers": 0,
-   "has_code_edges": false
   },
   {
    "module": "revive",
@@ -418,19 +444,6 @@
     "docs/REVIVED_MODULES.md"
    ],
    "n_import_consumers": 10,
-   "has_code_edges": true
-  },
-  {
-   "module": "core_sgc_lm6",
-   "path": "easycore/core_sgc_lm6.py",
-   "n_docs": 4,
-   "docs": [
-    "docs/EASY_RESERVOIR.md",
-    "docs/ICSP_FREE_PRETRAIN.md",
-    "docs/REVIVAL_DEV_ROUND5.md",
-    "docs/REVIVED_MODULES.md"
-   ],
-   "n_import_consumers": 7,
    "has_code_edges": true
   }
  ],
@@ -1040,6 +1053,14 @@
    "src_zone": "(root)",
    "raw": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
    "target": "speak/power_up25/第二十五轮报告_容量阶梯与结构深度的边界.md",
+   "target_zone": "speak",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "README.md",
+   "src_zone": "(root)",
+   "raw": "speak/power_up26/第二十六轮报告_换特征机制与求解范式边界.md",
+   "target": "speak/power_up26/第二十六轮报告_换特征机制与求解范式边界.md",
    "target_zone": "speak",
    "status": "ROOT_RESOLVED"
   },
@@ -2244,6 +2265,166 @@
    "status": "ROOT_RESOLVED"
   },
   {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "easycore/crossref.py",
+   "target": "easycore/crossref.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "evidence/xxx.json",
+   "target": "evidence/xxx.json",
+   "target_zone": "evidence",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "docs/SGC_CORE.md",
+   "target": "docs/SGC_CORE.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target": "docs/cloud_train/CLOUD_FAST_REPORT.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "docs/MULTISCALE_MEMORY.md",
+   "target": "docs/MULTISCALE_MEMORY.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "docs/SGC_FAMILY.md",
+   "target": "docs/SGC_FAMILY.md",
+   "target_zone": "docs",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "evidence/long_bitexact.json",
+   "target": "evidence/long_bitexact.json",
+   "target_zone": "evidence",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "evidence/word_count.json",
+   "target": "evidence/word_count.json",
+   "target_zone": "evidence",
+   "status": "DANGLING"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "easycore/crossref.py",
+   "target": "easycore/crossref.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVAL_DEV_ROUND9.md",
+   "target": "docs/REVIVAL_DEV_ROUND9.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "evidence/crossref.json",
+   "target": "evidence/crossref.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "easycore/registry.py",
+   "target": "easycore/registry.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "easycore/overview.py",
+   "target": "easycore/overview.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "easycore/reproduce.py",
+   "target": "easycore/reproduce.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "easycore/entry_health.py",
+   "target": "easycore/entry_health.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "easycore/claim_audit.py",
+   "target": "easycore/claim_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "easycore/evidence_map.py",
+   "target": "easycore/evidence_map.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVED_MODULES.md",
+   "target": "docs/REVIVED_MODULES.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
    "src": "docs/REVIVED_MODULES.md",
    "src_zone": "docs",
    "raw": "harness/revive_audit.py",
@@ -2561,7 +2742,7 @@
    "raw": "easycore/crossref.py",
    "target": "easycore/crossref.py",
    "target_zone": "easycore",
-   "status": "DANGLING"
+   "status": "ROOT_RESOLVED"
   },
   {
    "src": "docs/SGC_P25预注册.md",
@@ -3324,6 +3505,30 @@
    "status": "RELATIVE_RESOLVED"
   },
   {
+   "src": "speak/power_up26/第二十六轮报告_换特征机制与求解范式边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/align26.json",
+   "target": "speak/power_up26/evidence/align26.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up26/第二十六轮报告_换特征机制与求解范式边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/full26.json",
+   "target": "speak/power_up26/evidence/full26.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
+   "src": "speak/power_up26/第二十六轮报告_换特征机制与求解范式边界.md",
+   "src_zone": "speak",
+   "raw": "evidence/verdict26.json",
+   "target": "speak/power_up26/evidence/verdict26.json",
+   "target_zone": "speak",
+   "status": "RELATIVE_RESOLVED"
+  },
+  {
    "src": "speak/power_up4/第四轮变强报告.md",
    "src_zone": "speak",
    "raw": "evidence/config_sha256.txt",
@@ -3405,28 +3610,28 @@
   }
  ],
  "summary": {
-  "n_md": 124,
-  "n_refs": 371,
+  "n_md": 127,
+  "n_refs": 395,
   "status_counts": {
-   "ROOT_RESOLVED": 272,
-   "DANGLING": 13,
-   "RELATIVE_RESOLVED": 86
+   "ROOT_RESOLVED": 287,
+   "DANGLING": 19,
+   "RELATIVE_RESOLVED": 89
   },
-  "n_cross_zone": 250,
+  "n_cross_zone": 263,
   "n_dangling_docs": 8,
   "n_dangling_targets": 8,
-  "n_relative_resolved": 86,
+  "n_relative_resolved": 89,
   "n_text_mention_modules": 61,
   "n_text_with_code_edges": 16,
   "top_text_edges": [
    [
     "verify",
-    30,
+    31,
     0
    ],
    [
     "registry",
-    11,
+    12,
     0
    ],
    [
@@ -3441,12 +3646,12 @@
    ],
    [
     "verify_revival",
-    8,
+    9,
     0
    ],
    [
     "capability_probe",
-    7,
+    8,
     0
    ]
   ]

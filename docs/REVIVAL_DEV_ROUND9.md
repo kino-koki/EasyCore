@@ -94,6 +94,14 @@ import 边也不能证明文档讲过它。
 库存自然增长（与 `reproduce` 的 `STOCK_SENSITIVE` 同类）。上表是
 落盘时点读数，后续增长属预期，不回改历史、不算陈旧。
 
+### 收口时并入 r26
+
+`origin/main` 再推进 `58e8942`（`power26(speak)`），零冲突合并：
+**换特征/记忆机制被证伪，天花板是求解范式而非特征工程**。
+`speak_lineage` 结论链增为 9 个关键转折，speak 链 ceiling 并列追加，
+`divergent_reading` 记录 r23→r24→r25→r26 的瓶颈精化链、不覆盖前者。
+合并后 `speak/` 256 文件 / 29 提交 / 26 FREEZE / 96 py。
+
 ## 七、本轮新增/更新文件
 
 新增：`easycore/crossref.py`、`docs/REVIVAL_DEV_ROUND9.md`、

@@ -321,15 +321,16 @@
    "revival_inventory.json",
    "reproducibility.json"
   ],
-  "n_match": 7,
+  "n_match": 6,
   "n_stale": 0,
   "n_stock_sensitive": 2,
   "n_heavy_bootstrap": 2,
-  "n_failed": 0,
+  "n_failed": 1,
   "n_side_effecting": 2,
   "statuses": {
-   "MATCH": 7,
+   "MATCH": 6,
    "STOCK_SENSITIVE": 2,
+   "RUN_FAILED": 1,
    "SIDE_EFFECTING_SKIPPED": 2,
    "HEAVY_BOOTSTRAP_SKIPPED": 2
   },
@@ -347,10 +348,9 @@
     "command": "python -m easycore.contract_audit --json",
     "category": "REPRODUCIBLE",
     "status": "STOCK_SENSITIVE",
-    "n_diff": 2,
+    "n_diff": 1,
     "diff_keys": [
-     "evidence_stock",
-     "summary"
+     "evidence_stock"
     ],
     "unexpected_diff_keys": [],
     "stock_sensitive_fields": [
@@ -370,9 +370,10 @@
     "evidence": "branch_lineage.json",
     "command": "python -m easycore.branch_lineage --json",
     "category": "REPRODUCIBLE",
-    "status": "MATCH",
-    "n_diff": 0,
-    "n_keys": 17
+    "status": "RUN_FAILED",
+    "returncode": 1,
+    "n_diff": -1,
+    "note": ""
    },
    {
     "evidence": "revival_inventory.json",
@@ -500,9 +501,9 @@
   "NO_SILENT_HISTORY_REWRITE": true,
   "REPLAY_SCOPE_HONEST": true,
   "REPLAY_NO_UNEXPECTED_STALE": true,
-  "REPLAY_NO_UNEXPECTED_FAILURE": true,
-  "REPLAY_COVERS_CONTRACTS": true,
+  "REPLAY_NO_UNEXPECTED_FAILURE": false,
+  "REPLAY_COVERS_CONTRACTS": false,
   "REPLAY_SCOPE_DISCLOSED": true
  },
- "ALL_PASS": true
+ "ALL_PASS": false
 }

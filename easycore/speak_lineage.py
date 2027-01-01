@@ -164,6 +164,8 @@ def verdict_chain():
                    '杠杆是读出容量不是寻址；并定位上游 Easy/SparseCnt 固有触顶',
         '82ba929': 'r25: 沿 r24 杠杆做容量阶梯；付费买的是结构深度而非通用能力，'
                    '6-seed parity 信号在 18 seeds 被证伪',
+        '58e8942': 'r26: 换特征/记忆机制被证伪（只换 z 家族、保留闭式求解语义）；'
+                   '天花板是求解范式，不是特征工程',
     }
     rows = []
     for c in L['commits']:
@@ -242,8 +244,9 @@ def cross_lineage():
                           '且暴露上游 Easy/SparseCnt 固有触顶；'
                           'r25 容量阶梯表明付费买的是结构深度'
                           '而非通用能力，6-seed parity 信号'
-                          '在 18 seeds 被证伪'),
-                 evidence='speak/power_up25/FREEZE25.md'),
+                          '在 18 seeds 被证伪；r26 换特征机制被证伪，'
+                          '天花板进一步定位为求解范式而非特征工程'),
+                 evidence='speak/power_up26/FREEZE26.md'),
             dict(name='feat/sgc-revival（本分支）',
                  metric='只读审计断言数 / 登记覆盖 / 证据可复现性',
                  driver='AST + 元数据 + 证据对账',
@@ -267,7 +270,8 @@ def cross_lineage():
                           'speak 主线在 r21 六路径全失败后并未收口，'
                           'r23 放宽梯度失败、r24 撤回放宽并付费突破 H1；'
                           'r23 的「语料规模瓶颈」结论在 r24 被精化、'
-                          '再在 r25 被约束为「结构深度而非通用能力」，'
+                          'r25 约束为「结构深度而非通用能力」、'
+                          'r26 再定位为「求解范式而非特征工程」，'
                           '前后结论并列登记、不以后者覆盖前者；'
                           'parity 信号随 seeds 从 6 到 18 被证伪，'
                           '如实登记不作挽救'),
@@ -329,7 +333,7 @@ def checks():
     c['FREEZE_ALL_READABLE'] = all(
         r['n_lines'] >= 10 and r['title'] for r in L['freeze_rows'])
     c['STAGE_DIRS_ACCOUNTED'] = s['n_stage_dirs'] >= 20
-    c['VERDICT_TURNS_REGISTERED'] = V['n_key_turns'] >= 8
+    c['VERDICT_TURNS_REGISTERED'] = V['n_key_turns'] >= 9
     c['SHARED_BASE_FOUND'] = (
         B['n_parsed'] == B['n_speak_py']
         and s['n_shared_edges'] >= 20

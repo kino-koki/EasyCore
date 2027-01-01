@@ -2628,7 +2628,7 @@
   },
   {
    "path": "easycore/speak_lineage.py",
-   "n_lines": 394,
+   "n_lines": 398,
    "top_imports": [
     "__future__",
     "argparse",

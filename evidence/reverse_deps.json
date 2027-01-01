@@ -3,9 +3,9 @@
  "branch": "feat/sgc-revival",
  "method": "AST import edges only; read-only git show, NO execution, NO branch switch",
  "disclaimer": "An import edge is usage-lineage, not proof of correctness or capability.",
- "n_worktree_py": 159,
+ "n_worktree_py": 161,
  "n_registered_modules": 65,
- "n_edges": 159,
+ "n_edges": 161,
  "n_modules_with_consumers": 20,
  "n_modules_with_lazy_consumers": 12,
  "n_orphans": 41,
@@ -72,13 +72,13 @@
  ],
  "branch_py": {
   "origin/main": {
-   "n_files": 140
+   "n_files": 142
   },
   "origin/feat/easy-reservoir": {
    "n_files": 46
   },
   "origin/feat/sgc-revival": {
-   "n_files": 158
+   "n_files": 159
   }
  },
  "by_category": {
@@ -1573,7 +1573,7 @@
   }
  ],
  "summary": {
-  "n_worktree_py": 159,
+  "n_worktree_py": 161,
   "n_registered": 65,
   "n_consumed": 20,
   "n_lazy": 12,
