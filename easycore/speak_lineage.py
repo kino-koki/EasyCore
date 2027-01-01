@@ -166,6 +166,9 @@ def verdict_chain():
                    '6-seed parity 信号在 18 seeds 被证伪',
         '58e8942': 'r26: 换特征/记忆机制被证伪（只换 z 家族、保留闭式求解语义）；'
                    '天花板是求解范式，不是特征工程',
+        'c1abb94': 'r27: 对称另一半（固定特征、只换求解器）得到 SOLVER-ALSO-BOUNDED；'
+                   '覆盖上限仍 3、H1 强度闸仍 FAIL，但 GDA 以 860,808 B '
+                   '拿到便宜-Pareto 新极点（count 0.4965 为历史最高）',
     }
     rows = []
     for c in L['commits']:
@@ -245,8 +248,10 @@ def cross_lineage():
                           'r25 容量阶梯表明付费买的是结构深度'
                           '而非通用能力，6-seed parity 信号'
                           '在 18 seeds 被证伪；r26 换特征机制被证伪，'
-                          '天花板进一步定位为求解范式而非特征工程'),
-                 evidence='speak/power_up26/FREEZE26.md'),
+                          '天花板进一步定位为求解范式而非特征工程；'
+                          'r27 对称换求解器确认 SOLVER-ALSO-BOUNDED，'
+                          '覆盖仍 3，但 GDA 给出便宜-Pareto 新极点'),
+                 evidence='speak/power_up27/FREEZE27.md'),
             dict(name='feat/sgc-revival（本分支）',
                  metric='只读审计断言数 / 登记覆盖 / 证据可复现性',
                  driver='AST + 元数据 + 证据对账',
@@ -271,7 +276,8 @@ def cross_lineage():
                           'r23 放宽梯度失败、r24 撤回放宽并付费突破 H1；'
                           'r23 的「语料规模瓶颈」结论在 r24 被精化、'
                           'r25 约束为「结构深度而非通用能力」、'
-                          'r26 再定位为「求解范式而非特征工程」，'
+                          'r26 再定位为「求解范式而非特征工程」、'
+                          'r27 以对称对照支持该定位并给出便宜新极点，'
                           '前后结论并列登记、不以后者覆盖前者；'
                           'parity 信号随 seeds 从 6 到 18 被证伪，'
                           '如实登记不作挽救'),
@@ -333,7 +339,7 @@ def checks():
     c['FREEZE_ALL_READABLE'] = all(
         r['n_lines'] >= 10 and r['title'] for r in L['freeze_rows'])
     c['STAGE_DIRS_ACCOUNTED'] = s['n_stage_dirs'] >= 20
-    c['VERDICT_TURNS_REGISTERED'] = V['n_key_turns'] >= 9
+    c['VERDICT_TURNS_REGISTERED'] = V['n_key_turns'] >= 10
     c['SHARED_BASE_FOUND'] = (
         B['n_parsed'] == B['n_speak_py']
         and s['n_shared_edges'] >= 20

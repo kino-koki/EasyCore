@@ -2298,7 +2298,7 @@ H1 强度闸（copy_last>0.10）**FAIL**（0.0679）；
 
 > 报告 `speak/power_up27/第二十七轮报告_换求解范式与便宜Pareto新极点.md`；
 > 复现 `cd speak/power_up27 && python solver27.py --align && python solver27.py --full && python verdict27.py`。
-> 口径冻结于 `FREEZE27.md`；探针口径一字未改，架构代码未动，署名恒 kino-koki。
+> 口径冻结于 `FREEZE27.md`；探针口径一字未改，架构代码未动，署名恒 kino-kino。
 
 r26 是「固定求解器换特征族」，r27 执行**对称另一半**：固定特征
 `z=[logp(V), 12 lag 桶, 常数]`（d=599，与 r25/r26 B599 逐位一致）

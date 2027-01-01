@@ -74,10 +74,14 @@ def _read(path):
 # 审计输出自身不计入库存：否则 evidence/signature.json 里含有
 # 「旧/新署名」与「kino-koki/xxx」等元数据文本，会形成自指环。
 SELF_EVIDENCE = 'evidence/signature.json'
+# 审计实现文件与证据里的 old_signature 字段是【元数据】，不是署名声明；
+# 否则审计自己列举旧名会被当成残留，形成自指环。
+META_FILES = {SELF_EVIDENCE, 'easycore/signature_audit.py'}
+META_LINE = re.compile(r'old_signature|还原成')
 
 
 def report():
-    files = [p for p in tree() if p != SELF_EVIDENCE]
+    files = [p for p in tree() if p not in META_FILES]
     residual = []
     new_sig = []
     paths = []
@@ -86,6 +90,8 @@ def report():
         if t is None:
             continue
         for i, l in enumerate(t.splitlines(), 1):
+            if META_LINE.search(l):
+                continue
             if SIG_PAT.search(l):
                 residual.append(dict(path=p, line=i, text=l.strip()[:120]))
             if NEW_PAT.search(l):
@@ -103,7 +109,7 @@ def report():
         old_signature=OLD, new_signature=NEW,
         rewrite_rule='署名语义旧名 → kino-kino；'
                      'kino-koki/xxx 仓库路径/URL 原样保留',
-        excluded_self=SELF_EVIDENCE,
+        excluded_meta=sorted(META_FILES),
         n_tree_files=len(files),
         n_residual_old=len(residual),
         n_new_signature_lines=len(new_sig),
