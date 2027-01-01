@@ -1,0 +1,254 @@
+{
+ "mode": "sym14",
+ "sym_rules": {
+  "rules": {
+   "close:,": {
+    "space": 1,
+    "nonspace": 1171,
+    "rule": "no_space_before",
+    "agree": 0.9991
+   },
+   "close:.": {
+    "space": 51,
+    "nonspace": 1718,
+    "rule": "no_space_before",
+    "agree": 0.9712
+   },
+   "close:!": {
+    "space": 8,
+    "nonspace": 18,
+    "rule": "no_space_before",
+    "agree": 0.6923
+   },
+   "close:?": {
+    "space": 0,
+    "nonspace": 8,
+    "rule": "no_space_before",
+    "agree": 1.0
+   },
+   "close:;": {
+    "space": 0,
+    "nonspace": 102,
+    "rule": "no_space_before",
+    "agree": 1.0
+   },
+   "close::": {
+    "space": 122,
+    "nonspace": 512,
+    "rule": "no_space_before",
+    "agree": 0.8076
+   },
+   "close:)": {
+    "space": 3,
+    "nonspace": 804,
+    "rule": "no_space_before",
+    "agree": 0.9963
+   },
+   "close:]": {
+    "space": 5,
+    "nonspace": 168,
+    "rule": "no_space_before",
+    "agree": 0.9711
+   },
+   "close:}": {
+    "space": 1,
+    "nonspace": 29,
+    "rule": "no_space_before",
+    "agree": 0.9667
+   },
+   "open:(": {
+    "space": 2,
+    "nonspace": 805,
+    "rule": "no_space_after",
+    "agree": 0.9975
+   },
+   "open:[": {
+    "space": 5,
+    "nonspace": 166,
+    "rule": "no_space_after",
+    "agree": 0.9708
+   },
+   "open:{": {
+    "space": 0,
+    "nonspace": 30,
+    "rule": "no_space_after",
+    "agree": 1.0
+   },
+   "sym:*": {
+    "prev_space": 447,
+    "prev_nonspace": 1127,
+    "rule_before": "no_space_before",
+    "agree_before": 0.716,
+    "next_space": 372,
+    "next_nonspace": 1202,
+    "rule_after": "no_space_after",
+    "agree_after": 0.7637
+   },
+   "sym:_": {
+    "prev_space": 10,
+    "prev_nonspace": 1680,
+    "rule_before": "no_space_before",
+    "agree_before": 0.9941,
+    "next_space": 14,
+    "next_nonspace": 1676,
+    "rule_after": "no_space_after",
+    "agree_after": 0.9917
+   },
+   "sym:-": {
+    "prev_space": 39,
+    "prev_nonspace": 462,
+    "rule_before": "no_space_before",
+    "agree_before": 0.9222,
+    "next_space": 45,
+    "next_nonspace": 456,
+    "rule_after": "no_space_after",
+    "agree_after": 0.9102
+   },
+   "sym:=": {
+    "prev_space": 106,
+    "prev_nonspace": 809,
+    "rule_before": "no_space_before",
+    "agree_before": 0.8842,
+    "next_space": 247,
+    "next_nonspace": 668,
+    "rule_after": "no_space_after",
+    "agree_after": 0.7301
+   },
+   "sym:/": {
+    "prev_space": 0,
+    "prev_nonspace": 42,
+    "rule_before": "no_space_before",
+    "agree_before": 1.0,
+    "next_space": 0,
+    "next_nonspace": 42,
+    "rule_after": "no_space_after",
+    "agree_after": 1.0
+   },
+   "sym:\"": {
+    "prev_space": 1323,
+    "prev_nonspace": 1503,
+    "rule_before": "no_space_before",
+    "agree_before": 0.5318,
+    "next_space": 1077,
+    "next_nonspace": 1749,
+    "rule_after": "no_space_after",
+    "agree_after": 0.6189
+   }
+  },
+  "state_bytes": 831,
+  "note": "训练流原文多数投票；标点规则继承第十三轮；不引用评估集、不硬编码文案；引号配对未做"
+ },
+ "cfg_rerank": {
+  "n_cands": 16,
+  "w_copy": 0.6,
+  "w_end": 0.08,
+  "w_unk": 0.25,
+  "w_bi": 0.2,
+  "w_4": 0.0,
+  "w_len": 0.0
+ },
+ "setup": {
+  "boot_s": 23.68,
+  "pool_wall_s": 64.1,
+  "state_model": 5505544
+ },
+ "results": {
+  "raw": {
+   "mode": "raw",
+   "n": 32,
+   "ALL": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.5958,
+   "pure_hit3": 0.0144,
+   "mean_unk": 0.0,
+   "mean_punct_attach": 0.0,
+   "mean_sym_attach": 0.5625,
+   "mean_spaces": 10.9,
+   "mean_chars": 59.4,
+   "retok_same_rate": 1.0
+  },
+  "punct13": {
+   "mode": "punct13",
+   "n": 32,
+   "ALL": 1.0,
+   "g4": 1.0,
+   "full_hit3": 0.5958,
+   "pure_hit3": 0.0144,
+   "mean_unk": 0.0,
+   "mean_punct_attach": 1.0,
+   "mean_sym_attach": 0.5863,
+   "mean_spaces": 9.1,
+   "mean_chars": 57.5,
+   "retok_same_rate": 1.0
+  },
+  "random_del": {
+   "mode": "random_del",
+   "n": 32,
+   "ALL": 0.969,
+   "g4": 1.0,
+   "full_hit3": 0.672,
+   "pure_hit3": 0.01,
+   "mean_unk": 0.1521,
+   "mean_punct_attach": 0.2786,
+   "mean_sym_attach": 0.7417,
+   "mean_spaces": 7.3,
+   "mean_chars": 55.8,
+   "retok_same_rate": 0.0625
+  },
+  "sym": {
+   "mode": "sym",
+   "n": 32,
+   "ALL": 0.969,
+   "g4": 1.0,
+   "full_hit3": 0.5958,
+   "pure_hit3": 0.0144,
+   "mean_unk": 0.0,
+   "mean_punct_attach": 1.0,
+   "mean_sym_attach": 1.0,
+   "mean_spaces": 7.3,
+   "mean_chars": 55.8,
+   "retok_same_rate": 1.0
+  }
+ },
+ "bitexact_metric_sym_vs_raw": false,
+ "text_samples": [
+  {
+   "prompt": "the namespace for a ",
+   "raw": "actions are pressing . However , it is executable .",
+   "punct13": "actions are pressing. However, it is executable.",
+   "sym": "actions are pressing. However, it is executable."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "raw": "do formal arguments and \" not \" nor \" cls .",
+   "punct13": "do formal arguments and \" not \" nor \" cls.",
+   "sym": "do formal arguments and\"not\"nor\"cls."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "raw": "commonly a including definitions a difference first items of the \" caller abs .",
+   "punct13": "commonly a including definitions a difference first items of the \" caller abs.",
+   "sym": "commonly a including definitions a difference first items of the\"caller abs."
+  },
+  {
+   "prompt": "the namespace for a ",
+   "raw": "difference of this is last as the decide .",
+   "punct13": "difference of this is last as the decide.",
+   "sym": "difference of this is last as the decide."
+  },
+  {
+   "prompt": "special in the context ",
+   "raw": "many value is reraise . The evaluates .",
+   "punct13": "many value is reraise. The evaluates.",
+   "sym": "many value is reraise. The evaluates."
+  }
+ ],
+ "reference_round13": {
+  "ALL": 1.0,
+  "full": 0.5958,
+  "pure": 0.0144,
+  "unk": 0,
+  "punct_attach": 1.0
+ },
+ "note": "符号规则只由训练流多数投票给出；W.tokenize 还原同一 token 序列 → 判据逐位等价；引号配对未做；主判据一字未改"
+}

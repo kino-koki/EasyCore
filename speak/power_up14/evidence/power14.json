@@ -1,0 +1,666 @@
+{
+ "mode": "power14",
+ "cfg_rerank": {
+  "n_cands": 16,
+  "w_copy": 0.6,
+  "w_end": 0.08,
+  "w_unk": 0.25,
+  "w_bi": 0.2,
+  "w_4": 0.0,
+  "w_len": 0.0
+ },
+ "setup": {
+  "boot_s": 23.85,
+  "pool_wall_s": 66.4,
+  "state_model": 5505544,
+  "train4": 23490,
+  "train5": 28840,
+  "baselines_full": {
+   "uniform": 0.0,
+   "unigram": 0.14398692810457517
+  },
+  "baselines_pure": {
+   "uniform": 0.0,
+   "unigram": 0.04594771241830065
+  }
+ },
+ "sym_rules": {
+  "rules": {
+   "close:,": {
+    "space": 1,
+    "nonspace": 1171,
+    "rule": "no_space_before",
+    "agree": 0.9991
+   },
+   "close:.": {
+    "space": 51,
+    "nonspace": 1718,
+    "rule": "no_space_before",
+    "agree": 0.9712
+   },
+   "close:!": {
+    "space": 8,
+    "nonspace": 18,
+    "rule": "no_space_before",
+    "agree": 0.6923
+   },
+   "close:?": {
+    "space": 0,
+    "nonspace": 8,
+    "rule": "no_space_before",
+    "agree": 1.0
+   },
+   "close:;": {
+    "space": 0,
+    "nonspace": 102,
+    "rule": "no_space_before",
+    "agree": 1.0
+   },
+   "close::": {
+    "space": 122,
+    "nonspace": 512,
+    "rule": "no_space_before",
+    "agree": 0.8076
+   },
+   "close:)": {
+    "space": 3,
+    "nonspace": 804,
+    "rule": "no_space_before",
+    "agree": 0.9963
+   },
+   "close:]": {
+    "space": 5,
+    "nonspace": 168,
+    "rule": "no_space_before",
+    "agree": 0.9711
+   },
+   "close:}": {
+    "space": 1,
+    "nonspace": 29,
+    "rule": "no_space_before",
+    "agree": 0.9667
+   },
+   "open:(": {
+    "space": 2,
+    "nonspace": 805,
+    "rule": "no_space_after",
+    "agree": 0.9975
+   },
+   "open:[": {
+    "space": 5,
+    "nonspace": 166,
+    "rule": "no_space_after",
+    "agree": 0.9708
+   },
+   "open:{": {
+    "space": 0,
+    "nonspace": 30,
+    "rule": "no_space_after",
+    "agree": 1.0
+   },
+   "sym:*": {
+    "prev_space": 447,
+    "prev_nonspace": 1127,
+    "rule_before": "no_space_before",
+    "agree_before": 0.716,
+    "next_space": 372,
+    "next_nonspace": 1202,
+    "rule_after": "no_space_after",
+    "agree_after": 0.7637
+   },
+   "sym:_": {
+    "prev_space": 10,
+    "prev_nonspace": 1680,
+    "rule_before": "no_space_before",
+    "agree_before": 0.9941,
+    "next_space": 14,
+    "next_nonspace": 1676,
+    "rule_after": "no_space_after",
+    "agree_after": 0.9917
+   },
+   "sym:-": {
+    "prev_space": 39,
+    "prev_nonspace": 462,
+    "rule_before": "no_space_before",
+    "agree_before": 0.9222,
+    "next_space": 45,
+    "next_nonspace": 456,
+    "rule_after": "no_space_after",
+    "agree_after": 0.9102
+   },
+   "sym:=": {
+    "prev_space": 106,
+    "prev_nonspace": 809,
+    "rule_before": "no_space_before",
+    "agree_before": 0.8842,
+    "next_space": 247,
+    "next_nonspace": 668,
+    "rule_after": "no_space_after",
+    "agree_after": 0.7301
+   },
+   "sym:/": {
+    "prev_space": 0,
+    "prev_nonspace": 42,
+    "rule_before": "no_space_before",
+    "agree_before": 1.0,
+    "next_space": 0,
+    "next_nonspace": 42,
+    "rule_after": "no_space_after",
+    "agree_after": 1.0
+   },
+   "sym:\"": {
+    "prev_space": 1323,
+    "prev_nonspace": 1503,
+    "rule_before": "no_space_before",
+    "agree_before": 0.5318,
+    "next_space": 1077,
+    "next_nonspace": 1749,
+    "rule_after": "no_space_after",
+    "agree_after": 0.6189
+   }
+  },
+  "state_bytes": 831,
+  "note": "训练流原文多数投票；标点规则继承第十三轮；不引用评估集、不硬编码文案；引号配对未做"
+ },
+ "t1_threshold_rows": [
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9871,
+   "sym_attach": 0.5863,
+   "punct_attach": 1.0,
+   "full_ci": [
+    0.5181,
+    0.6719
+   ],
+   "union": 232,
+   "U": 0.8619,
+   "thr": "punct13",
+   "retok_rate": 1.0,
+   "bitexact_vs_punct13": true
+  },
+  {
+   "n": 32,
+   "ALL": 0.9688,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9871,
+   "sym_attach": 1.0,
+   "punct_attach": 1.0,
+   "full_ci": [
+    0.5181,
+    0.6719
+   ],
+   "union": 232,
+   "U": 0.8525,
+   "thr": 0.0,
+   "retok_rate": 1.0,
+   "bitexact_vs_punct13": false
+  },
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9871,
+   "sym_attach": 0.7033,
+   "punct_attach": 1.0,
+   "full_ci": [
+    0.5181,
+    0.6719
+   ],
+   "union": 232,
+   "U": 0.8619,
+   "thr": 0.7,
+   "retok_rate": 1.0,
+   "bitexact_vs_punct13": true
+  },
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9871,
+   "sym_attach": 0.6948,
+   "punct_attach": 1.0,
+   "full_ci": [
+    0.5181,
+    0.6719
+   ],
+   "union": 232,
+   "U": 0.8619,
+   "thr": 0.8,
+   "retok_rate": 1.0,
+   "bitexact_vs_punct13": true
+  },
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9871,
+   "sym_attach": 0.6948,
+   "punct_attach": 1.0,
+   "full_ci": [
+    0.5181,
+    0.6719
+   ],
+   "union": 232,
+   "U": 0.8619,
+   "thr": 0.9,
+   "retok_rate": 1.0,
+   "bitexact_vs_punct13": true
+  },
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9871,
+   "sym_attach": 0.6195,
+   "punct_attach": 1.0,
+   "full_ci": [
+    0.5181,
+    0.6719
+   ],
+   "union": 232,
+   "U": 0.8619,
+   "thr": 0.95,
+   "retok_rate": 1.0,
+   "bitexact_vs_punct13": true
+  },
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9871,
+   "sym_attach": 0.5863,
+   "punct_attach": 1.0,
+   "full_ci": [
+    0.5181,
+    0.6719
+   ],
+   "union": 232,
+   "U": 0.8619,
+   "thr": 1.0,
+   "retok_rate": 1.0,
+   "bitexact_vs_punct13": true
+  }
+ ],
+ "t2_grid_rows": [
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9871,
+   "h4": 0.5064,
+   "h5": 0.1593,
+   "full_ci": [
+    0.5181,
+    0.6719
+   ],
+   "union": 232,
+   "U": 0.8619,
+   "w4": 0.0,
+   "w5": 0.0,
+   "ALL_exact": 1.0,
+   "d_h4": 0.0,
+   "d_h4_ci": [
+    0.0,
+    0.0
+   ],
+   "d_h5": 0.0,
+   "d_h5_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.6213,
+   "pure": 0.0113,
+   "unk": 0.0,
+   "div": 0.9871,
+   "h4": 0.5169,
+   "h5": 0.1662,
+   "full_ci": [
+    0.5397,
+    0.7008
+   ],
+   "union": 227,
+   "U": 0.8655,
+   "w4": 0.05,
+   "w5": 0.0,
+   "ALL_exact": 1.0,
+   "d_h4": 0.0104,
+   "d_h4_ci": [
+    0.0,
+    0.026
+   ],
+   "d_h5": 0.0068,
+   "d_h5_ci": [
+    0.0,
+    0.0199
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9688,
+   "full": 0.6493,
+   "pure": 0.0044,
+   "unk": 0.0,
+   "div": 0.9871,
+   "h4": 0.5696,
+   "h5": 0.2052,
+   "full_ci": [
+    0.568,
+    0.7281
+   ],
+   "union": 227,
+   "U": 0.8562,
+   "w4": 0.15,
+   "w5": 0.0,
+   "ALL_exact": 0.969,
+   "d_h4": 0.0632,
+   "d_h4_ci": [
+    0.019,
+    0.1179
+   ],
+   "d_h5": 0.0459,
+   "d_h5_ci": [
+    0.0132,
+    0.0878
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9688,
+   "full": 0.6751,
+   "pure": 0.0083,
+   "unk": 0.0,
+   "div": 0.9871,
+   "h4": 0.5835,
+   "h5": 0.213,
+   "full_ci": [
+    0.5987,
+    0.75
+   ],
+   "union": 224,
+   "U": 0.8675,
+   "w4": 0.3,
+   "w5": 0.0,
+   "ALL_exact": 0.969,
+   "d_h4": 0.0771,
+   "d_h4_ci": [
+    0.0289,
+    0.1342
+   ],
+   "d_h5": 0.0537,
+   "d_h5_ci": [
+    0.0173,
+    0.0972
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9688,
+   "full": 0.6739,
+   "pure": 0.0083,
+   "unk": 0.0,
+   "div": 0.9893,
+   "h4": 0.6129,
+   "h5": 0.2373,
+   "full_ci": [
+    0.6038,
+    0.7433
+   ],
+   "union": 220,
+   "U": 0.8674,
+   "w4": 0.6,
+   "w5": 0.0,
+   "ALL_exact": 0.969,
+   "d_h4": 0.1065,
+   "d_h4_ci": [
+    0.0539,
+    0.1653
+   ],
+   "d_h5": 0.078,
+   "d_h5_ci": [
+    0.037,
+    0.1247
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.5988,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9871,
+   "h4": 0.5054,
+   "h5": 0.1734,
+   "full_ci": [
+    0.5194,
+    0.677
+   ],
+   "union": 231,
+   "U": 0.8627,
+   "w4": 0.0,
+   "w5": 0.05,
+   "ALL_exact": 1.0,
+   "d_h4": -0.001,
+   "d_h4_ci": [
+    -0.0187,
+    0.0156
+   ],
+   "d_h5": 0.0141,
+   "d_h5_ci": [
+    0.0,
+    0.0359
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9688,
+   "full": 0.6421,
+   "pure": 0.0075,
+   "unk": 0.0,
+   "div": 0.9871,
+   "h4": 0.5425,
+   "h5": 0.2153,
+   "full_ci": [
+    0.5634,
+    0.7202
+   ],
+   "union": 238,
+   "U": 0.8576,
+   "w4": 0.0,
+   "w5": 0.15,
+   "ALL_exact": 0.969,
+   "d_h4": 0.036,
+   "d_h4_ci": [
+    0.0017,
+    0.0786
+   ],
+   "d_h5": 0.0559,
+   "d_h5_ci": [
+    0.0203,
+    0.0972
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9688,
+   "full": 0.6505,
+   "pure": 0.0075,
+   "unk": 0.0,
+   "div": 0.9857,
+   "h4": 0.5644,
+   "h5": 0.2417,
+   "full_ci": [
+    0.573,
+    0.7259
+   ],
+   "union": 235,
+   "U": 0.8598,
+   "w4": 0.0,
+   "w5": 0.3,
+   "ALL_exact": 0.969,
+   "d_h4": 0.058,
+   "d_h4_ci": [
+    0.0097,
+    0.1146
+   ],
+   "d_h5": 0.0823,
+   "d_h5_ci": [
+    0.0398,
+    0.1299
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9375,
+   "full": 0.661,
+   "pure": 0.0044,
+   "unk": 0.0,
+   "div": 0.9883,
+   "h4": 0.5902,
+   "h5": 0.2741,
+   "full_ci": [
+    0.5856,
+    0.7359
+   ],
+   "union": 244,
+   "U": 0.8502,
+   "w4": 0.0,
+   "w5": 0.6,
+   "ALL_exact": 0.938,
+   "d_h4": 0.0838,
+   "d_h4_ci": [
+    0.0313,
+    0.1416
+   ],
+   "d_h5": 0.1147,
+   "d_h5_ci": [
+    0.0646,
+    0.1691
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9688,
+   "full": 0.6683,
+   "pure": 0.0044,
+   "unk": 0.0,
+   "div": 0.9871,
+   "h4": 0.5704,
+   "h5": 0.2278,
+   "full_ci": [
+    0.5898,
+    0.7455
+   ],
+   "union": 223,
+   "U": 0.8614,
+   "w4": 0.15,
+   "w5": 0.15,
+   "ALL_exact": 0.969,
+   "d_h4": 0.0639,
+   "d_h4_ci": [
+    0.0162,
+    0.1202
+   ],
+   "d_h5": 0.0685,
+   "d_h5_ci": [
+    0.0291,
+    0.1129
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9375,
+   "full": 0.6598,
+   "pure": 0.0044,
+   "unk": 0.0,
+   "div": 0.9905,
+   "h4": 0.598,
+   "h5": 0.2754,
+   "full_ci": [
+    0.5841,
+    0.7355
+   ],
+   "union": 240,
+   "U": 0.8501,
+   "w4": 0.3,
+   "w5": 0.3,
+   "ALL_exact": 0.938,
+   "d_h4": 0.0915,
+   "d_h4_ci": [
+    0.0389,
+    0.1507
+   ],
+   "d_h5": 0.116,
+   "d_h5_ci": [
+    0.0661,
+    0.1701
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9375,
+   "full": 0.6427,
+   "pure": 0.0044,
+   "unk": 0.0,
+   "div": 0.9905,
+   "h4": 0.6131,
+   "h5": 0.2917,
+   "full_ci": [
+    0.5661,
+    0.7181
+   ],
+   "union": 243,
+   "U": 0.8454,
+   "w4": 0.6,
+   "w5": 0.6,
+   "ALL_exact": 0.938,
+   "d_h4": 0.1066,
+   "d_h4_ci": [
+    0.0511,
+    0.1672
+   ],
+   "d_h5": 0.1324,
+   "d_h5_ci": [
+    0.0805,
+    0.1852
+   ]
+  }
+ ],
+ "t2_passing": [],
+ "reference": {
+  "round13": {
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0,
+   "punct_attach": 1.0
+  },
+  "sym14": {
+   "ALL": 0.969,
+   "sym_attach": 1.0,
+   "bitexact": false
+  }
+ },
+ "note": "T1b 分级贴附按训练流一致率阈值；T2 高阶命中只用训练流 4/5-gram；判据一字未改；配对 bootstrap 10000 次"
+}
