@@ -3,7 +3,7 @@
  "branch": "feat/sgc-revival",
  "method": "read-only git commands; NO merge/rebase/checkout/push",
  "disclaimer": "Path-level conflict surface only; empty overlap does NOT prove semantic compatibility.",
- "common_base": "82ba9294",
+ "common_base": "58e89424",
  "main_tip": {
   "sha": "58e8942",
   "date": "2027-01-01",
@@ -27,17 +27,17 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "7644340",
+   "sha": "eeb5c1a",
    "date": "2027-01-01",
-   "subject": "feat(revival): cross-document reference graph, quotePath fix, dangling-reference audit",
-   "n_commits": 98,
-   "n_files": 555
+   "subject": "feat(revival): ingest r26 solver-paradigm ceiling, regen audits",
+   "n_commits": 101,
+   "n_files": 563
   }
  },
  "branches": {
   "origin/feat/easy-reservoir": {
    "base": "e79cc398",
-   "common_base": "82ba9294",
+   "common_base": "58e89424",
    "n_ahead": 6,
    "n_behind": 29,
    "n_unique_commits": 6,
@@ -116,12 +116,12 @@
    "added_by_dir": {}
   },
   "origin/feat/sgc-revival": {
-   "base": "82ba9294",
-   "common_base": "82ba9294",
-   "n_ahead": 18,
-   "n_behind": 1,
-   "n_unique_commits": 18,
-   "n_merge_commits": 5,
+   "base": "58e89424",
+   "common_base": "58e89424",
+   "n_ahead": 20,
+   "n_behind": 0,
+   "n_unique_commits": 20,
+   "n_merge_commits": 6,
    "commits": [
     {
      "sha": "67dad8f",
@@ -229,6 +229,18 @@
      "sha": "7644340",
      "date": "2027-01-01",
      "subject": "feat(revival): cross-document reference graph, quotePath fix, dangling-reference audit",
+     "is_merge": false
+    },
+    {
+     "sha": "dbbe45c",
+     "date": "2027-01-01",
+     "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
+     "is_merge": true
+    },
+    {
+     "sha": "eeb5c1a",
+     "date": "2027-01-01",
+     "subject": "feat(revival): ingest r26 solver-paradigm ceiling, regen audits",
      "is_merge": false
     }
    ],
@@ -364,7 +376,7 @@
  "n_cap_changed": 7,
  "n_rev_changed": 46,
  "summary": {
-  "common_base": "82ba9294",
+  "common_base": "58e89424",
   "main_tip": "58e8942",
   "caps": {
    "origin/main": {
@@ -378,9 +390,9 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "7644340",
-    "n_files": 555,
-    "n_commits": 98
+    "sha": "eeb5c1a",
+    "n_files": 563,
+    "n_commits": 101
    }
   },
   "n_cap_added": 0,
@@ -390,9 +402,9 @@
   "n_cross": 0,
   "merge_compatible": true,
   "cap_behind": 29,
-  "rev_behind": 1,
+  "rev_behind": 0,
   "cap_base": "e79cc398",
-  "rev_base": "82ba9294",
+  "rev_base": "58e89424",
   "n_cap_changed": 7,
   "n_rev_changed": 46,
   "cap_dirs": {
@@ -411,14 +423,14 @@
  },
  "checks": {
   "DIVERGENCE_ACCOUNTED": true,
-  "REV_SYNCED_AHEAD": false,
+  "REV_SYNCED_AHEAD": true,
   "NO_PATH_OVERLAP": true,
   "MERGE_COMPATIBLE": true,
   "COMPLEMENTARY_FOOTPRINTS": true,
   "TIMELINE_COMPLETE": true,
   "MAIN_FILES_DISJOINT": true,
-  "MAIN_UNTOUCHED_BY_THIS_BRANCH": false,
+  "MAIN_UNTOUCHED_BY_THIS_BRANCH": true,
   "READ_ONLY": true
  },
- "ALL_PASS": false
+ "ALL_PASS": true
 }
