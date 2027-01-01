@@ -66,8 +66,8 @@
   },
   {
    "path": "docs/REVIVAL_DEV_ROUND11.md",
-   "n_lines": 85,
-   "n_bytes": 4125,
+   "n_lines": 96,
+   "n_bytes": 4680,
    "n_current_section_lines": 0
   }
  ],
@@ -80,7 +80,7 @@
   "compat_importable": 23,
   "buried_executables": 9,
   "missing_names": 20,
-  "cli_entries": 40,
+  "cli_entries": 42,
   "revived_modules": 8,
   "core_checks": 9,
   "acceptance_checks": 161,
@@ -189,8 +189,8 @@
   {
    "key": "cli_entries",
    "doc": "docs/REVIVED_MODULES.md",
-   "value": 40,
-   "truth": 40,
+   "value": 42,
+   "truth": 42,
    "scope": "CURRENT_EXACT",
    "ok": true
   },
@@ -279,7 +279,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 18,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -287,7 +287,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 28,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -383,7 +383,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVAL_DEV_ROUND3.md",
    "value": 18,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -391,7 +391,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVAL_DEV_ROUND3.md",
    "value": 18,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -399,7 +399,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVAL_DEV_ROUND3.md",
    "value": 18,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -511,7 +511,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 22,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -687,7 +687,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 28,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -695,7 +695,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 28,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -839,7 +839,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVAL_DEV_ROUND6.md",
    "value": 32,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -847,7 +847,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVAL_DEV_ROUND6.md",
    "value": 32,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -879,7 +879,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVAL_DEV_ROUND7.md",
    "value": 35,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -895,7 +895,7 @@
    "key": "cli_entries",
    "doc": "docs/REVIVAL_DEV_ROUND8.md",
    "value": 35,
-   "truth": 40,
+   "truth": 42,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -1041,7 +1041,7 @@
   "CURRENT_EXACT": 8,
   "STRUCTURAL_CONSTANT": 4
  },
- "head": "fe50539",
+ "head": "2b2bcfc",
  "summary": {
   "n_docs": 11,
   "n_claim_specs": 12,

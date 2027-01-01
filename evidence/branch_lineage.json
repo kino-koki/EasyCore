@@ -27,10 +27,10 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "fe50539",
+   "sha": "2b2bcfc",
    "date": "2027-01-01",
-   "subject": "feat(revival): ingest main arch1..5 architecture line, adapt audit bars precisely",
-   "n_commits": 116,
+   "subject": "fix(revival): give arch-line orphans verifiable CLI reasons, register the two real entries",
+   "n_commits": 117,
    "n_files": 593
   }
  },
@@ -118,9 +118,9 @@
   "origin/feat/sgc-revival": {
    "base": "4cc96516",
    "common_base": "4cc96516",
-   "n_ahead": 29,
+   "n_ahead": 30,
    "n_behind": 0,
-   "n_unique_commits": 29,
+   "n_unique_commits": 30,
    "n_merge_commits": 8,
    "commits": [
     {
@@ -295,6 +295,12 @@
      "sha": "fe50539",
      "date": "2027-01-01",
      "subject": "feat(revival): ingest main arch1..5 architecture line, adapt audit bars precisely",
+     "is_merge": false
+    },
+    {
+     "sha": "2b2bcfc",
+     "date": "2027-01-01",
+     "subject": "fix(revival): give arch-line orphans verifiable CLI reasons, register the two real entries",
      "is_merge": false
     }
    ],
@@ -605,9 +611,9 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "fe50539",
+    "sha": "2b2bcfc",
     "n_files": 593,
-    "n_commits": 116
+    "n_commits": 117
    }
   },
   "n_cap_added": 0,

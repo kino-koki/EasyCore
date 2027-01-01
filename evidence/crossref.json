@@ -186,7 +186,7 @@
   {
    "module": "verify",
    "path": "easycore/verify.py",
-   "n_docs": 37,
+   "n_docs": 38,
    "docs": [
     "README.md",
     "docs/EASY_ARCH_ROUND1.md",
@@ -371,6 +371,37 @@
    "has_code_edges": false
   },
   {
+   "module": "entry_health",
+   "path": "easycore/entry_health.py",
+   "n_docs": 7,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND10.md",
+    "docs/REVIVAL_DEV_ROUND11.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND9.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "__main__",
+   "path": "easycore/__main__.py",
+   "n_docs": 6,
+   "docs": [
+    "README.md",
+    "docs/EASY_RESERVOIR.md",
+    "docs/ICSP_FREE_PRETRAIN.md",
+    "docs/REVIVAL_DEV_ROUND11.md",
+    "docs/REVIVED_MODULES.md",
+    "speak/power_up3/第三轮变强报告.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
    "module": "compat",
    "path": "easycore/compat.py",
    "n_docs": 6,
@@ -401,21 +432,6 @@
    "has_code_edges": true
   },
   {
-   "module": "entry_health",
-   "path": "easycore/entry_health.py",
-   "n_docs": 6,
-   "docs": [
-    "docs/REVIVAL_DEV_ROUND10.md",
-    "docs/REVIVAL_DEV_ROUND5.md",
-    "docs/REVIVAL_DEV_ROUND6.md",
-    "docs/REVIVAL_DEV_ROUND7.md",
-    "docs/REVIVAL_DEV_ROUND9.md",
-    "docs/REVIVED_MODULES.md"
-   ],
-   "n_import_consumers": 0,
-   "has_code_edges": false
-  },
-  {
    "module": "reverse_deps",
    "path": "easycore/reverse_deps.py",
    "n_docs": 6,
@@ -426,20 +442,6 @@
     "docs/REVIVAL_DEV_ROUND8.md",
     "docs/REVIVAL_DEV_ROUND9.md",
     "docs/REVIVED_MODULES.md"
-   ],
-   "n_import_consumers": 0,
-   "has_code_edges": false
-  },
-  {
-   "module": "__main__",
-   "path": "easycore/__main__.py",
-   "n_docs": 5,
-   "docs": [
-    "README.md",
-    "docs/EASY_RESERVOIR.md",
-    "docs/ICSP_FREE_PRETRAIN.md",
-    "docs/REVIVED_MODULES.md",
-    "speak/power_up3/第三轮变强报告.md"
    ],
    "n_import_consumers": 0,
    "has_code_edges": false
@@ -3898,7 +3900,7 @@
    ],
    [
     "verify",
-    37,
+    38,
     0
    ],
    [

@@ -5,7 +5,7 @@
  "disclaimer": "No-consumer is NOT dead code: CLI/subprocess/audit modules do not appear in import graphs. NEEDS_REVIEW entries are reported honestly, never whitened or deleted.",
  "n_orphans": 49,
  "n_registered": 90,
- "n_cli_entries": 40,
+ "n_cli_entries": 42,
  "by_reason": {
   "AUDIT_MODULE": {
    "n": 1,
@@ -30,7 +30,7 @@
    ]
   },
   "CLI_ENTRY": {
-   "n": 23,
+   "n": 25,
    "samples": [
     "easycore/__init__.py",
     "easycore/__main__.py",
@@ -51,11 +51,9 @@
    ]
   },
   "NEEDS_REVIEW": {
-   "n": 3,
+   "n": 1,
    "samples": [
-    "easycore/core_forever7.py",
-    "easycore/regret.py",
-    "easycore/shards.py"
+    "easycore/core_forever7.py"
    ]
   },
   "SELF_CONTAINED_SCRIPT": {
@@ -71,20 +69,18 @@
   }
  },
  "reason_counts": {
-  "CLI_ENTRY": 23,
+  "CLI_ENTRY": 25,
   "AUDIT_MODULE": 1,
-  "NEEDS_REVIEW": 3,
+  "NEEDS_REVIEW": 1,
   "EXTERNAL_SUBSTRATE": 5,
   "BURIED_EXECUTABLE": 5,
   "SELF_CONTAINED_SCRIPT": 11,
   "BUILD_TOOL": 1
  },
  "needs_review": [
-  "easycore/core_forever7.py",
-  "easycore/regret.py",
-  "easycore/shards.py"
+  "easycore/core_forever7.py"
  ],
- "n_needs_review": 3,
+ "n_needs_review": 1,
  "explanation_definitions": {
   "CLI_ENTRY": "由导航入口以子进程直接调用，不经过 import",
   "EXTERNAL_SUBSTRATE": "依赖仓库外会话数据底座 / subprocess，仓库内无消费者属预期",
@@ -251,9 +247,9 @@
    "scope": "core",
    "external_deps": false,
    "call_deps": false,
-   "reason": "NEEDS_REVIEW",
-   "explanation": "无以上任一理由，如实登记待复核，不洗白不删除",
-   "in_cli_entries": false
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
   },
   {
    "path": "easycore/reproduce.py",
@@ -301,9 +297,9 @@
    "scope": "core",
    "external_deps": false,
    "call_deps": false,
-   "reason": "NEEDS_REVIEW",
-   "explanation": "无以上任一理由，如实登记待复核，不洗白不删除",
-   "in_cli_entries": false
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true
   },
   {
    "path": "easycore/signature_audit.py",
@@ -588,20 +584,18 @@
  ],
  "summary": {
   "n_orphans": 49,
-  "n_needs_review": 3,
+  "n_needs_review": 1,
   "reason_counts": {
-   "CLI_ENTRY": 23,
+   "CLI_ENTRY": 25,
    "AUDIT_MODULE": 1,
-   "NEEDS_REVIEW": 3,
+   "NEEDS_REVIEW": 1,
    "EXTERNAL_SUBSTRATE": 5,
    "BURIED_EXECUTABLE": 5,
    "SELF_CONTAINED_SCRIPT": 11,
    "BUILD_TOOL": 1
   },
   "needs_review": [
-   "easycore/core_forever7.py",
-   "easycore/regret.py",
-   "easycore/shards.py"
+   "easycore/core_forever7.py"
   ]
  },
  "checks": {
@@ -611,8 +605,8 @@
   "CLI_ENTRIES_RECOGNIZED": true,
   "EXTERNAL_SUBSTRATE_RECOGNIZED": true,
   "REASON_TAXONOMY_COVERED": true,
-  "NEEDS_REVIEW_BOUNDED_AND_HONEST": false,
+  "NEEDS_REVIEW_BOUNDED_AND_HONEST": true,
   "NO_ORPHAN_DELETED": true
  },
- "ALL_PASS": false
+ "ALL_PASS": true
 }

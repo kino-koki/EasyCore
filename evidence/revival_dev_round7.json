@@ -156,7 +156,7 @@
   "ALL_PASS": true,
   "n_checks": 8,
   "n_modules_verified": 8,
-  "elapsed_s": 0.21
+  "elapsed_s": 0.2
  },
  "contract_index": {
   "n_contracts": 16,
@@ -306,9 +306,9 @@
   "BL_MAIN_FILES_DISJOINT": true,
   "BL_MAIN_UNTOUCHED_BY_THIS_BRANCH": true,
   "BL_READ_ONLY": true,
-  "EH_EVIDENCE_PRESENT": true,
-  "EH_ALL_EXECUTED_HEALTHY": true,
-  "EH_ALL_ACCEPTANCE_PASS": true,
+  "EH_EVIDENCE_PRESENT": false,
+  "EH_ALL_EXECUTED_HEALTHY": false,
+  "EH_ALL_ACCEPTANCE_PASS": false,
   "EH_ALL_INFORMATIONAL_OK": true,
   "EH_NO_TRACEBACK": true,
   "EH_NO_TIMEOUT": true,
@@ -319,7 +319,7 @@
   "EH_CIRCULAR_EXCLUSION_HONEST": true,
   "EH_SLOW_EXCLUSION_HONEST": true,
   "EH_READ_ONLY_SCOPE": true,
-  "RP_EVIDENCE_PRESENT": false,
+  "RP_EVIDENCE_PRESENT": true,
   "RP_CONTRACTS_UNIQUE": true,
   "RP_ALL_CONTRACT_FILES_EXIST": true,
   "RP_ALL_COMMANDS_EXIST": true,
@@ -330,17 +330,17 @@
   "RP_NO_SILENT_HISTORY_REWRITE": true,
   "RP_REPLAY_SCOPE_HONEST": true,
   "RP_REPLAY_NO_UNEXPECTED_STALE": true,
-  "RP_REPLAY_NO_UNEXPECTED_FAILURE": false,
-  "RP_REPLAY_COVERS_CONTRACTS": false,
+  "RP_REPLAY_NO_UNEXPECTED_FAILURE": true,
+  "RP_REPLAY_COVERS_CONTRACTS": true,
   "RP_REPLAY_SCOPE_DISCLOSED": true,
-  "OL_EVIDENCE_PRESENT": false,
+  "OL_EVIDENCE_PRESENT": true,
   "OL_REVERSE_EVIDENCE_PRESENT": true,
   "OL_ALL_ORPHANS_CLASSIFIED": true,
   "OL_NO_UNLABELLED_REASON": true,
   "OL_CLI_ENTRIES_RECOGNIZED": true,
   "OL_EXTERNAL_SUBSTRATE_RECOGNIZED": true,
   "OL_REASON_TAXONOMY_COVERED": true,
-  "OL_NEEDS_REVIEW_BOUNDED_AND_HONEST": false,
+  "OL_NEEDS_REVIEW_BOUNDED_AND_HONEST": true,
   "OL_NO_ORPHAN_DELETED": true,
   "SL_EVIDENCE_PRESENT": true,
   "SL_SPEAK_TREE_PRESENT": true,
@@ -377,8 +377,8 @@
   "CROSSREF_SUBSTANCE": true,
   "SPEAK_LINEAGE_SUBSTANCE": true,
   "REPRODUCIBILITY_SUBSTANCE": true,
-  "ORPHAN_LEDGER_SUBSTANCE": false,
-  "ENTRY_HEALTH_SUBSTANCE": true,
+  "ORPHAN_LEDGER_SUBSTANCE": true,
+  "ENTRY_HEALTH_SUBSTANCE": false,
   "DEPAUDIT_ALL_FILES_PARSE": true,
   "DEPAUDIT_NO_REGISTRY_DRIFT": true,
   "DEPAUDIT_NO_UNVERIFIED_DEPS": true,
@@ -420,7 +420,7 @@
   "REVIVE_DICTIONARY_CONSTRUCTIBLE": "",
   "REVIVE_AUDIT_MODULES_LIVE": "",
   "REVIVE_SYNTHETIC_HONEST": "disclaimer explicitly forbids capability claims",
-  "REVIVE_ALL_MODULES": "8 modules / 8 checks / 0.21s",
+  "REVIVE_ALL_MODULES": "8 modules / 8 checks / 0.2s",
   "CONTRACT_INDEX_COMPLETE": "16 contracts / 646 lines / 37972 B",
   "CONTRACT_INDEX_CRITERIA": "gradcheck=14 CI95=4 bootstrap=3",
   "CONTRACT_INDEX_QUERYABLE": "find(\"bootstrap\")=3, by_axis(\"bpc\")=15",
@@ -545,7 +545,7 @@
   "EVMAP_SUBSTANCE": "173 files / 19 groups / 8 crossdir links",
   "evidence_map": {
    "n_files": 173,
-   "n_bytes": 2008777,
+   "n_bytes": 2009754,
    "n_groups": 19,
    "n_unclassified": 0,
    "n_contract_links": 16,
@@ -760,9 +760,9 @@
      "n_commits": 58
     },
     "origin/feat/sgc-revival": {
-     "sha": "fe50539",
+     "sha": "2b2bcfc",
      "n_files": 593,
-     "n_commits": 116
+     "n_commits": 117
     }
    },
    "n_cap_added": 0,
@@ -810,35 +810,36 @@
   "EH_SLOW_EXCLUSION_HONEST": "",
   "EH_READ_ONLY_SCOPE": "",
   "eh_audit": {
-   "n_entries": 40,
-   "n_executed": 24,
+   "n_entries": 42,
+   "n_executed": 25,
    "n_healthy": 24,
-   "n_unhealthy": 0,
-   "n_excluded": 16,
-   "n_acceptance": 24,
-   "n_informational": 15,
+   "n_unhealthy": 1,
+   "n_excluded": 17,
+   "n_acceptance": 25,
+   "n_informational": 16,
    "n_diagnostic": 1,
    "statuses": {
     "OK": 23,
-    "SLOW_EXCLUDED": 1,
+    "UNHEALTHY": 1,
+    "SLOW_EXCLUDED": 2,
     "DIAGNOSTIC_EXPECTED": 1,
     "CIRCULAR_EXCLUDED": 1,
     "SELF_EXCLUDED": 2,
     "BOOTSTRAP_EXCLUDED": 12
    },
-   "total_elapsed_s": 271.63,
+   "total_elapsed_s": 297.43,
    "slowest": [
     {
      "cmd": "python harness/revive_audit.py",
-     "elapsed_s": 64.36
-    },
-    {
-     "cmd": "python -m easycore.branch_lineage --timeline",
-     "elapsed_s": 43.05
+     "elapsed_s": 73.01
     },
     {
      "cmd": "python -m easycore.branch_lineage",
-     "elapsed_s": 40.86
+     "elapsed_s": 43.06
+    },
+    {
+     "cmd": "python -m easycore.branch_lineage --timeline",
+     "elapsed_s": 41.48
     }
    ]
   },
@@ -876,20 +877,18 @@
   "OL_NO_ORPHAN_DELETED": "",
   "ol_audit": {
    "n_orphans": 49,
-   "n_needs_review": 3,
+   "n_needs_review": 1,
    "reason_counts": {
-    "CLI_ENTRY": 23,
+    "CLI_ENTRY": 25,
     "AUDIT_MODULE": 1,
-    "NEEDS_REVIEW": 3,
+    "NEEDS_REVIEW": 1,
     "EXTERNAL_SUBSTRATE": 5,
     "BURIED_EXECUTABLE": 5,
     "SELF_CONTAINED_SCRIPT": 11,
     "BUILD_TOOL": 1
    },
    "needs_review": [
-    "easycore/core_forever7.py",
-    "easycore/regret.py",
-    "easycore/shards.py"
+    "easycore/core_forever7.py"
    ]
   },
   "SL_EVIDENCE_PRESENT": "speak_lineage.json",
@@ -964,7 +963,7 @@
     ],
     [
      "verify",
-     37,
+     38,
      0
     ],
     [
@@ -1023,8 +1022,8 @@
   "CROSSREF_SUBSTANCE": "136 md / 423 refs / 92 relative / 285 cross-zone / 8 dangling",
   "SPEAK_LINEAGE_SUBSTANCE": "263 files / 27 FREEZE / 26 shared edges / 10 turns",
   "REPRODUCIBILITY_SUBSTANCE": "14 reproducible / 5 archive / 40 external",
-  "ORPHAN_LEDGER_SUBSTANCE": "49 orphans / 3 needs_review / 7 reasons",
-  "ENTRY_HEALTH_SUBSTANCE": "24 executed / 0 unhealthy / 16 excluded",
+  "ORPHAN_LEDGER_SUBSTANCE": "49 orphans / 1 needs_review / 7 reasons",
+  "ENTRY_HEALTH_SUBSTANCE": "25 executed / 1 unhealthy / 17 excluded",
   "DEPAUDIT_ALL_FILES_PARSE": "",
   "DEPAUDIT_NO_REGISTRY_DRIFT": "",
   "DEPAUDIT_NO_UNVERIFIED_DEPS": "",
@@ -1099,11 +1098,11 @@
   "OVERVIEW_AUDITS_PASS": "",
   "OVERVIEW_ENTRIES_EXIST": "",
   "OVERVIEW_SYNTHETIC_HONEST": "",
-  "OVERVIEW_ENTRIES": "40 CLI entries",
+  "OVERVIEW_ENTRIES": "42 CLI entries",
   "overview": {
    "title": "EasyCore 仓库统一导航",
    "branch": "feat/sgc-revival",
-   "head": "fe50539",
+   "head": "2b2bcfc",
    "base_main": "4cc9651",
    "registry": {
     "n_modules": 90,
@@ -1227,6 +1226,14 @@
     {
      "cmd": "python -m easycore --verify-icsp",
      "desc": "ICSP 零训练模式断言"
+    },
+    {
+     "cmd": "python -m easycore --verify-regret",
+     "desc": "arch5 遗憾界 7 条可运行断言"
+    },
+    {
+     "cmd": "python -m easycore --adapt-shards",
+     "desc": "arch4/arch2 1B-token 分片适配（重型）"
     },
     {
      "cmd": "python -m easycore --verify-cap",

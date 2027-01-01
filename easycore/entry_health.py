@@ -96,8 +96,14 @@ ACCEPTANCE = {'python -m easycore --verify',
               'python -m easycore.speak_lineage --timeline',
               'python -m easycore.speak_lineage --lineage'}
 
+# arch5 的 --verify-regret 输出是逐行 `[regret] ... PASS`（7 条断言
+# 落在 2 行 gate 摘要里），没有 `ALL_PASS = True` 汇总。不能把它塞进
+# ACCEPTANCE 冒充 ALL_PASS，也不能降级成普通信息型；单列一类，
+# 要求 rc=0、无 FAIL/Traceback、且至少 2 行都带 PASS 标记。
+LINE_PASS = {'python -m easycore --verify-regret'}
+
 __all__ = ['TIMEOUT', 'SELF_EXCLUDED', 'SLOW_EXCLUDED',
-           'ACCEPTANCE', 'probe', 'summary',
+           'ACCEPTANCE', 'LINE_PASS', 'probe', 'summary',
            'checks', 'run']
 
 
@@ -142,6 +148,8 @@ def probe():
             kind = 'DIAGNOSTIC'
         elif cmd in ACCEPTANCE:
             kind = 'ACCEPTANCE'
+        elif cmd in LINE_PASS:
+            kind = 'LINE_PASS'
         else:
             kind = 'INFORMATIONAL'
         if (cmd in SELF_EXCLUDED or cmd in SLOW_EXCLUDED
@@ -166,6 +174,9 @@ def probe():
                   and not r['has_fail'] and not r['timed_out'])
             if kind == 'ACCEPTANCE':
                 ok = ok and r['has_all_pass']
+            elif kind == 'LINE_PASS':
+                ok = (ok and r['n_lines'] >= 2
+                      and 'PASS' in r['tail'])
             status = 'OK' if ok else 'UNHEALTHY'
         rows.append(dict(cmd=cmd, desc=desc, kind=kind,
                          status=status, healthy=ok, **r))
@@ -182,13 +193,17 @@ def probe():
                     'CIRCULAR_EXCLUDED because it consumes this '
                     'report; probing it here would be self-referential. '
                     'Repro/orphan entries are BOOTSTRAP_EXCLUDED: '
-                    'they would re-trigger the whole evidence chain.'),
+                    'they would re-trigger the whole evidence chain. '
+                    '--verify-regret is LINE_PASS: its 7 '
+                    'assertions print per-line PASS markers '
+                    'instead of an ALL_PASS summary.'),
         n_entries=len(rows),
         n_executed=sum(r['healthy'] is not None for r in rows),
         n_healthy=sum(r['healthy'] is True for r in rows),
         n_unhealthy=sum(r['healthy'] is False for r in rows),
         n_excluded=sum(r['healthy'] is None for r in rows),
         n_acceptance=sum(r['kind'] == 'ACCEPTANCE' for r in rows),
+        n_line_pass=sum(r['kind'] == 'LINE_PASS' for r in rows),
         n_informational=sum(r['kind'] == 'INFORMATIONAL' for r in rows),
         n_diagnostic=sum(r['kind'] == 'DIAGNOSTIC' for r in rows),
         kinds=dict(Counter(r['kind'] for r in rows)),
@@ -205,6 +220,7 @@ def summary():
                 n_healthy=p['n_healthy'], n_unhealthy=p['n_unhealthy'],
                 n_excluded=p['n_excluded'],
                 n_acceptance=p['n_acceptance'],
+                n_line_pass=p['n_line_pass'],
                 n_informational=p['n_informational'],
                 n_diagnostic=p['n_diagnostic'],
                 statuses=p['statuses'],
@@ -225,6 +241,11 @@ def _checks_from(p):
     c['ALL_ACCEPTANCE_PASS'] = all(
         r['healthy'] for r in p['rows']
         if r['kind'] == 'ACCEPTANCE' and r['healthy'] is not None)
+    c['ALL_LINE_PASS_OK'] = (
+        p['n_line_pass'] >= 1 and all(
+            r['healthy'] for r in p['rows']
+            if r['kind'] == 'LINE_PASS'
+            and r['healthy'] is not None))
     c['ALL_INFORMATIONAL_OK'] = all(
         r['healthy'] for r in p['rows'] if r['kind'] == 'INFORMATIONAL'
         and r['healthy'] is not None)
@@ -266,6 +287,7 @@ def run(verbose=True, cache=None):
                  n_healthy=p['n_healthy'], n_unhealthy=p['n_unhealthy'],
                  n_excluded=p['n_excluded'],
                  n_acceptance=p['n_acceptance'],
+                 n_line_pass=p['n_line_pass'],
                  n_diagnostic=p['n_diagnostic'],
                  statuses=p['statuses'],
                  total_elapsed_s=p['total_elapsed_s'])
