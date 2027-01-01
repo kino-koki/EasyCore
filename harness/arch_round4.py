@@ -144,19 +144,25 @@ def state_and_resume():
     """零新增状态 + checkpoint/resume 逐位等价（新档）。"""
     from easycore.prequential import ByteTokenizer, PrequentialRunner
     s = ByteTokenizer(V=V).encode_bytes(README)[:4000]
+    import tempfile
     out = {}
     for arm in ARMS:
         c = cfg_of(arm)
         m = EA.Easy(**c)
         a = PrequentialRunner(**c)
         a.run(s[:2000], window=10 ** 9, log=False)
-        p = '/data/workspace/_r4_resume_{}.npz'.format(arm)
-        a.save(p)
-        b = PrequentialRunner.load(p)
-        ob = b.run(s[2000:], window=10 ** 9, log=False)
-        d = PrequentialRunner(**c)
-        od = d.run(s, window=10 ** 9, log=False)
-        os.remove(p)
+        # 架构第七轮：临时 checkpoint 改用 tempfile（CI 无 /data/workspace）
+        fd, p = tempfile.mkstemp(prefix='_r4_resume_', suffix='.npz')
+        os.close(fd)
+        try:
+            a.save(p)
+            b = PrequentialRunner.load(p)
+            ob = b.run(s[2000:], window=10 ** 9, log=False)
+            d = PrequentialRunner(**c)
+            od = d.run(s, window=10 ** 9, log=False)
+        finally:
+            if os.path.isfile(p):
+                os.remove(p)
         out[arm] = dict(state_bytes=m.state_bytes, K=m.K,
                         gate_mode=m.gate_mode,
                         slot_shrink=m.slot_shrink,
