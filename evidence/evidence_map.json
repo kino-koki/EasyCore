@@ -1,0 +1,1541 @@
+{
+ "title": "EasyCore 证据归属图",
+ "branch": "feat/sgc-revival",
+ "method": "filename/path rules only; NO file content read, NO conclusion parsed, NO contract verdict",
+ "disclaimer": "Grouping and links are naming-lineage, not proof: a file in a group does NOT certify the linked contract.",
+ "n_files": 157,
+ "n_bytes": 1523964,
+ "by_ext": {
+  "md": 18,
+  "json": 130,
+  "py": 9
+ },
+ "n_groups": 18,
+ "n_unclassified": 0,
+ "groups": [
+  {
+   "group": "p25_series",
+   "n_files": 29,
+   "n_bytes": 70266,
+   "exts": {
+    "json": 25,
+    "py": 4
+   },
+   "samples": [
+    "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.json",
+    "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py",
+    "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.json",
+    "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py",
+    "evidence/simplcore_sgc_crosscheck/p25_native_s10.json"
+   ],
+   "contract_links": [
+    "SGC_P25预注册.md"
+   ],
+   "registry_links": [
+    "buried_executable"
+   ]
+  },
+  {
+   "group": "p22_series",
+   "n_files": 18,
+   "n_bytes": 53746,
+   "exts": {
+    "json": 16,
+    "py": 2
+   },
+   "samples": [
+    "evidence/simplcore_sgc_crosscheck/p22_native_lr0p0003_s0.json",
+    "evidence/simplcore_sgc_crosscheck/p22_native_lr0p0003_s1.json",
+    "evidence/simplcore_sgc_crosscheck/p22_native_lr0p0003_s2.json",
+    "evidence/simplcore_sgc_crosscheck/p22_official_50m.json",
+    "evidence/simplcore_sgc_crosscheck/p22_official_50m.py"
+   ],
+   "contract_links": [
+    "SGC_P23预注册.md",
+    "SGC_最新口径总纲.md"
+   ],
+   "registry_links": [
+    "buried_executable"
+   ]
+  },
+  {
+   "group": "crosscheck_data",
+   "n_files": 16,
+   "n_bytes": 384297,
+   "exts": {
+    "json": 16
+   },
+   "samples": [
+    "evidence/simplcore_sgc_crosscheck/extrapolate_top.json",
+    "evidence/simplcore_sgc_crosscheck/final_verify_iso.json",
+    "evidence/simplcore_sgc_crosscheck/guards_iso.json",
+    "evidence/simplcore_sgc_crosscheck/p15_curve.json",
+    "evidence/simplcore_sgc_crosscheck/p19_guards.json"
+   ],
+   "contract_links": [],
+   "registry_links": [
+    "buried_executable"
+   ]
+  },
+  {
+   "group": "p23_series",
+   "n_files": 15,
+   "n_bytes": 44124,
+   "exts": {
+    "json": 14,
+    "py": 1
+   },
+   "samples": [
+    "evidence/simplcore_sgc_crosscheck/p23_native_g0p1_s4.json",
+    "evidence/simplcore_sgc_crosscheck/p23_native_g0p1_s5.json",
+    "evidence/simplcore_sgc_crosscheck/p23_native_g0p1_s6.json",
+    "evidence/simplcore_sgc_crosscheck/p23_official.json",
+    "evidence/simplcore_sgc_crosscheck/p23_official.py"
+   ],
+   "contract_links": [
+    "SGC_P23预注册.md"
+   ],
+   "registry_links": [
+    "buried_executable"
+   ]
+  },
+  {
+   "group": "cloud_evidence",
+   "n_files": 13,
+   "n_bytes": 74074,
+   "exts": {
+    "md": 8,
+    "json": 5
+   },
+   "samples": [
+    "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_DIAG_REPORT.md",
+    "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_FAST_REPORT.md",
+    "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_TRAIN_PREREG.md",
+    "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_TRAIN_REPORT.md",
+    "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/README.md"
+   ],
+   "contract_links": [],
+   "registry_links": []
+  },
+  {
+   "group": "p24_series",
+   "n_files": 11,
+   "n_bytes": 34764,
+   "exts": {
+    "json": 10,
+    "py": 1
+   },
+   "samples": [
+    "evidence/simplcore_sgc_crosscheck/p24_native_s7.json",
+    "evidence/simplcore_sgc_crosscheck/p24_native_s8.json",
+    "evidence/simplcore_sgc_crosscheck/p24_native_s9.json",
+    "evidence/simplcore_sgc_crosscheck/p24_official.json",
+    "evidence/simplcore_sgc_crosscheck/p24_official.py"
+   ],
+   "contract_links": [
+    "SGC_P24预注册.md"
+   ],
+   "registry_links": [
+    "buried_executable"
+   ]
+  },
+  {
+   "group": "spectral_dual",
+   "n_files": 10,
+   "n_bytes": 94649,
+   "exts": {
+    "json": 10
+   },
+   "samples": [
+    "evidence/sgc_84判定.json",
+    "evidence/sgc_FFT双形式等价.json",
+    "evidence/sgc_numpy_results.json",
+    "evidence/sgc_real_cost.json",
+    "evidence/sgc_real_cost_nc.json"
+   ],
+   "contract_links": [
+    "CONTRACT.md",
+    "CONTRACT_Q.md",
+    "CONTRACT_R.md"
+   ],
+   "registry_links": [
+    "dual_form",
+    "audit_cost"
+   ]
+  },
+  {
+   "group": "crosscheck_reports",
+   "n_files": 9,
+   "n_bytes": 106647,
+   "exts": {
+    "md": 8,
+    "json": 1
+   },
+   "samples": [
+    "evidence/simplcore_sgc_crosscheck/P22_正式50M端到端对照报告.md",
+    "evidence/simplcore_sgc_crosscheck/P23_正式50M定义内选型报告.md",
+    "evidence/simplcore_sgc_crosscheck/P24_正式50M统计强度报告.md",
+    "evidence/simplcore_sgc_crosscheck/P25_剩余项实证报告.md",
+    "evidence/simplcore_sgc_crosscheck/SGC_P23预注册.md"
+   ],
+   "contract_links": [
+    "SGC_P23预注册.md",
+    "SGC_P24预注册.md",
+    "SGC_P25预注册.md"
+   ],
+   "registry_links": []
+  },
+  {
+   "group": "revival_layer",
+   "n_files": 8,
+   "n_bytes": 225085,
+   "exts": {
+    "json": 8
+   },
+   "samples": [
+    "evidence/claim_audit.json",
+    "evidence/contract_verifiability.json",
+    "evidence/dependency_audit.json",
+    "evidence/evidence_map.json",
+    "evidence/revival_dev_round2.json"
+   ],
+   "contract_links": [],
+   "registry_links": [
+    "revival_layer"
+   ]
+  },
+  {
+   "group": "p_series_audit",
+   "n_files": 7,
+   "n_bytes": 133388,
+   "exts": {
+    "json": 7
+   },
+   "samples": [
+    "evidence/boundary_audit.json",
+    "evidence/capability_probe.json",
+    "evidence/final_check.json",
+    "evidence/ledger_matrix.json",
+    "evidence/p1_reuse.json"
+   ],
+   "contract_links": [],
+   "registry_links": [
+    "reservoir_series"
+   ]
+  },
+  {
+   "group": "kn_series",
+   "n_files": 4,
+   "n_bytes": 80221,
+   "exts": {
+    "json": 4
+   },
+   "samples": [
+    "evidence/kn_cap_mult.json",
+    "evidence/kn_continuation.json",
+    "evidence/kn_narrow_idx.json",
+    "evidence/kn_w.json"
+   ],
+   "contract_links": [],
+   "registry_links": [
+    "reservoir_series"
+   ]
+  },
+  {
+   "group": "sgc18_series",
+   "n_files": 4,
+   "n_bytes": 25607,
+   "exts": {
+    "json": 4
+   },
+   "samples": [
+    "evidence/sgc18_84判定.json",
+    "evidence/sgc18_便宜性总账.json",
+    "evidence/sgc18_校正.json",
+    "evidence/sgc18_流式对偶.json"
+   ],
+   "contract_links": [
+    "CONTRACT_OMEGA.md",
+    "CONTRACT_PSI.md"
+   ],
+   "registry_links": [
+    "spectral_core",
+    "contracts"
+   ]
+  },
+  {
+   "group": "v6_series",
+   "n_files": 4,
+   "n_bytes": 27205,
+   "exts": {
+    "json": 4
+   },
+   "samples": [
+    "evidence/sgcv6_18seeds终判.json",
+    "evidence/sgcv6_real_cost.json",
+    "evidence/sgcv6_特性核验.json",
+    "evidence/sgcv6_验伪与便宜性.json"
+   ],
+   "contract_links": [
+    "CONTRACT_Z.md",
+    "CONTRACT_OMEGA.md"
+   ],
+   "registry_links": [
+    "spectral_core",
+    "dual_form",
+    "audit_cost"
+   ]
+  },
+  {
+   "group": "reservoir_series",
+   "n_files": 3,
+   "n_bytes": 90684,
+   "exts": {
+    "json": 3
+   },
+   "samples": [
+    "evidence/easy_reservoir.json",
+    "evidence/icsp_free_pretrain.json",
+    "evidence/real_text_eval.json"
+   ],
+   "contract_links": [],
+   "registry_links": [
+    "reservoir_series"
+   ]
+  },
+  {
+   "group": "sgc_superpose",
+   "n_files": 2,
+   "n_bytes": 27207,
+   "exts": {
+    "md": 1,
+    "py": 1
+   },
+   "samples": [
+    "evidence/simplcore_sgc_crosscheck/SGC_多路叠加_家族收口_工程档案.md",
+    "evidence/simplcore_sgc_crosscheck/sgc_superpose.py"
+   ],
+   "contract_links": [],
+   "registry_links": [
+    "buried_executable"
+   ]
+  },
+  {
+   "group": "sgcbrk_series",
+   "n_files": 2,
+   "n_bytes": 24599,
+   "exts": {
+    "json": 2
+   },
+   "samples": [
+    "evidence/sgcbrk_84判定.json",
+    "evidence/sgcbrk_多重比较校正.json"
+   ],
+   "contract_links": [
+    "CONTRACT_PSI2.md"
+   ],
+   "registry_links": [
+    "contracts"
+   ]
+  },
+  {
+   "group": "index_meta",
+   "n_files": 1,
+   "n_bytes": 1040,
+   "exts": {
+    "md": 1
+   },
+   "samples": [
+    "evidence/INDEX.md"
+   ],
+   "contract_links": [],
+   "registry_links": []
+  },
+  {
+   "group": "judgement_d64",
+   "n_files": 1,
+   "n_bytes": 26361,
+   "exts": {
+    "json": 1
+   },
+   "samples": [
+    "evidence/判定_d64.json"
+   ],
+   "contract_links": [],
+   "registry_links": [
+    "contracts"
+   ]
+  }
+ ],
+ "contract_link_validation": {
+  "n_links": 16,
+  "n_valid": 16,
+  "invalid": [],
+  "crossdir_contract_docs": [
+   "SGC_P23预注册.md",
+   "SGC_P24预注册.md",
+   "SGC_P25预注册.md",
+   "SGC_最新口径总纲.md"
+  ],
+  "n_crossdir_links": 8,
+  "n_contracts_dir_files": 16
+ },
+ "registry_categories": {
+  "buried_executable": 6,
+  "dual_form": 2,
+  "audit_cost": 2,
+  "revival_layer": 1,
+  "reservoir_series": 3,
+  "spectral_core": 2,
+  "contracts": 3
+ },
+ "files": [
+  {
+   "path": "evidence/INDEX.md",
+   "rel": "INDEX.md",
+   "bytes": 1040,
+   "ext": "md",
+   "group": "index_meta"
+  },
+  {
+   "path": "evidence/boundary_audit.json",
+   "rel": "boundary_audit.json",
+   "bytes": 10738,
+   "ext": "json",
+   "group": "p_series_audit"
+  },
+  {
+   "path": "evidence/capability_probe.json",
+   "rel": "capability_probe.json",
+   "bytes": 71915,
+   "ext": "json",
+   "group": "p_series_audit"
+  },
+  {
+   "path": "evidence/claim_audit.json",
+   "rel": "claim_audit.json",
+   "bytes": 13321,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
+   "path": "evidence/contract_verifiability.json",
+   "rel": "contract_verifiability.json",
+   "bytes": 14247,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
+   "path": "evidence/dependency_audit.json",
+   "rel": "dependency_audit.json",
+   "bytes": 62304,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
+   "path": "evidence/easy_reservoir.json",
+   "rel": "easy_reservoir.json",
+   "bytes": 23624,
+   "ext": "json",
+   "group": "reservoir_series"
+  },
+  {
+   "path": "evidence/evidence_map.json",
+   "rel": "evidence_map.json",
+   "bytes": 40041,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
+   "path": "evidence/final_check.json",
+   "rel": "final_check.json",
+   "bytes": 2640,
+   "ext": "json",
+   "group": "p_series_audit"
+  },
+  {
+   "path": "evidence/icsp_free_pretrain.json",
+   "rel": "icsp_free_pretrain.json",
+   "bytes": 1923,
+   "ext": "json",
+   "group": "reservoir_series"
+  },
+  {
+   "path": "evidence/kn_cap_mult.json",
+   "rel": "kn_cap_mult.json",
+   "bytes": 18243,
+   "ext": "json",
+   "group": "kn_series"
+  },
+  {
+   "path": "evidence/kn_continuation.json",
+   "rel": "kn_continuation.json",
+   "bytes": 12107,
+   "ext": "json",
+   "group": "kn_series"
+  },
+  {
+   "path": "evidence/kn_narrow_idx.json",
+   "rel": "kn_narrow_idx.json",
+   "bytes": 21086,
+   "ext": "json",
+   "group": "kn_series"
+  },
+  {
+   "path": "evidence/kn_w.json",
+   "rel": "kn_w.json",
+   "bytes": 28785,
+   "ext": "json",
+   "group": "kn_series"
+  },
+  {
+   "path": "evidence/ledger_matrix.json",
+   "rel": "ledger_matrix.json",
+   "bytes": 18576,
+   "ext": "json",
+   "group": "p_series_audit"
+  },
+  {
+   "path": "evidence/p1_reuse.json",
+   "rel": "p1_reuse.json",
+   "bytes": 7989,
+   "ext": "json",
+   "group": "p_series_audit"
+  },
+  {
+   "path": "evidence/p5_low_order.json",
+   "rel": "p5_low_order.json",
+   "bytes": 14144,
+   "ext": "json",
+   "group": "p_series_audit"
+  },
+  {
+   "path": "evidence/real_text_eval.json",
+   "rel": "real_text_eval.json",
+   "bytes": 65137,
+   "ext": "json",
+   "group": "reservoir_series"
+  },
+  {
+   "path": "evidence/revival_dev_round2.json",
+   "rel": "revival_dev_round2.json",
+   "bytes": 8320,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
+   "path": "evidence/revival_dev_round3.json",
+   "rel": "revival_dev_round3.json",
+   "bytes": 16561,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
+   "path": "evidence/revival_dev_round4.json",
+   "rel": "revival_dev_round4.json",
+   "bytes": 19694,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
+   "path": "evidence/revival_inventory.json",
+   "rel": "revival_inventory.json",
+   "bytes": 50597,
+   "ext": "json",
+   "group": "revival_layer"
+  },
+  {
+   "path": "evidence/sgc18_84判定.json",
+   "rel": "sgc18_84判定.json",
+   "bytes": 16644,
+   "ext": "json",
+   "group": "sgc18_series"
+  },
+  {
+   "path": "evidence/sgc18_便宜性总账.json",
+   "rel": "sgc18_便宜性总账.json",
+   "bytes": 321,
+   "ext": "json",
+   "group": "sgc18_series"
+  },
+  {
+   "path": "evidence/sgc18_校正.json",
+   "rel": "sgc18_校正.json",
+   "bytes": 8032,
+   "ext": "json",
+   "group": "sgc18_series"
+  },
+  {
+   "path": "evidence/sgc18_流式对偶.json",
+   "rel": "sgc18_流式对偶.json",
+   "bytes": 610,
+   "ext": "json",
+   "group": "sgc18_series"
+  },
+  {
+   "path": "evidence/sgc_84判定.json",
+   "rel": "sgc_84判定.json",
+   "bytes": 16589,
+   "ext": "json",
+   "group": "spectral_dual"
+  },
+  {
+   "path": "evidence/sgc_FFT双形式等价.json",
+   "rel": "sgc_FFT双形式等价.json",
+   "bytes": 9288,
+   "ext": "json",
+   "group": "spectral_dual"
+  },
+  {
+   "path": "evidence/sgc_numpy_results.json",
+   "rel": "sgc_numpy_results.json",
+   "bytes": 39355,
+   "ext": "json",
+   "group": "spectral_dual"
+  },
+  {
+   "path": "evidence/sgc_real_cost.json",
+   "rel": "sgc_real_cost.json",
+   "bytes": 6644,
+   "ext": "json",
+   "group": "spectral_dual"
+  },
+  {
+   "path": "evidence/sgc_real_cost_nc.json",
+   "rel": "sgc_real_cost_nc.json",
+   "bytes": 1663,
+   "ext": "json",
+   "group": "spectral_dual"
+  },
+  {
+   "path": "evidence/sgc_多重比较校正.json",
+   "rel": "sgc_多重比较校正.json",
+   "bytes": 7898,
+   "ext": "json",
+   "group": "spectral_dual"
+  },
+  {
+   "path": "evidence/sgc_实质轴判定.json",
+   "rel": "sgc_实质轴判定.json",
+   "bytes": 8592,
+   "ext": "json",
+   "group": "spectral_dual"
+  },
+  {
+   "path": "evidence/sgc_实际便宜总账.json",
+   "rel": "sgc_实际便宜总账.json",
+   "bytes": 1041,
+   "ext": "json",
+   "group": "spectral_dual"
+  },
+  {
+   "path": "evidence/sgc_流式对偶.json",
+   "rel": "sgc_流式对偶.json",
+   "bytes": 997,
+   "ext": "json",
+   "group": "spectral_dual"
+  },
+  {
+   "path": "evidence/sgc_特性核验.json",
+   "rel": "sgc_特性核验.json",
+   "bytes": 2582,
+   "ext": "json",
+   "group": "spectral_dual"
+  },
+  {
+   "path": "evidence/sgcbrk_84判定.json",
+   "rel": "sgcbrk_84判定.json",
+   "bytes": 16598,
+   "ext": "json",
+   "group": "sgcbrk_series"
+  },
+  {
+   "path": "evidence/sgcbrk_多重比较校正.json",
+   "rel": "sgcbrk_多重比较校正.json",
+   "bytes": 8001,
+   "ext": "json",
+   "group": "sgcbrk_series"
+  },
+  {
+   "path": "evidence/sgcv6_18seeds终判.json",
+   "rel": "sgcv6_18seeds终判.json",
+   "bytes": 12487,
+   "ext": "json",
+   "group": "v6_series"
+  },
+  {
+   "path": "evidence/sgcv6_real_cost.json",
+   "rel": "sgcv6_real_cost.json",
+   "bytes": 7555,
+   "ext": "json",
+   "group": "v6_series"
+  },
+  {
+   "path": "evidence/sgcv6_特性核验.json",
+   "rel": "sgcv6_特性核验.json",
+   "bytes": 2388,
+   "ext": "json",
+   "group": "v6_series"
+  },
+  {
+   "path": "evidence/sgcv6_验伪与便宜性.json",
+   "rel": "sgcv6_验伪与便宜性.json",
+   "bytes": 4775,
+   "ext": "json",
+   "group": "v6_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/P22_正式50M端到端对照报告.md",
+   "rel": "simplcore_sgc_crosscheck/P22_正式50M端到端对照报告.md",
+   "bytes": 2888,
+   "ext": "md",
+   "group": "crosscheck_reports"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/P23_正式50M定义内选型报告.md",
+   "rel": "simplcore_sgc_crosscheck/P23_正式50M定义内选型报告.md",
+   "bytes": 2877,
+   "ext": "md",
+   "group": "crosscheck_reports"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/P24_正式50M统计强度报告.md",
+   "rel": "simplcore_sgc_crosscheck/P24_正式50M统计强度报告.md",
+   "bytes": 3986,
+   "ext": "md",
+   "group": "crosscheck_reports"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/P25_剩余项实证报告.md",
+   "rel": "simplcore_sgc_crosscheck/P25_剩余项实证报告.md",
+   "bytes": 8599,
+   "ext": "md",
+   "group": "crosscheck_reports"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/SGC_P23预注册.md",
+   "rel": "simplcore_sgc_crosscheck/SGC_P23预注册.md",
+   "bytes": 4623,
+   "ext": "md",
+   "group": "crosscheck_reports"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/SGC_P24预注册.md",
+   "rel": "simplcore_sgc_crosscheck/SGC_P24预注册.md",
+   "bytes": 4914,
+   "ext": "md",
+   "group": "crosscheck_reports"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/SGC_P25预注册.md",
+   "rel": "simplcore_sgc_crosscheck/SGC_P25预注册.md",
+   "bytes": 5259,
+   "ext": "md",
+   "group": "crosscheck_reports"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/SGC_多路叠加_家族收口_工程档案.md",
+   "rel": "simplcore_sgc_crosscheck/SGC_多路叠加_家族收口_工程档案.md",
+   "bytes": 10386,
+   "ext": "md",
+   "group": "sgc_superpose"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_DIAG_REPORT.md",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_DIAG_REPORT.md",
+   "bytes": 12145,
+   "ext": "md",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_FAST_REPORT.md",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_FAST_REPORT.md",
+   "bytes": 8230,
+   "ext": "md",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_TRAIN_PREREG.md",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_TRAIN_PREREG.md",
+   "bytes": 3540,
+   "ext": "md",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_TRAIN_REPORT.md",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/CLOUD_TRAIN_REPORT.md",
+   "bytes": 10907,
+   "ext": "md",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/README.md",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/README.md",
+   "bytes": 2903,
+   "ext": "md",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/SOURCE.md",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/SOURCE.md",
+   "bytes": 260,
+   "ext": "md",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/V7_CONT8_SUMMARY.json",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/V7_CONT8_SUMMARY.json",
+   "bytes": 8016,
+   "ext": "json",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/V7继续8收口_统计强度复核.md",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/V7继续8收口_统计强度复核.md",
+   "bytes": 11383,
+   "ext": "md",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/V7继续8预注册_统计强度复核.md",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/V7继续8预注册_统计强度复核.md",
+   "bytes": 5396,
+   "ext": "md",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/cloud_diag_results.json",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/cloud_diag_results.json",
+   "bytes": 1958,
+   "ext": "json",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/cloud_fast_guard.json",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/cloud_fast_guard.json",
+   "bytes": 1112,
+   "ext": "json",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/cloud_fast_results.json",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/cloud_fast_results.json",
+   "bytes": 3900,
+   "ext": "json",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/cloud_2a90288_evidence/cloud_train_results.json",
+   "rel": "simplcore_sgc_crosscheck/cloud_2a90288_evidence/cloud_train_results.json",
+   "bytes": 4324,
+   "ext": "json",
+   "group": "cloud_evidence"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/extrapolate_top.json",
+   "rel": "simplcore_sgc_crosscheck/extrapolate_top.json",
+   "bytes": 13975,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/final_verify_iso.json",
+   "rel": "simplcore_sgc_crosscheck/final_verify_iso.json",
+   "bytes": 19955,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/guards_iso.json",
+   "rel": "simplcore_sgc_crosscheck/guards_iso.json",
+   "bytes": 2893,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p15_curve.json",
+   "rel": "simplcore_sgc_crosscheck/p15_curve.json",
+   "bytes": 4543,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p19_guards.json",
+   "rel": "simplcore_sgc_crosscheck/p19_guards.json",
+   "bytes": 2320,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p19_knob.json",
+   "rel": "simplcore_sgc_crosscheck/p19_knob.json",
+   "bytes": 4485,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p19_robust.json",
+   "rel": "simplcore_sgc_crosscheck/p19_robust.json",
+   "bytes": 2375,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p20_tuned.json",
+   "rel": "simplcore_sgc_crosscheck/p20_tuned.json",
+   "bytes": 3640,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p21_guards.json",
+   "rel": "simplcore_sgc_crosscheck/p21_guards.json",
+   "bytes": 2257,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p21_lanes.json",
+   "rel": "simplcore_sgc_crosscheck/p21_lanes.json",
+   "bytes": 2309,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_native_lr0p0003_s0.json",
+   "rel": "simplcore_sgc_crosscheck/p22_native_lr0p0003_s0.json",
+   "bytes": 2356,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_native_lr0p0003_s1.json",
+   "rel": "simplcore_sgc_crosscheck/p22_native_lr0p0003_s1.json",
+   "bytes": 2356,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_native_lr0p0003_s2.json",
+   "rel": "simplcore_sgc_crosscheck/p22_native_lr0p0003_s2.json",
+   "bytes": 2356,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_official_50m.json",
+   "rel": "simplcore_sgc_crosscheck/p22_official_50m.json",
+   "bytes": 4093,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_official_50m.py",
+   "rel": "simplcore_sgc_crosscheck/p22_official_50m.py",
+   "bytes": 12040,
+   "ext": "py",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p00015_s0.json",
+   "rel": "simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p00015_s0.json",
+   "bytes": 2357,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p00015_s1.json",
+   "rel": "simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p00015_s1.json",
+   "bytes": 2358,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p00015_s2.json",
+   "rel": "simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p00015_s2.json",
+   "bytes": 2359,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0003_s0.json",
+   "rel": "simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0003_s0.json",
+   "bytes": 2359,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0003_s1.json",
+   "rel": "simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0003_s1.json",
+   "bytes": 2358,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0003_s2.json",
+   "rel": "simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0003_s2.json",
+   "bytes": 2360,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0006_s0.json",
+   "rel": "simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0006_s0.json",
+   "bytes": 2360,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0006_s1.json",
+   "rel": "simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0006_s1.json",
+   "bytes": 2359,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0006_s2.json",
+   "rel": "simplcore_sgc_crosscheck/p22_ssm_ltv_lr0p0006_s2.json",
+   "bytes": 2358,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_superpose_lr0p0003_s0.json",
+   "rel": "simplcore_sgc_crosscheck/p22_superpose_lr0p0003_s0.json",
+   "bytes": 2510,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_superpose_lr0p0003_s1.json",
+   "rel": "simplcore_sgc_crosscheck/p22_superpose_lr0p0003_s1.json",
+   "bytes": 2509,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p22_superpose_lr0p0003_s2.json",
+   "rel": "simplcore_sgc_crosscheck/p22_superpose_lr0p0003_s2.json",
+   "bytes": 2511,
+   "ext": "json",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_native_g0p1_s4.json",
+   "rel": "simplcore_sgc_crosscheck/p23_native_g0p1_s4.json",
+   "bytes": 2342,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_native_g0p1_s5.json",
+   "rel": "simplcore_sgc_crosscheck/p23_native_g0p1_s5.json",
+   "bytes": 2341,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_native_g0p1_s6.json",
+   "rel": "simplcore_sgc_crosscheck/p23_native_g0p1_s6.json",
+   "bytes": 2341,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_official.json",
+   "rel": "simplcore_sgc_crosscheck/p23_official.json",
+   "bytes": 2797,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_official.py",
+   "rel": "simplcore_sgc_crosscheck/p23_official.py",
+   "bytes": 9975,
+   "ext": "py",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_ssm_ltv_g0p1_s3.json",
+   "rel": "simplcore_sgc_crosscheck/p23_ssm_ltv_g0p1_s3.json",
+   "bytes": 2338,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_ssm_ltv_g0p1_s4.json",
+   "rel": "simplcore_sgc_crosscheck/p23_ssm_ltv_g0p1_s4.json",
+   "bytes": 2344,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_ssm_ltv_g0p1_s5.json",
+   "rel": "simplcore_sgc_crosscheck/p23_ssm_ltv_g0p1_s5.json",
+   "bytes": 2343,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_ssm_ltv_g0p1_s6.json",
+   "rel": "simplcore_sgc_crosscheck/p23_ssm_ltv_g0p1_s6.json",
+   "bytes": 2339,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_superpose_g0p1_s3.json",
+   "rel": "simplcore_sgc_crosscheck/p23_superpose_g0p1_s3.json",
+   "bytes": 2495,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_superpose_g0p1_s4.json",
+   "rel": "simplcore_sgc_crosscheck/p23_superpose_g0p1_s4.json",
+   "bytes": 2493,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_superpose_g0p1_s5.json",
+   "rel": "simplcore_sgc_crosscheck/p23_superpose_g0p1_s5.json",
+   "bytes": 2494,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_superpose_g0p1_s6.json",
+   "rel": "simplcore_sgc_crosscheck/p23_superpose_g0p1_s6.json",
+   "bytes": 2494,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_superpose_g0p25_s3.json",
+   "rel": "simplcore_sgc_crosscheck/p23_superpose_g0p25_s3.json",
+   "bytes": 2496,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p23_superpose_g0p4_s3.json",
+   "rel": "simplcore_sgc_crosscheck/p23_superpose_g0p4_s3.json",
+   "bytes": 2492,
+   "ext": "json",
+   "group": "p23_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_native_s7.json",
+   "rel": "simplcore_sgc_crosscheck/p24_native_s7.json",
+   "bytes": 2339,
+   "ext": "json",
+   "group": "p24_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_native_s8.json",
+   "rel": "simplcore_sgc_crosscheck/p24_native_s8.json",
+   "bytes": 2336,
+   "ext": "json",
+   "group": "p24_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_native_s9.json",
+   "rel": "simplcore_sgc_crosscheck/p24_native_s9.json",
+   "bytes": 2339,
+   "ext": "json",
+   "group": "p24_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_official.json",
+   "rel": "simplcore_sgc_crosscheck/p24_official.json",
+   "bytes": 3427,
+   "ext": "json",
+   "group": "p24_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_official.py",
+   "rel": "simplcore_sgc_crosscheck/p24_official.py",
+   "bytes": 9806,
+   "ext": "py",
+   "group": "p24_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_ssm_ltv_s7.json",
+   "rel": "simplcore_sgc_crosscheck/p24_ssm_ltv_s7.json",
+   "bytes": 2343,
+   "ext": "json",
+   "group": "p24_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_ssm_ltv_s8.json",
+   "rel": "simplcore_sgc_crosscheck/p24_ssm_ltv_s8.json",
+   "bytes": 2344,
+   "ext": "json",
+   "group": "p24_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_ssm_ltv_s9.json",
+   "rel": "simplcore_sgc_crosscheck/p24_ssm_ltv_s9.json",
+   "bytes": 2343,
+   "ext": "json",
+   "group": "p24_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_superpose_s7.json",
+   "rel": "simplcore_sgc_crosscheck/p24_superpose_s7.json",
+   "bytes": 2496,
+   "ext": "json",
+   "group": "p24_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_superpose_s8.json",
+   "rel": "simplcore_sgc_crosscheck/p24_superpose_s8.json",
+   "bytes": 2494,
+   "ext": "json",
+   "group": "p24_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p24_superpose_s9.json",
+   "rel": "simplcore_sgc_crosscheck/p24_superpose_s9.json",
+   "bytes": 2497,
+   "ext": "json",
+   "group": "p24_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.json",
+   "rel": "simplcore_sgc_crosscheck/p25_backend_evidence.json",
+   "bytes": 8925,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_backend_evidence.py",
+   "rel": "simplcore_sgc_crosscheck/p25_backend_evidence.py",
+   "bytes": 7855,
+   "ext": "py",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.json",
+   "rel": "simplcore_sgc_crosscheck/p25_cheap_guards.json",
+   "bytes": 2335,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_cheap_guards.py",
+   "rel": "simplcore_sgc_crosscheck/p25_cheap_guards.py",
+   "bytes": 7123,
+   "ext": "py",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_native_s10.json",
+   "rel": "simplcore_sgc_crosscheck/p25_native_s10.json",
+   "bytes": 1966,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_native_s11.json",
+   "rel": "simplcore_sgc_crosscheck/p25_native_s11.json",
+   "bytes": 1969,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_native_s12.json",
+   "rel": "simplcore_sgc_crosscheck/p25_native_s12.json",
+   "bytes": 1961,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_official.json",
+   "rel": "simplcore_sgc_crosscheck/p25_official.json",
+   "bytes": 4137,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_official.py",
+   "rel": "simplcore_sgc_crosscheck/p25_official.py",
+   "bytes": 11060,
+   "ext": "py",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_large_mamba_s10.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_large_mamba_s10.json",
+   "bytes": 312,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_large_mamba_s11.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_large_mamba_s11.json",
+   "bytes": 313,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_large_mamba_s12.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_large_mamba_s12.json",
+   "bytes": 313,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_large_rope_s10.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_large_rope_s10.json",
+   "bytes": 314,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_large_rope_s11.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_large_rope_s11.json",
+   "bytes": 313,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_large_rope_s12.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_large_rope_s12.json",
+   "bytes": 312,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_small_mamba_s10.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_small_mamba_s10.json",
+   "bytes": 312,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_small_mamba_s11.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_small_mamba_s11.json",
+   "bytes": 312,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_small_mamba_s12.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_small_mamba_s12.json",
+   "bytes": 312,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_small_rope_s10.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_small_rope_s10.json",
+   "bytes": 311,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_small_rope_s11.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_small_rope_s11.json",
+   "bytes": 313,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_pl_small_rope_s12.json",
+   "rel": "simplcore_sgc_crosscheck/p25_pl_small_rope_s12.json",
+   "bytes": 311,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_placebo.json",
+   "rel": "simplcore_sgc_crosscheck/p25_placebo.json",
+   "bytes": 2215,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_placebo.py",
+   "rel": "simplcore_sgc_crosscheck/p25_placebo.py",
+   "bytes": 5170,
+   "ext": "py",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_ssm_ltv_s10.json",
+   "rel": "simplcore_sgc_crosscheck/p25_ssm_ltv_s10.json",
+   "bytes": 1968,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_ssm_ltv_s11.json",
+   "rel": "simplcore_sgc_crosscheck/p25_ssm_ltv_s11.json",
+   "bytes": 1969,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_ssm_ltv_s12.json",
+   "rel": "simplcore_sgc_crosscheck/p25_ssm_ltv_s12.json",
+   "bytes": 1969,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_superpose_s10.json",
+   "rel": "simplcore_sgc_crosscheck/p25_superpose_s10.json",
+   "bytes": 1967,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_superpose_s11.json",
+   "rel": "simplcore_sgc_crosscheck/p25_superpose_s11.json",
+   "bytes": 1965,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/p25_superpose_s12.json",
+   "rel": "simplcore_sgc_crosscheck/p25_superpose_s12.json",
+   "bytes": 1964,
+   "ext": "json",
+   "group": "p25_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/pstate80.json",
+   "rel": "simplcore_sgc_crosscheck/pstate80.json",
+   "bytes": 5581,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/pstate_scale.json",
+   "rel": "simplcore_sgc_crosscheck/pstate_scale.json",
+   "bytes": 4236,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/readme_alignment.json",
+   "rel": "simplcore_sgc_crosscheck/readme_alignment.json",
+   "bytes": 10142,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/readme_delta.json",
+   "rel": "simplcore_sgc_crosscheck/readme_delta.json",
+   "bytes": 9801,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/run_p22.py",
+   "rel": "simplcore_sgc_crosscheck/run_p22.py",
+   "bytes": 1787,
+   "ext": "py",
+   "group": "p22_series"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/sgc_framework_check.json",
+   "rel": "simplcore_sgc_crosscheck/sgc_framework_check.json",
+   "bytes": 19863,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/sgc_superpose.py",
+   "rel": "simplcore_sgc_crosscheck/sgc_superpose.py",
+   "bytes": 16821,
+   "ext": "py",
+   "group": "sgc_superpose"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/stage15_summary.json",
+   "rel": "simplcore_sgc_crosscheck/stage15_summary.json",
+   "bytes": 275922,
+   "ext": "json",
+   "group": "crosscheck_data"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/口径更新清单.json",
+   "rel": "simplcore_sgc_crosscheck/口径更新清单.json",
+   "bytes": 4827,
+   "ext": "json",
+   "group": "crosscheck_reports"
+  },
+  {
+   "path": "evidence/simplcore_sgc_crosscheck/多档scaling_对称调参_预注册判据.md",
+   "rel": "simplcore_sgc_crosscheck/多档scaling_对称调参_预注册判据.md",
+   "bytes": 68674,
+   "ext": "md",
+   "group": "crosscheck_reports"
+  },
+  {
+   "path": "evidence/stat_validation.json",
+   "rel": "stat_validation.json",
+   "bytes": 7386,
+   "ext": "json",
+   "group": "p_series_audit"
+  },
+  {
+   "path": "evidence/判定_d64.json",
+   "rel": "判定_d64.json",
+   "bytes": 26361,
+   "ext": "json",
+   "group": "judgement_d64"
+  }
+ ],
+ "summary": {
+  "n_files": 157,
+  "n_bytes": 1523964,
+  "n_groups": 18,
+  "n_unclassified": 0,
+  "n_contract_links": 16,
+  "n_crossdir_links": 8,
+  "n_registry_links": 19,
+  "by_ext": {
+   "md": 18,
+   "json": 130,
+   "py": 9
+  },
+  "largest_groups": [
+   [
+    "p25_series",
+    29
+   ],
+   [
+    "p22_series",
+    18
+   ],
+   [
+    "crosscheck_data",
+    16
+   ],
+   [
+    "p23_series",
+    15
+   ],
+   [
+    "cloud_evidence",
+    13
+   ]
+  ]
+ },
+ "checks": {
+  "ALL_FILES_CLASSIFIED": true,
+  "NO_FILE_CONTENT_READ": true,
+  "GROUPS_COVERED": true,
+  "CONTRACT_LINKS_VALID": true,
+  "CROSSDIR_PREREG_RECOGNIZED": true,
+  "REVIVAL_EVIDENCE_PRESENT": true,
+  "BURRIED_SCRIPTS_MAPPED": true,
+  "REGISTRY_CATEGORIES_LINKED": true,
+  "BYTES_ACCOUNTED": true
+ },
+ "ALL_PASS": true
+}

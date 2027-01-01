@@ -332,7 +332,7 @@
   },
   "finding": "前 16 提交里 d5479e0 一次性落盘 76 个文件，其后 15 个几乎全是 docs/evidence 追加；远端 main 后来并行合入 P0–P5 系列至 e79cc39（52 提交 / 234 文件），旧核心模块仍无统一导航与导入守护"
  },
- "branch_py_files": 56,
+ "branch_py_files": 58,
  "buried_evidence": {
   "doctor_modules": [
    "core_forever12",
@@ -410,11 +410,11 @@
    "harness": 5,
    "buried_executable": 9,
    "reservoir_series": 11,
-   "revival_layer": 10
+   "revival_layer": 12
   },
-  "n_modules": 72,
-  "n_critical": 44,
-  "n_runnable": 58,
+  "n_modules": 74,
+  "n_critical": 46,
+  "n_runnable": 60,
   "n_compat_required": 6,
   "modules": [
    {
@@ -1512,6 +1512,43 @@
     "external_deps": [],
     "runnable": true,
     "note": "第二十五轮：契约可核验性地图，把判据分为结构型/统计型/统一口径型，明确统计判据 NOT_VERIFIABLE_HERE；只读，不判定契约。",
+    "compat_required": false,
+    "import_error": "",
+    "call_deps": [],
+    "scope": "extended"
+   },
+   {
+    "path": "easycore/claim_audit.py",
+    "category": "revival_layer",
+    "importance": "critical",
+    "symbols": [
+     "CLAIM_SPECS",
+     "truth",
+     "audit",
+     "summary",
+     "checks"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "第二十六轮：文档声明自动对账，只核对「当前状态」章节，历史轮次与时点快照不改写；区精确声明/结构常量/漂移。",
+    "compat_required": false,
+    "import_error": "",
+    "call_deps": [],
+    "scope": "extended"
+   },
+   {
+    "path": "easycore/evidence_map.py",
+    "category": "revival_layer",
+    "importance": "critical",
+    "symbols": [
+     "GROUPS",
+     "map_evidence",
+     "summary",
+     "checks"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "第二十六轮：154 个 evidence 文件的机制层级归属图，只读文件名/路径，不解析结论；发现预注册判据跨 contracts/ 与 docs/。",
     "compat_required": false,
     "import_error": "",
     "call_deps": [],

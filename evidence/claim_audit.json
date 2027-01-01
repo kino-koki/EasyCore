@@ -1,0 +1,660 @@
+{
+ "title": "EasyCore 文档声明自动对账",
+ "branch": "feat/sgc-revival",
+ "method": "read-only text extraction vs live tool readings; NO claim judgement",
+ "disclaimer": "Documents are per-round archives, not a global truth: only sections explicitly marked CURRENT are reconciled; historical and point-in-time snapshots are preserved, not rewritten and not reported as drift.",
+ "docs": [
+  {
+   "path": "docs/REVIVED_MODULES.md",
+   "n_lines": 241,
+   "n_bytes": 14841,
+   "n_current_section_lines": 16
+  },
+  {
+   "path": "docs/REVIVAL_DEV_ROUND2.md",
+   "n_lines": 101,
+   "n_bytes": 5179,
+   "n_current_section_lines": 0
+  },
+  {
+   "path": "docs/REVIVAL_DEV_ROUND3.md",
+   "n_lines": 153,
+   "n_bytes": 7312,
+   "n_current_section_lines": 0
+  },
+  {
+   "path": "docs/REVIVAL_DEV_ROUND4.md",
+   "n_lines": 130,
+   "n_bytes": 6177,
+   "n_current_section_lines": 12
+  }
+ ],
+ "truth": {
+  "registry": 74,
+  "branch_py": 58,
+  "contracts": 16,
+  "doctor_coverage": 6,
+  "raw_importable": 14,
+  "compat_importable": 20,
+  "buried_executables": 9,
+  "missing_names": 20,
+  "cli_entries": 22,
+  "revived_modules": 8,
+  "core_checks": 9,
+  "acceptance_checks": 66,
+  "registry_checks": 14,
+  "evidence_files": 157,
+  "contract_lines": 646,
+  "checkable_contracts": 0,
+  "gates_missing": 3,
+  "registry_drift": 0
+ },
+ "claim_specs": [
+  {
+   "key": "registry_entries",
+   "truth_key": "registry",
+   "desc": "登记项数"
+  },
+  {
+   "key": "branch_py",
+   "truth_key": "branch_py",
+   "desc": "分支 py 覆盖"
+  },
+  {
+   "key": "contracts",
+   "truth_key": "contracts",
+   "desc": "契约数"
+  },
+  {
+   "key": "doctor_coverage",
+   "truth_key": "doctor_coverage",
+   "desc": "doctor 覆盖"
+  },
+  {
+   "key": "raw_importable",
+   "truth_key": "raw_importable",
+   "desc": "原始导入"
+  },
+  {
+   "key": "compat_importable",
+   "truth_key": "compat_importable",
+   "desc": "compat 导入"
+  },
+  {
+   "key": "missing_names",
+   "truth_key": "missing_names",
+   "desc": "缺失模块名"
+  },
+  {
+   "key": "cli_entries",
+   "truth_key": "cli_entries",
+   "desc": "CLI 入口数"
+  },
+  {
+   "key": "revived_modules",
+   "truth_key": "revived_modules",
+   "desc": "机制复活模块数"
+  },
+  {
+   "key": "acceptance_checks",
+   "truth_key": "acceptance_checks",
+   "desc": "统一验收断言数"
+  },
+  {
+   "key": "registry_checks",
+   "truth_key": "registry_checks",
+   "desc": "登记层断言数"
+  },
+  {
+   "key": "core_checks",
+   "truth_key": "core_checks",
+   "desc": "核心断言数"
+  }
+ ],
+ "current_claims": [
+  {
+   "key": "contracts",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 16,
+   "truth": 16,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "raw_importable",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 14,
+   "truth": 14,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "compat_importable",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 20,
+   "truth": 20,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "missing_names",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 20,
+   "truth": 20,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "cli_entries",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 22,
+   "truth": 22,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "revived_modules",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 8,
+   "truth": 8,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 14,
+   "truth": 66,
+   "scope": "STRUCTURAL_CONSTANT",
+   "ok": true
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 14,
+   "truth": 66,
+   "scope": "STRUCTURAL_CONSTANT",
+   "ok": true
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 66,
+   "truth": 66,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 66,
+   "truth": 66,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 66,
+   "truth": 66,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "registry_checks",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 14,
+   "truth": 14,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "core_checks",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 9,
+   "truth": 9,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "core_checks",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 9,
+   "truth": 9,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "core_checks",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 9,
+   "truth": 9,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "registry_entries",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 74,
+   "truth": 74,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "branch_py",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 58,
+   "truth": 58,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "branch_py",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 58,
+   "truth": 58,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "contracts",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 16,
+   "truth": 16,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "contracts",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 16,
+   "truth": 16,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "contracts",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 16,
+   "truth": 16,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "doctor_coverage",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 6,
+   "truth": 6,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "raw_importable",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 14,
+   "truth": 14,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "compat_importable",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 20,
+   "truth": 20,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "missing_names",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 20,
+   "truth": 20,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "cli_entries",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 22,
+   "truth": 22,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "revived_modules",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 8,
+   "truth": 8,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 66,
+   "truth": 66,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 66,
+   "truth": 66,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 66,
+   "truth": 66,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 14,
+   "truth": 66,
+   "scope": "STRUCTURAL_CONSTANT",
+   "ok": true
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 14,
+   "truth": 66,
+   "scope": "STRUCTURAL_CONSTANT",
+   "ok": true
+  },
+  {
+   "key": "registry_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 14,
+   "truth": 14,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "core_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 9,
+   "truth": 9,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
+   "key": "core_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 9,
+   "truth": 9,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  }
+ ],
+ "n_current_claims": 35,
+ "stale_current_claims": [],
+ "historical_snapshots": [
+  {
+   "key": "registry_entries",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 66,
+   "truth": 74,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  },
+  {
+   "key": "registry_entries",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 66,
+   "truth": 74,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  },
+  {
+   "key": "cli_entries",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 18,
+   "truth": 22,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 18,
+   "truth": 66,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  },
+  {
+   "key": "registry_entries",
+   "doc": "docs/REVIVAL_DEV_ROUND2.md",
+   "value": 69,
+   "truth": 74,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  },
+  {
+   "key": "contracts",
+   "doc": "docs/REVIVAL_DEV_ROUND2.md",
+   "value": 16,
+   "truth": 16,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
+  },
+  {
+   "key": "contracts",
+   "doc": "docs/REVIVAL_DEV_ROUND2.md",
+   "value": 16,
+   "truth": 16,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
+  },
+  {
+   "key": "compat_importable",
+   "doc": "docs/REVIVAL_DEV_ROUND2.md",
+   "value": 20,
+   "truth": 20,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND2.md",
+   "value": 18,
+   "truth": 66,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  },
+  {
+   "key": "core_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND2.md",
+   "value": 9,
+   "truth": 9,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
+  },
+  {
+   "key": "contracts",
+   "doc": "docs/REVIVAL_DEV_ROUND3.md",
+   "value": 16,
+   "truth": 16,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
+  },
+  {
+   "key": "doctor_coverage",
+   "doc": "docs/REVIVAL_DEV_ROUND3.md",
+   "value": 6,
+   "truth": 6,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
+  },
+  {
+   "key": "raw_importable",
+   "doc": "docs/REVIVAL_DEV_ROUND3.md",
+   "value": 14,
+   "truth": 14,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
+  },
+  {
+   "key": "compat_importable",
+   "doc": "docs/REVIVAL_DEV_ROUND3.md",
+   "value": 20,
+   "truth": 20,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
+  },
+  {
+   "key": "cli_entries",
+   "doc": "docs/REVIVAL_DEV_ROUND3.md",
+   "value": 18,
+   "truth": 22,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  },
+  {
+   "key": "cli_entries",
+   "doc": "docs/REVIVAL_DEV_ROUND3.md",
+   "value": 18,
+   "truth": 22,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  },
+  {
+   "key": "cli_entries",
+   "doc": "docs/REVIVAL_DEV_ROUND3.md",
+   "value": 18,
+   "truth": 22,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  },
+  {
+   "key": "core_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND3.md",
+   "value": 9,
+   "truth": 9,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
+  },
+  {
+   "key": "registry_entries",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 72,
+   "truth": 74,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  }
+ ],
+ "n_historical_snapshots": 19,
+ "point_in_time_snapshots": [
+  {
+   "doc": "docs/REVIVAL_DEV_ROUND3.md",
+   "kind": "evidence_stock_snapshot",
+   "value": 151,
+   "current": 157,
+   "is_snapshot": true
+  },
+  {
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "kind": "evidence_stock_snapshot",
+   "value": 151,
+   "current": 157,
+   "is_snapshot": true
+  }
+ ],
+ "disclaimers": {
+  "docs/REVIVED_MODULES.md": [
+   "SYNTHETIC",
+   "synthetic",
+   "不判定契约",
+   "不产",
+   "0 修改",
+   "0 改动",
+   "只读",
+   "不冒领"
+  ],
+  "docs/REVIVAL_DEV_ROUND2.md": [
+   "SYNTHETIC",
+   "synthetic",
+   "不判定契约",
+   "不产",
+   "0 修改",
+   "只读"
+  ],
+  "docs/REVIVAL_DEV_ROUND3.md": [
+   "SYNTHETIC",
+   "synthetic",
+   "不判定契约",
+   "不产",
+   "0 修改",
+   "只读"
+  ],
+  "docs/REVIVAL_DEV_ROUND4.md": [
+   "synthetic",
+   "不判定契约",
+   "不产",
+   "0 修改",
+   "只读"
+  ]
+ },
+ "claim_key_coverage": {
+  "contracts": 4,
+  "raw_importable": 2,
+  "compat_importable": 2,
+  "missing_names": 2,
+  "cli_entries": 2,
+  "revived_modules": 2,
+  "acceptance_checks": 10,
+  "registry_checks": 2,
+  "core_checks": 5,
+  "registry_entries": 1,
+  "branch_py": 2,
+  "doctor_coverage": 1
+ },
+ "claim_scope_counts": {
+  "CURRENT_EXACT": 31,
+  "STRUCTURAL_CONSTANT": 4
+ },
+ "head": "45aaf62",
+ "summary": {
+  "n_docs": 4,
+  "n_claim_specs": 12,
+  "n_current_claims": 35,
+  "n_exact": 31,
+  "n_structural": 4,
+  "n_stale": 0,
+  "n_historical": 19,
+  "n_point_in_time": 2,
+  "n_docs_with_disclaimer": 4,
+  "claim_key_coverage": {
+   "contracts": 4,
+   "raw_importable": 2,
+   "compat_importable": 2,
+   "missing_names": 2,
+   "cli_entries": 2,
+   "revived_modules": 2,
+   "acceptance_checks": 10,
+   "registry_checks": 2,
+   "core_checks": 5,
+   "registry_entries": 1,
+   "branch_py": 2,
+   "doctor_coverage": 1
+  }
+ },
+ "checks": {
+  "ALL_DOCS_PRESENT": true,
+  "TRUTH_SOURCES_LIVE": true,
+  "CURRENT_CLAIMS_RECONCILED": true,
+  "CLAIM_SPECS_COVERED": true,
+  "STRUCTURAL_CONSTANTS_SEPARATED": true,
+  "HISTORY_NOT_REWRITTEN": true,
+  "POINT_IN_TIME_RECOGNIZED": true,
+  "DISCLAIMERS_IN_ALL_DOCS": true,
+  "NO_EXPERIMENT_CLAIM_JUDGEMENT": true
+ },
+ "ALL_PASS": true
+}

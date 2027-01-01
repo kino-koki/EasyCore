@@ -42,6 +42,10 @@ ENTRIES = [
     ('python -m easycore.dep_audit --missing', '列出仓库内缺失模块'),
     ('python -m easycore.contract_audit', '契约可核验性地图'),
     ('python -m easycore.contract_audit --gates', '判定重跑门槛'),
+    ('python -m easycore.claim_audit', '文档声明自动对账'),
+    ('python -m easycore.claim_audit --claims', '逐条声明核对'),
+    ('python -m easycore.evidence_map', '证据归属图'),
+    ('python -m easycore.evidence_map --groups', '机制层级分组明细'),
     ('python -m easycore.verify_revival', '分支开发统一验收'),
     ('python -m easycore.overview', '本导航卡'),
     ('python harness/revive_audit.py', 'main git 历史审计 + 证据生成'),
@@ -96,7 +100,7 @@ def checks():
     n = nav()
     c = {}
     c['ON_REVIVAL_BRANCH'] = n['branch'] == 'feat/sgc-revival'
-    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 69
+    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 74
     c['BURIAL_SIGNALS_PRESERVED'] = (
         n['burial_signals']['buried_executables'] == 9
         and n['burial_signals']['contract_nav_refs'] == 0)

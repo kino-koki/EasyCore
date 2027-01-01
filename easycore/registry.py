@@ -269,6 +269,14 @@ MODULES = [
        scope='extended', note='第二十五轮：契约可核验性地图，把判据分为结构型/'
             '统计型/统一口径型，明确统计判据 NOT_VERIFIABLE_HERE；'
             '只读，不判定契约。'),
+    _m('easycore/claim_audit.py', 'revival_layer', 'critical',
+       ['CLAIM_SPECS', 'truth', 'audit', 'summary', 'checks'],
+       scope='extended', note='第二十六轮：文档声明自动对账，只核对「当前状态」'
+            '章节，历史轮次与时点快照不改写；区精确声明/结构常量/漂移。'),
+    _m('easycore/evidence_map.py', 'revival_layer', 'critical',
+       ['GROUPS', 'map_evidence', 'summary', 'checks'],
+       scope='extended', note='第二十六轮：154 个 evidence 文件的机制层级归属图，'
+            '只读文件名/路径，不解析结论；发现预注册判据跨 contracts/ 与 docs/。'),
     _m('easycore/overview.py', 'revival_layer', 'critical',
        ['ENTRIES', 'nav', 'checks'],
        scope='extended', note='第二十五轮：仓库统一导航卡，汇总登记/埋没信号/'

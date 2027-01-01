@@ -21,8 +21,9 @@ import os
 import subprocess
 import sys
 
-from easycore import (compat, contract_audit as CA,
-                     contract_index as CI, dep_audit as DA,
+from easycore import (claim_audit as CL, compat,
+                     contract_audit as CA, contract_index as CI,
+                     dep_audit as DA, evidence_map as EM,
                      overview as OV, registry as R, revive)
 
 ROOT = R.ROOT
@@ -45,7 +46,7 @@ def _git(*a):
 
 def main():
     if '--json' not in sys.argv:
-        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 25)')
+        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 26)')
 
     # --- 1. 机制真复活 ---------------------------------------------------
     rv = revive.run(verbose=False)
@@ -100,9 +101,30 @@ def main():
           sum(v is True for v in full.values()) == 20 and len(full) == 20,
           '20/20 core modules importable')
     check('REGISTRY_EXTENDED',
-          len(R.MODULES) == 72 and inv['n_compat_required'] == 6,
+          len(R.MODULES) == 74 and inv['n_compat_required'] == 6,
           '{} entries / {} compat_required'.format(
               len(R.MODULES), inv['n_compat_required']))
+
+    # --- 3.5 第二十六轮：文档声明对账 / 证据归属图 ---------------------
+    for k, v in CL.checks().items():
+        check('CLAIMAUDIT_' + k.upper(), v)
+    cls = CL.summary()
+    check('CLAIMAUDIT_SUBSTANCE',
+          cls['n_exact'] >= 5 and cls['n_stale'] == 0
+          and cls['n_historical'] >= 10 and cls['n_point_in_time'] >= 1,
+          '{} exact / {} stale / {} historical / {} snapshots'.format(
+              cls['n_exact'], cls['n_stale'], cls['n_historical'],
+              cls['n_point_in_time']))
+    DETAILS['claim_audit'] = cls
+    for k, v in EM.checks().items():
+        check('EVMAP_' + k.upper(), v)
+    ems = EM.summary()
+    check('EVMAP_SUBSTANCE',
+          ems['n_unclassified'] == 0 and ems['n_groups'] >= 15
+          and ems['n_crossdir_links'] >= 4,
+          '{} files / {} groups / {} crossdir links'.format(
+              ems['n_files'], ems['n_groups'], ems['n_crossdir_links']))
+    DETAILS['evidence_map'] = ems
 
     # --- 4. 第二十五轮：依赖审计 / 契约可核验性 / 统一导航 ---------------
     for k, v in DA.checks().items():
@@ -143,7 +165,7 @@ def main():
                                      len(v['checks'])))
 
     out = dict(
-        title='feat/sgc-revival 分支开发统一验收（第二十五轮）',
+        title='feat/sgc-revival 分支开发统一验收（第二十六轮）',
         branch='feat/sgc-revival',
         base=_git('rev-parse', '--short', 'origin/main'),
         synthetic=True,

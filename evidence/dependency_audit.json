@@ -2,8 +2,8 @@
  "title": "EasyCore 登记依赖自动审计",
  "branch": "feat/sgc-revival",
  "method": "AST-only, read-only; no module execution",
- "n_files": 56,
- "in_repo_module_names": 56,
+ "n_files": 58,
+ "in_repo_module_names": 58,
  "files": [
   {
    "path": "easycore/sgc_numpy_test.py",
@@ -2249,7 +2249,7 @@
   },
   {
    "path": "easycore/registry.py",
-   "n_lines": 407,
+   "n_lines": 415,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2582,8 +2582,100 @@
    "is_external": false
   },
   {
+   "path": "easycore/claim_audit.py",
+   "n_lines": 319,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "collections",
+    "easycore",
+    "json",
+    "os",
+    "re",
+    "subprocess",
+    "sys"
+   ],
+   "lazy_imports": [
+    "easycore",
+    "glob"
+   ],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "collections": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "glob": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "re": "stdlib_or_pkg",
+    "subprocess": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "easycore/evidence_map.py",
+   "n_lines": 260,
+   "top_imports": [
+    "__future__",
+    "argparse",
+    "collections",
+    "easycore",
+    "json",
+    "os",
+    "re",
+    "sys"
+   ],
+   "lazy_imports": [],
+   "path_injections": [],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "revival_layer",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "extended"
+   },
+   "classified": {
+    "__future__": "stdlib_or_pkg",
+    "argparse": "stdlib_or_pkg",
+    "collections": "stdlib_or_pkg",
+    "easycore": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "os": "stdlib_or_pkg",
+    "re": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
    "path": "easycore/overview.py",
-   "n_lines": 166,
+   "n_lines": 170,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2624,7 +2716,7 @@
   },
   {
    "path": "easycore/verify_revival.py",
-   "n_lines": 166,
+   "n_lines": 188,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2790,14 +2882,14 @@
  "registry_drift": [],
  "unverified_deps": [],
  "summary": {
-  "n_files": 56,
-  "n_in_repo_names": 56,
+  "n_files": 58,
+  "n_in_repo_names": 58,
   "n_missing_names": 20,
   "n_absolute_injections": 3,
   "n_drift": 0,
   "n_unverified_deps": 0,
   "n_files_with_missing": 11,
-  "n_files_with_lazy_imports": 28,
+  "n_files_with_lazy_imports": 29,
   "n_files_with_path_refs": 12,
   "n_core_lazy_external": 2,
   "missing_module_counts": {
