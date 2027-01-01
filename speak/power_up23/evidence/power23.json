@@ -1,0 +1,213 @@
+{
+ "mode": "power23",
+ "epoch": 1,
+ "beta": 1.0,
+ "param_source": "select23.json + select_beta23.json（均为训练流内部验证）",
+ "p_prop": 0.5,
+ "tau_star": -2.5,
+ "rng_mode": "split",
+ "setup": {
+  "boot_s": 15.25,
+  "state_model": 5505544,
+  "composer_bytes": 20544,
+  "learned_params_bytes": 231936,
+  "train_s": 2.68,
+  "n_cands": 16,
+  "n_groups": 32
+ },
+ "grid": [
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9871,
+   "full_ci": [
+    0.5181,
+    0.6719
+   ],
+   "union": 232,
+   "U": 0.8949,
+   "name": "baseline",
+   "p_prop": 0.0,
+   "tau": null,
+   "use_learned": false,
+   "pool_wall_s": 20.6,
+   "mech": {
+    "n_prop": 0.0,
+    "n_accept": 0.0,
+    "n_gate": 0.0,
+    "mean_verify_logp": null
+   },
+   "novel_comp": 0.0853,
+   "ALL_exact": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "d_full": 0.0,
+   "d_full_ci": [
+    0.0,
+    0.0
+   ],
+   "d_pure": 0.0,
+   "d_pure_ci": [
+    0.0,
+    0.0
+   ],
+   "d_novel_comp": 0.0,
+   "d_novel_comp_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 0.9062,
+   "full": 0.5989,
+   "pure": 0.0031,
+   "unk": 0.0,
+   "div": 0.9963,
+   "full_ci": [
+    0.5171,
+    0.676
+   ],
+   "union": 227,
+   "U": 0.8563,
+   "name": "learned_no_gate",
+   "p_prop": 0.5,
+   "tau": null,
+   "use_learned": true,
+   "pool_wall_s": 20.1,
+   "mech": {
+    "n_prop": 1.61328125,
+    "n_accept": 0.544921875,
+    "n_gate": 0.544921875,
+    "mean_verify_logp": -5.7621
+   },
+   "novel_comp": 0.1009,
+   "ALL_exact": 0.9062,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 0.9688,
+   "g4": 0.9375,
+   "d_full": 0.0031,
+   "d_full_ci": [
+    -0.0812,
+    0.0828
+   ],
+   "d_pure": -0.0113,
+   "d_pure_ci": [
+    -0.0235,
+    -0.0013
+   ],
+   "d_novel_comp": 0.0156,
+   "d_novel_comp_ci": [
+    -0.0132,
+    0.0445
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.6007,
+   "pure": 0.0097,
+   "unk": 0.0,
+   "div": 0.9897,
+   "full_ci": [
+    0.526,
+    0.6749
+   ],
+   "union": 232,
+   "U": 0.8914,
+   "name": "learned_gate",
+   "p_prop": 0.5,
+   "tau": -2.5,
+   "use_learned": true,
+   "pool_wall_s": 20.2,
+   "mech": {
+    "n_prop": 1.60546875,
+    "n_accept": 0.1484375,
+    "n_gate": 0.1484375,
+    "mean_verify_logp": -1.7738
+   },
+   "novel_comp": 0.0843,
+   "ALL_exact": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "d_full": 0.005,
+   "d_full_ci": [
+    -0.0441,
+    0.0495
+   ],
+   "d_pure": -0.0047,
+   "d_pure_ci": [
+    -0.0129,
+    0.0
+   ],
+   "d_novel_comp": -0.001,
+   "d_novel_comp_ci": [
+    -0.0285,
+    0.0214
+   ]
+  },
+  {
+   "n": 32,
+   "ALL": 1.0,
+   "full": 0.5933,
+   "pure": 0.0144,
+   "unk": 0.0,
+   "div": 0.9897,
+   "full_ci": [
+    0.5157,
+    0.669
+   ],
+   "union": 230,
+   "U": 0.8945,
+   "name": "learned_gate_strict",
+   "p_prop": 0.5,
+   "tau": -1.5,
+   "use_learned": true,
+   "pool_wall_s": 19.6,
+   "mech": {
+    "n_prop": 1.583984375,
+    "n_accept": 0.0390625,
+    "n_gate": 0.0390625,
+    "mean_verify_logp": -1.065
+   },
+   "novel_comp": 0.0862,
+   "ALL_exact": 1.0,
+   "g1": 1.0,
+   "g2": 1.0,
+   "g3": 1.0,
+   "g4": 1.0,
+   "d_full": -0.0025,
+   "d_full_ci": [
+    -0.0076,
+    0.0
+   ],
+   "d_pure": 0.0,
+   "d_pure_ci": [
+    0.0,
+    0.0
+   ],
+   "d_novel_comp": 0.0009,
+   "d_novel_comp_ci": [
+    -0.0052,
+    0.0078
+   ]
+  }
+ ],
+ "passing": [],
+ "t2_criteria": {
+  "bitexact_gate": true,
+  "mechanism": false,
+  "generation": false
+ },
+ "note": "epoch/β 由训练流内部验证给定；p_prop/τ/rng_mode 沿用前轮；重排/修复/detok/判据全部冻结；配对 bootstrap 10000",
+ "t2_pass": false,
+ "key_verdict": "GRADIENT-TRAINING-ALSO-FAILS"
+}

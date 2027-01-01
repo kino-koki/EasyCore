@@ -1,0 +1,250 @@
+{
+ "mode": "verdict23",
+ "discrimination": [
+  {
+   "signal": "learned_lm",
+   "auc": 0.6073,
+   "ci": [
+    0.5784,
+    0.6358
+   ]
+  },
+  {
+   "signal": "bridge",
+   "auc": 0.6984,
+   "ci": [
+    0.6712,
+    0.7246
+   ]
+  },
+  {
+   "signal": "ridge",
+   "auc": 0.642,
+   "ci": [
+    0.6133,
+    0.6702
+   ]
+  },
+  {
+   "signal": "comp",
+   "auc": 0.6192,
+   "ci": [
+    0.5959,
+    0.6425
+   ]
+  },
+  {
+   "signal": "unigram",
+   "auc": 0.3176,
+   "ci": [
+    0.2901,
+    0.3448
+   ]
+  }
+ ],
+ "epoch_diagnostic": [
+  {
+   "epoch": 1,
+   "auc": 0.6124
+  },
+  {
+   "epoch": 2,
+   "auc": 0.6451
+  },
+  {
+   "epoch": 3,
+   "auc": 0.6465
+  },
+  {
+   "epoch": 4,
+   "auc": 0.6356
+  },
+  {
+   "epoch": 5,
+   "auc": 0.6399
+  },
+  {
+   "epoch": 6,
+   "auc": 0.6338
+  },
+  {
+   "epoch": 7,
+   "auc": 0.6285
+  },
+  {
+   "epoch": 8,
+   "auc": 0.628
+  },
+  {
+   "epoch": 9,
+   "auc": 0.6273
+  },
+  {
+   "epoch": 10,
+   "auc": 0.6269
+  },
+  {
+   "epoch": 11,
+   "auc": 0.6229
+  },
+  {
+   "epoch": 12,
+   "auc": 0.6176
+  }
+ ],
+ "epoch_diagnostic_best": {
+  "epoch": 3,
+  "auc": 0.6465
+ },
+ "overfit": {
+  "seen_mean_logp": -3.1266,
+  "unseen_mean_logp": -5.9524,
+  "gap": 2.8257,
+  "n_seen": 39998,
+  "n_unseen": 2000,
+  "note": "模型给已见三元组的概率显著高于未见组合；40k 词级流上 1 个 epoch 后即开始过拟合，内部验证因此选 epoch=1"
+ },
+ "frontier": [
+  {
+   "name": "baseline",
+   "tau": null,
+   "n_accept": 0.0,
+   "ALL": 1.0,
+   "full": 0.5958,
+   "d_full": 0.0,
+   "d_full_ci": [
+    0.0,
+    0.0
+   ],
+   "pure": 0.0144,
+   "d_pure": 0.0,
+   "d_pure_ci": [
+    0.0,
+    0.0
+   ],
+   "novel": 0.0853,
+   "d_novel": 0.0,
+   "d_novel_ci": [
+    0.0,
+    0.0
+   ],
+   "U": 0.8949
+  },
+  {
+   "name": "learned_no_gate",
+   "tau": null,
+   "n_accept": 0.544921875,
+   "ALL": 0.9062,
+   "full": 0.5989,
+   "d_full": 0.0031,
+   "d_full_ci": [
+    -0.0812,
+    0.0828
+   ],
+   "pure": 0.0031,
+   "d_pure": -0.0113,
+   "d_pure_ci": [
+    -0.0235,
+    -0.0013
+   ],
+   "novel": 0.1009,
+   "d_novel": 0.0156,
+   "d_novel_ci": [
+    -0.0132,
+    0.0445
+   ],
+   "U": 0.8563
+  },
+  {
+   "name": "learned_gate",
+   "tau": -2.5,
+   "n_accept": 0.1484375,
+   "ALL": 1.0,
+   "full": 0.6007,
+   "d_full": 0.005,
+   "d_full_ci": [
+    -0.0441,
+    0.0495
+   ],
+   "pure": 0.0097,
+   "d_pure": -0.0047,
+   "d_pure_ci": [
+    -0.0129,
+    0.0
+   ],
+   "novel": 0.0843,
+   "d_novel": -0.001,
+   "d_novel_ci": [
+    -0.0285,
+    0.0214
+   ],
+   "U": 0.8914
+  },
+  {
+   "name": "learned_gate_strict",
+   "tau": -1.5,
+   "n_accept": 0.0390625,
+   "ALL": 1.0,
+   "full": 0.5933,
+   "d_full": -0.0025,
+   "d_full_ci": [
+    -0.0076,
+    0.0
+   ],
+   "pure": 0.0144,
+   "d_pure": 0.0,
+   "d_pure_ci": [
+    0.0,
+    0.0
+   ],
+   "novel": 0.0862,
+   "d_novel": 0.0009,
+   "d_novel_ci": [
+    -0.0052,
+    0.0078
+   ],
+   "U": 0.8945
+  }
+ ],
+ "downstream_paths": {
+  "r17_rerank": {
+   "note": "解析判别信号作重排项",
+   "passing": []
+  },
+  "r18_sampler_bias": {
+   "note": "解析判别信号作采样偏置",
+   "passing": []
+  },
+  "r19_compose": {
+   "note": "显式构造未见合法组合",
+   "passing": []
+  },
+  "r20_joint_gate": {
+   "note": "结构闸 × 模型概率门控",
+   "passing": []
+  },
+  "r21_closed_form_learned": {
+   "note": "E1 同构闭式岭读出",
+   "passing": []
+  },
+  "r23_gradient_training": {
+   "note": "用户拍板放宽红线：梯度训练最小神经 LM",
+   "passing": [],
+   "auc": 0.6073,
+   "key_verdict": "GRADIENT-TRAINING-ALSO-FAILS"
+  }
+ },
+ "cheap_ledger": {
+  "learned_params_bytes": 231936,
+  "train_wall_s": 2.68,
+  "epoch_selected": 1,
+  "beta_selected": 1.0,
+  "composer_bytes": 20544,
+  "model_state_bytes": 5505544,
+  "boot_s": 15.25,
+  "U_normalization_ref_s": 43.25,
+  "note": "本轮新增常驻状态 231,936 B（参数）+ 20,544 B 复用只读；训练墙钟来自 select23；U 口径差异已由 ledger22 解析归一化为纯机器负载伪影，本轮 U 不与前轮连线比"
+ },
+ "conclusion": "用户显式拍板放宽「梯度训练/多epoch自监督」红线后，在**同一份训练流、同一套冻结判据**下训练最小词级神经 LM（numpy 手写 Adam，231,936 B 参数），结果是 `GRADIENT-TRAINING-ALSO-FAILS`：T1 判别 AUC 0.6073（CI [0.5784, 0.6358]）**显著输给解析 bridge 0.6984**（−0.0915，CI 全负）与闭式 ridge 0.6420（−0.0346，CI 全负）；epoch 只读诊断最高 0.6465 仍低于 bridge。T2 四档 `passing=[]`、机制性亦不成立：无门控档构造得最多（0.54 接受/decode）却让 ALL 1.000→0.9062、`d_pure` −0.0113 CI 全负；门控档 `d_full` +0.0050 CI 跨 0。过拟合诊断给出根因：已见三元组 mean logP -3.1266 vs 未见 -5.9524（gap 2.8257），40k 词级流上 1 个 epoch 即过拟合，内部验证因此只选 epoch=1。所以此前 22 轮的失败**不是因为没放梯度红线**，而是这份训练流规模与冻结判据体系本身：把第二十一轮的结论精确化为「梯度这一项已放且无效，剩下真正缺的是大规模语料与算力」。代价已付：231,936 B 参数、训练墙钟、以及**免预训练核心定位作废**（仅在本轮对照内）。",
+ "note": "纯读第二十三轮与各前序证据；不重跑、不引用新的评估集信息"
+}

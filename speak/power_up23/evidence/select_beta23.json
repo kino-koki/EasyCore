@@ -1,0 +1,98 @@
+{
+ "mode": "select_beta23",
+ "epoch": 1,
+ "betas": [
+  0.0,
+  1.0,
+  2.0,
+  5.0,
+  10.0,
+  20.0,
+  50.0
+ ],
+ "beta_selected": 1.0,
+ "beta_rows": [
+  {
+   "beta": 0.0,
+   "mean_logq": -5.521461
+  },
+  {
+   "beta": 1.0,
+   "mean_logq": -4.927117
+  },
+  {
+   "beta": 2.0,
+   "mean_logq": -6.39049
+  },
+  {
+   "beta": 5.0,
+   "mean_logq": -12.567029
+  },
+  {
+   "beta": 10.0,
+   "mean_logq": -17.439438
+  },
+  {
+   "beta": 20.0,
+   "mean_logq": -19.71233
+  },
+  {
+   "beta": 50.0,
+   "mean_logq": -20.929069
+  }
+ ],
+ "epoch_diagnostic": [
+  {
+   "epoch": 1,
+   "auc": 0.6124
+  },
+  {
+   "epoch": 2,
+   "auc": 0.6451
+  },
+  {
+   "epoch": 3,
+   "auc": 0.6465
+  },
+  {
+   "epoch": 4,
+   "auc": 0.6356
+  },
+  {
+   "epoch": 5,
+   "auc": 0.6399
+  },
+  {
+   "epoch": 6,
+   "auc": 0.6338
+  },
+  {
+   "epoch": 7,
+   "auc": 0.6285
+  },
+  {
+   "epoch": 8,
+   "auc": 0.628
+  },
+  {
+   "epoch": 9,
+   "auc": 0.6273
+  },
+  {
+   "epoch": 10,
+   "auc": 0.6269
+  },
+  {
+   "epoch": 11,
+   "auc": 0.6229
+  },
+  {
+   "epoch": 12,
+   "auc": 0.6176
+  }
+ ],
+ "diagnostic_note": "epoch→AUC 曲线仅作只读诊断，不用于选参、不作通过判据；正式 T1 仍用 select23 内部验证选出的 epoch=1",
+ "n_internal_novel": 2796,
+ "vocab_size": 250,
+ "note": "β 由训练流内部 logQ 曲线选定，评估集未参与"
+}

@@ -1,0 +1,102 @@
+{
+ "mode": "discriminate23",
+ "epoch": 1,
+ "params_bytes": 231936,
+ "setup": {
+  "n_pure_clean": 709,
+  "n_neg_unigram": 709,
+  "n_neg_uniform": 709
+ },
+ "discrimination": [
+  {
+   "signal": "learned_lm",
+   "auc": 0.6073,
+   "ci95": [
+    0.5784,
+    0.6358
+   ],
+   "auc_vs_uniform": 0.7838,
+   "mean_pos": -5.2276,
+   "mean_neg": -5.991
+  },
+  {
+   "signal": "bridge",
+   "auc": 0.6984,
+   "ci95": [
+    0.6712,
+    0.7246
+   ],
+   "auc_vs_uniform": 0.8672,
+   "mean_pos": 0.0779,
+   "mean_neg": 0.0321
+  },
+  {
+   "signal": "ridge",
+   "auc": 0.642,
+   "ci95": [
+    0.6133,
+    0.6702
+   ],
+   "auc_vs_uniform": 0.7934,
+   "mean_pos": 0.0125,
+   "mean_neg": 0.0084
+  },
+  {
+   "signal": "comp",
+   "auc": 0.6192,
+   "ci95": [
+    0.5959,
+    0.6425
+   ],
+   "auc_vs_uniform": 0.7116,
+   "mean_pos": 0.4302,
+   "mean_neg": 0.1918
+  },
+  {
+   "signal": "unigram",
+   "auc": 0.3176,
+   "ci95": [
+    0.2901,
+    0.3448
+   ],
+   "auc_vs_uniform": 0.8935,
+   "mean_pos": -153.056,
+   "mean_neg": -106.217
+  }
+ ],
+ "auc_deltas": {
+  "bridge": {
+   "mean_diff": -0.0915,
+   "ci95": [
+    -0.1228,
+    -0.0609
+   ]
+  },
+  "ridge": {
+   "mean_diff": -0.0346,
+   "ci95": [
+    -0.0608,
+    -0.0097
+   ]
+  },
+  "comp": {
+   "mean_diff": -0.0125,
+   "ci95": [
+    -0.048,
+    0.0225
+   ]
+  },
+  "unigram": {
+   "mean_diff": 0.2895,
+   "ci95": [
+    0.2562,
+    0.3229
+   ]
+  }
+ },
+ "t1_ci_ok": true,
+ "beats_bridge": false,
+ "beats_ridge": false,
+ "t1_pass": false,
+ "note": "epoch 由训练流内部验证选定；评估集只用于正式判别；判别不等于生成能力或组合泛化"
+}
