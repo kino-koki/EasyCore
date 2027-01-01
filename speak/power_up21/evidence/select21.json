@@ -1,0 +1,70 @@
+{
+ "mode": "select21",
+ "lams": [
+  1.0,
+  10.0,
+  100.0,
+  1000.0
+ ],
+ "betas": [
+  0.0,
+  5.0,
+  20.0,
+  50.0,
+  100.0
+ ],
+ "lam_selected": 1000.0,
+ "beta_selected": 20.0,
+ "lam_rows": [
+  {
+   "lam": 1.0,
+   "internal_auc": 0.6927,
+   "solve_s": 0.05
+  },
+  {
+   "lam": 10.0,
+   "internal_auc": 0.7032,
+   "solve_s": 0.041
+  },
+  {
+   "lam": 100.0,
+   "internal_auc": 0.7163,
+   "solve_s": 0.04
+  },
+  {
+   "lam": 1000.0,
+   "internal_auc": 0.7189,
+   "solve_s": 0.039
+  }
+ ],
+ "beta_rows": [
+  {
+   "beta": 0.0,
+   "mean_logq": -5.521461
+  },
+  {
+   "beta": 5.0,
+   "mean_logq": -5.486198
+  },
+  {
+   "beta": 20.0,
+   "mean_logq": -5.403964
+  },
+  {
+   "beta": 50.0,
+   "mean_logq": -5.661764
+  },
+  {
+   "beta": 100.0,
+   "mean_logq": -6.779417
+  }
+ ],
+ "W_shape": [
+  512,
+  256
+ ],
+ "W_bytes": 1048576,
+ "internal_n": 2796,
+ "vocab_size": 250,
+ "note": "λ/β 完全由训练流前 80%/后 20% 内部验证选定；评估集未参与；W 为整窗批量闭式解，按 E1 与流式 OnlineRidge 逐位等价（可折叠进推理流）"
+}
