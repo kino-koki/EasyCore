@@ -3251,7 +3251,7 @@
   },
   {
    "path": "easycore/entry_health.py",
-   "n_lines": 308,
+   "n_lines": 330,
    "top_imports": [
     "__future__",
     "argparse",

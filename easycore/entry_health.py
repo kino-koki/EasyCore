@@ -69,7 +69,6 @@ EXPECTED_DIAGNOSTIC = {'python -m easycore.registry --doctor'}
 CIRCULAR_EXCLUDED = {'python -m easycore.verify_revival'}
 # 验收型：输出里必须出现 ALL_PASS = True（或 ALL_PASS True）
 ACCEPTANCE = {'python -m easycore --verify',
-              'python -m easycore --verify-regret',
               'python -m easycore --verify-icsp',
               'python -m easycore.verify_registry',
               'python -m easycore.verify_revival',

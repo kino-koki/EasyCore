@@ -27,10 +27,10 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "2b2bcfc",
+   "sha": "ba39e44",
    "date": "2027-01-01",
-   "subject": "fix(revival): give arch-line orphans verifiable CLI reasons, register the two real entries",
-   "n_commits": 117,
+   "subject": "fix(revival): add LINE_PASS entry kind for the arch5 regret assertions",
+   "n_commits": 118,
    "n_files": 593
   }
  },
@@ -118,9 +118,9 @@
   "origin/feat/sgc-revival": {
    "base": "4cc96516",
    "common_base": "4cc96516",
-   "n_ahead": 30,
+   "n_ahead": 31,
    "n_behind": 0,
-   "n_unique_commits": 30,
+   "n_unique_commits": 31,
    "n_merge_commits": 8,
    "commits": [
     {
@@ -301,6 +301,12 @@
      "sha": "2b2bcfc",
      "date": "2027-01-01",
      "subject": "fix(revival): give arch-line orphans verifiable CLI reasons, register the two real entries",
+     "is_merge": false
+    },
+    {
+     "sha": "ba39e44",
+     "date": "2027-01-01",
+     "subject": "fix(revival): add LINE_PASS entry kind for the arch5 regret assertions",
      "is_merge": false
     }
    ],
@@ -611,9 +617,9 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "2b2bcfc",
+    "sha": "ba39e44",
     "n_files": 593,
-    "n_commits": 117
+    "n_commits": 118
    }
   },
   "n_cap_added": 0,

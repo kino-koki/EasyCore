@@ -156,7 +156,7 @@
   "ALL_PASS": true,
   "n_checks": 8,
   "n_modules_verified": 8,
-  "elapsed_s": 0.2
+  "elapsed_s": 0.22
  },
  "contract_index": {
   "n_contracts": 16,
@@ -309,6 +309,7 @@
   "EH_EVIDENCE_PRESENT": false,
   "EH_ALL_EXECUTED_HEALTHY": false,
   "EH_ALL_ACCEPTANCE_PASS": false,
+  "EH_ALL_LINE_PASS_OK": false,
   "EH_ALL_INFORMATIONAL_OK": true,
   "EH_NO_TRACEBACK": true,
   "EH_NO_TIMEOUT": true,
@@ -420,7 +421,7 @@
   "REVIVE_DICTIONARY_CONSTRUCTIBLE": "",
   "REVIVE_AUDIT_MODULES_LIVE": "",
   "REVIVE_SYNTHETIC_HONEST": "disclaimer explicitly forbids capability claims",
-  "REVIVE_ALL_MODULES": "8 modules / 8 checks / 0.2s",
+  "REVIVE_ALL_MODULES": "8 modules / 8 checks / 0.22s",
   "CONTRACT_INDEX_COMPLETE": "16 contracts / 646 lines / 37972 B",
   "CONTRACT_INDEX_CRITERIA": "gradcheck=14 CI95=4 bootstrap=3",
   "CONTRACT_INDEX_QUERYABLE": "find(\"bootstrap\")=3, by_axis(\"bpc\")=15",
@@ -545,7 +546,7 @@
   "EVMAP_SUBSTANCE": "173 files / 19 groups / 8 crossdir links",
   "evidence_map": {
    "n_files": 173,
-   "n_bytes": 2009754,
+   "n_bytes": 2010160,
    "n_groups": 19,
    "n_unclassified": 0,
    "n_contract_links": 16,
@@ -760,9 +761,9 @@
      "n_commits": 58
     },
     "origin/feat/sgc-revival": {
-     "sha": "2b2bcfc",
+     "sha": "ba39e44",
      "n_files": 593,
-     "n_commits": 117
+     "n_commits": 118
     }
    },
    "n_cap_added": 0,
@@ -799,6 +800,7 @@
   "EH_EVIDENCE_PRESENT": "entry_health.json",
   "EH_ALL_EXECUTED_HEALTHY": "",
   "EH_ALL_ACCEPTANCE_PASS": "",
+  "EH_ALL_LINE_PASS_OK": "",
   "EH_ALL_INFORMATIONAL_OK": "",
   "EH_NO_TRACEBACK": "",
   "EH_NO_TIMEOUT": "",
@@ -816,6 +818,7 @@
    "n_unhealthy": 1,
    "n_excluded": 17,
    "n_acceptance": 25,
+   "n_line_pass": 0,
    "n_informational": 16,
    "n_diagnostic": 1,
    "statuses": {
@@ -827,19 +830,19 @@
     "SELF_EXCLUDED": 2,
     "BOOTSTRAP_EXCLUDED": 12
    },
-   "total_elapsed_s": 297.43,
+   "total_elapsed_s": 276.32,
    "slowest": [
     {
      "cmd": "python harness/revive_audit.py",
-     "elapsed_s": 73.01
+     "elapsed_s": 67.44
     },
     {
      "cmd": "python -m easycore.branch_lineage",
-     "elapsed_s": 43.06
+     "elapsed_s": 42.25
     },
     {
      "cmd": "python -m easycore.branch_lineage --timeline",
-     "elapsed_s": 41.48
+     "elapsed_s": 41.74
     }
    ]
   },
@@ -1102,7 +1105,7 @@
   "overview": {
    "title": "EasyCore 仓库统一导航",
    "branch": "feat/sgc-revival",
-   "head": "2b2bcfc",
+   "head": "ba39e44",
    "base_main": "4cc9651",
    "registry": {
     "n_modules": 90,
@@ -1390,5 +1393,5 @@
   "CORE_VERIFY_UNCHANGED": "9/9 core checks"
  },
  "ALL_PASS": false,
- "n_checks": 161
+ "n_checks": 162
 }
