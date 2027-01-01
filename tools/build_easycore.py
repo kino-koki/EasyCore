@@ -3,7 +3,7 @@
 
 规则：
   - 自研产物里的自称（SimplCore*/simplcore*）全部改为 EasyCore*/easycore*
-  - 对第三方来源的指称（kino-koki/SimplCore、原 README 引文）保留原名，
+  - 对第三方来源的指称（kino-kino/SimplCore、原 README 引文）保留原名，
     以保证引用不失真；在 README 中明确标注来源。
   - 硬编码的 /data/workspace 绝对路径改为相对/可移植形式。
 """
@@ -38,8 +38,8 @@ EV = ['sgcv6_18seeds终判.json', 'sgcv6_特性核验.json', 'sgcv6_验伪与便
 
 # 引用来源保护：这些片段保持原名
 PROTECT = [
-    'kino-koki/SimplCore',
-    'kino-koki/EasyCore',
+    'kino-kino/SimplCore',
+    'kino-kino/EasyCore',
     'README 原文：「SGC 是 SimplCore 内部的一个 mixer 模块',
     '（simplcore/core/arch/sgc.py），不是架构的名字',
     '不是跑 `simplcore/core/arch/sgc.py`',

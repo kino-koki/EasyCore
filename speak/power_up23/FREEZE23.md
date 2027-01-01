@@ -17,7 +17,7 @@
 - **主判据一字不改**：同 `talk.judge_one`、同 32 组（8 prompt × 4 seed）、
   同阈值/基线/eval3/held4、同重排/修复/detok/n_cands=16。
 - **U 权重沿用 FREEZE8**、pure 仍是记录轴、`replay=original` 默认不变、
-  `Easy` 架构代码不动、V≤256、署名恒 `kino-koki`。
+  `Easy` 架构代码不动、V≤256、署名恒 `kino-kino`。
 - 第九~二十二轮"不改默认"结论一字不改；本轮产物是**独立对照实验**，
   不回改任何上轮文件。
 

@@ -1,6 +1,6 @@
 # 免预训练能力/质量轴攻坚：接续计数（零状态、零训练、纯解析）
 
-> 2026-12-30，基于 `kino-koki/EasyCore` 的 `feat/easy-reservoir` 最新提交
+> 2026-12-30，基于 `kino-kino/EasyCore` 的 `feat/easy-reservoir` 最新提交
 > `49ad238`（`Easy(deep='max')`，第十六轮能力最优档）与 `main` 口径。
 > 本轮只做本地沙盒实证，未改云端仓库、未推送。证据：`接续计数攻坚_证据.json`；
 > 代码增量：`接续计数攻坚.patch`。

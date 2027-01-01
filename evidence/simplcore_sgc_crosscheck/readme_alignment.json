@@ -171,14 +171,14 @@
   ],
   "snapshot": {
     "EasyCore": {
-      "url": "https://github.com/kino-koki/EasyCore",
+      "url": "https://github.com/kino-kino/EasyCore",
       "commits": 5,
       "latest": "32e6ef0 · Dec 23, 2026 · docs: align README license/status claims with MITNC-1.0 LICENSE",
       "license": "MITNC-1.0 (MIT + NO CLAUDE License, LicenseRef-MITNC-1.0)，非 OSI 开源",
-      "license_note": "README 称源仓库 kino-koki/SimplCore 的 GitHub 侧栏历史标签曾为 Apache-2.0、当前许可以其仓库内 LICENSE 为准即 MITNC-1.0"
+      "license_note": "README 称源仓库 kino-kino/SimplCore 的 GitHub 侧栏历史标签曾为 Apache-2.0、当前许可以其仓库内 LICENSE 为准即 MITNC-1.0"
     },
     "SimplCore": {
-      "url": "https://github.com/kino-koki/SimplCore",
+      "url": "https://github.com/kino-kino/SimplCore",
       "commits": 12,
       "latest": "c7c8c56 · Dec 17, 2026 · chore(manifest): refresh SHA-256 entries",
       "sidebar_license": "Apache-2.0 license",

@@ -1,6 +1,6 @@
 """EasyCore — 无注意力序列 mixer 的 O(1) 状态谱卷积 + 选择性寻址实现。
 
-基于 kino-koki/SimplCore（Apache-2.0）所述 SGC 机制的 NumPy 公式级复刻与
+基于 kino-kino/SimplCore（Apache-2.0）所述 SGC 机制的 NumPy 公式级复刻与
 本会话自研的选择性寻址器组合，重新命名为 EasyCore / easycore。
 
 本包不依赖 PyTorch、不依赖 GPU，只依赖 NumPy。

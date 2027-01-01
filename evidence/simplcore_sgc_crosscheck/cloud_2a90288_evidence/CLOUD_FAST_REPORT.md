@@ -1,7 +1,7 @@
 # 让便宜也变正、副作用全消除：云端真训最终报告
 
 日期：2026-12-26。承接 `CLOUD_DIAG_REPORT.md`（D1 已让质量回到统计持平，
-但训练侧仍慢 11.3×）。仓库 `kino-koki/SimplCore` HEAD `4cb277a`，
+但训练侧仍慢 11.3×）。仓库 `kino-kino/SimplCore` HEAD `4cb277a`，
 **仓库源码一字未改**。
 
 **结论：在 README §6 原生的 `mixer=sgc-h` 兼容别名路径上，P1–P6 六项判据全过

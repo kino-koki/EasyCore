@@ -20,7 +20,7 @@ SO = f"{OUT}/p25_ref/libsc_ref.so"
 
 def main():
     o = dict(title="P25-A1/A2 16-op 契约与 C 参考后端真跑证据",
-             source="kino-koki/SimplCore@2a90288 codeload 快照",
+             source="kino-kino/SimplCore@2a90288 codeload 快照",
              checks={}, A6_torch={}, verdict="")
 
     # ---- A1: 16-op 契约（单文件加载，绕开包 __init__ 的 torch 依赖）----

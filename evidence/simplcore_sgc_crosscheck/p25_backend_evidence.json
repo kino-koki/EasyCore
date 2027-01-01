@@ -1,6 +1,6 @@
 {
   "title": "P25-A1/A2 16-op 契约与 C 参考后端真跑证据",
-  "source": "kino-koki/SimplCore@2a90288 codeload 快照",
+  "source": "kino-kino/SimplCore@2a90288 codeload 快照",
   "checks": {
     "A1_16op_contract": {
       "n_ops": 16,

@@ -2,7 +2,7 @@
 
 > 2027-01-01 本地迭代收口。承接 `main` / `feat/easy-speaks`（`58e8942`）。
 > 口径冻结于 `FREEZE27.md`；探针口径一字未改；`Easy` 架构代码不动；
-> 署名恒 `kino-koki`。复现：`cd power_up27 && python solver27.py
+> 署名恒 `kino-kino`。复现：`cd power_up27 && python solver27.py
 > --align && python solver27.py --full && python verdict27.py`。
 
 ## 一句话结果

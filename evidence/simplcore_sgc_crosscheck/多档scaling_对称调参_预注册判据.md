@@ -2,7 +2,7 @@
 
 > **口径版本声明（2026-12-26）**：本文是历史会话内实测记录，数值与结论逐字保留；
 > 最新权威口径见 `SGC_最新口径总纲.md`（叠加模式 P21 / 9 项守护 / 家族收口 / P22 预注册判据）。
-> 基线：`kino-koki/SimplCore@09239bb` + `kino-koki/EasyCore` 最新；主名 `mixer: sgc` 不动。
+> 基线：`kino-kino/SimplCore@09239bb` + `kino-kino/EasyCore` 最新；主名 `mixer: sgc` 不动。
 > 本文结论按当时台口径成立，与最新口径**各自成立、不得互相冲抵或挑一张报**。
 
 

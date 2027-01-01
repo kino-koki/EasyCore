@@ -1,6 +1,6 @@
 # 云端最新主干版本真训报告（HEAD 6f30157）
 
-日期：2026-12-26。仓库 `kino-koki/SimplCore`，`git pull --rebase origin main`
+日期：2026-12-26。仓库 `kino-kino/SimplCore`，`git pull --rebase origin main`
 后 HEAD = **`6f30157`**（`docs(v7_only_add): 继续8 统计强度复核与排名噪声修正`）。
 本轮**不改任何仓库文件**，只拉取、装依赖、按仓库自己的命令真跑。
 

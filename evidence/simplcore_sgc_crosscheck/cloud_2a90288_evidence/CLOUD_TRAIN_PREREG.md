@@ -3,7 +3,7 @@
 ## 0. 版本与口径（跑前锁定）
 
 ```
-仓库 kino-koki/SimplCore，git pull --rebase origin main 后 HEAD = 6f30157
+仓库 kino-kino/SimplCore，git pull --rebase origin main 后 HEAD = 6f30157
 环境：本环境原本无 torch；本轮安装 torch==2.9.1（PyPI 腾讯镜像，
       --no-cache-dir，连同其 CUDA 动态库依赖；torch.cuda.is_available()=False）
       3 vCPU / 4.4 GiB RAM / CPU-only，numpy 2.5.5，Python 3.12

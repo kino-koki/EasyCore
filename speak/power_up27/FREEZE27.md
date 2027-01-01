@@ -17,7 +17,7 @@
 - **能力强**：正面攻 `harness.capability_probe` shielded 结构能力轴；
   探针口径（8 任务 × 18 seeds × 320 样本、`acc_choices`、
   局部查表护栏 `c=1,2,3,4,8`、Holm、配对 bootstrap 10000）**一字不改**。
-- `Easy` 架构代码不动；V/字母表/隔离不变；署名恒 `kino-koki`；
+- `Easy` 架构代码不动；V/字母表/隔离不变；署名恒 `kino-kino`；
   第五~二十六轮结论不推翻；不回改任何上轮文件；
   `ready_final3.py` 默认不变、不加新入口。
 - 吸取 r25 教训，**6-seed 不作正式判据**，直接 18-seed 全量。

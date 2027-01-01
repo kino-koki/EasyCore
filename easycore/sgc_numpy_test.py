@@ -148,7 +148,7 @@ class SGCLayerNumpy:
 # ---------------- 实验 ----------------
 def run():
     out = dict(meta=dict(date='2026-12-12', method='NumPy fp32 复刻 sgc.py 公式，非 torch 运行',
-                         source='kino-koki/SimplCore main, simplcore/core/arch/sgc.py + docs/SGC_CORE.md'),
+                         source='kino-kino/SimplCore main, simplcore/core/arch/sgc.py + docs/SGC_CORE.md'),
                dual_scan=[], e2e=[], causality=[], state=[], dictionary=[], drift=[], psi_norm=[])
     Ls = [8, 16, 32, 64, 128, 256, 512]
 

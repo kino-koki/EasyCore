@@ -2,12 +2,12 @@
 
 > **口径版本声明（2026-12-26）**：本文是历史会话内实测记录，数值与结论逐字保留；
 > 最新权威口径见 `SGC_最新口径总纲.md`（叠加模式 P21 / 9 项守护 / 家族收口 / P22 预注册判据）。
-> 基线：`kino-koki/SimplCore@09239bb` + `kino-koki/EasyCore` 最新；主名 `mixer: sgc` 不动。
+> 基线：`kino-kino/SimplCore@09239bb` + `kino-kino/EasyCore` 最新；主名 `mixer: sgc` 不动。
 > 本文结论按当时台口径成立，与最新口径**各自成立、不得互相冲抵或挑一张报**。
 
 
-> 口径：基于云端 **`kino-koki/SimplCore@09239bb`**（2026-12-20 学内容修复 / 66/66 门禁版）
-> 与 `kino-koki/EasyCore@6e388a4` 全文贴回核对。本台为纯 NumPy CPU 会话内实测记录，
+> 口径：基于云端 **`kino-kino/SimplCore@09239bb`**（2026-12-20 学内容修复 / 66/66 门禁版）
+> 与 `kino-kino/EasyCore@6e388a4` 全文贴回核对。本台为纯 NumPy CPU 会话内实测记录，
 > 不改写两个仓库的 README / LICENSE / 品牌 / 包名；主名 `mixer: sgc` 不动。
 
 ---
@@ -141,7 +141,7 @@ NAMING_POLICY 的「原地改这一份、缺省逐位不变」。
    （小 d=64 / 2 层 / L=32）与已有读数的口径核对。三路同时常开在 80M 真实
    Shakespeare char 台上的 CE 训练、相对 ssm_ltv / rope 的配对 CI、触发门是否真
    学到「何时检索」，**全部 `NOT_VERIFIED`**。守护全过 ≠ 质量赢。
-2. **没有向 `kino-koki/SimplCore` 主仓推送任何清理/改写提交**：云端最新版本就已完成
+2. **没有向 `kino-kino/SimplCore` 主仓推送任何清理/改写提交**：云端最新版本就已完成
    家族收口，本轮只做本地原型与归档；本地 `simplcore_repo` 的 pack 流截断问题仍在
    （改用 codeload + blobless fetch 绕过）。
 3. 沿用既有边界：对照臂是 Mamba 谱系实现非官方 Mamba-2；toy 口径（240KB char / V=65 /
