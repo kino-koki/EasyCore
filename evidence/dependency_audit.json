@@ -3037,7 +3037,7 @@
   },
   {
    "path": "easycore/crossref.py",
-   "n_lines": 301,
+   "n_lines": 302,
    "top_imports": [
     "__future__",
     "argparse",
