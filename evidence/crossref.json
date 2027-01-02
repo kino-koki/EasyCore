@@ -433,6 +433,22 @@
    "has_code_edges": false
   },
   {
+   "module": "reverse_deps",
+   "path": "easycore/reverse_deps.py",
+   "n_docs": 7,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND14.md",
+    "docs/REVIVAL_DEV_ROUND5.md",
+    "docs/REVIVAL_DEV_ROUND6.md",
+    "docs/REVIVAL_DEV_ROUND7.md",
+    "docs/REVIVAL_DEV_ROUND8.md",
+    "docs/REVIVAL_DEV_ROUND9.md",
+    "docs/REVIVED_MODULES.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
    "module": "__main__",
    "path": "easycore/__main__.py",
    "n_docs": 6,
@@ -472,21 +488,6 @@
     "docs/EASY_ARCH_ROUND6.md",
     "docs/REVIVAL_DEV_ROUND11.md",
     "docs/REVIVAL_DEV_ROUND12.md",
-    "docs/REVIVED_MODULES.md"
-   ],
-   "n_import_consumers": 0,
-   "has_code_edges": false
-  },
-  {
-   "module": "reverse_deps",
-   "path": "easycore/reverse_deps.py",
-   "n_docs": 6,
-   "docs": [
-    "docs/REVIVAL_DEV_ROUND5.md",
-    "docs/REVIVAL_DEV_ROUND6.md",
-    "docs/REVIVAL_DEV_ROUND7.md",
-    "docs/REVIVAL_DEV_ROUND8.md",
-    "docs/REVIVAL_DEV_ROUND9.md",
     "docs/REVIVED_MODULES.md"
    ],
    "n_import_consumers": 0,

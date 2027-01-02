@@ -186,7 +186,7 @@
   "ALL_PASS": true,
   "n_checks": 12,
   "n_modules_verified": 9,
-  "elapsed_s": 0.35
+  "elapsed_s": 0.33
  },
  "contract_index": {
   "n_contracts": 16,
@@ -354,7 +354,7 @@
   "EH_CIRCULAR_EXCLUSION_HONEST": true,
   "EH_SLOW_EXCLUSION_HONEST": true,
   "EH_READ_ONLY_SCOPE": true,
-  "RP_EVIDENCE_PRESENT": false,
+  "RP_EVIDENCE_PRESENT": true,
   "RP_CONTRACTS_UNIQUE": true,
   "RP_ALL_CONTRACT_FILES_EXIST": true,
   "RP_ALL_COMMANDS_EXIST": true,
@@ -365,10 +365,10 @@
   "RP_NO_SILENT_HISTORY_REWRITE": true,
   "RP_REPLAY_SCOPE_HONEST": true,
   "RP_REPLAY_NO_UNEXPECTED_STALE": true,
-  "RP_REPLAY_NO_UNEXPECTED_FAILURE": false,
-  "RP_REPLAY_COVERS_CONTRACTS": false,
+  "RP_REPLAY_NO_UNEXPECTED_FAILURE": true,
+  "RP_REPLAY_COVERS_CONTRACTS": true,
   "RP_REPLAY_SCOPE_DISCLOSED": true,
-  "OL_EVIDENCE_PRESENT": false,
+  "OL_EVIDENCE_PRESENT": true,
   "OL_REVERSE_EVIDENCE_PRESENT": true,
   "OL_ALL_ORPHANS_CLASSIFIED": true,
   "OL_NO_UNLABELLED_REASON": true,
@@ -377,7 +377,7 @@
   "OL_REASON_TAXONOMY_COVERED": true,
   "OL_NEEDS_REVIEW_BOUNDED_AND_HONEST": true,
   "OL_NO_ORPHAN_DELETED": true,
-  "OL_REVIVED_MECHANISM_VERIFIED": false,
+  "OL_REVIVED_MECHANISM_VERIFIED": true,
   "SL_EVIDENCE_PRESENT": true,
   "SL_SPEAK_TREE_PRESENT": true,
   "SL_COMMIT_CHAIN_COMPLETE": true,
@@ -460,7 +460,7 @@
   "REVIVE_SPLIT_WRITE_OPERATOR_GRADCHECK": "",
   "REVIVE_SPLIT_WRITE_STATE_CONSTANT": "",
   "REVIVE_SYNTHETIC_HONEST": "disclaimer explicitly forbids capability claims",
-  "REVIVE_ALL_MODULES": "9 modules / 12 checks / 0.35s",
+  "REVIVE_ALL_MODULES": "9 modules / 12 checks / 0.33s",
   "CONTRACT_INDEX_COMPLETE": "16 contracts / 646 lines / 37972 B",
   "CONTRACT_INDEX_CRITERIA": "gradcheck=14 CI95=4 bootstrap=3",
   "CONTRACT_INDEX_QUERYABLE": "find(\"bootstrap\")=3, by_axis(\"bpc\")=15",
@@ -550,15 +550,15 @@
   "CLAIMAUDIT_POINT_IN_TIME_RECOGNIZED": "",
   "CLAIMAUDIT_DISCLAIMERS_IN_ALL_DOCS": "",
   "CLAIMAUDIT_NO_EXPERIMENT_CLAIM_JUDGEMENT": "",
-  "CLAIMAUDIT_SUBSTANCE": "8 exact / 0 stale / 85 historical / 2 snapshots",
+  "CLAIMAUDIT_SUBSTANCE": "9 exact / 0 stale / 86 historical / 2 snapshots",
   "claim_audit": {
    "n_docs": 14,
    "n_claim_specs": 12,
-   "n_current_claims": 12,
-   "n_exact": 8,
+   "n_current_claims": 13,
+   "n_exact": 9,
    "n_structural": 4,
    "n_stale": 0,
-   "n_historical": 85,
+   "n_historical": 86,
    "n_point_in_time": 2,
    "n_docs_with_disclaimer": 14,
    "claim_key_coverage": {
@@ -568,7 +568,7 @@
     "missing_names": 1,
     "cli_entries": 1,
     "revived_modules": 1,
-    "acceptance_checks": 2,
+    "acceptance_checks": 3,
     "registry_checks": 1,
     "core_checks": 3
    }
@@ -585,7 +585,7 @@
   "EVMAP_SUBSTANCE": "175 files / 21 groups / 8 crossdir links",
   "evidence_map": {
    "n_files": 175,
-   "n_bytes": 2052774,
+   "n_bytes": 2053297,
    "n_groups": 21,
    "n_unclassified": 0,
    "n_contract_links": 16,
@@ -800,9 +800,9 @@
      "n_commits": 58
     },
     "origin/feat/sgc-revival": {
-     "sha": "da61398",
+     "sha": "8a22d2d",
      "n_files": 604,
-     "n_commits": 137
+     "n_commits": 138
     }
    },
    "n_cap_added": 0,
@@ -868,19 +868,19 @@
     "SELF_EXCLUDED": 2,
     "BOOTSTRAP_EXCLUDED": 12
    },
-   "total_elapsed_s": 321.68,
+   "total_elapsed_s": 319.79,
    "slowest": [
     {
      "cmd": "python harness/revive_audit.py",
-     "elapsed_s": 67.06
+     "elapsed_s": 63.51
     },
     {
      "cmd": "python -m easycore.branch_lineage",
-     "elapsed_s": 45.14
+     "elapsed_s": 46.9
     },
     {
      "cmd": "python -m easycore.branch_lineage --timeline",
-     "elapsed_s": 43.05
+     "elapsed_s": 43.96
     }
    ]
   },
@@ -1142,7 +1142,7 @@
   "overview": {
    "title": "EasyCore 仓库统一导航",
    "branch": "feat/sgc-revival",
-   "head": "da61398",
+   "head": "8a22d2d",
    "base_main": "63f7980",
    "registry": {
     "n_modules": 92,
@@ -1429,6 +1429,6 @@
   "MAIN_FILES_UNTOUCHED": "53 added / 47 modified (47 pure signature rewrite, 0 unexplained) vs origin/main",
   "CORE_VERIFY_UNCHANGED": "9/9 core checks"
  },
- "ALL_PASS": false,
+ "ALL_PASS": true,
  "n_checks": 167
 }

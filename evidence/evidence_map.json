@@ -4,7 +4,7 @@
  "method": "filename/path rules only; NO file content read, NO conclusion parsed, NO contract verdict",
  "disclaimer": "Grouping and links are naming-lineage, not proof: a file in a group does NOT certify the linked contract.",
  "n_files": 175,
- "n_bytes": 2052774,
+ "n_bytes": 2053297,
  "by_ext": {
   "md": 18,
   "json": 148,
@@ -38,7 +38,7 @@
   {
    "group": "revival_layer",
    "n_files": 19,
-   "n_bytes": 650527,
+   "n_bytes": 651050,
    "exts": {
     "json": 19
    },
@@ -492,7 +492,7 @@
   {
    "path": "evidence/branch_lineage.json",
    "rel": "branch_lineage.json",
-   "bytes": 24789,
+   "bytes": 24933,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -513,7 +513,7 @@
   {
    "path": "evidence/claim_audit.json",
    "rel": "claim_audit.json",
-   "bytes": 23224,
+   "bytes": 23555,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -527,7 +527,7 @@
   {
    "path": "evidence/crossref.json",
    "rel": "crossref.json",
-   "bytes": 121104,
+   "bytes": 121139,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -548,7 +548,7 @@
   {
    "path": "evidence/entry_health.json",
    "rel": "entry_health.json",
-   "bytes": 16011,
+   "bytes": 15994,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -618,7 +618,7 @@
   {
    "path": "evidence/orphan_ledger.json",
    "rel": "orphan_ledger.json",
-   "bytes": 20740,
+   "bytes": 20825,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -646,7 +646,7 @@
   {
    "path": "evidence/reproducibility.json",
    "rel": "reproducibility.json",
-   "bytes": 14324,
+   "bytes": 14276,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -695,7 +695,7 @@
   {
    "path": "evidence/revival_dev_round7.json",
    "rel": "revival_dev_round7.json",
-   "bytes": 36593,
+   "bytes": 36586,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -1668,7 +1668,7 @@
  ],
  "summary": {
   "n_files": 175,
-  "n_bytes": 2052774,
+  "n_bytes": 2053297,
   "n_groups": 21,
   "n_unclassified": 0,
   "n_contract_links": 16,

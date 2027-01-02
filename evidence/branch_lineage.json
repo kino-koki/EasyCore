@@ -27,10 +27,10 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "da61398",
+   "sha": "8a22d2d",
    "date": "2027-01-02",
-   "subject": "feat(revival): truly revive core_forever7 split-write mechanism, close last NEEDS_REVIEW",
-   "n_commits": 137,
+   "subject": "fix(revival): real import edges are the better revival evidence",
+   "n_commits": 138,
    "n_files": 604
   }
  },
@@ -118,9 +118,9 @@
   "origin/feat/sgc-revival": {
    "base": "63f79809",
    "common_base": "63f79809",
-   "n_ahead": 44,
+   "n_ahead": 45,
    "n_behind": 0,
-   "n_unique_commits": 44,
+   "n_unique_commits": 45,
    "n_merge_commits": 12,
    "commits": [
     {
@@ -385,6 +385,12 @@
      "sha": "da61398",
      "date": "2027-01-02",
      "subject": "feat(revival): truly revive core_forever7 split-write mechanism, close last NEEDS_REVIEW",
+     "is_merge": false
+    },
+    {
+     "sha": "8a22d2d",
+     "date": "2027-01-02",
+     "subject": "fix(revival): real import edges are the better revival evidence",
      "is_merge": false
     }
    ],
@@ -701,9 +707,9 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "da61398",
+    "sha": "8a22d2d",
     "n_files": 604,
-    "n_commits": 137
+    "n_commits": 138
    }
   },
   "n_cap_added": 0,

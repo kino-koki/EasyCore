@@ -1,7 +1,7 @@
 {
  "title": "EasyCore 孤儿模块分类账本",
  "branch": "feat/sgc-revival",
- "method": "read-only evidence reconciliation of reverse_deps.json against live registry/overview; NO graph re-run; REVIVED_MECHANISM paths re-verified in a clean subprocess via revive.py synthetic assertions",
+ "method": "read-only evidence reconciliation of reverse_deps.json against live registry/overview; NO graph re-run; revival set re-verified in a clean subprocess via revive.py synthetic assertions (a real import edge removes the orphan before this reason is needed)",
  "disclaimer": "No-consumer is NOT dead code: CLI/subprocess/audit modules do not appear in import graphs. NEEDS_REVIEW entries are reported honestly, never whitened or deleted.",
  "n_orphans": 50,
  "n_registered": 92,
@@ -89,6 +89,7 @@
  "needs_review": [],
  "n_needs_review": 0,
  "n_revived_mechanism": 0,
+ "n_revived_with_real_edges": 9,
  "revived_mechanism_paths": [],
  "explanation_definitions": {
   "CLI_ENTRY": "由导航入口以子进程直接调用，不经过 import",
@@ -97,7 +98,7 @@
   "BURIED_EXECUTABLE": "evidence 下的 50M/交叉核验脚本，靠外部底座运行",
   "BUILD_TOOL": "tools 构建工具，由构建流程而非 import 调用",
   "SELF_CONTAINED_SCRIPT": "harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import",
-  "REVIVED_MECHANISM": "无 import 消费者，但被 revive.py 合成口径真调用且通过机制恒等式断言；非死代码，理由可复跑核验",
+  "REVIVED_MECHANISM": "仍无 import 消费者，但被 revive.py 合成口径真调用且通过机制恒等式断言；非死代码，可复跑核验",
   "NEEDS_REVIEW": "无以上任一理由，如实登记待复核，不洗白不删除"
  },
  "rows": [
@@ -674,7 +675,7 @@
   "REASON_TAXONOMY_COVERED": true,
   "NEEDS_REVIEW_BOUNDED_AND_HONEST": true,
   "NO_ORPHAN_DELETED": true,
-  "REVIVED_MECHANISM_VERIFIED": false
+  "REVIVED_MECHANISM_VERIFIED": true
  },
- "ALL_PASS": false
+ "ALL_PASS": true
 }

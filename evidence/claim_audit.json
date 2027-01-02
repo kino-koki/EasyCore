@@ -6,8 +6,8 @@
  "docs": [
   {
    "path": "docs/REVIVED_MODULES.md",
-   "n_lines": 446,
-   "n_bytes": 27026,
+   "n_lines": 447,
+   "n_bytes": 27092,
    "n_current_section_lines": 22
   },
   {
@@ -84,8 +84,8 @@
   },
   {
    "path": "docs/REVIVAL_DEV_ROUND14.md",
-   "n_lines": 91,
-   "n_bytes": 4528,
+   "n_lines": 97,
+   "n_bytes": 5027,
    "n_current_section_lines": 0
   }
  ],
@@ -237,6 +237,14 @@
    "ok": true
   },
   {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVED_MODULES.md",
+   "value": 167,
+   "truth": 167,
+   "scope": "CURRENT_EXACT",
+   "ok": true
+  },
+  {
    "key": "registry_checks",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 14,
@@ -269,7 +277,7 @@
    "ok": true
   }
  ],
- "n_current_claims": 12,
+ "n_current_claims": 13,
  "current_docs": [
   "docs/REVIVAL_DEV_ROUND14.md",
   "docs/REVIVED_MODULES.md"
@@ -956,9 +964,17 @@
    "truth": 167,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND14.md",
+   "value": 167,
+   "truth": 167,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": true
   }
  ],
- "n_historical_snapshots": 85,
+ "n_historical_snapshots": 86,
  "point_in_time_snapshots": [
   {
    "doc": "docs/REVIVAL_DEV_ROUND3.md",
@@ -1072,23 +1088,23 @@
   "missing_names": 1,
   "cli_entries": 1,
   "revived_modules": 1,
-  "acceptance_checks": 2,
+  "acceptance_checks": 3,
   "registry_checks": 1,
   "core_checks": 3
  },
  "claim_scope_counts": {
-  "CURRENT_EXACT": 8,
+  "CURRENT_EXACT": 9,
   "STRUCTURAL_CONSTANT": 4
  },
- "head": "da61398",
+ "head": "8a22d2d",
  "summary": {
   "n_docs": 14,
   "n_claim_specs": 12,
-  "n_current_claims": 12,
-  "n_exact": 8,
+  "n_current_claims": 13,
+  "n_exact": 9,
   "n_structural": 4,
   "n_stale": 0,
-  "n_historical": 85,
+  "n_historical": 86,
   "n_point_in_time": 2,
   "n_docs_with_disclaimer": 14,
   "claim_key_coverage": {
@@ -1098,7 +1114,7 @@
    "missing_names": 1,
    "cli_entries": 1,
    "revived_modules": 1,
-   "acceptance_checks": 2,
+   "acceptance_checks": 3,
    "registry_checks": 1,
    "core_checks": 3
   }
