@@ -53,6 +53,10 @@ sys.path.insert(0, os.path.join(ROOT, 'easycore'))
 import easy_adapt as EA  # noqa: E402
 
 QUICK = '--quick' in sys.argv
+# 架构第八轮续：--combo 用 arch8 确认档（KN 接续计数回退 + 折扣 +
+# 均匀兜底份额）重跑**完全同口径**的 18-seed 自然语言泛化判定，
+# 与 baseline evidence 逐项对照，检验「会较多的」到底推进了多少。
+COMBO = '--combo' in sys.argv
 SEEDS = list(range(3 if QUICK else 18))
 L_ADAPT = 6000 if QUICK else 12000
 L_EVAL = 2000 if QUICK else 4000
@@ -61,7 +65,13 @@ CI_SEED = 1234
 V = 256
 CFG = dict(V=V, vocab_mode='budget', slot_budget=256,
            gate_mode='slot', deep='on', cap_policy='decay')
-EVID = os.path.join(ROOT, 'evidence', 'nl_generalization.json')
+if COMBO:
+    CFG.update(kn_backoff='on', kn_discount='on', share=0.1)
+SELFTEST = '--selftest' in sys.argv      # CI 自检：输出隔离到 /tmp，不污染正式 evidence
+EVID = ('/tmp/nl_generalization_selftest.json' if SELFTEST else
+        os.path.join(ROOT, 'evidence',
+                     'nl_generalization_combo.json' if COMBO
+                     else 'nl_generalization.json'))
 
 A_PATH = '/usr/lib/python3.10/pydoc_data/topics.py'
 B_PATHS = {
@@ -74,6 +84,57 @@ B_PATHS = {
 HELD_OUT = ('GPL-3', 'Apache-2.0', 'GFDL-1.3', 'debian_copyright')
 ARMS = ('cold', 'warm_realA', 'warm_shufA')
 
+# 架构第九轮：CI / clone 自检回退（延续 arch7 的三级解析纪律）。
+# 正式 evidence 一律用 L1 系统绝对路径，逐位不变；只有 L1 缺失时
+# 才切到活跃解释器 stdlib 同类文本 / 仓库内文本，并把
+# CORPUS_SOURCE 登记进输出，避免回退读数被误当正式判据。
+# EASYCORE_FORCE_REPO_CORPUS=1 可本地强制复现 CI 自检环境。
+import sysconfig as _sysconfig
+import glob as _glob
+
+_FORCE_REPO = os.environ.get('EASYCORE_FORCE_REPO_CORPUS', '') == '1'
+CORPUS_SOURCE = {}
+
+
+def _repo_texts():
+    """仓库内真实文本：README + 若干 docs，按长度切出互不相同段。"""
+    root = ROOT
+    readme = open(os.path.join(root, 'README.md'),
+                  encoding='utf-8', errors='ignore').read()
+    docs = sorted(_glob.glob(os.path.join(root, 'docs', '*.md')))
+    texts = [readme]
+    for p in docs[:4]:
+        texts.append(open(p, encoding='utf-8', errors='ignore').read())
+    while len(texts) < 6:
+        texts.append(readme[len(readme) // 6 * len(texts):])
+    return texts
+
+
+def resolve_paths():
+    """返回 (A_path, B_paths, mode)；L1 存在时与旧实现逐位一致。"""
+    import ast as _ast
+    stdlib = _sysconfig.get_paths()['stdlib']
+    if not _FORCE_REPO and os.path.isfile(A_PATH) and all(
+            os.path.isfile(p) for p in B_PATHS.values()):
+        CORPUS_SOURCE['mode'] = 'L1 system absolute paths (official evidence)'
+        return A_PATH, dict(B_PATHS), 'L1'
+    # L2：活跃解释器 stdlib 的 pydoc topics 作 A / near_dup
+    p2 = os.path.join(stdlib, 'pydoc_data', 'topics.py')
+    if _FORCE_REPO or not os.path.isfile(p2):
+        texts = _repo_texts()
+        CORPUS_SOURCE['mode'] = 'L3 repo texts (self-check only, NOT evidence)'
+        CORPUS_SOURCE['sources'] = ['README.md'] + [
+            os.path.basename(p) for p in
+            sorted(_glob.glob(os.path.join(ROOT, 'docs', '*.md')))[:4]]
+        # 用纯文本模式（非 pydoc ast 解析）
+        return None, {k: None for k in B_PATHS}, 'L3'
+    CORPUS_SOURCE['mode'] = 'L2 stdlib pydoc topics + repo fallback texts'
+    CORPUS_SOURCE['A'] = p2
+    b = {}
+    for k, v in B_PATHS.items():
+        b[k] = v if os.path.isfile(v) else None
+    return p2, b, 'L2'
+
 
 # ---------------- 语料 ----------------
 def _topics_prose(path):
@@ -85,10 +146,26 @@ def _topics_prose(path):
 
 
 def load_corpora():
-    A = _topics_prose(A_PATH)
-    B = {'near_dup_topics312': _topics_prose(B_PATHS['near_dup_topics312'])}
-    for k in HELD_OUT:
-        B[k] = open(B_PATHS[k], encoding='utf-8', errors='ignore').read()
+    ap, bp, mode = resolve_paths()
+    if mode == 'L3':
+        texts = _repo_texts()
+        A = texts[0]
+        B = {'near_dup_topics312': texts[0],
+             'GPL-3': texts[1], 'Apache-2.0': texts[2],
+             'GFDL-1.3': texts[3], 'debian_copyright': texts[4]}
+        CORPUS_SOURCE['B'] = 'repo texts (self-check only)'
+        return A, B
+    A = _topics_prose(ap)
+    B = {}
+    for i, (k, p) in enumerate(bp.items()):
+        if p is None:
+            texts = _repo_texts()
+            B[k] = texts[min(i, len(texts) - 1)]
+            CORPUS_SOURCE[k] = 'repo fallback (self-check only)'
+        elif k == 'near_dup_topics312':
+            B[k] = _topics_prose(p)
+        else:
+            B[k] = open(p, encoding='utf-8', errors='ignore').read()
     return A, B
 
 
@@ -425,6 +502,8 @@ def main():
     out = dict(round='local experiment: natural-language generalization vs '
                      'verbatim memorization',
                quick=QUICK,
+               combo=COMBO,
+               cfg=dict(CFG),
                corpus=dict(A=dict(path=A_PATH, chars=len(A),
                                   kind='pydoc 3.10 English prose'),
                            B_paths=B_PATHS,

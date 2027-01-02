@@ -64,7 +64,9 @@ ARMS = {
     'strata': dict(cap_policy='strata', cap_mult=0.125),
 }
 HELD_OUT = ('GPL-3', 'Apache-2.0', 'GFDL-1.3', 'debian_copyright')
-EVID = os.path.join(ROOT, 'evidence', 'arch_round8.json')
+SELFTEST = '--selftest' in sys.argv
+EVID = ('/tmp/arch_round8_selftest.json' if SELFTEST else
+        os.path.join(ROOT, 'evidence', 'arch_round8.json'))
 
 
 def cfg_of(arm):
