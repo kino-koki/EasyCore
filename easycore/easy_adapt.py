@@ -722,11 +722,17 @@ class AssocMemory:
         # observe 的 write 阶段发生，只影响下一步 predict。
         # 代价如实登记：新增 8V 字节 fp64 常驻状态（V=256 时 2048 B）。
         self.ncont_mode = ncont_mode
-        if self.ncont_mode not in ('cumulative', 'window'):
-            raise ValueError("ncont_mode must be 'cumulative' or 'window'")
+        if self.ncont_mode not in ('cumulative', 'window', 'adaptive'):
+            raise ValueError(
+                "ncont_mode must be 'cumulative', 'window' or 'adaptive'")
+        # 架构第十二轮（opt-in）：'adaptive' 用「累计 vs 窗口」两份接续
+        # 计数的余弦偏离解析调制衰减率，稳定流少衰减、漂移流快衰减。
+        # 两份都是已 checkpoint 的状态（ncont 由 enable_ncont 分配），
+        # 故 λ 只依赖可存档量，resume 逐位等价；零梯度、零拟合超参。
         self.ncont_win = (np.zeros(self.V, np.float64)
-                          if self.ncont_mode == 'window' else None)
+                          if self.ncont_mode in ('window', 'adaptive') else None)
         self.ncont_lam = 1.0 - 1.0 / (KLOCAL * self.V)
+        self.ncont_g_last = 1.0   # 诊断量（不参与状态、不入 checkpoint）
 
     def enable_ncont(self):
         if self.ncont is None:
@@ -756,7 +762,20 @@ class AssocMemory:
         sl = int(slot); tk = int(tok)
         # arch11：每步一步指数衰减，只在窗口档生效（默认 None 逐位不变）
         if self.ncont_win is not None:
-            self.ncont_win *= self.ncont_lam
+            g = 1.0
+            if self.ncont_mode == 'adaptive' and self.ncont is not None:
+                # 漂移检测：累计口径 c 与有效窗口口径 w 的余弦偏离。
+                # cos→1（分布稳定）时 g→1，衰减率回到 λ0=1−1/1024；
+                # cos→0（领域切换/污染）时 g→2，衰减率加倍（窗口减半到 512）。
+                # 上下界由余弦结构本身给出，不是拟合超参；只用已存档状态。
+                c = self.ncont.astype(np.float64)
+                wv = self.ncont_win
+                den = (float(np.linalg.norm(wv)) * float(np.linalg.norm(c))
+                       + 1e-12)
+                cos = float(wv @ c) / den
+                g = 1.0 + (1.0 - cos)
+                self.ncont_g_last = g
+            self.ncont_win *= 1.0 - (1.0 - self.ncont_lam) * g
         fresh = (int(self.Zval[sl, tk]) == 0
                  if self.cap16 is not None else
                  float(self.Zval[sl][tk]) == 0.0)
@@ -1121,8 +1140,11 @@ class Easy:
         self.kn_discount = cfg.get('kn_discount', 'off')
         # 'on' 时分配 2V 字节增量缓存，把接续计数从每步 O(V²) 扫描降到 O(1)。
         self.kn_cache = cfg.get('kn_cache', 'off')
-        if self.kn_cache == 'on' and (self.kn_backoff == 'on'
-                                      or self.kn_back == 'on'):
+        # arch12：adaptive 档需要累计口径作漂移对照，复用既有 enable_ncont
+        # 增量缓存（+2V 字节、已进 checkpoint、与逐列扫描逐位等价）。
+        if ((self.kn_cache == 'on' and (self.kn_backoff == 'on'
+                                        or self.kn_back == 'on'))
+                or self.ncont_mode == 'adaptive'):
             self.mem.enable_ncont()
         if self.deep_on:
             self.deep.kn = self.kn_backoff
