@@ -127,6 +127,10 @@ CLI `--ncont-mode adaptive` 冒烟通过（state 2,568,552 B 于轻量档）。
   `/data/workspace/arch_round12_jobs.json`，仓库外不提交）。
 - 账本子档 `--ledger` 登记三档状态、resume 等价、P0 逐位等价。
 
+**已实机验证**：`workflow_dispatch` run `53286689964`（`44650c6`）
+`completed success`，`fast` / `full` / `evidence` 三 job 全绿，
+`evidence` **18/18 步**（含新增的 `arch12 quick` 回退语料自检）。
+
 ## 五、边界
 
 - 默认档逐位等价、`--verify-easy` 38/38；arch1~11 与 27 轮 speak
