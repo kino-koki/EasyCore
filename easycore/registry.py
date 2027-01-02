@@ -283,6 +283,10 @@ MODULES = [
        ['shard', 'merge', 'verify'],
        note='arch4(easy): 1e9 规模 18 流分片（14 核约 0.4 天）；'
             'slot-conditional AA 复用死状态。'),
+    _m('harness/arch_round8.py', 'arch_series', 'high', ['run'],
+       note='arch8(easy): 修正跨域抗专化（4/4 held-out）；用既有 opt-in '
+            '解析组件 kn_backoff 等消解计数污染，不改模型主体；'
+            '产出 evidence/arch_round8.json。'),
     _m('harness/nl_generalization.py', 'arch_series', 'high',
        ['run', 'generate', 'curve'],
        note='experiment(easy): 18-seed 预注册跨语料 prequential 迁移实验，'
@@ -304,6 +308,13 @@ MODULES = [
        note='arch4(easy): slot-conditional AA 复用死状态、1e9 分片 14 核。'),
     _m('harness/arch_round5.py', 'arch_series', 'high', ['run'],
        note='arch5(easy): 验证收口，遗憾界 logK+2B 等 7 条可运行断言。'),
+    _m('easycore/revive_edge_audit.py', 'revival_layer', 'critical',
+       ['run', '_declared', '_imported', '_runtime', '_edges'],
+       scope='extended', note='第三十七轮：真复活声明可核验性对账。'
+            'AST 抽 revive.py 的 modules_verified 声明与真实 import，'
+            '干净子进程真跑 + reverse_deps 重算惰性代码边，'
+            '四者按「声明⊆import、import=真实边」精确对账，'
+            '杜绝手写白名单膨胀；只读，不产能力数字。'),
     _m('easycore/signature_audit.py', 'revival_layer', 'critical',
        ['report', 'pure_signature_rewrite', 'checks'],
        scope='extended', note='第三十二轮：用户显式授权的署名统一'

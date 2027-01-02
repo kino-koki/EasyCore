@@ -47,7 +47,7 @@ def _git(*a):
 
 def main():
     if '--json' not in sys.argv:
-        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 36)')
+        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 37)')
 
     # --- 1. 机制真复活 ---------------------------------------------------
     rv = revive.run(verbose=False)
@@ -61,6 +61,17 @@ def main():
           rv['n_modules_verified'] == 9 and rv['ALL_PASS'],
           '{} modules / {} checks / {}s'.format(
               rv['n_modules_verified'], rv['n_checks'], rv['elapsed_s']))
+
+    # --- 1b. 真复活声明可核验性对账（第三十七轮） -------------------------
+    import easycore.revive_edge_audit as REA
+    rea = REA.run(verbose=False)
+    for k, v in rea['checks'].items():
+        check('REA_' + k.upper(), v)
+    check('REA_READ_ONLY',
+          'no evidence file written' in rea['disclaimer']
+          and rea['ALL_PASS'],
+          '{} declared / {} imports / {} edges'.format(
+              rea['n_declared'], rea['n_imported'], rea['n_edges']))
 
     # --- 2. 契约判定口径索引 ---------------------------------------------
     s = CI.summary()
@@ -111,7 +122,7 @@ def main():
           '{}/{} core modules importable'.format(
               sum(v is True for v in full.values()), len(full)))
     check('REGISTRY_EXTENDED',
-          len(R.MODULES) == 92 and inv['n_compat_required'] == 6,
+          len(R.MODULES) == 94 and inv['n_compat_required'] == 6,
           '{} entries / {} compat_required'.format(
               len(R.MODULES), inv['n_compat_required']))
 
@@ -279,7 +290,7 @@ def main():
                                      len(v['checks'])))
 
     out = dict(
-        title='feat/sgc-revival 分支开发统一验收（第三十六轮）',
+        title='feat/sgc-revival 分支开发统一验收（第三十七轮）',
         branch='feat/sgc-revival',
         base=_git('rev-parse', '--short', 'origin/main'),
         synthetic=True,

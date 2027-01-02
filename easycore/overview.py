@@ -38,6 +38,8 @@ ENTRIES = [
     ('python -m easycore.registry --doctor', '逐模块导入诊断'),
     ('python -m easycore.verify_registry', '登记层 14 项断言'),
     ('python -m easycore.revive', '被埋没机制真复活（SYNTHETIC）'),
+    ('python -m easycore.revive_edge_audit', '真复活声明与代码边对账'),
+
     ('python -m easycore.contract_index', '16 份契约判定口径索引'),
     ('python -m easycore.contract_index --find bootstrap', '按判据关键词检索契约'),
     ('python -m easycore.contract_index --axis bpc', '按判定轴检索契约'),
@@ -126,7 +128,7 @@ def checks():
     n = nav()
     c = {}
     c['ON_REVIVAL_BRANCH'] = n['branch'] == 'feat/sgc-revival'
-    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 92
+    c['REGISTRY_COMPLETE'] = n['registry']['n_modules'] >= 94
     c['BURIAL_SIGNALS_PRESERVED'] = (
         n['burial_signals']['buried_executables'] == 9
         and n['burial_signals']['contract_nav_refs'] == 0)

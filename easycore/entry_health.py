@@ -73,6 +73,8 @@ ACCEPTANCE = {'python -m easycore --verify',
               'python -m easycore.verify_registry',
               'python -m easycore.verify_revival',
               'python -m easycore.revive',
+              'python -m easycore.revive_edge_audit',
+
               'python harness/revive_audit.py',
               'python -m easycore.dep_audit',
               'python -m easycore.contract_audit',
