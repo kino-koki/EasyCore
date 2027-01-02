@@ -77,7 +77,29 @@ evidence 未被改动**。
 - `evidence` job 超时由 45 → **90 分钟**（含 full 档扫描 + 4 个 quick harness
   自检），超时只影响周度自检，不阻断 PR。
 
-## 五、边界
+## 五、再往下摸一层：手动跑 `evidence` job
+
+前三次 run 里 `evidence`（周度/手动）一直被 skip，等于第三层从没验证过。
+用 `workflow_dispatch` 手动触发 run `53147493397` 后：
+
+- `fast` success、`full` success
+- `real-eval --json` **full 档扫描 success**（本地 >19 分钟没跑完，runner 上过了，
+  90 分钟超时足够）、`verify-stat` success
+- **`arch2 quick` 失败**，后续 4 个 harness 自检被 skip
+
+根因同类但不相同：`harness/arch_round2.py` 的 `resume_equiv()` 把临时
+checkpoint 硬编码为 `/data/workspace/_r2_resume.npz`，
+`arch_round4.py` 的 `state_and_resume()` 同样用
+`/data/workspace/_r4_resume_*.npz`。CI runner 无该目录 → `np.save` 失败。
+已改为 `tempfile.mkstemp()` + `try/finally` 清理，全仓清查后
+`harness/` 与 `easycore/` 再无 `/data/workspace` 硬编码（仅注释提及）。
+
+本地强制 L2 回退串跑整套 evidence 命令：
+`arch2/3/4/5 quick` 与 `machine_bench --calibrate` **5/5 exit=0**。
+注意 quick 档会临时改写 `evidence/arch_roundN.json`，
+这些改动**不提交**，正式 18-seed evidence 保持原样（CI 里也只上传 artifact）。
+
+## 六、边界
 
 - **零架构改动**：`easycore/easy_adapt.py` 未改；本地 L1 口径
   `--verify-easy` **38/38**；27 轮 speak、arch1~6 结论不推翻。

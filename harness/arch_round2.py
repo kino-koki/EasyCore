@@ -87,13 +87,20 @@ def resume_equiv(n=6000):
     kw = dict(V=256, vocab_mode='hash', readout='rls')
     a = PrequentialRunner(**kw)
     a.run(s[:n // 2], window=10 ** 9, log=False)
-    p = '/data/workspace/_r2_resume.npz'
-    a.save(p)
-    b = PrequentialRunner.load(p)
-    ob = b.run(s[n // 2:], window=10 ** 9, log=False)
-    c = PrequentialRunner(**kw)
-    oc = c.run(s, window=10 ** 9, log=False)
-    os.remove(p)
+    # 架构第七轮：临时 checkpoint 用 tempfile，不再硬编码会话沙盒
+    # 的 /data/workspace（CI runner 上不存在，会让 arch2 quick 失败）
+    import tempfile
+    fd, p = tempfile.mkstemp(prefix='_r2_resume_', suffix='.npz')
+    os.close(fd)
+    try:
+        a.save(p)
+        b = PrequentialRunner.load(p)
+        ob = b.run(s[n // 2:], window=10 ** 9, log=False)
+        c = PrequentialRunner(**kw)
+        oc = c.run(s, window=10 ** 9, log=False)
+    finally:
+        if os.path.isfile(p):
+            os.remove(p)
     return dict(EXACT=(ob['bpc'] == oc['bpc'] and
                        ob['accuracy'] == oc['accuracy']),
                 resume_bpc=ob['bpc'], full_bpc=oc['bpc'],
