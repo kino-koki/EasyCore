@@ -3,9 +3,9 @@
  "branch": "feat/sgc-revival",
  "method": "read-only evidence reconciliation of reverse_deps.json against live registry/overview; NO graph re-run; revival set re-verified in a clean subprocess via revive.py synthetic assertions (a real import edge removes the orphan before this reason is needed)",
  "disclaimer": "No-consumer is NOT dead code: CLI/subprocess/audit modules do not appear in import graphs. NEEDS_REVIEW entries are reported honestly, never whitened or deleted.",
- "n_orphans": 50,
- "n_registered": 92,
- "n_cli_entries": 42,
+ "n_orphans": 52,
+ "n_registered": 94,
+ "n_cli_entries": 43,
  "revived_source": {
   "n_modules": 9,
   "all_pass": true,
@@ -46,7 +46,7 @@
    ]
   },
   "CLI_ENTRY": {
-   "n": 25,
+   "n": 26,
    "samples": [
     "easycore/__init__.py",
     "easycore/__main__.py",
@@ -67,23 +67,23 @@
    ]
   },
   "SELF_CONTAINED_SCRIPT": {
-   "n": 13,
+   "n": 14,
    "samples": [
     "harness/arch_probe.py",
     "harness/arch_round2.py",
     "harness/arch_round3.py",
     "harness/arch_round4.py",
     "harness/arch_round5.py",
-    "harness/boundary_audit.py"
+    "harness/arch_round8.py"
    ]
   }
  },
  "reason_counts": {
-  "CLI_ENTRY": 25,
+  "CLI_ENTRY": 26,
   "AUDIT_MODULE": 1,
   "EXTERNAL_SUBSTRATE": 5,
   "BURIED_EXECUTABLE": 5,
-  "SELF_CONTAINED_SCRIPT": 13,
+  "SELF_CONTAINED_SCRIPT": 14,
   "BUILD_TOOL": 1
  },
  "needs_review": [],
@@ -291,6 +291,17 @@
   },
   {
    "path": "easycore/revive.py",
+   "category": "revival_layer",
+   "scope": "extended",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "CLI_ENTRY",
+   "explanation": "由导航入口以子进程直接调用，不经过 import",
+   "in_cli_entries": true,
+   "in_revived_mechanism": false
+  },
+  {
+   "path": "easycore/revive_edge_audit.py",
    "category": "revival_layer",
    "scope": "extended",
    "external_deps": false,
@@ -510,6 +521,17 @@
    "in_revived_mechanism": false
   },
   {
+   "path": "harness/arch_round8.py",
+   "category": "arch_series",
+   "scope": "core",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "SELF_CONTAINED_SCRIPT",
+   "explanation": "harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import",
+   "in_cli_entries": false,
+   "in_revived_mechanism": false
+  },
+  {
    "path": "harness/boundary_audit.py",
    "category": "reservoir_series",
    "scope": "extended",
@@ -654,14 +676,14 @@
   }
  ],
  "summary": {
-  "n_orphans": 50,
+  "n_orphans": 52,
   "n_needs_review": 0,
   "reason_counts": {
-   "CLI_ENTRY": 25,
+   "CLI_ENTRY": 26,
    "AUDIT_MODULE": 1,
    "EXTERNAL_SUBSTRATE": 5,
    "BURIED_EXECUTABLE": 5,
-   "SELF_CONTAINED_SCRIPT": 13,
+   "SELF_CONTAINED_SCRIPT": 14,
    "BUILD_TOOL": 1
   },
   "needs_review": []

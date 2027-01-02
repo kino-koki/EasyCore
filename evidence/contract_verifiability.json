@@ -728,15 +728,15 @@
   }
  ],
  "evidence_stock": {
-  "n_files": 175,
-  "n_bytes": 2052774,
+  "n_files": 176,
+  "n_bytes": 2083422,
   "by_group": {
-   "(root)": 62,
+   "(root)": 63,
    "simplcore_sgc_crosscheck": 113
   },
   "by_ext": {
    "md": 18,
-   "json": 148,
+   "json": 149,
    "py": 9
   }
  },
@@ -772,7 +772,7 @@
   "n_with_labels": 9,
   "n_gates": 8,
   "n_gates_missing": 3,
-  "evidence_files": 175,
+  "evidence_files": 176,
   "missing_modules": 20
  },
  "checks": {
