@@ -134,7 +134,11 @@ def main():
                   feature_mode=opt('--feature-mode', 'off'),
                   supervise=opt('--supervise', 'all'),
                   gate_mode=opt('--gate-mode', 'global'),
-                  deep=opt('--deep', 'off'))
+                  deep=opt('--deep', 'off'),
+                  # 架构第八轮：跨领域泛化的既有解析组件（默认 off 逐位不变）
+                  kn_backoff=opt('--kn-backoff', 'off'),
+                  kn_discount=opt('--kn-discount', 'off'),
+                  share=float(opt('--share', 0.0)))
         if kw['vocab_mode'] == 'budget':
             kw['slot_budget'] = int(opt('--slot-budget', 256))
         if readout == 'chunk':
@@ -163,7 +167,10 @@ def main():
                    readout=so('--readout', 'rls'),
                    cap_policy=so('--cap-policy', 'decay'),
                    gate_mode=so('--gate-mode', 'slot'),
-                   deep=so('--deep', 'on'))
+                   deep=so('--deep', 'on'),
+                   kn_backoff=so('--kn-backoff', 'off'),
+                   kn_discount=so('--kn-discount', 'off'),
+                   share=float(so('--share', 0.0)))
         agg = run_shards(
             cfg, shard_tokens=int(so('--shard-tokens', 20000)),
             n_shards=int(so('--shards', 18)), window=int(so('--window', 5000)),

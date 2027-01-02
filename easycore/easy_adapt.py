@@ -183,10 +183,13 @@ class SparseCnt:
                 return
             last = i; i = int(self.nxt[i])
         if self.n >= self.C:
-            if self.on_cap != 'decay':
+            if self.on_cap == 'raise':
                 raise OverflowError('SparseCnt cap reached: n={} C={}'.format(
                     self.n, self.C))
-            self.decay_halve()
+            if self.on_cap == 'strata':
+                self.decay_strata()
+            else:
+                self.decay_halve()
             # 衰减后若仍无空位（极端：所有节点计数都 >=2），由下一次 add
             # 再衰减；此处重新走插入路径，不丢当前样本。
             return self.add(s, t, w)
@@ -231,6 +234,66 @@ class SparseCnt:
                 i = int(self.nxt[i])
         self.col, self.val, self.nxt, self.head = new_col, new_val, new_nxt, new_head
         self.n = k
+
+    def decay_strata(self):
+        """架构第八轮：分层衰减，对治 decay 的「滑动窗口式领域专化」。
+
+        动机：``decay_halve`` 触顶时把所有节点 ``//=2`` 并丢弃归零节点，
+        等价于全表统一指数遗忘，长流后状态只剩近期分布 ——
+        ``docs/EASY_NL_GENERALIZATION.md`` 实测适配量 3k→48k 时跨领域
+        增益单调递减、负迁移单调加重。
+
+        本策略用节点自身的累积计数 ``val`` 作为**跨轮稳定性信号**
+        （val 大 = 多轮衰减后仍被复用 = 跨领域稳定结构），
+        不新增任何常驻账本：
+
+          1. 按 val 降序取「累计计数达到总计数一半」的前缀 = 受保护骨架
+             （half-mass 前缀，解析给出，无拟合阈值）
+          2. 骨架 ``v = max(v-1, 1)`` 慢衰减且**不淘汰**；
+             其余 ``v //= 2`` 快衰减、归零即丢弃
+          3. 照旧压缩链表、重映射 head：定容、零新增分配
+
+        浮点加权档（surprise）同口径：骨架不衰减、其余 ``*=0.5``，
+        且不丢节点（保持既有浮点档的数值语义）。
+        只在触顶瞬间分配 O(n) 临时数组；触顶次数远小于步数。
+        """
+        self.decays = int(getattr(self, 'decays', 0)) + 1
+        n = self.n
+        if n == 0:
+            return
+        v = self.val[:n]
+        order = np.argsort(-v.astype(np.float64), kind='stable')
+        cs = np.cumsum(v[order].astype(np.float64))
+        k = min(int(np.searchsorted(cs, cs[-1] * 0.5)) + 1, n)
+        prot = np.zeros(n, bool)
+        prot[order[:k]] = True
+        if self.dt.kind == 'f':
+            v[~prot] *= 0.5
+            return
+        vi = v.astype(np.int64)
+        vi[prot] = np.maximum(vi[prot] - 1, 1)
+        vi[~prot] //= 2
+        self.val[:n] = vi.astype(self.dt)
+        new_col = np.zeros(self.C, self.col_dt)
+        new_val = np.zeros(self.C, self.dt)
+        new_nxt = np.full(self.C, self.END, self.idx_dt)
+        new_head = np.full(self.S, self.END, self.idx_dt)
+        q = 0
+        for s in range(self.S):
+            i, last = int(self.head[s]), -1
+            while i != self.END:
+                if int(self.val[i]) > 0:
+                    new_col[q] = self.col[i]
+                    new_val[q] = self.val[i]
+                    if last == -1:
+                        new_head[s] = q
+                    else:
+                        new_nxt[last] = q
+                    last = q
+                    q += 1
+                i = int(self.nxt[i])
+        self.col, self.val, self.nxt, self.head = new_col, new_val, new_nxt, new_head
+        self.n = q
 
     def row(self, s, out):
         out[:] = 0.0
@@ -923,9 +986,12 @@ class Easy:
         # 架构第二轮：长流触顶策略。'raise'（默认）= 既有 fail-loud 语义，
         # 逐位不变；'decay' = 定容表触顶时解析衰减 1/2 + 压缩链表，使
         # 1e9 token 级运行不再崩溃（代价：滑动窗口式遗忘，非逐位等价）。
+        # 架构第八轮新增 'strata'：分层衰减（保留 half-mass 稳定骨架、
+        # 快遗忘其余），对治 'decay' 的滑动窗口式领域专化；零新增常驻状态。
+        # 'raise' / 'decay' 两档逐位不变。
         self.cap_policy = cfg.get('cap_policy', 'raise')
-        if self.cap_policy not in ('raise', 'decay'):
-            raise ValueError("cap_policy must be 'raise' or 'decay'")
+        if self.cap_policy not in ('raise', 'decay', 'strata'):
+            raise ValueError("cap_policy must be 'raise', 'decay' or 'strata'")
         # 攻坚 P5（opt-in）：N1+ 回退权重的低阶作用域，默认 off 逐位不变
         self.kn_w_low = cfg.get('kn_w_low', 'off')
         self.mem2 = ContextMemory(
