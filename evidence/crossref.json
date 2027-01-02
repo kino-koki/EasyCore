@@ -4,29 +4,29 @@
  "method": "read-only text scan of HEAD .md files; two-resolution (repo-root then document-relative); excludes dangling-list sections and xxx placeholders; NO import/execution",
  "disclaimer": "Text mentions != code import edges; the two are registered side by side, never conflated. Dangling references (incl. a 仓库外 1e9-run evidence) are reported honestly, NOT repaired; 仓库外 1e9-run / machine-bench evidence registered separately.",
  "n_md": 139,
- "n_refs": 455,
+ "n_refs": 456,
  "n_dangling_list_items": 9,
- "n_placeholders": 1,
+ "n_placeholders": 2,
  "status_counts": {
-  "ROOT_RESOLVED": 342,
+  "ROOT_RESOLVED": 343,
   "DANGLING": 21,
   "RELATIVE_RESOLVED": 92
  },
  "by_src_zone": {
   "(root)": 78,
-  "docs": 277,
+  "docs": 278,
   "evidence": 4,
   "speak": 96
  },
  "by_target_zone": {
   "docs": 58,
   "evidence": 95,
-  "harness": 37,
+  "harness": 38,
   "easycore": 131,
   "tools": 3,
   "speak": 131
  },
- "n_cross_zone": 309,
+ "n_cross_zone": 310,
  "matrix": [
   {
    "src": "docs",
@@ -44,13 +44,13 @@
    "n": 69
   },
   {
-   "src": "(root)",
-   "target": "speak",
-   "n": 35
-  },
-  {
    "src": "docs",
    "target": "harness",
+   "n": 36
+  },
+  {
+   "src": "(root)",
+   "target": "speak",
    "n": 35
   },
   {
@@ -1369,6 +1369,14 @@
    "raw": "evidence/ci_bootstrap.json",
    "target": "evidence/ci_bootstrap.json",
    "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_ARCH_ROUND7.md",
+   "src_zone": "docs",
+   "raw": "harness/arch_round2.py",
+   "target": "harness/arch_round2.py",
+   "target_zone": "harness",
    "status": "ROOT_RESOLVED"
   },
   {
@@ -4150,13 +4158,13 @@
  ],
  "summary": {
   "n_md": 139,
-  "n_refs": 455,
+  "n_refs": 456,
   "status_counts": {
-   "ROOT_RESOLVED": 342,
+   "ROOT_RESOLVED": 343,
    "DANGLING": 21,
    "RELATIVE_RESOLVED": 92
   },
-  "n_cross_zone": 309,
+  "n_cross_zone": 310,
   "n_dangling_docs": 13,
   "n_dangling_targets": 9,
   "n_relative_resolved": 92,

@@ -2795,7 +2795,7 @@
   },
   {
    "path": "harness/arch_round2.py",
-   "n_lines": 145,
+   "n_lines": 152,
    "top_imports": [
     "easy_adapt",
     "json",
@@ -2806,14 +2806,14 @@
     "sys",
     "time"
    ],
-   "lazy_imports": [],
+   "lazy_imports": [
+    "tempfile"
+   ],
    "path_injections": [
     "<expr: ROOT>",
     "<computed: os.path.join(ROOT, 'easycore')>"
    ],
-   "absolute_path_refs": [
-    "/data/workspace/_r2_resume.npz"
-   ],
+   "absolute_path_refs": [],
    "has_absolute_path_injection": false,
    "parse_ok": true,
    "registry": {
@@ -2831,17 +2831,16 @@
     "os": "stdlib_or_pkg",
     "prequential": "in_repo",
     "sys": "stdlib_or_pkg",
+    "tempfile": "stdlib_or_pkg",
     "time": "stdlib_or_pkg"
    },
    "missing": [],
    "external_signals": {
     "missing_imports": [],
     "path_injections": [],
-    "absolute_path_refs": [
-     "/data/workspace/_r2_resume.npz"
-    ]
+    "absolute_path_refs": []
    },
-   "is_external": true
+   "is_external": false
   },
   {
    "path": "harness/arch_round3.py",
@@ -2893,7 +2892,7 @@
   },
   {
    "path": "harness/arch_round4.py",
-   "n_lines": 254,
+   "n_lines": 260,
    "top_imports": [
     "easy_adapt",
     "json",
@@ -2904,15 +2903,14 @@
     "time"
    ],
    "lazy_imports": [
-    "easycore"
+    "easycore",
+    "tempfile"
    ],
    "path_injections": [
     "<expr: ROOT>",
     "<computed: os.path.join(ROOT, 'easycore')>"
    ],
-   "absolute_path_refs": [
-    "/data/workspace/_r4_resume_{}.npz"
-   ],
+   "absolute_path_refs": [],
    "has_absolute_path_injection": false,
    "parse_ok": true,
    "registry": {
@@ -2930,17 +2928,16 @@
     "numpy": "third_party",
     "os": "stdlib_or_pkg",
     "sys": "stdlib_or_pkg",
+    "tempfile": "stdlib_or_pkg",
     "time": "stdlib_or_pkg"
    },
    "missing": [],
    "external_signals": {
     "missing_imports": [],
     "path_injections": [],
-    "absolute_path_refs": [
-     "/data/workspace/_r4_resume_{}.npz"
-    ]
+    "absolute_path_refs": []
    },
-   "is_external": true
+   "is_external": false
   },
   {
    "path": "harness/arch_round5.py",
@@ -3037,7 +3034,7 @@
   },
   {
    "path": "easycore/crossref.py",
-   "n_lines": 302,
+   "n_lines": 305,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3656,8 +3653,8 @@
   "n_drift": 0,
   "n_unverified_deps": 0,
   "n_files_with_missing": 11,
-  "n_files_with_lazy_imports": 33,
-  "n_files_with_path_refs": 14,
+  "n_files_with_lazy_imports": 34,
+  "n_files_with_path_refs": 12,
   "n_core_lazy_external": 2,
   "missing_module_counts": {
    "simplcore50m": 6,

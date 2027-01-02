@@ -4,7 +4,7 @@
  "method": "filename/path rules only; NO file content read, NO conclusion parsed, NO contract verdict",
  "disclaimer": "Grouping and links are naming-lineage, not proof: a file in a group does NOT certify the linked contract.",
  "n_files": 174,
- "n_bytes": 2024438,
+ "n_bytes": 2026415,
  "by_ext": {
   "md": 18,
   "json": 147,
@@ -38,7 +38,7 @@
   {
    "group": "revival_layer",
    "n_files": 19,
-   "n_bytes": 635434,
+   "n_bytes": 636562,
    "exts": {
     "json": 19
    },
@@ -360,7 +360,7 @@
   {
    "group": "ci_series",
    "n_files": 1,
-   "n_bytes": 1704,
+   "n_bytes": 2553,
    "exts": {
     "json": 1
    },
@@ -477,7 +477,7 @@
   {
    "path": "evidence/branch_lineage.json",
    "rel": "branch_lineage.json",
-   "bytes": 23175,
+   "bytes": 23710,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -491,7 +491,7 @@
   {
    "path": "evidence/ci_bootstrap.json",
    "rel": "ci_bootstrap.json",
-   "bytes": 1704,
+   "bytes": 2553,
    "ext": "json",
    "group": "ci_series"
   },
@@ -512,14 +512,14 @@
   {
    "path": "evidence/crossref.json",
    "rel": "crossref.json",
-   "bytes": 115916,
+   "bytes": 116119,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/dependency_audit.json",
    "rel": "dependency_audit.json",
-   "bytes": 78660,
+   "bytes": 78589,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -533,7 +533,7 @@
   {
    "path": "evidence/entry_health.json",
    "rel": "entry_health.json",
-   "bytes": 16000,
+   "bytes": 15992,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -673,14 +673,14 @@
   {
    "path": "evidence/revival_dev_round7.json",
    "rel": "revival_dev_round7.json",
-   "bytes": 35281,
+   "bytes": 35280,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/revival_inventory.json",
    "rel": "revival_inventory.json",
-   "bytes": 66245,
+   "bytes": 66401,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -1625,7 +1625,7 @@
   {
    "path": "evidence/speak_lineage.json",
    "rel": "speak_lineage.json",
-   "bytes": 38579,
+   "bytes": 38893,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -1646,7 +1646,7 @@
  ],
  "summary": {
   "n_files": 174,
-  "n_bytes": 2024438,
+  "n_bytes": 2026415,
   "n_groups": 20,
   "n_unclassified": 0,
   "n_contract_links": 16,

@@ -1,9 +1,9 @@
 {
  "title": "EasyCore main git 历史审计与模块复兴清单",
  "branch": "feat/sgc-revival",
- "base": "origin/main @ 7819d7b",
+ "base": "origin/main @ 45b8c52",
  "history": {
-  "n_commits": 90,
+  "n_commits": 91,
   "commits": [
    {
     "sha": "1aefd73",
@@ -544,6 +544,12 @@
     "date": "2027-01-01",
     "subject": "arch7(easy): record first green CI run",
     "files_changed": 2
+   },
+   {
+    "sha": "45b8c52",
+    "date": "2027-01-01",
+    "subject": "arch7(easy): fix evidence-tier harness self-check on CI",
+    "files_changed": 4
    }
   ],
   "n_tree_files": 548,
@@ -571,7 +577,7 @@
   "py": 46
  },
  "live_main_counts": {
-  "commits": 90,
+  "commits": 91,
   "tree_files": 548,
   "py": 153,
   "speak_py": 98
