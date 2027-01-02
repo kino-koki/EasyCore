@@ -107,7 +107,10 @@ def graph():
                 if in_list:
                     n_dangling_list_items += 1
                     continue
-                if '/xxx.' in q:      # 举例用占位符，不是引用
+                # 举例/模板占位符，不是真实路径引用：
+                # docs/xxx.json、evidence/arch_roundN.json（N 泛指轮次）
+                if ('/xxx.' in q
+                        or re.search(r'/[A-Za-z_]*roundN\.', q)):
                     n_placeholders += 1
                     continue
                 if q in tree:
