@@ -178,6 +178,9 @@ class PrequentialRunner:
         a['mem_Zval'] = m.mem.Zval
         if m.mem.ncont is not None:
             a['mem_ncont'] = m.mem.ncont
+        # 架构第十一轮：窗口式接续计数须随 checkpoint 走，否则 resume 不等价
+        if m.mem.ncont_win is not None:
+            a['mem_ncont_win'] = m.mem.ncont_win
         z = m.mem2.Zval
         for k in ('col', 'val', 'nxt', 'head', 'n'):
             a['mem2_' + k] = np.asarray(getattr(z, k))
@@ -228,6 +231,8 @@ class PrequentialRunner:
         m.mem.Zval[...] = d['mem_Zval']
         if 'mem_ncont' in d:
             m.mem.ncont = d['mem_ncont'].copy()
+        if 'mem_ncont_win' in d and m.mem.ncont_win is not None:
+            m.mem.ncont_win[...] = d['mem_ncont_win']
         z = m.mem2.Zval
         for k in ('col', 'val', 'nxt'):
             getattr(z, k)[...] = d['mem2_' + k]

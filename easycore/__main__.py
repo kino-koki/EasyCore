@@ -138,7 +138,8 @@ def main():
                   # 架构第八轮：跨领域泛化的既有解析组件（默认 off 逐位不变）
                   kn_backoff=opt('--kn-backoff', 'off'),
                   kn_discount=opt('--kn-discount', 'off'),
-                  share=float(opt('--share', 0.0)))
+                  share=float(opt('--share', 0.0)),
+                  ncont_mode=opt('--ncont-mode', 'cumulative'))
         if kw['vocab_mode'] == 'budget':
             kw['slot_budget'] = int(opt('--slot-budget', 256))
         if readout == 'chunk':
@@ -170,7 +171,8 @@ def main():
                    deep=so('--deep', 'on'),
                    kn_backoff=so('--kn-backoff', 'off'),
                    kn_discount=so('--kn-discount', 'off'),
-                   share=float(so('--share', 0.0)))
+                   share=float(so('--share', 0.0)),
+                   ncont_mode=so('--ncont-mode', 'cumulative'))
         agg = run_shards(
             cfg, shard_tokens=int(so('--shard-tokens', 20000)),
             n_shards=int(so('--shards', 18)), window=int(so('--window', 5000)),

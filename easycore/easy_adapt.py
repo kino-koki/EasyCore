@@ -684,7 +684,7 @@ class AssocMemory:
     """
 
     def __init__(self, V, J_slots=None, K_dim=D, beta_hop=12.0, surprise='on',
-                 en=None):
+                 en=None, ncont_mode='cumulative'):
         # 键维度用 D（冻结词表的 token 方向）而非 H=8：随机高斯的 D 维单位
         # 向量两两近正交，65 个 token 的键不再串槽。定容表形态、_addr 地址
         # 与 Hopfield 归一化读出不变，只换键表示。
@@ -714,6 +714,19 @@ class AssocMemory:
         # 攻坚 D（opt-in）：接续计数的增量缓存，避免每步扫 (V,V) 列非零。
         # 仅在 kn_cache='on' 时分配 2V 字节；不分配时零新增状态、逐位等价。
         self.ncont = None
+        # 架构第十一轮（opt-in，默认 'cumulative' 逐位不变）：接续计数的
+        # 低阶回退分布改为**有效窗口**口径，对治 arch8 更正后的污染机制
+        # ——累计 ncont 被适配语料 A 的高计数锁死，评估流 B 无法自适应。
+        # 每步 ncont_win *= λ，λ = 1 − 1/W，W = KLOCAL·V 由既有架构常数
+        # 解析给出（不是拟合超参）；fresh 时 +1。严格 prequential：衰减在
+        # observe 的 write 阶段发生，只影响下一步 predict。
+        # 代价如实登记：新增 8V 字节 fp64 常驻状态（V=256 时 2048 B）。
+        self.ncont_mode = ncont_mode
+        if self.ncont_mode not in ('cumulative', 'window'):
+            raise ValueError("ncont_mode must be 'cumulative' or 'window'")
+        self.ncont_win = (np.zeros(self.V, np.float64)
+                          if self.ncont_mode == 'window' else None)
+        self.ncont_lam = 1.0 - 1.0 / (KLOCAL * self.V)
 
     def enable_ncont(self):
         if self.ncont is None:
@@ -727,7 +740,9 @@ class AssocMemory:
     @property
     def state_bytes(self):
         return int(self.J * self.V * self.Zval.dtype.itemsize
-                   + (self.ncont.nbytes if self.ncont is not None else 0))
+                   + (self.ncont.nbytes if self.ncont is not None else 0)
+                   + (self.ncont_win.nbytes
+                      if self.ncont_win is not None else 0))
 
     def gate(self, surprise, V):
         """surprise 门控：只对记忆启用（delta rule 自带误差项，门控会重复计数）。"""
@@ -739,15 +754,22 @@ class AssocMemory:
     def write(self, slot, key, tok, surprise, V):
         w = self.gate(surprise, V)
         sl = int(slot); tk = int(tok)
+        # arch11：每步一步指数衰减，只在窗口档生效（默认 None 逐位不变）
+        if self.ncont_win is not None:
+            self.ncont_win *= self.ncont_lam
+        fresh = (int(self.Zval[sl, tk]) == 0
+                 if self.cap16 is not None else
+                 float(self.Zval[sl][tk]) == 0.0)
         if self.cap16 is not None:
             # w 恒 1.0（surprise='off'）；饱和加法防极端冲突下溢出
-            fresh = int(self.Zval[sl, tk]) == 0
             self.Zval[sl, tk] = min(int(self.Zval[sl, tk]) + int(w),
                                   self.cap16)
-            if self.ncont is not None and fresh and self.cap16 is not None:
+            if self.ncont is not None and fresh:
                 self.ncont[tk] = min(int(self.ncont[tk]) + 1, self.cap16)
         else:
             self.Zval[sl] += w * _onehot(tk, V)
+        if self.ncont_win is not None and fresh:
+            self.ncont_win[tk] += 1.0
 
     def read(self, query, slot=None, return_w=False):
         """精确 V 槽的确定性极限读出（同二阶表）：槽号即前驱 token id。"""
@@ -963,10 +985,13 @@ class Easy:
                       if self.readout == 'chunk' else
                       OnlineRidge(self.V, P_dim=self.P_eff,
                                   ridge=cfg['ridge'], forget=cfg['forget']))
+        # 架构第十一轮：接续计数的有效窗口档（opt-in，默认 cumulative）
+        self.ncont_mode = cfg.get('ncont_mode', 'cumulative')
         self.mem = AssocMemory(self.V, J_slots=self.addr_slots,
                                beta_hop=cfg['beta_hop'],
                                surprise=cfg['surprise'],
-                               en=self.res.En)
+                               en=self.res.En,
+                               ncont_mode=self.ncont_mode)
         # 二阶上下文表：让免预训练架构能学 (t-2,t-1)→t 的二阶统计。
         # 攻坚 E（opt-in）：稀疏节点池解析倍数，默认 KLOCAL=4 与既有档逐位不变。
         # 只作用于 deep 哈希表：其 S 巨大、实测 nnz/C ≤ 0.16，压到 C=S 仍安全；
@@ -1180,7 +1205,11 @@ class Easy:
         _p_low = None
         if self.kn_back == 'on' or (self.deep_on
                                     and self.deep.kn == 'on'):
-            _nc = (self.mem.ncont.astype(np.float64)
+            # arch11：窗口档时低阶回退分布改用随流自适应的有效窗口版
+            # 接续计数；其余两档（缓存/即时扫描）逐位不变。
+            _nc = (self.mem.ncont_win.copy()
+                   if self.mem.ncont_win is not None else
+                   self.mem.ncont.astype(np.float64)
                    if self.mem.ncont is not None else
                    np.count_nonzero(self.mem.Zval,
                                     axis=0).astype(np.float64))

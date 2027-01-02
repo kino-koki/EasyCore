@@ -128,6 +128,8 @@ jobs:
         run: EASYCORE_FORCE_REPO_CORPUS=1 python harness/nl_generalization.py --combo --quick --selftest
       - name: arch10 quick (repo-corpus selftest)
         run: EASYCORE_FORCE_REPO_CORPUS=1 python harness/arch_round10.py --quick --selftest
+      - name: arch11 quick (repo-corpus selftest)
+        run: EASYCORE_FORCE_REPO_CORPUS=1 python harness/arch_round11.py --quick --selftest
       - name: machine_bench calibrate (2 workers, 校准脚本可运行)
         run: python harness/machine_bench.py --calibrate --workers 1,2 --cal-tokens 1000 --out /tmp/machine_bench.json
       - name: upload self-check evidence
