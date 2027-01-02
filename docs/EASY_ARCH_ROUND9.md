@@ -126,6 +126,11 @@ KN 组合能修好负迁移但不能突破增益量级。剩下能加大能力�
 并新增 `--selftest` 把输出**隔离到 `/tmp`**，避免 quick 档覆盖
 正式 `evidence/*.json`。自检只验脚本可运行，不产出正式判据。
 
+**已实机验证**：`workflow_dispatch` run `53250115928`（`697f6b4`）
+`completed success`，`fast` / `full` / `evidence` 三 job 全绿，
+`evidence` **15/15 步**（含新增的 arch8 / arch9 /
+nl_generalization 三个回退语料自检）。
+
 如实登记：本地开发时先用 `EASYCORE_FORCE_REPO_CORPUS=1` 跑了一次
 `nl_generalization.py --combo --quick`，没有 `--selftest`，
 **覆盖掉了刚跑完的 18-seed 正式 combo evidence**。发现后终止自检、
