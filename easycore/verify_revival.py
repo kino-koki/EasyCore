@@ -122,7 +122,7 @@ def main():
           '{}/{} core modules importable'.format(
               sum(v is True for v in full.values()), len(full)))
     check('REGISTRY_EXTENDED',
-          len(R.MODULES) == 94 and inv['n_compat_required'] == 6,
+          len(R.MODULES) == 95 and inv['n_compat_required'] == 6,
           '{} entries / {} compat_required'.format(
               len(R.MODULES), inv['n_compat_required']))
 

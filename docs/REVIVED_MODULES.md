@@ -437,6 +437,15 @@ held-out 4/4，不改模型主体），零冲突合并，登记 `arch_round8.py`
 `harness/run_psi2.py`），杜绝手写白名单膨胀。顺带补正上轮表述：
 `core_forever7` 脱离孤儿集合靠的是**惰性 import 边**。
 
+## 六·补十六、合入 arch9 能力复查线（第三十八轮，同分支）
+
+详见 [REVIVAL_DEV_ROUND16.md](REVIVAL_DEV_ROUND16.md)。同步
+`origin/main: 4f46331c → 697f6b40`（arch9：零架构改动，把 arch8
+组合配置放回原 18-seed 泛化判据复测，held-out 4/4 转正、均值绝对
+增益 +41%；等长多域探针的负面结论照实登记），零冲突合并。
+唯一漂移是登记 `harness/arch_round9.py`（94→95 项）；本分支只登记
+与对账，不重跑、不判定、不产能力数字。
+
 ## 八、当前状态
 
 `python -m easycore.verify_registry` → `ALL_PASS = True (14/14)`；
@@ -448,8 +457,8 @@ held-out 4/4，不改模型主体），零冲突合并，登记 `arch_round8.py`
 原始导入 `14/20` → compat `20/20`、`__init__.doctor()` 覆盖缺口 `6/20`
 被量化、核心 9 项断言仍全过、`origin/main` 既有文件 **0 改动**。
 
-当前轮（第三十七轮）口径：**核心区 `78/78` py + `16/16` 契约 =
-94 项**登记（`speak/` 由 `speak_lineage` 单独审计）；
+当前轮（第三十八轮）口径：**核心区 `79/79` py + `16/16` 契约 =
+95 项**登记（`speak/` 由 `speak_lineage` 单独审计）；
 16 份契约 / 646 行、**43 个 CLI 入口**、
 **20 个仓库内缺失模块名**、**9 个沉睡模块机制真复活**、
 复活声明 / AST import / 真实代码边 **9 / 12 / 12**、
