@@ -49,6 +49,8 @@ EXPLANATIONS = {
     'BURIED_EXECUTABLE': 'evidence 下的 50M/交叉核验脚本，靠外部底座运行',
     'BUILD_TOOL': 'tools 构建工具，由构建流程而非 import 调用',
     'SELF_CONTAINED_SCRIPT': 'harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import',
+    'REVIVED_MECHANISM': '无 import 消费者，但被 revive.py 合成口径真调用'
+                        '且通过机制恒等式断言；非死代码，理由可复跑核验',
     'NEEDS_REVIEW': '无以上任一理由，如实登记待复核，不洗白不删除',
 }
 
@@ -83,7 +85,26 @@ def _entry_paths():
     return paths
 
 
-def _classify(path, mod, cli_paths):
+def _revived_paths():
+    """真跑合成复活验证，取 modules_verified 作可核验理由集合。
+
+    独立子进程执行，避免 revive 内部的 compat.install() 造成进程级
+    污染（原始导入缺口的测量必须在干净解释器里做）。理由不是手写
+    白名单：每次 ledger 都重新真跑 12 条机制断言。
+    """
+    import subprocess
+    code = ("import json;from easycore import revive as r;"
+            "d=r.run(verbose=False);"
+            "print(json.dumps({k:d[k] for k in "
+            "('modules_verified','ALL_PASS','n_checks')}))")
+    out = subprocess.check_output([sys.executable, '-c', code],
+                                  cwd=ROOT, text=True,
+                                  stderr=subprocess.DEVNULL)
+    d = json.loads(out.strip().splitlines()[-1])
+    return set(d['modules_verified']), bool(d['ALL_PASS']), int(d['n_checks'])
+
+
+def _classify(path, mod, cli_paths, revived):
     if path in cli_paths:
         return 'CLI_ENTRY'
     if path.startswith('evidence/'):
@@ -99,6 +120,8 @@ def _classify(path, mod, cli_paths):
         return 'CLI_ENTRY'
     if path.startswith('harness/') and mod and not mod.get('external_deps'):
         return 'SELF_CONTAINED_SCRIPT'
+    if path in revived:
+        return 'REVIVED_MECHANISM'
     return 'NEEDS_REVIEW'
 
 
@@ -110,16 +133,18 @@ def ledger():
     orphans = ev.get('orphans', [])
     mod_by_path = {m['path']: m for m in R.MODULES}
     cli = _entry_paths()
+    revived, revive_ok, revive_checks = _revived_paths()
     rows = []
     for p in sorted(orphans):
         m = mod_by_path.get(p)
-        reason = _classify(p, m, cli)
+        reason = _classify(p, m, cli, revived)
         rows.append(dict(path=p, category=m['category'] if m else None,
                          scope=m['scope'] if m else None,
                          external_deps=bool(m['external_deps']) if m else None,
                          call_deps=bool(m['call_deps']) if m else None,
                          reason=reason, explanation=EXPLANATIONS[reason],
-                         in_cli_entries=(p in cli)))
+                         in_cli_entries=(p in cli),
+                         in_revived_mechanism=(p in revived)))
     by = defaultdict(list)
     for r in rows:
         by[r['reason']].append(r['path'])
@@ -127,7 +152,9 @@ def ledger():
         title='EasyCore 孤儿模块分类账本',
         branch='feat/sgc-revival',
         method='read-only evidence reconciliation of reverse_deps.json '
-               'against live registry/overview; NO graph re-run',
+               'against live registry/overview; NO graph re-run; '
+               'REVIVED_MECHANISM paths re-verified in a clean '
+               'subprocess via revive.py synthetic assertions',
         disclaimer=('No-consumer is NOT dead code: CLI/subprocess/audit '
                     'modules do not appear in import graphs. NEEDS_REVIEW '
                     'entries are reported honestly, never whitened or '
@@ -135,11 +162,18 @@ def ledger():
         n_orphans=len(rows),
         n_registered=len(R.MODULES),
         n_cli_entries=len(OV.ENTRIES),
+        revived_source=dict(n_modules=len(revived),
+                            all_pass=revive_ok,
+                            n_checks=revive_checks,
+                            paths=sorted(revived)),
         by_reason={k: dict(n=len(v), samples=v[:6])
                    for k, v in sorted(by.items())},
         reason_counts=dict(Counter(r['reason'] for r in rows)),
         needs_review=sorted(by.get('NEEDS_REVIEW', [])),
         n_needs_review=len(by.get('NEEDS_REVIEW', [])),
+        n_revived_mechanism=len(by.get('REVIVED_MECHANISM', [])),
+        revived_mechanism_paths=sorted(
+            by.get('REVIVED_MECHANISM', [])),
         explanation_definitions=EXPLANATIONS,
         rows=rows)
 
@@ -178,6 +212,12 @@ def checks():
         and 'reported honestly' in L['disclaimer'])
     c['NO_ORPHAN_DELETED'] = (
         L['n_orphans'] >= 30 and 'NO graph re-run' in L['method'])
+    c['REVIVED_MECHANISM_VERIFIED'] = (
+        L['revived_source']['all_pass'] is True
+        and L['revived_source']['n_checks'] >= 8
+        and L['n_revived_mechanism'] >= 1
+        and set(L['revived_mechanism_paths'])
+        <= set(L['revived_source']['paths']))
     return c
 
 

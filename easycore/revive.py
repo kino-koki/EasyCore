@@ -196,7 +196,107 @@ def run(verbose=True):
         'easycore/sgcv6_real_cost.py'])
     C['audit_modules_live'] = pa_ok and vrc_ok and vpa_ok
 
-    # --- 7. 汇总 ---------------------------------------------------------
+    # --- 7. v7 双区写入：唯一 NEEDS_REVIEW 孤儿的真机制复活 ---------------
+    # core_forever7 是谱主干历代实现里最后一个既无消费者、也没有
+    # CLI/external/audit 理由的模块。它把 4096 B 状态沿 DV 维切成
+    # 精确区（硬覆盖）与统计区（λ 衰减软散射），解耦 v6 的写入冲突。
+    # 这里用合成替身真跑，验的是机制恒等式，不是训练结果。
+    import core_forever7 as F7
+    blk = F7.SplitWriteBlock()
+    rg7 = np.random.default_rng(1107)
+    p7 = F7.init_params(rg7, 65)
+    F7.proj(p7)
+    L7 = 96
+    x7 = seq(L7)
+    Hn7, _ = F7._rms(p7['E'][x7])
+    vn7 = Hn7 @ p7['Wv']
+    jC7 = np.clip(F7._shift(x7, 1), 0, F7.B - 1)
+    z0_7 = Hn7 @ p7['Wa']
+    zt7 = blk.gA * (z0_7 + blk.qctx * F7._shift(z0_7, 1))
+    zt7 = zt7 - zt7.max(-1, keepdims=True)
+    ew7 = np.exp(zt7)
+    pw7 = ew7 / ew7.sum(-1, keepdims=True)
+
+    def _fwd7(block):
+        return block.forward(p7, x7, np.zeros_like(x7), train=False)
+
+    def _steps7(block):
+        S = np.zeros((F7.B, F7.DV), dtype=vn7.dtype)
+        acc = [S.copy()]
+        for t in range(L7):
+            S = block.step(S, int(jC7[0, t]), vn7[0, t], pw7[0, t])
+            acc.append(S.copy())
+        return np.stack(acc, axis=0)          # (L+1, B, DV)
+
+    o7 = _fwd7(blk)
+    S7 = _steps7(blk)
+    d_step = float(np.abs(S7[None] - o7['S']).max())
+    # 双区解耦的因果对照：改统计区超参 / 散射分布不动精确区，反之亦然
+    o_lam = _fwd7(F7.SplitWriteBlock(lam=0.5))
+    o_q = _fwd7(F7.SplitWriteBlock(qctx=0.0))
+    d_ex_lam = float(np.abs(o7['S'][..., :F7.H]
+                            - o_lam['S'][..., :F7.H]).max())
+    d_ex_q = float(np.abs(o7['S'][..., :F7.H]
+                          - o_q['S'][..., :F7.H]).max())
+    d_st_lam = float(np.abs(o7['S'][..., F7.H:]
+                            - o_lam['S'][..., F7.H:]).max())
+    # 精确区每个槽 = 该槽最后一次硬覆盖写入的 vt[:H]，不被散射污染
+    exact_ok = True
+    for j in range(F7.B):
+        hits = [t for t in range(L7) if int(jC7[0, t]) == j]
+        want = (vn7[0, hits[-1], :F7.H] if hits
+                else np.zeros(F7.H, dtype=vn7.dtype))
+        exact_ok = exact_ok and bool(np.array_equal(S7[-1, j, :F7.H], want))
+    # step 层：改 vt[:H] 不动统计区，改 vt[H:] 不动精确区
+    S0 = np.zeros((F7.B, F7.DV), dtype=vn7.dtype)
+    v_exact, v_stat = vn7[0, 0].copy(), vn7[0, 0].copy()
+    v_exact[:F7.H] += 0.37
+    v_stat[F7.H:] += 0.37
+    s_a = blk.step(S0, 3, vn7[0, 0], pw7[0, 0])
+    s_b = blk.step(S0, 3, v_exact, pw7[0, 0])
+    s_c = blk.step(S0, 3, v_stat, pw7[0, 0])
+    st_decouple = (
+        float(np.abs(s_a[:, F7.H:] - s_b[:, F7.H:]).max()) == 0.0
+        and float(np.abs(s_a[:, :F7.H] - s_c[:, :F7.H]).max()) == 0.0)
+    # _shift / _shift_bwd 互为转置；_rms_bw 有限差分梯度检验
+    A = rg7.normal(size=(1, 7, 4))
+    Dd = rg7.normal(size=(1, 7, 4))
+    tr = (float((A * F7._shift(Dd, 1)).sum()),
+          float((F7._shift_bwd(A, 1) * Dd).sum()))
+    d_transpose = abs(tr[0] - tr[1])
+    a = rg7.normal(size=(2, 5))
+    dl = rg7.normal(size=(2, 5))
+    _, r = F7._rms(a)
+    g = F7._rms_bw(a, r, dl)
+    da = rg7.normal(size=a.shape)
+    eps = 1e-6
+    f = lambda z: float((F7._rms(z)[0] * dl).sum())
+    fd7 = (f(a + eps * da) - f(a - eps * da)) / (2 * eps)
+    an = float((g * da).sum())
+    d_grad = abs(fd7 - an) / max(1.0, abs(fd7), abs(an))
+    R['split_write'] = dict(
+        L=L7, state_bytes=int(blk.state_bytes),
+        S_actual_bytes=int(S7[0].nbytes),
+        S_shape=list(S7.shape),
+        step_vs_forward_max_abs=d_step,
+        exact_vs_lam=d_ex_lam, exact_vs_qctx=d_ex_q,
+        stat_vs_lam=d_st_lam,
+        exact_last_write_matches=exact_ok,
+        step_region_decoupled=bool(st_decouple),
+        transpose_dot=list(tr), transpose_err=d_transpose,
+        rms_bw_fd=fd7, rms_bw_analytic=an, rms_bw_rel_err=d_grad,
+        dtype_note='state_bytes=4096 is the fp32 declaration; S dtype here '
+                   'is float64, actual bytes registered separately')
+    out['modules_verified'].append('easycore/core_forever7.py')
+    C['split_write_step_vs_forward'] = d_step < 1e-12
+    C['split_write_region_decoupled'] = (
+        d_ex_lam < 1e-12 and d_ex_q < 1e-12 and d_st_lam > 1e-6
+        and exact_ok and bool(st_decouple))
+    C['split_write_operator_gradcheck'] = (
+        d_transpose < 1e-10 and d_grad < 1e-6)
+    C['split_write_state_constant'] = blk.state_bytes == 4096
+
+    # --- 8. 汇总 ---------------------------------------------------------
     out['ALL_PASS'] = all(C.values())
     out['n_checks'] = len(C)
     out['n_modules_verified'] = len(set(out['modules_verified']))
@@ -213,6 +313,9 @@ def run(verbose=True):
         print('  direct_read extra={} state={} B; 字典 rank={}/{}'.format(
             c13.extra_params, c13.state_bytes,
             R['dictionary']['psi_rank'], psi.shape[0]))
+        print('  split_write Δ(step↔fwd)={:.2e}, 精确区解耦={:.1e}/{:.1e}, '
+              '统计区随 lam Δ={:.2e}, rms_bw 相对误差={:.2e}'.format(
+            d_step, d_ex_lam, d_ex_q, d_st_lam, d_grad))
         print('  {} 模块复活, {} 断言, {}s'.format(
             out['n_modules_verified'], len(C), out['elapsed_s']))
         print('ALL_PASS =', out['ALL_PASS'])
@@ -221,7 +324,9 @@ def run(verbose=True):
 
 CHECKS = ('stream_dual_bitexact', 'stream_state_constant', 'fft_dual_1e4',
           'fft_yn_vs_iir', 'v6_dual_bitexact', 'direct_read_zero_extra',
-          'dictionary_constructible', 'audit_modules_live')
+          'dictionary_constructible', 'audit_modules_live',
+          'split_write_step_vs_forward', 'split_write_region_decoupled',
+          'split_write_operator_gradcheck', 'split_write_state_constant')
 
 
 def main():

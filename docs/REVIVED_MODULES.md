@@ -408,6 +408,20 @@ slot-conditional AA + 1e9 分片、遗憾界 `log K + 2B` 验证收口；
 `arch_series`（91→92 项）、`evidence_map` 加 `nl_generalization`
 组（未归类 1→0）；9 个已登记断点不变、署名旧名残留 0。
 
+## 六·补十四、最后一个待复核孤儿真复活（第三十六轮，同分支）
+
+详见 [REVIVAL_DEV_ROUND14.md](REVIVAL_DEV_ROUND14.md)。`origin/main`
+静止在 `63f79809`，无新提交可合，本轮回到分支主题做机制开发：
+给 `core_forever7.SplitWriteBlock` 的**双区写入**做真复活验证
+（精确区硬覆盖 / 统计区 λ 衰减软散射，解耦 v6 的写入规则冲突）。
+`revive.py` 新增 4 条断言：`step↔forward` 逐位一致、
+改 lam / qctx 的精确区反事实解耦、`_shift` 转置与 `_rms_bw`
+有限差分梯度、4096 B 状态常量；复活模块 8→**9**、机制断言
+8→**12**。`orphan_ledger` 新增 `REVIVED_MECHANISM` 类别，
+理由来自干净子进程真跑 `revive.run()` 的 `modules_verified`
+集合（非手写白名单），`NEEDS_REVIEW` 1→**0**，
+并加 `REVIVED_MECHANISM_VERIFIED` 防洗白。
+
 ## 八、当前状态
 
 `python -m easycore.verify_registry` → `ALL_PASS = True (14/14)`；
@@ -419,14 +433,14 @@ slot-conditional AA + 1e9 分片、遗憾界 `log K + 2B` 验证收口；
 原始导入 `14/20` → compat `20/20`、`__init__.doctor()` 覆盖缺口 `6/20`
 被量化、核心 9 项断言仍全过、`origin/main` 既有文件 **0 改动**。
 
-当前轮（第三十五轮）口径：**核心区 `76/76` py + `16/16` 契约 =
+当前轮（第三十六轮）口径：**核心区 `76/76` py + `16/16` 契约 =
 92 项**登记（`speak/` 由 `speak_lineage` 单独审计）；
 16 份契约 / 646 行、**42 个 CLI 入口**、
-**20 个仓库内缺失模块名**、**8 个沉睡模块机制真复活**、
-**50 个孤儿（1 个待复核）**、
+**20 个仓库内缺失模块名**、**9 个沉睡模块机制真复活**、
+**51 个孤儿（0 个待复核）**、
 **14 个可重生成证据契约 / 5 个归档 / 42 个仓库外**、
 140 md / 460 条跨文档引用 / 9 个已登记历史断点、
 `speak/` 263 文件 / 41 提交 / 27 FREEZE / 26 条共享底座 import 边、
 合并后仓库 602 文件 / 134 提交、两分支 `MERGE_COMPATIBLE=True`、
-`9/9 core checks`、统一验收 **162 项断言 `ALL_PASS = True`**；
+`9/9 core checks`、统一验收 **166 项断言 `ALL_PASS = True`**；
 文档声明过期 0 条，依赖登记漂移 0 条，署名旧名残留 0 条。
