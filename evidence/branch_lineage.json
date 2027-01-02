@@ -3,21 +3,21 @@
  "branch": "feat/sgc-revival",
  "method": "read-only git commands (core.quotePath=false); signature-only exceptions verified per file; NO merge/rebase/checkout/push",
  "disclaimer": "Path-level conflict surface only; empty overlap does NOT prove semantic compatibility.",
- "common_base": "45b8c52c",
+ "common_base": "63f79809",
  "main_tip": {
-  "sha": "45b8c52",
-  "date": "2027-01-01",
-  "subject": "arch7(easy): fix evidence-tier harness self-check on CI",
-  "n_commits": 91,
-  "n_files": 548
+  "sha": "63f7980",
+  "date": "2027-01-02",
+  "subject": "experiment(easy): does Easy learn natural language or memorize it?",
+  "n_commits": 93,
+  "n_files": 551
  },
  "tips": {
   "origin/main": {
-   "sha": "45b8c52",
-   "date": "2027-01-01",
-   "subject": "arch7(easy): fix evidence-tier harness self-check on CI",
-   "n_commits": 91,
-   "n_files": 548
+   "sha": "63f7980",
+   "date": "2027-01-02",
+   "subject": "experiment(easy): does Easy learn natural language or memorize it?",
+   "n_commits": 93,
+   "n_files": 551
   },
   "origin/feat/easy-reservoir": {
    "sha": "59f6617",
@@ -27,19 +27,19 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "e9d2471",
+   "sha": "328f866",
    "date": "2027-01-02",
-   "subject": "fix(revival): recognize arch_roundN.json as template placeholder",
-   "n_commits": 130,
-   "n_files": 599
+   "subject": "feat(revival): ingest CI green closeout and NL generalization experiment line",
+   "n_commits": 135,
+   "n_files": 603
   }
  },
  "branches": {
   "origin/feat/easy-reservoir": {
    "base": "e79cc398",
-   "common_base": "45b8c52c",
+   "common_base": "63f79809",
    "n_ahead": 6,
-   "n_behind": 39,
+   "n_behind": 41,
    "n_unique_commits": 6,
    "n_merge_commits": 2,
    "commits": [
@@ -116,12 +116,12 @@
    "added_by_dir": {}
   },
   "origin/feat/sgc-revival": {
-   "base": "45b8c52c",
-   "common_base": "45b8c52c",
-   "n_ahead": 39,
+   "base": "63f79809",
+   "common_base": "63f79809",
+   "n_ahead": 42,
    "n_behind": 0,
-   "n_unique_commits": 39,
-   "n_merge_commits": 11,
+   "n_unique_commits": 42,
+   "n_merge_commits": 12,
    "commits": [
     {
      "sha": "67dad8f",
@@ -356,14 +356,32 @@
      "date": "2027-01-02",
      "subject": "fix(revival): recognize arch_roundN.json as template placeholder",
      "is_merge": false
+    },
+    {
+     "sha": "a995011",
+     "date": "2027-01-02",
+     "subject": "chore(revival): converged evidence after evidence-tier CI fix",
+     "is_merge": false
+    },
+    {
+     "sha": "ae82ced",
+     "date": "2027-01-02",
+     "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
+     "is_merge": true
+    },
+    {
+     "sha": "328f866",
+     "date": "2027-01-02",
+     "subject": "feat(revival): ingest CI green closeout and NL generalization experiment line",
+     "is_merge": false
     }
    ],
    "diff": {
     "status_count": {
      "M": 47,
-     "A": 51
+     "A": 52
     },
-    "n_changed": 98
+    "n_changed": 99
    },
    "changed": [
     "LICENSE",
@@ -371,6 +389,7 @@
     "docs/REVIVAL_DEV_ROUND10.md",
     "docs/REVIVAL_DEV_ROUND11.md",
     "docs/REVIVAL_DEV_ROUND12.md",
+    "docs/REVIVAL_DEV_ROUND13.md",
     "docs/REVIVAL_DEV_ROUND2.md",
     "docs/REVIVAL_DEV_ROUND3.md",
     "docs/REVIVAL_DEV_ROUND4.md",
@@ -467,7 +486,7 @@
    ],
    "changed_by_dir": {
     "(root)": 2,
-    "docs": 13,
+    "docs": 14,
     "easycore": 19,
     "evidence": 21,
     "harness": 1,
@@ -477,6 +496,7 @@
     "docs/REVIVAL_DEV_ROUND10.md",
     "docs/REVIVAL_DEV_ROUND11.md",
     "docs/REVIVAL_DEV_ROUND12.md",
+    "docs/REVIVAL_DEV_ROUND13.md",
     "docs/REVIVAL_DEV_ROUND2.md",
     "docs/REVIVAL_DEV_ROUND3.md",
     "docs/REVIVAL_DEV_ROUND4.md",
@@ -577,7 +597,7 @@
    ],
    "deleted": [],
    "added_by_dir": {
-    "docs": 12,
+    "docs": 13,
     "easycore": 19,
     "evidence": 19,
     "harness": 1
@@ -649,17 +669,17 @@
  "rev_all_modified_signature_only": true,
  "merge_compatible": true,
  "cap_added_n": 0,
- "rev_added_n": 51,
+ "rev_added_n": 52,
  "n_cap_changed": 7,
- "n_rev_changed": 98,
+ "n_rev_changed": 99,
  "summary": {
-  "common_base": "45b8c52c",
-  "main_tip": "45b8c52",
+  "common_base": "63f79809",
+  "main_tip": "63f7980",
   "caps": {
    "origin/main": {
-    "sha": "45b8c52",
-    "n_files": 548,
-    "n_commits": 91
+    "sha": "63f7980",
+    "n_files": 551,
+    "n_commits": 93
    },
    "origin/feat/easy-reservoir": {
     "sha": "59f6617",
@@ -667,13 +687,13 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "e9d2471",
-    "n_files": 599,
-    "n_commits": 130
+    "sha": "328f866",
+    "n_files": 603,
+    "n_commits": 135
    }
   },
   "n_cap_added": 0,
-  "n_rev_added": 51,
+  "n_rev_added": 52,
   "n_added_overlap": 0,
   "n_modified_overlap": 1,
   "n_signature_only_overlap": 1,
@@ -681,12 +701,12 @@
   "rev_all_modified_signature_only": true,
   "n_cross": 0,
   "merge_compatible": true,
-  "cap_behind": 39,
+  "cap_behind": 41,
   "rev_behind": 0,
   "cap_base": "e79cc398",
-  "rev_base": "45b8c52c",
+  "rev_base": "63f79809",
   "n_cap_changed": 7,
-  "n_rev_changed": 98,
+  "n_rev_changed": 99,
   "cap_dirs": {
    "(root)": 1,
    "docs": 1,
@@ -696,7 +716,7 @@
   },
   "rev_dirs": {
    "(root)": 2,
-   "docs": 13,
+   "docs": 14,
    "easycore": 19,
    "evidence": 21,
    "harness": 1,

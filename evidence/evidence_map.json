@@ -3,14 +3,14 @@
  "branch": "feat/sgc-revival",
  "method": "filename/path rules only; NO file content read, NO conclusion parsed, NO contract verdict",
  "disclaimer": "Grouping and links are naming-lineage, not proof: a file in a group does NOT certify the linked contract.",
- "n_files": 174,
- "n_bytes": 2026415,
+ "n_files": 175,
+ "n_bytes": 2046684,
  "by_ext": {
   "md": 18,
-  "json": 147,
+  "json": 148,
   "py": 9
  },
- "n_groups": 20,
+ "n_groups": 21,
  "n_unclassified": 0,
  "groups": [
   {
@@ -38,7 +38,7 @@
   {
    "group": "revival_layer",
    "n_files": 19,
-   "n_bytes": 636562,
+   "n_bytes": 644437,
    "exts": {
     "json": 19
    },
@@ -360,7 +360,7 @@
   {
    "group": "ci_series",
    "n_files": 1,
-   "n_bytes": 2553,
+   "n_bytes": 3707,
    "exts": {
     "json": 1
    },
@@ -399,6 +399,21 @@
    "registry_links": [
     "contracts"
    ]
+  },
+  {
+   "group": "nl_generalization",
+   "n_files": 1,
+   "n_bytes": 11240,
+   "exts": {
+    "json": 1
+   },
+   "samples": [
+    "evidence/nl_generalization.json"
+   ],
+   "contract_links": [],
+   "registry_links": [
+    "arch_series"
+   ]
   }
  ],
  "contract_link_validation": {
@@ -420,7 +435,7 @@
   "dual_form": 2,
   "audit_cost": 2,
   "reservoir_series": 3,
-  "arch_series": 2,
+  "arch_series": 3,
   "spectral_core": 2,
   "contracts": 3
  },
@@ -477,7 +492,7 @@
   {
    "path": "evidence/branch_lineage.json",
    "rel": "branch_lineage.json",
-   "bytes": 23710,
+   "bytes": 24334,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -491,14 +506,14 @@
   {
    "path": "evidence/ci_bootstrap.json",
    "rel": "ci_bootstrap.json",
-   "bytes": 2553,
+   "bytes": 3707,
    "ext": "json",
    "group": "ci_series"
   },
   {
    "path": "evidence/claim_audit.json",
    "rel": "claim_audit.json",
-   "bytes": 22839,
+   "bytes": 23047,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -512,14 +527,14 @@
   {
    "path": "evidence/crossref.json",
    "rel": "crossref.json",
-   "bytes": 116119,
+   "bytes": 119358,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/dependency_audit.json",
    "rel": "dependency_audit.json",
-   "bytes": 78589,
+   "bytes": 79796,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -533,14 +548,14 @@
   {
    "path": "evidence/entry_health.json",
    "rel": "entry_health.json",
-   "bytes": 15992,
+   "bytes": 16011,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/evidence_map.json",
    "rel": "evidence_map.json",
-   "bytes": 43142,
+   "bytes": 43546,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -594,9 +609,16 @@
    "group": "p_series_audit"
   },
   {
+   "path": "evidence/nl_generalization.json",
+   "rel": "nl_generalization.json",
+   "bytes": 11240,
+   "ext": "json",
+   "group": "nl_generalization"
+  },
+  {
    "path": "evidence/orphan_ledger.json",
    "rel": "orphan_ledger.json",
-   "bytes": 18450,
+   "bytes": 18782,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -631,7 +653,7 @@
   {
    "path": "evidence/reverse_deps.json",
    "rel": "reverse_deps.json",
-   "bytes": 41986,
+   "bytes": 42326,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -673,14 +695,14 @@
   {
    "path": "evidence/revival_dev_round7.json",
    "rel": "revival_dev_round7.json",
-   "bytes": 35280,
+   "bytes": 35283,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/revival_inventory.json",
    "rel": "revival_inventory.json",
-   "bytes": 66401,
+   "bytes": 67268,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -1625,7 +1647,7 @@
   {
    "path": "evidence/speak_lineage.json",
    "rel": "speak_lineage.json",
-   "bytes": 38893,
+   "bytes": 39525,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -1645,16 +1667,16 @@
   }
  ],
  "summary": {
-  "n_files": 174,
-  "n_bytes": 2026415,
-  "n_groups": 20,
+  "n_files": 175,
+  "n_bytes": 2046684,
+  "n_groups": 21,
   "n_unclassified": 0,
   "n_contract_links": 16,
   "n_crossdir_links": 8,
-  "n_registry_links": 21,
+  "n_registry_links": 22,
   "by_ext": {
    "md": 18,
-   "json": 147,
+   "json": 148,
    "py": 9
   },
   "largest_groups": [
