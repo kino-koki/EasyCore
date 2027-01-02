@@ -125,6 +125,10 @@ CLI 加 `--ncont-mode`（`--adapt-run` / `--adapt-shards` 同步）。
   会话中断后只补跑缺失作业。正式判定中途断过一次，
   靠缓存续跑完成，未重算任何已完成 seed；缓存文件在仓库外，不提交。
 
+**已实机验证**：`workflow_dispatch` run `53272965764`（`b8ae497`）
+`completed success`，`fast` / `full` / `evidence` 三 job 全绿，
+`evidence` **17/17 步**（含新增的 `arch11 quick` 回退语料自检）。
+
 ## 五、边界
 
 - 默认档逐位等价、`--verify-easy` 38/38；arch1~10 与 27 轮 speak
