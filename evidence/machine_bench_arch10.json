@@ -1,0 +1,68 @@
+{
+ "mode": "calibrate",
+ "machine": {
+  "platform": "Linux-6.6.69-cube.guest.1.3.3.2-gb0027f4cd117-x86_64-with-glibc2.35",
+  "processor": "x86_64",
+  "python": "3.12.12",
+  "numpy": "2.5.5",
+  "cpu_model": "AMD EPYC 9K65 192-Core Processor",
+  "logical_cores": 3,
+  "threads": "unset",
+  "numactl": "unset"
+ },
+ "cfg": {
+  "V": 256,
+  "vocab_mode": "budget",
+  "slot_budget": 256,
+  "gate_mode": "slot",
+  "deep": "on",
+  "readout": "rls",
+  "cap_policy": "decay"
+ },
+ "shard_tokens": 3000,
+ "n_shards": 18,
+ "corpus": "README.md (cyclic)",
+ "measurements": {
+  "workers_1": {
+   "workers": 1,
+   "n_shards": 4,
+   "wall_s": 3.31,
+   "aggregate_tok_per_s": 3622.6,
+   "per_worker_tok_per_s": 3622.6,
+   "speedup_vs_single": 0.97,
+   "bpc_mean": 4.7679,
+   "bpc_std": 0.1473
+  },
+  "workers_2": {
+   "workers": 2,
+   "n_shards": 4,
+   "wall_s": 1.66,
+   "aggregate_tok_per_s": 7239.7,
+   "per_worker_tok_per_s": 3619.8,
+   "speedup_vs_single": 1.91,
+   "bpc_mean": 4.7679,
+   "bpc_std": 0.1473
+  },
+  "workers_3": {
+   "workers": 3,
+   "n_shards": 6,
+   "wall_s": 2.6,
+   "aggregate_tok_per_s": 6923.6,
+   "per_worker_tok_per_s": 2307.9,
+   "speedup_vs_single": 2.85,
+   "bpc_mean": 4.7417,
+   "bpc_std": 0.1292
+  }
+ },
+ "fit": {
+  "slope_per_core": 1650.5,
+  "intercept": 2627.6,
+  "r2": 0.6788,
+  "measured_peak_tok_per_s": 7239.7,
+  "peak_workers": 2,
+  "days_1e9_at_measured_peak": 1.599,
+  "days_1e9_ideal_linear_14c": 0.228,
+  "days_1e9_fitted_14c": 0.45,
+  "note": "measured_peak is the fast answer; fitted/ideal are extrapolations for comparison, not measurements"
+ }
+}
