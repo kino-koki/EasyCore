@@ -1,0 +1,519 @@
+{
+ "round": "local experiment: natural-language generalization vs verbatim memorization",
+ "quick": false,
+ "corpus": {
+  "A": {
+   "path": "/usr/lib/python3.10/pydoc_data/topics.py",
+   "chars": 431892,
+   "kind": "pydoc 3.10 English prose"
+  },
+  "B_paths": {
+   "near_dup_topics312": "/opt/yb/runtimes/python/3.12/lib/python3.12/pydoc_data/topics.py",
+   "GPL-3": "/usr/share/common-licenses/GPL-3",
+   "Apache-2.0": "/usr/share/common-licenses/Apache-2.0",
+   "GFDL-1.3": "/usr/share/common-licenses/GFDL-1.3",
+   "debian_copyright": "/usr/share/doc/docutils-common/copyright"
+  },
+  "overlap_audit": {
+   "near_dup_topics312": {
+    "chars": 482818,
+    "overlap_8gram": 0.8887
+   },
+   "GPL-3": {
+    "chars": 35147,
+    "overlap_8gram": 0.1262
+   },
+   "Apache-2.0": {
+    "chars": 11358,
+    "overlap_8gram": 0.1453
+   },
+   "GFDL-1.3": {
+    "chars": 22962,
+    "overlap_8gram": 0.151
+   },
+   "debian_copyright": {
+    "chars": 19204,
+    "overlap_8gram": 0.0856
+   }
+  }
+ },
+ "summary": {
+  "contrasts": {
+   "near_dup_topics312__GAIN_cold": {
+    "mean": -1.47254,
+    "ci": [
+     -1.69052,
+     -1.23041
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "near_dup_topics312__STRUCTURE_shuf": {
+    "mean": -2.74471,
+    "ci": [
+     -2.97779,
+     -2.48159
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "near_dup_topics312__SHUF_vs_cold": {
+    "mean": 1.27217,
+    "ci": [
+     1.23191,
+     1.31021
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GPL-3__GAIN_cold": {
+    "mean": -0.14955,
+    "ci": [
+     -0.20572,
+     -0.09235
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GPL-3__STRUCTURE_shuf": {
+    "mean": -1.37323,
+    "ci": [
+     -1.42996,
+     -1.31225
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GPL-3__SHUF_vs_cold": {
+    "mean": 1.22368,
+    "ci": [
+     1.20421,
+     1.24383
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   },
+   "Apache-2.0__GAIN_cold": {
+    "mean": -0.15328,
+    "ci": [
+     -0.17912,
+     -0.12676
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "Apache-2.0__STRUCTURE_shuf": {
+    "mean": -1.44727,
+    "ci": [
+     -1.46768,
+     -1.42415
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "Apache-2.0__SHUF_vs_cold": {
+    "mean": 1.29399,
+    "ci": [
+     1.27892,
+     1.30967
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GFDL-1.3__GAIN_cold": {
+    "mean": -0.17186,
+    "ci": [
+     -0.199,
+     -0.14438
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GFDL-1.3__STRUCTURE_shuf": {
+    "mean": -1.42425,
+    "ci": [
+     -1.45579,
+     -1.39181
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GFDL-1.3__SHUF_vs_cold": {
+    "mean": 1.2524,
+    "ci": [
+     1.24116,
+     1.26398
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   },
+   "debian_copyright__GAIN_cold": {
+    "mean": 0.03958,
+    "ci": [
+     0.01981,
+     0.05843
+    ],
+    "p": 0.0004,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   },
+   "debian_copyright__STRUCTURE_shuf": {
+    "mean": -1.28886,
+    "ci": [
+     -1.34114,
+     -1.2335
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "debian_copyright__SHUF_vs_cold": {
+    "mean": 1.32844,
+    "ci": [
+     1.28621,
+     1.36965
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   }
+  },
+  "frontier": {
+   "near_dup_topics312": {
+    "cold": 3.04973,
+    "warm_realA": 1.57718,
+    "warm_shufA": 4.3219,
+    "acc_warm": 0.7091,
+    "fair_ngram": 3.61577,
+    "heldout_pos_gain": 1.45923,
+    "heldout_pos_coverage": 0.477
+   },
+   "GPL-3": {
+    "cold": 3.17563,
+    "warm_realA": 3.02609,
+    "warm_shufA": 4.39931,
+    "acc_warm": 0.48707,
+    "fair_ngram": 3.72616,
+    "heldout_pos_gain": 0.10733,
+    "heldout_pos_coverage": 0.8314
+   },
+   "Apache-2.0": {
+    "cold": 3.08266,
+    "warm_realA": 2.92938,
+    "warm_shufA": 4.37665,
+    "acc_warm": 0.5206,
+    "fair_ngram": 3.60033,
+    "heldout_pos_gain": 0.10561,
+    "heldout_pos_coverage": 0.8437
+   },
+   "GFDL-1.3": {
+    "cold": 3.1124,
+    "warm_realA": 2.94054,
+    "warm_shufA": 4.3648,
+    "acc_warm": 0.51096,
+    "fair_ngram": 3.67417,
+    "heldout_pos_gain": 0.12859,
+    "heldout_pos_coverage": 0.8088
+   },
+   "debian_copyright": {
+    "cold": 3.35478,
+    "warm_realA": 3.39436,
+    "warm_shufA": 4.68321,
+    "acc_warm": 0.47115,
+    "fair_ngram": 4.0049,
+    "heldout_pos_gain": -0.11588,
+    "heldout_pos_coverage": 0.8884
+   }
+  },
+  "verdict": {
+   "held_out_4of4_gain": false,
+   "structure_4of4": true,
+   "near_dup_gain": {
+    "mean": -1.47254,
+    "ci": [
+     -1.69052,
+     -1.23041
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "note": "near_dup is an 88.9% 8-gram repeat of A: its large gain is the verbatim MEMORY CEILING, deliberately excluded from the generalization verdict"
+  },
+  "preregistered": {
+   "seeds": 18,
+   "L_ADAPT": 12000,
+   "L_EVAL": 4000,
+   "V": 256,
+   "cfg": {
+    "V": 256,
+    "vocab_mode": "budget",
+    "slot_budget": 256,
+    "gate_mode": "slot",
+    "deep": "on",
+    "cap_policy": "decay"
+   },
+   "arms": [
+    "cold",
+    "warm_realA",
+    "warm_shufA"
+   ],
+   "held_out": [
+    "GPL-3",
+    "Apache-2.0",
+    "GFDL-1.3",
+    "debian_copyright"
+   ],
+   "boot": 10000,
+   "ci_seed": 1234
+  }
+ },
+ "elapsed_s": 471.2,
+ "boundary": {
+  "result": "prequential cross-corpus transfer only",
+  "claims": "toy mechanism-level byte statistics; NO language modeling capability, semantic understanding, scale-quality or SOTA claim"
+ },
+ "generation": [
+  {
+   "seed": 0,
+   "n": 600,
+   "sample": "b'called, alwror \"__inis the \"y\\n initializedifference able object, and error stations (se oecution*.\\n\\n Class instears of bui_finitioody\\n tions*o o n mous gname__\"\\n A function, while for\\n an instand this the \\xe2\\x80\\x99s glatringbe.e callass\\xe2\\x80\\x99s nary '",
+   "common_word_hits": {
+    "the": 9,
+    "and": 4,
+    " of ": 2,
+    " to ": 1,
+    " in ": 1,
+    " is ": 3,
+    " for ": 0,
+    " that ": 0,
+    " with ": 0,
+    " this ": 1,
+    " are ": 1,
+    " be ": 0,
+    " or ": 0
+   },
+   "common_total": 22,
+   "printable_ratio": 0.98,
+   "longest_common_substring_with_A": 12,
+   "note": "LCS is measured against the first 4000 bytes of A; common-word hits with a short LCS indicates learned byte statistics rather than copying A"
+  },
+  {
+   "seed": 1,
+   "n": 600,
+   "sample": "b'ions caernts\\n===eciated. Iourel\" feature__\\n return t storia nes to provrbsstatement, it weccope block. The orring the compatiarest extents block thhack.\\n\\n only if t\" chdy to \"as\" is raises on occurrt weEre [\"ae is n name block. ations intry'",
+   "common_word_hits": {
+    "the": 6,
+    "and": 0,
+    " of ": 1,
+    " to ": 2,
+    " in ": 1,
+    " is ": 3,
+    " for ": 1,
+    " that ": 0,
+    " with ": 0,
+    " this ": 0,
+    " are ": 0,
+    " be ": 0,
+    " or ": 0
+   },
+   "common_total": 14,
+   "printable_ratio": 0.9983,
+   "longest_common_substring_with_A": 11,
+   "note": "LCS is measured against the first 4000 bytes of A; common-word hits with a short LCS indicates learned byte statistics rather than copying A"
+  },
+  {
+   "seed": 2,
+   "n": 600,
+   "sample": "b'he ned used the read \"nsteads settributes on this coderenctpion which uses ared instance\\n ece the function\\xe2\\x80\\x99s def\" and \"1ned to glof | | \"__gouthe nour\\x9c ttribute the insertincts are mon object has \"ranged front listanctions..-2 a fruited b'",
+   "common_word_hits": {
+    "the": 8,
+    "and": 1,
+    " of ": 1,
+    " to ": 3,
+    " in ": 0,
+    " is ": 0,
+    " for ": 0,
+    " that ": 0,
+    " with ": 0,
+    " this ": 1,
+    " are ": 1,
+    " be ": 0,
+    " or ": 0
+   },
+   "common_total": 15,
+   "printable_ratio": 0.9883,
+   "longest_common_substring_with_A": 11,
+   "note": "LCS is measured against the first 4000 bytes of A; common-word hits with a short LCS indicates learned byte statistics rather than copying A"
+  }
+ ],
+ "curve": {
+  "seeds": 9,
+  "L_adapt": [
+   3000,
+   12000,
+   48000
+  ],
+  "B": [
+   "GPL-3",
+   "GFDL-1.3",
+   "debian_copyright"
+  ],
+  "L_eval": 4000,
+  "trend": {
+   "3000": {
+    "GPL-3": {
+     "cold": 3.19318,
+     "warm": 3.0171,
+     "gain": 0.17608,
+     "ci": [
+      0.12866,
+      0.22334
+     ],
+     "p": 0.0004,
+     "significant_gain": true,
+     "significant_harm": false,
+     "note": "gain = cold - warm, positive means warm is better"
+    },
+    "GFDL-1.3": {
+     "cold": 3.09876,
+     "warm": 2.90309,
+     "gain": 0.19566,
+     "ci": [
+      0.16302,
+      0.22361
+     ],
+     "p": 0.0004,
+     "significant_gain": true,
+     "significant_harm": false,
+     "note": "gain = cold - warm, positive means warm is better"
+    },
+    "debian_copyright": {
+     "cold": 3.46857,
+     "warm": 3.38222,
+     "gain": 0.08636,
+     "ci": [
+      0.06385,
+      0.1093
+     ],
+     "p": 0.0004,
+     "significant_gain": true,
+     "significant_harm": false,
+     "note": "gain = cold - warm, positive means warm is better"
+    }
+   },
+   "12000": {
+    "GPL-3": {
+     "cold": 3.19318,
+     "warm": 3.06563,
+     "gain": 0.12756,
+     "ci": [
+      0.04063,
+      0.21631
+     ],
+     "p": 0.0028,
+     "significant_gain": true,
+     "significant_harm": false,
+     "note": "gain = cold - warm, positive means warm is better"
+    },
+    "GFDL-1.3": {
+     "cold": 3.09876,
+     "warm": 2.92514,
+     "gain": 0.17361,
+     "ci": [
+      0.1307,
+      0.21308
+     ],
+     "p": 0.0004,
+     "significant_gain": true,
+     "significant_harm": false,
+     "note": "gain = cold - warm, positive means warm is better"
+    },
+    "debian_copyright": {
+     "cold": 3.46857,
+     "warm": 3.51629,
+     "gain": -0.04772,
+     "ci": [
+      -0.07765,
+      -0.01687
+     ],
+     "p": 0.006,
+     "significant_gain": false,
+     "significant_harm": true,
+     "note": "gain = cold - warm, positive means warm is better"
+    }
+   },
+   "48000": {
+    "GPL-3": {
+     "cold": 3.19318,
+     "warm": 3.14319,
+     "gain": 0.05,
+     "ci": [
+      -0.08307,
+      0.18942
+     ],
+     "p": 0.4923,
+     "significant_gain": false,
+     "significant_harm": false,
+     "note": "gain = cold - warm, positive means warm is better"
+    },
+    "GFDL-1.3": {
+     "cold": 3.09876,
+     "warm": 2.93859,
+     "gain": 0.16017,
+     "ci": [
+      0.11316,
+      0.20354
+     ],
+     "p": 0.0004,
+     "significant_gain": true,
+     "significant_harm": false,
+     "note": "gain = cold - warm, positive means warm is better"
+    },
+    "debian_copyright": {
+     "cold": 3.46857,
+     "warm": 3.71267,
+     "gain": -0.2441,
+     "ci": [
+      -0.28946,
+      -0.19562
+     ],
+     "p": 0.0004,
+     "significant_gain": false,
+     "significant_harm": true,
+     "note": "gain = cold - warm, positive means warm is better"
+    }
+   }
+  },
+  "note": "9-seed trend probe, NOT a formal 18-seed verdict; gain=cold-warm",
+  "elapsed_s": 309.9
+ }
+}

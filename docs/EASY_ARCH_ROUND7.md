@@ -3,8 +3,11 @@
 > 定位：CI 修复轮，**零架构改动、零新能力声明**。
 > 复现：`EASYCORE_FORCE_STDLIB_CORPUS=1 python -m easycore --verify-easy --json`；
 > 证据：`evidence/ci_bootstrap.json`；回归 `--verify-easy` 38/38。
-> **结果：CI 已绿灯** —— run `53145299703`（push `a7625a8`）`completed success`，
-> `fast` 12 步、`full` 8 步全过，`evidence` 按设计跳过。
+> **结果：CI 三层全绿** —— 最终验证 run `53150191010`
+> （`workflow_dispatch`, `45b8c52`）`completed success`，
+> `fast` / `full` / `evidence` 三 job 全过，`evidence` **12/12 步**。
+> 五次 run 的完整链（红 → 绿 → 暴露第三层 → 修复 → 全绿）登记在
+> `evidence/ci_bootstrap.json`。
 
 第六轮推送后 GitHub Actions 首次运行 `EasyCore CI`（run 53140459501）
 **红灯**：`fast` job 在第 9 步 `verify-boundary` 失败，`full` / `evidence`
@@ -98,6 +101,12 @@ checkpoint 硬编码为 `/data/workspace/_r2_resume.npz`，
 `arch2/3/4/5 quick` 与 `machine_bench --calibrate` **5/5 exit=0**。
 注意 quick 档会临时改写 `evidence/arch_roundN.json`，
 这些改动**不提交**，正式 18-seed evidence 保持原样（CI 里也只上传 artifact）。
+
+**二次 dispatch 验证**（run `53150191010`, `45b8c52`）：
+`completed success`，`fast` / `full` / `evidence` 三 job 全过，
+`evidence` 12/12 步 —— full 档 `real-eval --json`、`verify-stat`、
+`arch2~5 quick`、`machine_bench --calibrate`、artifact 上传全部绿灯。
+至此 CI 三层不再有"从未运行过"的分支。
 
 ## 六、边界
 

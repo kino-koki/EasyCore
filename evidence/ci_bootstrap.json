@@ -2,7 +2,7 @@
  "round": "arch7: CI bootstrap / corpus portability",
  "ci_run": "53140459501",
  "ci_conclusion_before": "failure @ fast/verify-boundary",
- "ci_conclusion_after": "completed success (53145299703 / 53146422159 push runs); evidence tier verified via 53147493397",
+ "ci_conclusion_after": "completed success: all three CI tiers verified",
  "root_cause": "harness/real_text_eval.py hardcodes /usr/lib/python3.10 system corpus paths (session data底座); missing on runner",
  "fix": "three-tier corpus resolution: L1 absolute (bitexact), L2 stdlib parallel system texts via sysconfig/numpy, L3 repo texts",
  "corpus_source_registration": "CORPUS_SOURCE dict + real_text_eval.run() JSON field + CI print step",
@@ -55,5 +55,61 @@
   "fix": "tempfile.mkstemp() + try/finally cleanup; no /data/workspace hardcodes left in harness/ or easycore/",
   "local_replay": "EASYCORE_FORCE_STDLIB_CORPUS=1: arch2/3/4/5 quick + machine_bench --calibrate all exit=0",
   "note": "quick harnesses rewrite evidence/arch_roundN.json; changes NOT committed, official 18-seed evidence restored"
- }
+ },
+ "evidence_job_second_run": {
+  "run": "53150191010",
+  "event": "workflow_dispatch",
+  "head": "45b8c52",
+  "run_conclusion": "completed success",
+  "jobs": {
+   "fast": "success",
+   "full": "success",
+   "evidence": "success 12/12 steps"
+  },
+  "evidence_steps": [
+   "real-eval --json FULL tier",
+   "verify-stat",
+   "arch2 quick",
+   "arch3 quick",
+   "arch4 quick",
+   "arch5 quick",
+   "machine_bench --calibrate",
+   "upload self-check evidence"
+  ],
+  "note": "fix verified end-to-end on GitHub runner"
+ },
+ "ci_runs_final": [
+  {
+   "run": "53140459501",
+   "head": "a96d9b1",
+   "conclusion": "failure",
+   "note": "first red light"
+  },
+  {
+   "run": "53145299703",
+   "head": "a7625a8",
+   "conclusion": "success",
+   "note": "first green"
+  },
+  {
+   "run": "53146422159",
+   "head": "7819d7b",
+   "conclusion": "success",
+   "note": "push green"
+  },
+  {
+   "run": "53147493397",
+   "head": "7819d7b",
+   "event": "workflow_dispatch",
+   "conclusion": "failure",
+   "note": "evidence tier exposed /data/workspace hardcode"
+  },
+  {
+   "run": "53150191010",
+   "head": "45b8c52",
+   "event": "workflow_dispatch",
+   "conclusion": "success",
+   "note": "evidence tier 12/12 green"
+  }
+ ]
 }
