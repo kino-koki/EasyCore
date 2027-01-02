@@ -3,12 +3,12 @@
  "branch": "feat/sgc-revival",
  "method": "AST import edges only; read-only git show, NO execution, NO branch switch",
  "disclaimer": "An import edge is usage-lineage, not proof of correctness or capability.",
- "n_worktree_py": 176,
- "n_registered_modules": 78,
- "n_edges": 176,
+ "n_worktree_py": 177,
+ "n_registered_modules": 79,
+ "n_edges": 177,
  "n_modules_with_consumers": 21,
  "n_modules_with_lazy_consumers": 13,
- "n_orphans": 52,
+ "n_orphans": 53,
  "n_cross_branch": 26,
  "n_capability_lineage": 5,
  "capability_files": [
@@ -57,7 +57,7 @@
     "easycore/verify_cap.py",
     "easycore/verify_easy.py"
    ],
-   "n_consumers_total": 34
+   "n_consumers_total": 35
   },
   {
    "module": "icsp_free",
@@ -72,20 +72,20 @@
  ],
  "branch_py": {
   "origin/main": {
-   "n_files": 155
+   "n_files": 156
   },
   "origin/feat/easy-reservoir": {
    "n_files": 46
   },
   "origin/feat/sgc-revival": {
-   "n_files": 176
+   "n_files": 177
   }
  },
  "by_category": {
   "arch_series": {
-   "n": 11,
+   "n": 12,
    "consumed": 1,
-   "orphan": 10,
+   "orphan": 11,
    "consumer_edges": 2
   },
   "audit_cost": {
@@ -122,7 +122,7 @@
    "n": 11,
    "consumed": 4,
    "orphan": 7,
-   "consumer_edges": 40
+   "consumer_edges": 41
   },
   "revival_layer": {
    "n": 21,
@@ -152,7 +152,7 @@
  "top_hubs": [
   {
    "module": "easy_adapt",
-   "n": 34,
+   "n": 35,
    "category": "reservoir_series"
   },
   {
@@ -221,6 +221,7 @@
   "harness/arch_round4.py",
   "harness/arch_round5.py",
   "harness/arch_round8.py",
+  "harness/arch_round9.py",
   "harness/boundary_audit.py",
   "easycore/branch_lineage.py",
   "tools/build_easycore.py",
@@ -276,7 +277,7 @@
     "origin/feat/sgc-revival",
     "origin/main"
    ],
-   "n_consumers": 34
+   "n_consumers": 35
   },
   {
    "module": "core_forever12",
@@ -573,7 +574,7 @@
    "module": "easy_adapt",
    "path": "easycore/easy_adapt.py",
    "category": "reservoir_series",
-   "n_consumers": 34,
+   "n_consumers": 35,
    "n_lazy_consumers": 6,
    "consumers": [
     "easycore/prequential.py",
@@ -587,6 +588,7 @@
     "harness/arch_round4.py",
     "harness/arch_round5.py",
     "harness/arch_round8.py",
+    "harness/arch_round9.py",
     "harness/ledger_matrix.py",
     "harness/nl_generalization.py",
     "speak/power_up10/cfg100m.py",
@@ -1177,6 +1179,18 @@
   {
    "module": "arch_round8",
    "path": "harness/arch_round8.py",
+   "category": "arch_series",
+   "n_consumers": 0,
+   "n_lazy_consumers": 0,
+   "consumers": [],
+   "lazy_consumers": [],
+   "branches": [],
+   "n_branches": 0,
+   "is_orphan": true
+  },
+  {
+   "module": "arch_round9",
+   "path": "harness/arch_round9.py",
    "category": "arch_series",
    "n_consumers": 0,
    "n_lazy_consumers": 0,
@@ -1789,11 +1803,11 @@
   }
  ],
  "summary": {
-  "n_worktree_py": 176,
-  "n_registered": 78,
+  "n_worktree_py": 177,
+  "n_registered": 79,
   "n_consumed": 21,
   "n_lazy": 13,
-  "n_orphans": 52,
+  "n_orphans": 53,
   "n_cross_branch": 26,
   "n_capability_lineage": 5,
   "capability_lineage": [
@@ -1836,7 +1850,7 @@
   "top_hubs": [
    {
     "module": "easy_adapt",
-    "n": 34,
+    "n": 35,
     "category": "reservoir_series"
    },
    {
@@ -1867,9 +1881,9 @@
   ],
   "by_category": {
    "arch_series": {
-    "n": 11,
+    "n": 12,
     "consumed": 1,
-    "orphan": 10,
+    "orphan": 11,
     "consumer_edges": 2
    },
    "audit_cost": {
@@ -1906,7 +1920,7 @@
     "n": 11,
     "consumed": 4,
     "orphan": 7,
-    "consumer_edges": 40
+    "consumer_edges": 41
    },
    "revival_layer": {
     "n": 21,

@@ -1,9 +1,9 @@
 {
  "title": "EasyCore main git 历史审计与模块复兴清单",
  "branch": "feat/sgc-revival",
- "base": "origin/main @ 4f46331",
+ "base": "origin/main @ 697f6b4",
  "history": {
-  "n_commits": 94,
+  "n_commits": 95,
   "commits": [
    {
     "sha": "1aefd73",
@@ -568,26 +568,32 @@
     "date": "2027-01-02",
     "subject": "arch8(easy): fix cross-domain anti-specialization (4/4 held-out)",
     "files_changed": 5
+   },
+   {
+    "sha": "697f6b4",
+    "date": "2027-01-02",
+    "subject": "arch9(easy): NL capability recheck + equal-length multi-domain probe",
+    "files_changed": 7
    }
   ],
-  "n_tree_files": 554,
+  "n_tree_files": 558,
   "by_dir": {
    ".github": 1,
    "(root)": 4,
    "contracts": 16,
-   "docs": 24,
+   "docs": 25,
    "\"docs": 12,
    "easycore": 28,
-   "evidence": 128,
+   "evidence": 130,
    "\"evidence": 29,
-   "harness": 20,
+   "harness": 21,
    "speak": 263,
    "\"speak": 28,
    "tools": 1
   },
   "finding": "前 16 提交里 d5479e0 一次性落盘 76 个文件，其后 15 个几乎全是 docs/evidence 追加；远端 main 后来并行合入 P0–P5 系列至 e79cc39（52 提交 / 234 文件），旧核心模块仍无统一导航与导入守护"
  },
- "branch_py_files": 176,
+ "branch_py_files": 177,
  "historic_baseline": "e79cc39",
  "historic_counts": {
   "commits": 52,
@@ -595,12 +601,12 @@
   "py": 46
  },
  "live_main_counts": {
-  "commits": 94,
-  "tree_files": 554,
-  "py": 155,
+  "commits": 95,
+  "tree_files": 558,
+  "py": 156,
   "speak_py": 98
  },
- "core_py_files": 78,
+ "core_py_files": 79,
  "speak_py_files": 98,
  "buried_evidence": {
   "doctor_modules": [
@@ -680,11 +686,11 @@
    "buried_executable": 9,
    "reservoir_series": 11,
    "revival_layer": 21,
-   "arch_series": 11
+   "arch_series": 12
   },
-  "n_modules": 94,
+  "n_modules": 95,
   "n_critical": 55,
-  "n_runnable": 80,
+  "n_runnable": 81,
   "n_compat_required": 6,
   "modules": [
    {
@@ -1833,6 +1839,21 @@
     "external_deps": [],
     "runnable": true,
     "note": "arch4(easy): 1e9 规模 18 流分片（14 核约 0.4 天）；slot-conditional AA 复用死状态。",
+    "compat_required": false,
+    "import_error": "",
+    "call_deps": [],
+    "scope": "core"
+   },
+   {
+    "path": "harness/arch_round9.py",
+    "category": "arch_series",
+    "importance": "high",
+    "symbols": [
+     "run"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "arch9(easy): 自然语言能力复查 + 等长多域探针；零架构改动，把 arch8 组合配置放回原 18-seed 泛化判据复测，产出 evidence/arch_round9.json 与 nl_generalization_combo.json。",
     "compat_required": false,
     "import_error": "",
     "call_deps": [],

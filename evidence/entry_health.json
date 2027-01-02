@@ -26,27 +26,27 @@
   "SELF_EXCLUDED": 2,
   "BOOTSTRAP_EXCLUDED": 12
  },
- "total_elapsed_s": 323.58,
+ "total_elapsed_s": 326.97,
  "slowest": [
   {
    "cmd": "python harness/revive_audit.py",
-   "elapsed_s": 63.95
+   "elapsed_s": 65.15
   },
   {
    "cmd": "python -m easycore.branch_lineage --timeline",
-   "elapsed_s": 45.58
+   "elapsed_s": 48.82
   },
   {
    "cmd": "python -m easycore.branch_lineage",
-   "elapsed_s": 44.28
+   "elapsed_s": 45.31
   },
   {
    "cmd": "python -m easycore.reverse_deps",
-   "elapsed_s": 31.33
+   "elapsed_s": 29.63
   },
   {
    "cmd": "python -m easycore.reverse_deps --orphans",
-   "elapsed_s": 29.06
+   "elapsed_s": 29.34
   }
  ],
  "rows": [
@@ -57,7 +57,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.32,
+   "elapsed_s": 0.31,
    "n_lines": 7,
    "n_bytes": 236,
    "has_all_pass": false,
@@ -73,7 +73,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 1.41,
+   "elapsed_s": 1.38,
    "n_lines": 16,
    "n_bytes": 561,
    "has_all_pass": true,
@@ -89,7 +89,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.97,
+   "elapsed_s": 0.95,
    "n_lines": 12,
    "n_bytes": 646,
    "has_all_pass": true,
@@ -105,7 +105,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 3.04,
+   "elapsed_s": 3.02,
    "n_lines": 2,
    "n_bytes": 190,
    "has_all_pass": false,
@@ -137,7 +137,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.12,
+   "elapsed_s": 0.13,
    "n_lines": 106,
    "n_bytes": 5366,
    "has_all_pass": false,
@@ -153,7 +153,7 @@
    "status": "DIAGNOSTIC_EXPECTED",
    "healthy": true,
    "returncode": 1,
-   "elapsed_s": 0.35,
+   "elapsed_s": 0.38,
    "n_lines": 114,
    "n_bytes": 5864,
    "has_all_pass": false,
@@ -169,7 +169,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 14.55,
+   "elapsed_s": 12.62,
    "n_lines": 17,
    "n_bytes": 1499,
    "has_all_pass": true,
@@ -185,7 +185,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.64,
+   "elapsed_s": 0.61,
    "n_lines": 21,
    "n_bytes": 909,
    "has_all_pass": true,
@@ -201,7 +201,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 8.65,
+   "elapsed_s": 8.18,
    "n_lines": 9,
    "n_bytes": 326,
    "has_all_pass": true,
@@ -233,7 +233,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.16,
+   "elapsed_s": 0.21,
    "n_lines": 4,
    "n_bytes": 307,
    "has_all_pass": false,
@@ -249,7 +249,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.16,
+   "elapsed_s": 0.17,
    "n_lines": 16,
    "n_bytes": 1410,
    "has_all_pass": false,
@@ -265,7 +265,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 3.0,
+   "elapsed_s": 3.39,
    "n_lines": 16,
    "n_bytes": 856,
    "has_all_pass": true,
@@ -281,7 +281,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 3.03,
+   "elapsed_s": 3.19,
    "n_lines": 38,
    "n_bytes": 1484,
    "has_all_pass": true,
@@ -297,7 +297,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 5.17,
+   "elapsed_s": 5.69,
    "n_lines": 13,
    "n_bytes": 528,
    "has_all_pass": true,
@@ -313,7 +313,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 5.21,
+   "elapsed_s": 5.28,
    "n_lines": 23,
    "n_bytes": 1007,
    "has_all_pass": true,
@@ -329,7 +329,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 25.02,
+   "elapsed_s": 25.6,
    "n_lines": 14,
    "n_bytes": 603,
    "has_all_pass": true,
@@ -345,7 +345,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 24.83,
+   "elapsed_s": 24.63,
    "n_lines": 29,
    "n_bytes": 2052,
    "has_all_pass": true,
@@ -361,7 +361,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.55,
+   "elapsed_s": 0.72,
    "n_lines": 12,
    "n_bytes": 480,
    "has_all_pass": true,
@@ -377,14 +377,14 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.58,
+   "elapsed_s": 0.64,
    "n_lines": 35,
    "n_bytes": 2452,
    "has_all_pass": true,
    "has_fail": false,
    "has_traceback": false,
    "timed_out": false,
-   "tail": "  nl_generalization        1 文件     11240 B  契约=- 登记=arch_series"
+   "tail": "  judgement_d64            1 文件     26361 B  契约=- 登记=contracts"
   },
   {
    "cmd": "python -m easycore.verify_revival",
@@ -417,7 +417,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 31.33,
+   "elapsed_s": 29.63,
    "n_lines": 14,
    "n_bytes": 667,
    "has_all_pass": true,
@@ -433,9 +433,9 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 29.06,
-   "n_lines": 68,
-   "n_bytes": 2253,
+   "elapsed_s": 29.34,
+   "n_lines": 69,
+   "n_bytes": 2279,
    "has_all_pass": true,
    "has_fail": false,
    "has_traceback": false,
@@ -449,7 +449,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 44.28,
+   "elapsed_s": 45.31,
    "n_lines": 17,
    "n_bytes": 891,
    "has_all_pass": true,
@@ -465,14 +465,14 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 45.58,
-   "n_lines": 75,
-   "n_bytes": 6063,
+   "elapsed_s": 48.82,
+   "n_lines": 78,
+   "n_bytes": 6341,
    "has_all_pass": true,
    "has_fail": false,
    "has_traceback": false,
    "timed_out": false,
-   "tail": "   c3016e5 2027-01-02 feat(revival): ingest arch8, add verifiable revival-declaration audit"
+   "tail": "   70b08f0 2027-01-02 feat(revival): ingest arch9 capability recheck line (registration only)"
   },
   {
    "cmd": "python -m easycore.entry_health",
@@ -593,7 +593,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 63.95,
+   "elapsed_s": 65.15,
    "n_lines": 14,
    "n_bytes": 578,
    "has_all_pass": true,
@@ -621,19 +621,19 @@
    "SELF_EXCLUDED": 2,
    "BOOTSTRAP_EXCLUDED": 12
   },
-  "total_elapsed_s": 328.18,
+  "total_elapsed_s": 323.64,
   "slowest": [
    {
     "cmd": "python harness/revive_audit.py",
-    "elapsed_s": 65.06
-   },
-   {
-    "cmd": "python -m easycore.branch_lineage",
-    "elapsed_s": 46.61
+    "elapsed_s": 67.84
    },
    {
     "cmd": "python -m easycore.branch_lineage --timeline",
-    "elapsed_s": 42.9
+    "elapsed_s": 45.81
+   },
+   {
+    "cmd": "python -m easycore.branch_lineage",
+    "elapsed_s": 42.44
    }
   ]
  },

@@ -10,7 +10,7 @@
   "easycore/signature_audit.py",
   "evidence/signature.json"
  ],
- "n_tree_files": 607,
+ "n_tree_files": 612,
  "n_residual_old": 0,
  "n_new_signature_lines": 90,
  "n_new_signature_files": 53,
@@ -126,7 +126,7 @@
  "summary": {
   "old_signature": "kino-koki",
   "new_signature": "kino-kino",
-  "n_tree_files": 607,
+  "n_tree_files": 612,
   "n_residual_old": 0,
   "n_new_signature_files": 53,
   "n_new_signature_lines": 90,

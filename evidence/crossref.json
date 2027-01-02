@@ -3,35 +3,35 @@
  "branch": "feat/sgc-revival",
  "method": "read-only text scan of HEAD .md files; two-resolution (repo-root then document-relative); excludes dangling-list sections and xxx placeholders; NO import/execution",
  "disclaimer": "Text mentions != code import edges; the two are registered side by side, never conflated. Dangling references (incl. a 仓库外 1e9-run evidence) are reported honestly, NOT repaired; 仓库外 1e9-run / machine-bench evidence registered separately.",
- "n_md": 144,
- "n_refs": 502,
+ "n_md": 146,
+ "n_refs": 523,
  "n_dangling_list_items": 9,
  "n_placeholders": 2,
  "status_counts": {
-  "ROOT_RESOLVED": 389,
+  "ROOT_RESOLVED": 410,
   "DANGLING": 21,
   "RELATIVE_RESOLVED": 92
  },
  "by_src_zone": {
   "(root)": 78,
-  "docs": 324,
+  "docs": 345,
   "evidence": 4,
   "speak": 96
  },
  "by_target_zone": {
-  "docs": 66,
-  "evidence": 101,
-  "harness": 49,
-  "easycore": 152,
+  "docs": 69,
+  "evidence": 108,
+  "harness": 56,
+  "easycore": 156,
   "tools": 3,
   "speak": 131
  },
- "n_cross_zone": 348,
+ "n_cross_zone": 366,
  "matrix": [
   {
    "src": "docs",
    "target": "easycore",
-   "n": 147
+   "n": 151
   },
   {
    "src": "speak",
@@ -41,17 +41,17 @@
   {
    "src": "docs",
    "target": "evidence",
-   "n": 75
+   "n": 82
   },
   {
    "src": "docs",
    "target": "harness",
-   "n": 47
+   "n": 54
   },
   {
    "src": "docs",
    "target": "docs",
-   "n": 38
+   "n": 41
   },
   {
    "src": "(root)",
@@ -176,13 +176,13 @@
  "n_external_bench_refs": 3,
  "n_dangling_docs": 13,
  "n_dangling_targets": 9,
- "n_text_mention_modules": 74,
+ "n_text_mention_modules": 75,
  "n_text_with_code_edges": 17,
  "text_edges": [
   {
    "module": "verify",
    "path": "easycore/verify.py",
-   "n_docs": 43,
+   "n_docs": 44,
    "docs": [
     "README.md",
     "docs/EASY_ARCH_ROUND1.md",
@@ -216,16 +216,16 @@
   {
    "module": "registry",
    "path": "easycore/registry.py",
-   "n_docs": 17,
+   "n_docs": 18,
    "docs": [
     "docs/REVIVAL_DEV_ROUND10.md",
     "docs/REVIVAL_DEV_ROUND11.md",
     "docs/REVIVAL_DEV_ROUND12.md",
     "docs/REVIVAL_DEV_ROUND13.md",
     "docs/REVIVAL_DEV_ROUND15.md",
+    "docs/REVIVAL_DEV_ROUND16.md",
     "docs/REVIVAL_DEV_ROUND2.md",
-    "docs/REVIVAL_DEV_ROUND3.md",
-    "docs/REVIVAL_DEV_ROUND4.md"
+    "docs/REVIVAL_DEV_ROUND3.md"
    ],
    "n_import_consumers": 0,
    "has_code_edges": false
@@ -233,7 +233,7 @@
   {
    "module": "verify_revival",
    "path": "easycore/verify_revival.py",
-   "n_docs": 15,
+   "n_docs": 16,
    "docs": [
     "docs/REVIVAL_DEV_ROUND10.md",
     "docs/REVIVAL_DEV_ROUND11.md",
@@ -241,8 +241,42 @@
     "docs/REVIVAL_DEV_ROUND13.md",
     "docs/REVIVAL_DEV_ROUND14.md",
     "docs/REVIVAL_DEV_ROUND15.md",
+    "docs/REVIVAL_DEV_ROUND16.md",
+    "docs/REVIVAL_DEV_ROUND2.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "revive_audit",
+   "path": "harness/revive_audit.py",
+   "n_docs": 14,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND10.md",
+    "docs/REVIVAL_DEV_ROUND11.md",
+    "docs/REVIVAL_DEV_ROUND12.md",
+    "docs/REVIVAL_DEV_ROUND13.md",
+    "docs/REVIVAL_DEV_ROUND15.md",
+    "docs/REVIVAL_DEV_ROUND16.md",
     "docs/REVIVAL_DEV_ROUND2.md",
     "docs/REVIVAL_DEV_ROUND3.md"
+   ],
+   "n_import_consumers": 0,
+   "has_code_edges": false
+  },
+  {
+   "module": "claim_audit",
+   "path": "easycore/claim_audit.py",
+   "n_docs": 13,
+   "docs": [
+    "docs/REVIVAL_DEV_ROUND10.md",
+    "docs/REVIVAL_DEV_ROUND12.md",
+    "docs/REVIVAL_DEV_ROUND13.md",
+    "docs/REVIVAL_DEV_ROUND14.md",
+    "docs/REVIVAL_DEV_ROUND15.md",
+    "docs/REVIVAL_DEV_ROUND16.md",
+    "docs/REVIVAL_DEV_ROUND4.md",
+    "docs/REVIVAL_DEV_ROUND5.md"
    ],
    "n_import_consumers": 0,
    "has_code_edges": false
@@ -261,12 +295,12 @@
     "docs/KN_CONTINUATION.md",
     "docs/P1_REUSE.md"
    ],
-   "n_import_consumers": 34,
+   "n_import_consumers": 35,
    "has_code_edges": true
   },
   {
-   "module": "revive_audit",
-   "path": "harness/revive_audit.py",
+   "module": "overview",
+   "path": "easycore/overview.py",
    "n_docs": 13,
    "docs": [
     "docs/REVIVAL_DEV_ROUND10.md",
@@ -274,7 +308,7 @@
     "docs/REVIVAL_DEV_ROUND12.md",
     "docs/REVIVAL_DEV_ROUND13.md",
     "docs/REVIVAL_DEV_ROUND15.md",
-    "docs/REVIVAL_DEV_ROUND2.md",
+    "docs/REVIVAL_DEV_ROUND16.md",
     "docs/REVIVAL_DEV_ROUND3.md",
     "docs/REVIVAL_DEV_ROUND4.md"
    ],
@@ -282,43 +316,9 @@
    "has_code_edges": false
   },
   {
-   "module": "claim_audit",
-   "path": "easycore/claim_audit.py",
-   "n_docs": 12,
-   "docs": [
-    "docs/REVIVAL_DEV_ROUND10.md",
-    "docs/REVIVAL_DEV_ROUND12.md",
-    "docs/REVIVAL_DEV_ROUND13.md",
-    "docs/REVIVAL_DEV_ROUND14.md",
-    "docs/REVIVAL_DEV_ROUND15.md",
-    "docs/REVIVAL_DEV_ROUND4.md",
-    "docs/REVIVAL_DEV_ROUND5.md",
-    "docs/REVIVAL_DEV_ROUND6.md"
-   ],
-   "n_import_consumers": 0,
-   "has_code_edges": false
-  },
-  {
-   "module": "overview",
-   "path": "easycore/overview.py",
-   "n_docs": 12,
-   "docs": [
-    "docs/REVIVAL_DEV_ROUND10.md",
-    "docs/REVIVAL_DEV_ROUND11.md",
-    "docs/REVIVAL_DEV_ROUND12.md",
-    "docs/REVIVAL_DEV_ROUND13.md",
-    "docs/REVIVAL_DEV_ROUND15.md",
-    "docs/REVIVAL_DEV_ROUND3.md",
-    "docs/REVIVAL_DEV_ROUND4.md",
-    "docs/REVIVAL_DEV_ROUND5.md"
-   ],
-   "n_import_consumers": 0,
-   "has_code_edges": false
-  },
-  {
    "module": "verify_registry",
    "path": "easycore/verify_registry.py",
-   "n_docs": 12,
+   "n_docs": 13,
    "docs": [
     "docs/REVIVAL_DEV_ROUND10.md",
     "docs/REVIVAL_DEV_ROUND11.md",
@@ -326,8 +326,8 @@
     "docs/REVIVAL_DEV_ROUND13.md",
     "docs/REVIVAL_DEV_ROUND14.md",
     "docs/REVIVAL_DEV_ROUND15.md",
-    "docs/REVIVAL_DEV_ROUND2.md",
-    "docs/REVIVAL_DEV_ROUND3.md"
+    "docs/REVIVAL_DEV_ROUND16.md",
+    "docs/REVIVAL_DEV_ROUND2.md"
    ],
    "n_import_consumers": 0,
    "has_code_edges": false
@@ -335,16 +335,16 @@
   {
    "module": "evidence_map",
    "path": "easycore/evidence_map.py",
-   "n_docs": 10,
+   "n_docs": 11,
    "docs": [
     "docs/REVIVAL_DEV_ROUND10.md",
     "docs/REVIVAL_DEV_ROUND11.md",
     "docs/REVIVAL_DEV_ROUND12.md",
     "docs/REVIVAL_DEV_ROUND13.md",
+    "docs/REVIVAL_DEV_ROUND16.md",
     "docs/REVIVAL_DEV_ROUND4.md",
     "docs/REVIVAL_DEV_ROUND5.md",
-    "docs/REVIVAL_DEV_ROUND6.md",
-    "docs/REVIVAL_DEV_ROUND7.md"
+    "docs/REVIVAL_DEV_ROUND6.md"
    ],
    "n_import_consumers": 0,
    "has_code_edges": false
@@ -1450,6 +1450,54 @@
    "status": "ROOT_RESOLVED"
   },
   {
+   "src": "docs/EASY_ARCH_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "harness/nl_generalization.py",
+   "target": "harness/nl_generalization.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_ARCH_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "harness/arch_round9.py",
+   "target": "harness/arch_round9.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_ARCH_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "evidence/nl_generalization_combo.json",
+   "target": "evidence/nl_generalization_combo.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_ARCH_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "evidence/arch_round9.json",
+   "target": "evidence/arch_round9.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_ARCH_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "evidence/arch_round9.json",
+   "target": "evidence/arch_round9.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/EASY_ARCH_ROUND9.md",
+   "src_zone": "docs",
+   "raw": "evidence/nl_generalization_combo.json",
+   "target": "evidence/nl_generalization_combo.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
    "src": "docs/EASY_NL_GENERALIZATION.md",
    "src_zone": "docs",
    "raw": "harness/nl_generalization.py",
@@ -2387,6 +2435,118 @@
   },
   {
    "src": "docs/REVIVAL_DEV_ROUND15.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVED_MODULES.md",
+   "target": "docs/REVIVED_MODULES.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "evidence/nl_generalization_combo.json",
+   "target": "evidence/nl_generalization_combo.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "harness/arch_round9.py",
+   "target": "harness/arch_round9.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "evidence/arch_round9.json",
+   "target": "evidence/arch_round9.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "evidence/nl_generalization_combo.json",
+   "target": "evidence/nl_generalization_combo.json",
+   "target_zone": "evidence",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "docs/EASY_ARCH_ROUND9.md",
+   "target": "docs/EASY_ARCH_ROUND9.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "harness/arch_round8.py",
+   "target": "harness/arch_round8.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "harness/arch_round9.py",
+   "target": "harness/arch_round9.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "docs/REVIVAL_DEV_ROUND16.md",
+   "target": "docs/REVIVAL_DEV_ROUND16.md",
+   "target_zone": "docs",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "easycore/registry.py",
+   "target": "easycore/registry.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "easycore/verify_revival.py",
+   "target": "easycore/verify_revival.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "easycore/overview.py",
+   "target": "easycore/overview.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "easycore/claim_audit.py",
+   "target": "easycore/claim_audit.py",
+   "target_zone": "easycore",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
+   "src_zone": "docs",
+   "raw": "harness/revive_audit.py",
+   "target": "harness/revive_audit.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
+   "src": "docs/REVIVAL_DEV_ROUND16.md",
    "src_zone": "docs",
    "raw": "docs/REVIVED_MODULES.md",
    "target": "docs/REVIVED_MODULES.md",
@@ -3642,6 +3802,14 @@
    "status": "ROOT_RESOLVED"
   },
   {
+   "src": "docs/REVIVED_MODULES.md",
+   "src_zone": "docs",
+   "raw": "harness/arch_round9.py",
+   "target": "harness/arch_round9.py",
+   "target_zone": "harness",
+   "status": "ROOT_RESOLVED"
+  },
+  {
    "src": "docs/SGC_P25预注册.md",
    "src_zone": "docs",
    "raw": "docs/cloud_train/CLOUD_FAST_REPORT.md",
@@ -4531,18 +4699,18 @@
   }
  ],
  "summary": {
-  "n_md": 144,
-  "n_refs": 502,
+  "n_md": 146,
+  "n_refs": 523,
   "status_counts": {
-   "ROOT_RESOLVED": 389,
+   "ROOT_RESOLVED": 410,
    "DANGLING": 21,
    "RELATIVE_RESOLVED": 92
   },
-  "n_cross_zone": 348,
+  "n_cross_zone": 366,
   "n_dangling_docs": 13,
   "n_dangling_targets": 9,
   "n_relative_resolved": 92,
-  "n_text_mention_modules": 74,
+  "n_text_mention_modules": 75,
   "n_known_dangling": 9,
   "unknown_dangling": [],
   "n_external_run_refs": 6,
@@ -4551,7 +4719,7 @@
   "top_text_edges": [
    [
     "verify",
-    43,
+    44,
     0
    ],
    [
@@ -4561,21 +4729,21 @@
    ],
    [
     "registry",
-    17,
+    18,
     0
    ],
    [
     "verify_revival",
-    15,
+    16,
     0
    ],
    [
-    "easy_adapt",
-    13,
-    34
+    "revive_audit",
+    14,
+    0
    ],
    [
-    "revive_audit",
+    "claim_audit",
     13,
     0
    ]

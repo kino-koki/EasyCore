@@ -4,10 +4,10 @@
  "method": "read-only git/text/AST; NO execution of speak code, NO training, NO contract verdict, NO capability numbers",
  "disclaimer": "Independent chains do NOT prove each other: different metrics (prequential bpc vs G1-G6 speech vs read-only audits), different corpora, different frozen criteria.",
  "base": "e79cc39",
- "main_tip": "4f46331",
+ "main_tip": "697f6b4",
  "summary": {
   "n_speak_files": 263,
-  "n_commits": 42,
+  "n_commits": 43,
   "n_py": 98,
   "n_evidence_json": 107,
   "n_md": 29,
@@ -37,9 +37,9 @@
   "branch": "feat/sgc-revival",
   "method": "read-only git + text/AST scan; NO import/execute of speak modules",
   "main_base": "e79cc39",
-  "main_tip": "4f46331",
+  "main_tip": "697f6b4",
   "n_speak_files": 263,
-  "n_commits": 42,
+  "n_commits": 43,
   "n_py": 98,
   "n_evidence_json": 107,
   "n_md": 29,
@@ -256,6 +256,11 @@
     "sha": "4f46331",
     "date": "2027-01-02",
     "subject": "arch8(easy): fix cross-domain anti-specialization (4/4 held-out)"
+   },
+   {
+    "sha": "697f6b4",
+    "date": "2027-01-02",
+    "subject": "arch9(easy): NL capability recheck + equal-length multi-domain probe"
    }
   ],
   "freeze_docs": [
@@ -786,7 +791,7 @@
  "verdict_chain": {
   "title": "speak 主线 23 轮结论链",
   "method": "read-only commit subjects + FREEZE titles; annotations are text registrations, NOT capability judgements",
-  "n_commits": 42,
+  "n_commits": 43,
   "n_key_turns": 10,
   "key_turns": {
    "68f9205": "r1: 零 unk 字节表示",
@@ -1092,6 +1097,13 @@
     "sha": "4f46331",
     "date": "2027-01-02",
     "subject": "arch8(easy): fix cross-domain anti-specialization (4/4 held-out)",
+    "is_key_turn": false,
+    "annotation": null
+   },
+   {
+    "sha": "697f6b4",
+    "date": "2027-01-02",
+    "subject": "arch9(easy): NL capability recheck + equal-length multi-domain probe",
     "is_key_turn": false,
     "annotation": null
    }
