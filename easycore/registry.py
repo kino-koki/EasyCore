@@ -283,6 +283,12 @@ MODULES = [
        ['shard', 'merge', 'verify'],
        note='arch4(easy): 1e9 规模 18 流分片（14 核约 0.4 天）；'
             'slot-conditional AA 复用死状态。'),
+    _m('harness/nl_generalization.py', 'arch_series', 'high',
+       ['run', 'generate', 'curve'],
+       note='experiment(easy): 18-seed 预注册跨语料 prequential 迁移实验，'
+            '区分「学会部分自然语言」与 verbatim 记忆；'
+            '产出 evidence/nl_generalization.json，约 8 分钟、'
+            '不在只读自检里执行。'),
     _m('harness/machine_bench.py', 'arch_series', 'high',
        ['calibrate', 'run_1e9', 'main'],
        note='arch6(easy): 实机基准，把 1e9-token 的 0.4~4 天外推区间'

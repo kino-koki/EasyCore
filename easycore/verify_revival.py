@@ -47,7 +47,7 @@ def _git(*a):
 
 def main():
     if '--json' not in sys.argv:
-        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 34)')
+        print('EasyCore 分支开发统一验收  (feat/sgc-revival, round 35)')
 
     # --- 1. 机制真复活 ---------------------------------------------------
     rv = revive.run(verbose=False)
@@ -111,7 +111,7 @@ def main():
           '{}/{} core modules importable'.format(
               sum(v is True for v in full.values()), len(full)))
     check('REGISTRY_EXTENDED',
-          len(R.MODULES) == 91 and inv['n_compat_required'] == 6,
+          len(R.MODULES) == 92 and inv['n_compat_required'] == 6,
           '{} entries / {} compat_required'.format(
               len(R.MODULES), inv['n_compat_required']))
 
@@ -279,7 +279,7 @@ def main():
                                      len(v['checks'])))
 
     out = dict(
-        title='feat/sgc-revival 分支开发统一验收（第三十四轮）',
+        title='feat/sgc-revival 分支开发统一验收（第三十五轮）',
         branch='feat/sgc-revival',
         base=_git('rev-parse', '--short', 'origin/main'),
         synthetic=True,
