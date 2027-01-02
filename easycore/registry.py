@@ -283,6 +283,11 @@ MODULES = [
        ['shard', 'merge', 'verify'],
        note='arch4(easy): 1e9 规模 18 流分片（14 核约 0.4 天）；'
             'slot-conditional AA 复用死状态。'),
+    _m('harness/arch_round10.py', 'arch_series', 'high', ['run'],
+       note='arch10(easy): 能力边界收口，18-seed 正式长适配判据；'
+            '零架构改动，第四次更正长适配增益衰减到噪声，'
+            '并给异构体裁边界结论；产出 evidence/arch_round10.json '
+            '与 machine_bench_arch10.json。'),
     _m('harness/arch_round9.py', 'arch_series', 'high', ['run'],
        note='arch9(easy): 自然语言能力复查 + 等长多域探针；零架构改动，'
             '把 arch8 组合配置放回原 18-seed 泛化判据复测，'
