@@ -4,10 +4,10 @@
  "method": "read-only contract/topology audit; replay writes to memory only",
  "disclaimer": "REPRODUCIBLE != ARCHIVE: regenerating archived round verdicts would silently rewrite history; EXTERNAL evidence requires the absent session data substrate.",
  "n_contracts": 19,
- "n_evidence_json": 64,
+ "n_evidence_json": 66,
  "n_reproducible": 14,
  "n_archive": 5,
- "n_external_evidence": 45,
+ "n_external_evidence": 47,
  "by_category": {
   "REPRODUCIBLE": 12,
   "REPRODUCIBLE_WRITES_SELF": 1,
@@ -306,6 +306,7 @@
  "n_cycles": 0,
  "external_samples": [
   "arch_round1.json",
+  "arch_round10.json",
   "arch_round2.json",
   "arch_round3.json",
   "arch_round4.json",
@@ -315,8 +316,7 @@
   "boundary_audit.json",
   "capability_probe.json",
   "ci_bootstrap.json",
-  "easy_reservoir.json",
-  "final_check.json"
+  "easy_reservoir.json"
  ],
  "volatile_fields": [
   "date",
@@ -509,8 +509,8 @@
   "n_contracts": 19,
   "n_reproducible": 14,
   "n_archive": 5,
-  "n_external": 45,
-  "n_evidence_json": 64,
+  "n_external": 47,
+  "n_evidence_json": 66,
   "n_topology_steps": 14,
   "n_cycles": 0
  },

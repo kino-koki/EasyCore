@@ -3,8 +3,8 @@
  "branch": "feat/sgc-revival",
  "method": "read-only evidence reconciliation of reverse_deps.json against live registry/overview; NO graph re-run; revival set re-verified in a clean subprocess via revive.py synthetic assertions (a real import edge removes the orphan before this reason is needed)",
  "disclaimer": "No-consumer is NOT dead code: CLI/subprocess/audit modules do not appear in import graphs. NEEDS_REVIEW entries are reported honestly, never whitened or deleted.",
- "n_orphans": 53,
- "n_registered": 95,
+ "n_orphans": 54,
+ "n_registered": 96,
  "n_cli_entries": 43,
  "revived_source": {
   "n_modules": 9,
@@ -67,14 +67,14 @@
    ]
   },
   "SELF_CONTAINED_SCRIPT": {
-   "n": 15,
+   "n": 16,
    "samples": [
     "harness/arch_probe.py",
+    "harness/arch_round10.py",
     "harness/arch_round2.py",
     "harness/arch_round3.py",
     "harness/arch_round4.py",
-    "harness/arch_round5.py",
-    "harness/arch_round8.py"
+    "harness/arch_round5.py"
    ]
   }
  },
@@ -83,7 +83,7 @@
   "AUDIT_MODULE": 1,
   "EXTERNAL_SUBSTRATE": 5,
   "BURIED_EXECUTABLE": 5,
-  "SELF_CONTAINED_SCRIPT": 15,
+  "SELF_CONTAINED_SCRIPT": 16,
   "BUILD_TOOL": 1
  },
  "needs_review": [],
@@ -477,6 +477,17 @@
    "in_revived_mechanism": false
   },
   {
+   "path": "harness/arch_round10.py",
+   "category": "arch_series",
+   "scope": "core",
+   "external_deps": false,
+   "call_deps": false,
+   "reason": "SELF_CONTAINED_SCRIPT",
+   "explanation": "harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import",
+   "in_cli_entries": false,
+   "in_revived_mechanism": false
+  },
+  {
    "path": "harness/arch_round2.py",
    "category": "arch_series",
    "scope": "core",
@@ -687,14 +698,14 @@
   }
  ],
  "summary": {
-  "n_orphans": 53,
+  "n_orphans": 54,
   "n_needs_review": 0,
   "reason_counts": {
    "CLI_ENTRY": 26,
    "AUDIT_MODULE": 1,
    "EXTERNAL_SUBSTRATE": 5,
    "BURIED_EXECUTABLE": 5,
-   "SELF_CONTAINED_SCRIPT": 15,
+   "SELF_CONTAINED_SCRIPT": 16,
    "BUILD_TOOL": 1
   },
   "needs_review": []

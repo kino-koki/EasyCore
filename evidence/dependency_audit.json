@@ -2,8 +2,8 @@
  "title": "EasyCore 登记依赖自动审计",
  "branch": "feat/sgc-revival",
  "method": "AST-only, read-only; no module execution",
- "n_files": 79,
- "in_repo_module_names": 79,
+ "n_files": 80,
+ "in_repo_module_names": 80,
  "files": [
   {
    "path": "easycore/sgc_numpy_test.py",
@@ -2255,7 +2255,7 @@
   },
   {
    "path": "easycore/registry.py",
-   "n_lines": 502,
+   "n_lines": 507,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2694,6 +2694,59 @@
     "numpy": "third_party",
     "os": "stdlib_or_pkg",
     "prequential": "in_repo",
+    "time": "stdlib_or_pkg"
+   },
+   "missing": [],
+   "external_signals": {
+    "missing_imports": [],
+    "path_injections": [],
+    "absolute_path_refs": []
+   },
+   "is_external": false
+  },
+  {
+   "path": "harness/arch_round10.py",
+   "n_lines": 285,
+   "top_imports": [
+    "concurrent",
+    "easy_adapt",
+    "harness",
+    "json",
+    "math",
+    "numpy",
+    "os",
+    "sys",
+    "time"
+   ],
+   "lazy_imports": [
+    "subprocess",
+    "sysconfig"
+   ],
+   "path_injections": [
+    "<expr: ROOT>",
+    "<computed: os.path.join(ROOT, 'easycore')>"
+   ],
+   "absolute_path_refs": [],
+   "has_absolute_path_injection": false,
+   "parse_ok": true,
+   "registry": {
+    "category": "arch_series",
+    "runnable": true,
+    "compat_required": false,
+    "external_deps": [],
+    "scope": "core"
+   },
+   "classified": {
+    "concurrent": "stdlib_or_pkg",
+    "easy_adapt": "in_repo",
+    "harness": "stdlib_or_pkg",
+    "json": "stdlib_or_pkg",
+    "math": "stdlib_or_pkg",
+    "numpy": "third_party",
+    "os": "stdlib_or_pkg",
+    "subprocess": "stdlib_or_pkg",
+    "sys": "stdlib_or_pkg",
+    "sysconfig": "stdlib_or_pkg",
     "time": "stdlib_or_pkg"
    },
    "missing": [],
@@ -3556,7 +3609,7 @@
   },
   {
    "path": "easycore/claim_audit.py",
-   "n_lines": 352,
+   "n_lines": 353,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3605,7 +3658,7 @@
   },
   {
    "path": "easycore/evidence_map.py",
-   "n_lines": 272,
+   "n_lines": 275,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3855,14 +3908,14 @@
  "registry_drift": [],
  "unverified_deps": [],
  "summary": {
-  "n_files": 79,
-  "n_in_repo_names": 79,
+  "n_files": 80,
+  "n_in_repo_names": 80,
   "n_missing_names": 20,
   "n_absolute_injections": 3,
   "n_drift": 0,
   "n_unverified_deps": 0,
   "n_files_with_missing": 11,
-  "n_files_with_lazy_imports": 37,
+  "n_files_with_lazy_imports": 38,
   "n_files_with_path_refs": 13,
   "n_core_lazy_external": 2,
   "missing_module_counts": {

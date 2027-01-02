@@ -1,9 +1,9 @@
 {
  "title": "EasyCore main git 历史审计与模块复兴清单",
  "branch": "feat/sgc-revival",
- "base": "origin/main @ 3d69bad",
+ "base": "origin/main @ 56aeb41",
  "history": {
-  "n_commits": 96,
+  "n_commits": 98,
   "commits": [
    {
     "sha": "1aefd73",
@@ -580,26 +580,38 @@
     "date": "2027-01-02",
     "subject": "arch9(easy): record CI 15/15 green with new self-checks",
     "files_changed": 1
+   },
+   {
+    "sha": "80df825",
+    "date": "2027-01-02",
+    "subject": "arch10(easy): capability boundary closure, 18-seed formal long-adapt",
+    "files_changed": 5
+   },
+   {
+    "sha": "56aeb41",
+    "date": "2027-01-02",
+    "subject": "arch10(easy): record CI 16/16 green with arch10 self-check",
+    "files_changed": 1
    }
   ],
-  "n_tree_files": 558,
+  "n_tree_files": 562,
   "by_dir": {
    ".github": 1,
    "(root)": 4,
    "contracts": 16,
-   "docs": 25,
+   "docs": 26,
    "\"docs": 12,
    "easycore": 28,
-   "evidence": 130,
+   "evidence": 132,
    "\"evidence": 29,
-   "harness": 21,
+   "harness": 22,
    "speak": 263,
    "\"speak": 28,
    "tools": 1
   },
   "finding": "前 16 提交里 d5479e0 一次性落盘 76 个文件，其后 15 个几乎全是 docs/evidence 追加；远端 main 后来并行合入 P0–P5 系列至 e79cc39（52 提交 / 234 文件），旧核心模块仍无统一导航与导入守护"
  },
- "branch_py_files": 177,
+ "branch_py_files": 178,
  "historic_baseline": "e79cc39",
  "historic_counts": {
   "commits": 52,
@@ -607,12 +619,12 @@
   "py": 46
  },
  "live_main_counts": {
-  "commits": 96,
-  "tree_files": 558,
-  "py": 156,
+  "commits": 98,
+  "tree_files": 562,
+  "py": 157,
   "speak_py": 98
  },
- "core_py_files": 79,
+ "core_py_files": 80,
  "speak_py_files": 98,
  "buried_evidence": {
   "doctor_modules": [
@@ -692,11 +704,11 @@
    "buried_executable": 9,
    "reservoir_series": 11,
    "revival_layer": 21,
-   "arch_series": 12
+   "arch_series": 13
   },
-  "n_modules": 95,
+  "n_modules": 96,
   "n_critical": 55,
-  "n_runnable": 81,
+  "n_runnable": 82,
   "n_compat_required": 6,
   "modules": [
    {
@@ -1845,6 +1857,21 @@
     "external_deps": [],
     "runnable": true,
     "note": "arch4(easy): 1e9 规模 18 流分片（14 核约 0.4 天）；slot-conditional AA 复用死状态。",
+    "compat_required": false,
+    "import_error": "",
+    "call_deps": [],
+    "scope": "core"
+   },
+   {
+    "path": "harness/arch_round10.py",
+    "category": "arch_series",
+    "importance": "high",
+    "symbols": [
+     "run"
+    ],
+    "external_deps": [],
+    "runnable": true,
+    "note": "arch10(easy): 能力边界收口，18-seed 正式长适配判据；零架构改动，第四次更正长适配增益衰减到噪声，并给异构体裁边界结论；产出 evidence/arch_round10.json 与 machine_bench_arch10.json。",
     "compat_required": false,
     "import_error": "",
     "call_deps": [],
