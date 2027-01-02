@@ -114,6 +114,10 @@ A 的适配是**大幅有害**（0.65~0.97 bit），且随适配量单调加重�
 - 语料来源全部登记在证据的 `corpus_source` / `overlap` 段；
   `random_bytes` 明确标注为合成对照，不作真实文本。
 
+**已实机验证**：`workflow_dispatch` run `53257728214`（`80df825`）
+`completed success`，`fast` / `full` / `evidence` 三 job 全绿，
+`evidence` **16/16 步**（含新增的 `arch10 quick` 回退语料自检）。
+
 ## 七、边界
 
 - 零架构改动；P0 默认档逐位等价、`--verify-easy` 38/38；
