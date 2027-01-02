@@ -1,0 +1,393 @@
+{
+ "round": "local experiment: natural-language generalization vs verbatim memorization",
+ "quick": false,
+ "combo": true,
+ "cfg": {
+  "V": 256,
+  "vocab_mode": "budget",
+  "slot_budget": 256,
+  "gate_mode": "slot",
+  "deep": "on",
+  "cap_policy": "decay",
+  "kn_backoff": "on",
+  "kn_discount": "on",
+  "share": 0.1
+ },
+ "corpus": {
+  "A": {
+   "path": "/usr/lib/python3.10/pydoc_data/topics.py",
+   "chars": 431892,
+   "kind": "pydoc 3.10 English prose"
+  },
+  "B_paths": {
+   "near_dup_topics312": "/opt/yb/runtimes/python/3.12/lib/python3.12/pydoc_data/topics.py",
+   "GPL-3": "/usr/share/common-licenses/GPL-3",
+   "Apache-2.0": "/usr/share/common-licenses/Apache-2.0",
+   "GFDL-1.3": "/usr/share/common-licenses/GFDL-1.3",
+   "debian_copyright": "/usr/share/doc/docutils-common/copyright"
+  },
+  "overlap_audit": {
+   "near_dup_topics312": {
+    "chars": 482818,
+    "overlap_8gram": 0.8887
+   },
+   "GPL-3": {
+    "chars": 35147,
+    "overlap_8gram": 0.1262
+   },
+   "Apache-2.0": {
+    "chars": 11358,
+    "overlap_8gram": 0.1453
+   },
+   "GFDL-1.3": {
+    "chars": 22962,
+    "overlap_8gram": 0.151
+   },
+   "debian_copyright": {
+    "chars": 19204,
+    "overlap_8gram": 0.0856
+   }
+  }
+ },
+ "summary": {
+  "contrasts": {
+   "near_dup_topics312__GAIN_cold": {
+    "mean": -1.49961,
+    "ci": [
+     -1.7074,
+     -1.27024
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "near_dup_topics312__STRUCTURE_shuf": {
+    "mean": -2.63513,
+    "ci": [
+     -2.85386,
+     -2.38814
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "near_dup_topics312__SHUF_vs_cold": {
+    "mean": 1.13552,
+    "ci": [
+     1.1017,
+     1.16832
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GPL-3__GAIN_cold": {
+    "mean": -0.23407,
+    "ci": [
+     -0.27544,
+     -0.19392
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GPL-3__STRUCTURE_shuf": {
+    "mean": -1.35512,
+    "ci": [
+     -1.39699,
+     -1.31165
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GPL-3__SHUF_vs_cold": {
+    "mean": 1.12106,
+    "ci": [
+     1.10299,
+     1.14065
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   },
+   "Apache-2.0__GAIN_cold": {
+    "mean": -0.26897,
+    "ci": [
+     -0.29123,
+     -0.24674
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "Apache-2.0__STRUCTURE_shuf": {
+    "mean": -1.43564,
+    "ci": [
+     -1.45276,
+     -1.41543
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "Apache-2.0__SHUF_vs_cold": {
+    "mean": 1.16666,
+    "ci": [
+     1.1501,
+     1.18183
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GFDL-1.3__GAIN_cold": {
+    "mean": -0.26479,
+    "ci": [
+     -0.28738,
+     -0.2418
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GFDL-1.3__STRUCTURE_shuf": {
+    "mean": -1.39446,
+    "ci": [
+     -1.41964,
+     -1.36703
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "GFDL-1.3__SHUF_vs_cold": {
+    "mean": 1.12968,
+    "ci": [
+     1.11748,
+     1.14169
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   },
+   "debian_copyright__GAIN_cold": {
+    "mean": -0.12241,
+    "ci": [
+     -0.1373,
+     -0.10788
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "debian_copyright__STRUCTURE_shuf": {
+    "mean": -1.29239,
+    "ci": [
+     -1.32719,
+     -1.25571
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "debian_copyright__SHUF_vs_cold": {
+    "mean": 1.16998,
+    "ci": [
+     1.13659,
+     1.20198
+    ],
+    "p": 0.0002,
+    "gain": false,
+    "n": 18,
+    "holm_sig": true
+   }
+  },
+  "frontier": {
+   "near_dup_topics312": {
+    "cold": 3.09376,
+    "warm_realA": 1.59415,
+    "warm_shufA": 4.22928,
+    "acc_warm": 0.70971,
+    "fair_ngram": 3.61577,
+    "heldout_pos_gain": 1.49097,
+    "heldout_pos_coverage": 0.477
+   },
+   "GPL-3": {
+    "cold": 3.21916,
+    "warm_realA": 2.98509,
+    "warm_shufA": 4.34021,
+    "acc_warm": 0.48746,
+    "fair_ngram": 3.72616,
+    "heldout_pos_gain": 0.19616,
+    "heldout_pos_coverage": 0.8314
+   },
+   "Apache-2.0": {
+    "cold": 3.12636,
+    "warm_realA": 2.85738,
+    "warm_shufA": 4.29302,
+    "acc_warm": 0.52069,
+    "fair_ngram": 3.60033,
+    "heldout_pos_gain": 0.2294,
+    "heldout_pos_coverage": 0.8437
+   },
+   "GFDL-1.3": {
+    "cold": 3.1486,
+    "warm_realA": 2.88382,
+    "warm_shufA": 4.27828,
+    "acc_warm": 0.51085,
+    "fair_ngram": 3.67417,
+    "heldout_pos_gain": 0.22646,
+    "heldout_pos_coverage": 0.8088
+   },
+   "debian_copyright": {
+    "cold": 3.40386,
+    "warm_realA": 3.28145,
+    "warm_shufA": 4.57384,
+    "acc_warm": 0.47153,
+    "fair_ngram": 4.0049,
+    "heldout_pos_gain": 0.06021,
+    "heldout_pos_coverage": 0.8884
+   }
+  },
+  "verdict": {
+   "held_out_4of4_gain": true,
+   "structure_4of4": true,
+   "near_dup_gain": {
+    "mean": -1.49961,
+    "ci": [
+     -1.7074,
+     -1.27024
+    ],
+    "p": 0.0002,
+    "gain": true,
+    "n": 18,
+    "holm_sig": true
+   },
+   "note": "near_dup is an 88.9% 8-gram repeat of A: its large gain is the verbatim MEMORY CEILING, deliberately excluded from the generalization verdict"
+  },
+  "preregistered": {
+   "seeds": 18,
+   "L_ADAPT": 12000,
+   "L_EVAL": 4000,
+   "V": 256,
+   "cfg": {
+    "V": 256,
+    "vocab_mode": "budget",
+    "slot_budget": 256,
+    "gate_mode": "slot",
+    "deep": "on",
+    "cap_policy": "decay",
+    "kn_backoff": "on",
+    "kn_discount": "on",
+    "share": 0.1
+   },
+   "arms": [
+    "cold",
+    "warm_realA",
+    "warm_shufA"
+   ],
+   "held_out": [
+    "GPL-3",
+    "Apache-2.0",
+    "GFDL-1.3",
+    "debian_copyright"
+   ],
+   "boot": 10000,
+   "ci_seed": 1234
+  }
+ },
+ "elapsed_s": 560.9,
+ "boundary": {
+  "result": "prequential cross-corpus transfer only",
+  "claims": "toy mechanism-level byte statistics; NO language modeling capability, semantic understanding, scale-quality or SOTA claim"
+ },
+ "generation": [
+  {
+   "seed": 0,
+   "n": 600,
+   "sample": "b'called, alwson assignis trait\\n res, and disgncterass an attribute of the lass or \"x\"\\n g\\n functionary object frevens when a method,1)z\\x03butes: the\\n \"io\\xd8namice, whe Cctionar\\xedan plly clasom a clasompendule\\xe2\\x80\\x99s\\xefnotatich attribute is the lookute '",
+   "common_word_hits": {
+    "the": 8,
+    "and": 2,
+    " of ": 1,
+    " to ": 0,
+    " in ": 2,
+    " is ": 2,
+    " for ": 0,
+    " that ": 0,
+    " with ": 0,
+    " this ": 1,
+    " are ": 0,
+    " be ": 0,
+    " or ": 1
+   },
+   "common_total": 17,
+   "printable_ratio": 0.965,
+   "longest_common_substring_with_A": 12,
+   "note": "LCS is measured against the first 4000 bytes of A; common-word hits with a short LCS indicates learned byte statistics rather than copying A"
+  },
+  {
+   "seed": 1,
+   "n": 600,
+   "sample": "b'ions caernts\\n===\\xc9f a\\xb0ching,\"ede block for Fatement the top \"module is uternted of alses wa block excompiled word))x* the lated list o\\x95jest even avan \"ah _0sions \"is\\n====\\xe3Sved in a posiminsngill assioA\\xdc\" of \"NameErro occur or $ion scope.\\nNt\\xeb'",
+   "common_word_hits": {
+    "the": 6,
+    "and": 0,
+    " of ": 4,
+    " to ": 0,
+    " in ": 2,
+    " is ": 3,
+    " for ": 2,
+    " that ": 2,
+    " with ": 0,
+    " this ": 0,
+    " are ": 1,
+    " be ": 1,
+    " or ": 1
+   },
+   "common_total": 22,
+   "printable_ratio": 0.9783,
+   "longest_common_substring_with_A": 12,
+   "note": "LCS is measured against the first 4000 bytes of A; common-word hits with a short LCS indicates learned byte statistics rather than copying A"
+  },
+  {
+   "seed": 2,
+   "n": 600,
+   "sample": "b'he ned vce of the bo  the bound.cute is the glories arouthoseld\"\\x85ritf\\n varias\\n7 oIsplass value of me\\x10ilable.\\n\\n Fld\\n and \"1senerehen th\\x89Itid-----whetor\\xe2\\x80\\x9d\\x17sted \\xb3d. | | key doe\\x19eb\\xe2\\x80\\x99s doet the initiaa |\\n | |\\n the function\\xe2\\x80\\x99s notice the name '",
+   "common_word_hits": {
+    "the": 7,
+    "and": 1,
+    " of ": 4,
+    " to ": 0,
+    " in ": 0,
+    " is ": 2,
+    " for ": 0,
+    " that ": 0,
+    " with ": 0,
+    " this ": 0,
+    " are ": 0,
+    " be ": 0,
+    " or ": 0
+   },
+   "common_total": 14,
+   "printable_ratio": 0.9517,
+   "longest_common_substring_with_A": 12,
+   "note": "LCS is measured against the first 4000 bytes of A; common-word hits with a short LCS indicates learned byte statistics rather than copying A"
+  }
+ ]
+}

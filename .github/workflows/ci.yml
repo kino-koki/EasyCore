@@ -117,6 +117,15 @@ jobs:
         run: python harness/arch_round4.py --quick
       - name: arch5 quick
         run: python harness/arch_round5.py --quick
+      # 架构第八/九轮：新 harness 的系统绝对路径在 runner 上不存在，
+      # 用 EASYCORE_FORCE_REPO_CORPUS=1 切到仓库内回退语料，
+      # --selftest 把输出隔离到 /tmp，只验脚本可运行，不产出正式判据。
+      - name: arch8 quick (repo-corpus selftest)
+        run: EASYCORE_FORCE_REPO_CORPUS=1 python harness/arch_round8.py --quick --selftest
+      - name: arch9 quick (repo-corpus selftest)
+        run: EASYCORE_FORCE_REPO_CORPUS=1 python harness/arch_round9.py --quick --selftest
+      - name: nl_generalization quick (repo-corpus selftest)
+        run: EASYCORE_FORCE_REPO_CORPUS=1 python harness/nl_generalization.py --combo --quick --selftest
       - name: machine_bench calibrate (2 workers, 校准脚本可运行)
         run: python harness/machine_bench.py --calibrate --workers 1,2 --cal-tokens 1000 --out /tmp/machine_bench.json
       - name: upload self-check evidence
