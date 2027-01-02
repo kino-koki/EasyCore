@@ -27,11 +27,11 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "328f866",
+   "sha": "da61398",
    "date": "2027-01-02",
-   "subject": "feat(revival): ingest CI green closeout and NL generalization experiment line",
-   "n_commits": 135,
-   "n_files": 603
+   "subject": "feat(revival): truly revive core_forever7 split-write mechanism, close last NEEDS_REVIEW",
+   "n_commits": 137,
+   "n_files": 604
   }
  },
  "branches": {
@@ -118,9 +118,9 @@
   "origin/feat/sgc-revival": {
    "base": "63f79809",
    "common_base": "63f79809",
-   "n_ahead": 42,
+   "n_ahead": 44,
    "n_behind": 0,
-   "n_unique_commits": 42,
+   "n_unique_commits": 44,
    "n_merge_commits": 12,
    "commits": [
     {
@@ -374,14 +374,26 @@
      "date": "2027-01-02",
      "subject": "feat(revival): ingest CI green closeout and NL generalization experiment line",
      "is_merge": false
+    },
+    {
+     "sha": "9025297",
+     "date": "2027-01-02",
+     "subject": "chore(revival): converged evidence after NL generalization registration",
+     "is_merge": false
+    },
+    {
+     "sha": "da61398",
+     "date": "2027-01-02",
+     "subject": "feat(revival): truly revive core_forever7 split-write mechanism, close last NEEDS_REVIEW",
+     "is_merge": false
     }
    ],
    "diff": {
     "status_count": {
      "M": 47,
-     "A": 52
+     "A": 53
     },
-    "n_changed": 99
+    "n_changed": 100
    },
    "changed": [
     "LICENSE",
@@ -390,6 +402,7 @@
     "docs/REVIVAL_DEV_ROUND11.md",
     "docs/REVIVAL_DEV_ROUND12.md",
     "docs/REVIVAL_DEV_ROUND13.md",
+    "docs/REVIVAL_DEV_ROUND14.md",
     "docs/REVIVAL_DEV_ROUND2.md",
     "docs/REVIVAL_DEV_ROUND3.md",
     "docs/REVIVAL_DEV_ROUND4.md",
@@ -486,7 +499,7 @@
    ],
    "changed_by_dir": {
     "(root)": 2,
-    "docs": 14,
+    "docs": 15,
     "easycore": 19,
     "evidence": 21,
     "harness": 1,
@@ -497,6 +510,7 @@
     "docs/REVIVAL_DEV_ROUND11.md",
     "docs/REVIVAL_DEV_ROUND12.md",
     "docs/REVIVAL_DEV_ROUND13.md",
+    "docs/REVIVAL_DEV_ROUND14.md",
     "docs/REVIVAL_DEV_ROUND2.md",
     "docs/REVIVAL_DEV_ROUND3.md",
     "docs/REVIVAL_DEV_ROUND4.md",
@@ -597,7 +611,7 @@
    ],
    "deleted": [],
    "added_by_dir": {
-    "docs": 13,
+    "docs": 14,
     "easycore": 19,
     "evidence": 19,
     "harness": 1
@@ -669,9 +683,9 @@
  "rev_all_modified_signature_only": true,
  "merge_compatible": true,
  "cap_added_n": 0,
- "rev_added_n": 52,
+ "rev_added_n": 53,
  "n_cap_changed": 7,
- "n_rev_changed": 99,
+ "n_rev_changed": 100,
  "summary": {
   "common_base": "63f79809",
   "main_tip": "63f7980",
@@ -687,13 +701,13 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "328f866",
-    "n_files": 603,
-    "n_commits": 135
+    "sha": "da61398",
+    "n_files": 604,
+    "n_commits": 137
    }
   },
   "n_cap_added": 0,
-  "n_rev_added": 52,
+  "n_rev_added": 53,
   "n_added_overlap": 0,
   "n_modified_overlap": 1,
   "n_signature_only_overlap": 1,
@@ -706,7 +720,7 @@
   "cap_base": "e79cc398",
   "rev_base": "63f79809",
   "n_cap_changed": 7,
-  "n_rev_changed": 99,
+  "n_rev_changed": 100,
   "cap_dirs": {
    "(root)": 1,
    "docs": 1,
@@ -716,7 +730,7 @@
   },
   "rev_dirs": {
    "(root)": 2,
-   "docs": 14,
+   "docs": 15,
    "easycore": 19,
    "evidence": 21,
    "harness": 1,

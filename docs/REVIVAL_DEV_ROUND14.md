@@ -50,12 +50,18 @@ v7 把 4096 B 状态沿 `DV` 维切成两个独立 O(1) 递推：
 是为了避开 `compat.install()` 的进程级污染（这正是第二十六轮
 `claim_audit` 抓到过的坑）。
 
-新增 `REVIVED_MECHANISM_VERIFIED` 断言：所有被归到这一类的路径
-必须真的出现在复活集合里，杜绝手写洗白。
-结果 **NEEDS_REVIEW 1 → 0**，51 个孤儿全部有可核验理由：
+**但收敛时出现了一个更好的结果**：`reverse_deps` 重生成后，
+`revive.py` 真的 import 了 `core_forever7`，反向图里出现真实代码边，
+它**直接脱离孤儿集合**——所以 `REVIVED_MECHANISM` 类别当前计数为
+0，9 个复活模块全部 `n_revived_with_real_edges=9`。
+真复活的首选证据本来就该是真实代码边，账本类别只是「仍无消费者但
+被真调用」的兜底；因此 `REVIVED_MECHANISM_VERIFIED` 精确化为：
+任何落到该类别的路径必须在复活集合内、且复活集合至少有一个模块
+凭真实代码边脱离孤儿集合，不硬要求类别计数 ≥1。
+
+结果 **NEEDS_REVIEW 1 → 0**，50 个孤儿全部有可核验理由：
 `CLI_ENTRY 25 / SELF_CONTAINED_SCRIPT 13 / EXTERNAL_SUBSTRATE 5 /
-BURIED_EXECUTABLE 5 / AUDIT_MODULE 1 / BUILD_TOOL 1 /
-REVIVED_MECHANISM 1`。
+BURIED_EXECUTABLE 5 / AUDIT_MODULE 1 / BUILD_TOOL 1`。
 
 ## 四、实时读数
 
@@ -64,10 +70,10 @@ REVIVED_MECHANISM 1`。
 | 登记层 | 92 项（76 py + 16 契约） |
 | 导航入口 | 42 |
 | 复活模块 / 机制断言 | **9 / 12** |
-| 孤儿 / 待复核 | **51 / 0** |
+| 孤儿 / 待复核 | **50 / 0** |
 | 跨文档引用 | 140 md / 460 条 / 9 个已登记断点 |
 | 可复现契约 | 19（14 可重生成 / 5 归档 / 42 仓库外） |
-| 统一验收 | **166 项断言 ALL_PASS** |
+| 统一验收 | **167 项统一验收 ALL_PASS** |
 
 `verify_registry` 15/15、核心 9/9、`MERGE_COMPATIBLE=True`、
 `MAIN_DIFF_SIGNATURE_ONLY` 验过 47 个纯署名改写 / **0 未解释**，

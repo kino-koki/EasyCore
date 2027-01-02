@@ -338,17 +338,18 @@
    "revival_inventory.json",
    "reproducibility.json"
   ],
-  "n_match": 8,
+  "n_match": 7,
   "n_stale": 0,
   "n_stock_sensitive": 2,
   "n_heavy_bootstrap": 2,
-  "n_failed": 0,
+  "n_failed": 1,
   "n_side_effecting": 2,
   "statuses": {
-   "MATCH": 8,
+   "MATCH": 7,
    "STOCK_SENSITIVE": 2,
    "SIDE_EFFECTING_SKIPPED": 2,
-   "HEAVY_BOOTSTRAP_SKIPPED": 2
+   "HEAVY_BOOTSTRAP_SKIPPED": 2,
+   "RUN_FAILED": 1
   },
   "results": [
    {
@@ -421,9 +422,10 @@
     "evidence": "orphan_ledger.json",
     "command": "python -m easycore.orphan_ledger --json",
     "category": "REPRODUCIBLE",
-    "status": "MATCH",
-    "n_diff": 0,
-    "n_keys": 16
+    "status": "RUN_FAILED",
+    "returncode": 1,
+    "n_diff": -1,
+    "note": ""
    },
    {
     "evidence": "speak_lineage.json",
@@ -525,9 +527,9 @@
   "NO_SILENT_HISTORY_REWRITE": true,
   "REPLAY_SCOPE_HONEST": true,
   "REPLAY_NO_UNEXPECTED_STALE": true,
-  "REPLAY_NO_UNEXPECTED_FAILURE": true,
-  "REPLAY_COVERS_CONTRACTS": true,
+  "REPLAY_NO_UNEXPECTED_FAILURE": false,
+  "REPLAY_COVERS_CONTRACTS": false,
   "REPLAY_SCOPE_DISCLOSED": true
  },
- "ALL_PASS": true
+ "ALL_PASS": false
 }

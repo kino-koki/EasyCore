@@ -2392,7 +2392,7 @@
   },
   {
    "path": "easycore/revive.py",
-   "n_lines": 238,
+   "n_lines": 343,
    "top_imports": [
     "__future__",
     "argparse",
@@ -2405,6 +2405,7 @@
    "lazy_imports": [
     "contextlib",
     "core_forever13",
+    "core_forever7",
     "core_sgc_lm3",
     "core_sgc_lm6",
     "io",
@@ -2433,6 +2434,7 @@
     "argparse": "stdlib_or_pkg",
     "contextlib": "stdlib_or_pkg",
     "core_forever13": "in_repo",
+    "core_forever7": "in_repo",
     "core_sgc_lm3": "in_repo",
     "core_sgc_lm6": "in_repo",
     "easycore": "stdlib_or_pkg",
@@ -3225,7 +3227,7 @@
   },
   {
    "path": "easycore/orphan_ledger.py",
-   "n_lines": 219,
+   "n_lines": 259,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3235,7 +3237,9 @@
     "os",
     "sys"
    ],
-   "lazy_imports": [],
+   "lazy_imports": [
+    "subprocess"
+   ],
    "path_injections": [],
    "absolute_path_refs": [],
    "has_absolute_path_injection": false,
@@ -3254,6 +3258,7 @@
     "easycore": "stdlib_or_pkg",
     "json": "stdlib_or_pkg",
     "os": "stdlib_or_pkg",
+    "subprocess": "stdlib_or_pkg",
     "sys": "stdlib_or_pkg"
    },
    "missing": [],
@@ -3401,7 +3406,7 @@
   },
   {
    "path": "easycore/claim_audit.py",
-   "n_lines": 349,
+   "n_lines": 350,
    "top_imports": [
     "__future__",
     "argparse",
@@ -3707,7 +3712,7 @@
   "n_drift": 0,
   "n_unverified_deps": 0,
   "n_files_with_missing": 11,
-  "n_files_with_lazy_imports": 34,
+  "n_files_with_lazy_imports": 35,
   "n_files_with_path_refs": 13,
   "n_core_lazy_external": 2,
   "missing_module_counts": {

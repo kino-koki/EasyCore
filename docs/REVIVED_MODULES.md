@@ -419,7 +419,8 @@ slot-conditional AA + 1e9 分片、遗憾界 `log K + 2B` 验证收口；
 有限差分梯度、4096 B 状态常量；复活模块 8→**9**、机制断言
 8→**12**。`orphan_ledger` 新增 `REVIVED_MECHANISM` 类别，
 理由来自干净子进程真跑 `revive.run()` 的 `modules_verified`
-集合（非手写白名单），`NEEDS_REVIEW` 1→**0**，
+集合（非手写白名单），`NEEDS_REVIEW` 1→**0**；真 import 产生代码边后
+`core_forever7` 直接脱离孤儿集合，
 并加 `REVIVED_MECHANISM_VERIFIED` 防洗白。
 
 ## 八、当前状态
@@ -437,10 +438,10 @@ slot-conditional AA + 1e9 分片、遗憾界 `log K + 2B` 验证收口；
 92 项**登记（`speak/` 由 `speak_lineage` 单独审计）；
 16 份契约 / 646 行、**42 个 CLI 入口**、
 **20 个仓库内缺失模块名**、**9 个沉睡模块机制真复活**、
-**51 个孤儿（0 个待复核）**、
+**50 个孤儿（0 个待复核）**、
 **14 个可重生成证据契约 / 5 个归档 / 42 个仓库外**、
 140 md / 460 条跨文档引用 / 9 个已登记历史断点、
 `speak/` 263 文件 / 41 提交 / 27 FREEZE / 26 条共享底座 import 边、
 合并后仓库 602 文件 / 134 提交、两分支 `MERGE_COMPATIBLE=True`、
-`9/9 core checks`、统一验收 **166 项断言 `ALL_PASS = True`**；
+`9/9 core checks`、**167 项统一验收** `ALL_PASS = True`；
 文档声明过期 0 条，依赖登记漂移 0 条，署名旧名残留 0 条。

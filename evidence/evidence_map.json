@@ -4,7 +4,7 @@
  "method": "filename/path rules only; NO file content read, NO conclusion parsed, NO contract verdict",
  "disclaimer": "Grouping and links are naming-lineage, not proof: a file in a group does NOT certify the linked contract.",
  "n_files": 175,
- "n_bytes": 2046684,
+ "n_bytes": 2052774,
  "by_ext": {
   "md": 18,
   "json": 148,
@@ -38,7 +38,7 @@
   {
    "group": "revival_layer",
    "n_files": 19,
-   "n_bytes": 644437,
+   "n_bytes": 650527,
    "exts": {
     "json": 19
    },
@@ -492,7 +492,7 @@
   {
    "path": "evidence/branch_lineage.json",
    "rel": "branch_lineage.json",
-   "bytes": 24334,
+   "bytes": 24789,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -513,7 +513,7 @@
   {
    "path": "evidence/claim_audit.json",
    "rel": "claim_audit.json",
-   "bytes": 23047,
+   "bytes": 23224,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -527,14 +527,14 @@
   {
    "path": "evidence/crossref.json",
    "rel": "crossref.json",
-   "bytes": 119358,
+   "bytes": 121104,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/dependency_audit.json",
    "rel": "dependency_audit.json",
-   "bytes": 79796,
+   "bytes": 79905,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -618,7 +618,7 @@
   {
    "path": "evidence/orphan_ledger.json",
    "rel": "orphan_ledger.json",
-   "bytes": 18782,
+   "bytes": 20740,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -646,14 +646,14 @@
   {
    "path": "evidence/reproducibility.json",
    "rel": "reproducibility.json",
-   "bytes": 14276,
+   "bytes": 14324,
    "ext": "json",
    "group": "revival_layer"
   },
   {
    "path": "evidence/reverse_deps.json",
    "rel": "reverse_deps.json",
-   "bytes": 42326,
+   "bytes": 42613,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -695,7 +695,7 @@
   {
    "path": "evidence/revival_dev_round7.json",
    "rel": "revival_dev_round7.json",
-   "bytes": 35283,
+   "bytes": 36593,
    "ext": "json",
    "group": "revival_layer"
   },
@@ -1668,7 +1668,7 @@
  ],
  "summary": {
   "n_files": 175,
-  "n_bytes": 2046684,
+  "n_bytes": 2052774,
   "n_groups": 21,
   "n_unclassified": 0,
   "n_contract_links": 16,

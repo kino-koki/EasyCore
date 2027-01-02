@@ -49,8 +49,8 @@ EXPLANATIONS = {
     'BURIED_EXECUTABLE': 'evidence 下的 50M/交叉核验脚本，靠外部底座运行',
     'BUILD_TOOL': 'tools 构建工具，由构建流程而非 import 调用',
     'SELF_CONTAINED_SCRIPT': 'harness 下自包含独立脚本，无外部依赖、由命令行直接运行而非被 import',
-    'REVIVED_MECHANISM': '无 import 消费者，但被 revive.py 合成口径真调用'
-                        '且通过机制恒等式断言；非死代码，理由可复跑核验',
+    'REVIVED_MECHANISM': '仍无 import 消费者，但被 revive.py 合成口径'
+                        '真调用且通过机制恒等式断言；非死代码，可复跑核验',
     'NEEDS_REVIEW': '无以上任一理由，如实登记待复核，不洗白不删除',
 }
 
@@ -153,8 +153,9 @@ def ledger():
         branch='feat/sgc-revival',
         method='read-only evidence reconciliation of reverse_deps.json '
                'against live registry/overview; NO graph re-run; '
-               'REVIVED_MECHANISM paths re-verified in a clean '
-               'subprocess via revive.py synthetic assertions',
+               'revival set re-verified in a clean subprocess via '
+               'revive.py synthetic assertions (a real import edge '
+               'removes the orphan before this reason is needed)',
         disclaimer=('No-consumer is NOT dead code: CLI/subprocess/audit '
                     'modules do not appear in import graphs. NEEDS_REVIEW '
                     'entries are reported honestly, never whitened or '
@@ -172,6 +173,7 @@ def ledger():
         needs_review=sorted(by.get('NEEDS_REVIEW', [])),
         n_needs_review=len(by.get('NEEDS_REVIEW', [])),
         n_revived_mechanism=len(by.get('REVIVED_MECHANISM', [])),
+        n_revived_with_real_edges=len(set(revived) - set(orphans)),
         revived_mechanism_paths=sorted(
             by.get('REVIVED_MECHANISM', [])),
         explanation_definitions=EXPLANATIONS,
@@ -212,12 +214,19 @@ def checks():
         and 'reported honestly' in L['disclaimer'])
     c['NO_ORPHAN_DELETED'] = (
         L['n_orphans'] >= 30 and 'NO graph re-run' in L['method'])
+    # 真复活的首选证据是【反向图里出现真实代码边】——revive.py 一旦
+    # 真的 import 该模块，它就不再是孤儿，REVIVED_MECHANISM 类别自然
+    # 归零。类别只用于「仍无 import 消费者但被真调用」的剩余情形，
+    # 所以不能硬要求 n_revived_mechanism >= 1；红线改为：任何被归到
+    # 该类别的路径必须在复活集合里，且复活集合里至少有一个模块
+    # 已凭真实代码边脱离孤儿集合。
+    orphan_paths = {r['path'] for r in L['rows']}
     c['REVIVED_MECHANISM_VERIFIED'] = (
         L['revived_source']['all_pass'] is True
         and L['revived_source']['n_checks'] >= 8
-        and L['n_revived_mechanism'] >= 1
         and set(L['revived_mechanism_paths'])
-        <= set(L['revived_source']['paths']))
+        <= set(L['revived_source']['paths'])
+        and bool(set(L['revived_source']['paths']) - orphan_paths))
     return c
 
 

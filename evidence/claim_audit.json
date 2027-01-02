@@ -6,8 +6,8 @@
  "docs": [
   {
    "path": "docs/REVIVED_MODULES.md",
-   "n_lines": 432,
-   "n_bytes": 26139,
+   "n_lines": 446,
+   "n_bytes": 27026,
    "n_current_section_lines": 22
   },
   {
@@ -81,6 +81,12 @@
    "n_lines": 70,
    "n_bytes": 3211,
    "n_current_section_lines": 0
+  },
+  {
+   "path": "docs/REVIVAL_DEV_ROUND14.md",
+   "n_lines": 91,
+   "n_bytes": 4528,
+   "n_current_section_lines": 0
   }
  ],
  "truth": {
@@ -93,9 +99,9 @@
   "buried_executables": 9,
   "missing_names": 20,
   "cli_entries": 42,
-  "revived_modules": 8,
+  "revived_modules": 9,
   "core_checks": 9,
-  "acceptance_checks": 162,
+  "acceptance_checks": 167,
   "registry_checks": 14,
   "evidence_files": 175,
   "contract_lines": 646,
@@ -209,8 +215,8 @@
   {
    "key": "revived_modules",
    "doc": "docs/REVIVED_MODULES.md",
-   "value": 8,
-   "truth": 8,
+   "value": 9,
+   "truth": 9,
    "scope": "CURRENT_EXACT",
    "ok": true
   },
@@ -218,7 +224,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 14,
-   "truth": 162,
+   "truth": 167,
    "scope": "STRUCTURAL_CONSTANT",
    "ok": true
   },
@@ -226,7 +232,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 14,
-   "truth": 162,
+   "truth": 167,
    "scope": "STRUCTURAL_CONSTANT",
    "ok": true
   },
@@ -265,10 +271,10 @@
  ],
  "n_current_claims": 12,
  "current_docs": [
-  "docs/REVIVAL_DEV_ROUND13.md",
+  "docs/REVIVAL_DEV_ROUND14.md",
   "docs/REVIVED_MODULES.md"
  ],
- "latest_round_doc": "docs/REVIVAL_DEV_ROUND13.md",
+ "latest_round_doc": "docs/REVIVAL_DEV_ROUND14.md",
  "stale_current_claims": [],
  "historical_snapshots": [
   {
@@ -307,7 +313,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVED_MODULES.md",
    "value": 18,
-   "truth": 162,
+   "truth": 167,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -347,7 +353,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND2.md",
    "value": 18,
-   "truth": 162,
+   "truth": 167,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -531,15 +537,7 @@
    "key": "revived_modules",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 8,
-   "truth": 8,
-   "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
-  },
-  {
-   "key": "acceptance_checks",
-   "doc": "docs/REVIVAL_DEV_ROUND4.md",
-   "value": 66,
-   "truth": 162,
+   "truth": 9,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -547,7 +545,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 66,
-   "truth": 162,
+   "truth": 167,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -555,7 +553,15 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 66,
-   "truth": 162,
+   "truth": 167,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND4.md",
+   "value": 66,
+   "truth": 167,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -563,7 +569,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 14,
-   "truth": 162,
+   "truth": 167,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -571,7 +577,7 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND4.md",
    "value": 14,
-   "truth": 162,
+   "truth": 167,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -715,15 +721,7 @@
    "key": "revived_modules",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 8,
-   "truth": 8,
-   "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
-  },
-  {
-   "key": "acceptance_checks",
-   "doc": "docs/REVIVAL_DEV_ROUND5.md",
-   "value": 10,
-   "truth": 162,
+   "truth": 9,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -731,7 +729,15 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND5.md",
    "value": 10,
-   "truth": 162,
+   "truth": 167,
+   "scope": "HISTORICAL_SNAPSHOT",
+   "matches_current": false
+  },
+  {
+   "key": "acceptance_checks",
+   "doc": "docs/REVIVAL_DEV_ROUND5.md",
+   "value": 10,
+   "truth": 167,
    "scope": "HISTORICAL_SNAPSHOT",
    "matches_current": false
   },
@@ -867,9 +873,9 @@
    "key": "revived_modules",
    "doc": "docs/REVIVAL_DEV_ROUND6.md",
    "value": 8,
-   "truth": 8,
+   "truth": 9,
    "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
+   "matches_current": false
   },
   {
    "key": "core_checks",
@@ -947,9 +953,9 @@
    "key": "acceptance_checks",
    "doc": "docs/REVIVAL_DEV_ROUND12.md",
    "value": 162,
-   "truth": 162,
+   "truth": 167,
    "scope": "HISTORICAL_SNAPSHOT",
-   "matches_current": true
+   "matches_current": false
   }
  ],
  "n_historical_snapshots": 85,
@@ -1054,6 +1060,9 @@
    "不判定契约",
    "不产",
    "只读"
+  ],
+  "docs/REVIVAL_DEV_ROUND14.md": [
+   "只读"
   ]
  },
  "claim_key_coverage": {
@@ -1071,9 +1080,9 @@
   "CURRENT_EXACT": 8,
   "STRUCTURAL_CONSTANT": 4
  },
- "head": "328f866",
+ "head": "da61398",
  "summary": {
-  "n_docs": 13,
+  "n_docs": 14,
   "n_claim_specs": 12,
   "n_current_claims": 12,
   "n_exact": 8,
@@ -1081,7 +1090,7 @@
   "n_stale": 0,
   "n_historical": 85,
   "n_point_in_time": 2,
-  "n_docs_with_disclaimer": 13,
+  "n_docs_with_disclaimer": 14,
   "claim_key_coverage": {
    "contracts": 1,
    "raw_importable": 1,

@@ -7,9 +7,9 @@
  "n_registered_modules": 76,
  "n_edges": 174,
  "n_modules_with_consumers": 21,
- "n_modules_with_lazy_consumers": 12,
- "n_orphans": 51,
- "n_cross_branch": 25,
+ "n_modules_with_lazy_consumers": 13,
+ "n_orphans": 50,
+ "n_cross_branch": 26,
  "n_capability_lineage": 5,
  "capability_files": [
   "easycore/easy_adapt.py",
@@ -139,7 +139,7 @@
   "spectral_core": {
    "n": 9,
    "consumed": 7,
-   "orphan": 1,
+   "orphan": 0,
    "consumer_edges": 38
   },
   "verify_entry": {
@@ -228,7 +228,6 @@
   "easycore/compat.py",
   "easycore/contract_audit.py",
   "easycore/contract_index.py",
-  "easycore/core_forever7.py",
   "easycore/crossref.py",
   "easycore/dep_audit.py",
   "easycore/entry_health.py",
@@ -515,6 +514,16 @@
     "origin/main"
    ],
    "n_consumers": 1
+  },
+  {
+   "module": "core_forever7",
+   "path": "easycore/core_forever7.py",
+   "category": "spectral_core",
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/sgc-revival"
+   ],
+   "n_consumers": 0
   },
   {
    "module": "sgc_numpy_test",
@@ -1263,12 +1272,17 @@
    "path": "easycore/core_forever7.py",
    "category": "spectral_core",
    "n_consumers": 0,
-   "n_lazy_consumers": 0,
+   "n_lazy_consumers": 1,
    "consumers": [],
-   "lazy_consumers": [],
-   "branches": [],
-   "n_branches": 0,
-   "is_orphan": true
+   "lazy_consumers": [
+    "easycore/revive.py"
+   ],
+   "branches": [
+    "feat/sgc-revival (worktree)",
+    "origin/feat/sgc-revival"
+   ],
+   "n_branches": 2,
+   "is_orphan": false
   },
   {
    "module": "crossref",
@@ -1751,9 +1765,9 @@
   "n_worktree_py": 174,
   "n_registered": 76,
   "n_consumed": 21,
-  "n_lazy": 12,
-  "n_orphans": 51,
-  "n_cross_branch": 25,
+  "n_lazy": 13,
+  "n_orphans": 50,
+  "n_cross_branch": 26,
   "n_capability_lineage": 5,
   "capability_lineage": [
    [
@@ -1882,7 +1896,7 @@
    "spectral_core": {
     "n": 9,
     "consumed": 7,
-    "orphan": 1,
+    "orphan": 0,
     "consumer_edges": 38
    },
    "verify_entry": {
