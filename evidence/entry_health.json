@@ -26,27 +26,27 @@
   "SELF_EXCLUDED": 2,
   "BOOTSTRAP_EXCLUDED": 12
  },
- "total_elapsed_s": 326.97,
+ "total_elapsed_s": 328.42,
  "slowest": [
   {
    "cmd": "python harness/revive_audit.py",
-   "elapsed_s": 65.15
-  },
-  {
-   "cmd": "python -m easycore.branch_lineage --timeline",
-   "elapsed_s": 48.82
+   "elapsed_s": 67.35
   },
   {
    "cmd": "python -m easycore.branch_lineage",
-   "elapsed_s": 45.31
+   "elapsed_s": 46.02
+  },
+  {
+   "cmd": "python -m easycore.branch_lineage --timeline",
+   "elapsed_s": 43.35
   },
   {
    "cmd": "python -m easycore.reverse_deps",
-   "elapsed_s": 29.63
+   "elapsed_s": 31.93
   },
   {
    "cmd": "python -m easycore.reverse_deps --orphans",
-   "elapsed_s": 29.34
+   "elapsed_s": 29.27
   }
  ],
  "rows": [
@@ -57,7 +57,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.31,
+   "elapsed_s": 0.33,
    "n_lines": 7,
    "n_bytes": 236,
    "has_all_pass": false,
@@ -73,7 +73,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 1.38,
+   "elapsed_s": 1.74,
    "n_lines": 16,
    "n_bytes": 561,
    "has_all_pass": true,
@@ -105,7 +105,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 3.02,
+   "elapsed_s": 3.06,
    "n_lines": 2,
    "n_bytes": 190,
    "has_all_pass": false,
@@ -137,7 +137,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.13,
+   "elapsed_s": 0.12,
    "n_lines": 106,
    "n_bytes": 5366,
    "has_all_pass": false,
@@ -153,7 +153,7 @@
    "status": "DIAGNOSTIC_EXPECTED",
    "healthy": true,
    "returncode": 1,
-   "elapsed_s": 0.38,
+   "elapsed_s": 0.36,
    "n_lines": 114,
    "n_bytes": 5864,
    "has_all_pass": false,
@@ -169,7 +169,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 12.62,
+   "elapsed_s": 13.63,
    "n_lines": 17,
    "n_bytes": 1499,
    "has_all_pass": true,
@@ -185,7 +185,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.61,
+   "elapsed_s": 0.6,
    "n_lines": 21,
    "n_bytes": 909,
    "has_all_pass": true,
@@ -201,7 +201,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 8.18,
+   "elapsed_s": 8.86,
    "n_lines": 9,
    "n_bytes": 326,
    "has_all_pass": true,
@@ -233,7 +233,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.21,
+   "elapsed_s": 0.17,
    "n_lines": 4,
    "n_bytes": 307,
    "has_all_pass": false,
@@ -249,7 +249,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.17,
+   "elapsed_s": 0.18,
    "n_lines": 16,
    "n_bytes": 1410,
    "has_all_pass": false,
@@ -265,7 +265,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 3.39,
+   "elapsed_s": 3.04,
    "n_lines": 16,
    "n_bytes": 856,
    "has_all_pass": true,
@@ -281,7 +281,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 3.19,
+   "elapsed_s": 3.02,
    "n_lines": 38,
    "n_bytes": 1484,
    "has_all_pass": true,
@@ -297,7 +297,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 5.69,
+   "elapsed_s": 5.6,
    "n_lines": 13,
    "n_bytes": 528,
    "has_all_pass": true,
@@ -313,7 +313,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 5.28,
+   "elapsed_s": 5.58,
    "n_lines": 23,
    "n_bytes": 1007,
    "has_all_pass": true,
@@ -329,7 +329,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 25.6,
+   "elapsed_s": 24.6,
    "n_lines": 14,
    "n_bytes": 603,
    "has_all_pass": true,
@@ -345,7 +345,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 24.63,
+   "elapsed_s": 25.54,
    "n_lines": 29,
    "n_bytes": 2052,
    "has_all_pass": true,
@@ -361,7 +361,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.72,
+   "elapsed_s": 0.61,
    "n_lines": 12,
    "n_bytes": 480,
    "has_all_pass": true,
@@ -377,7 +377,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 0.64,
+   "elapsed_s": 0.67,
    "n_lines": 35,
    "n_bytes": 2452,
    "has_all_pass": true,
@@ -401,7 +401,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 11.42,
+   "elapsed_s": 11.64,
    "n_lines": 7,
    "n_bytes": 534,
    "has_all_pass": true,
@@ -417,7 +417,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 29.63,
+   "elapsed_s": 31.93,
    "n_lines": 14,
    "n_bytes": 667,
    "has_all_pass": true,
@@ -433,7 +433,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 29.34,
+   "elapsed_s": 29.27,
    "n_lines": 69,
    "n_bytes": 2279,
    "has_all_pass": true,
@@ -449,7 +449,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 45.31,
+   "elapsed_s": 46.02,
    "n_lines": 17,
    "n_bytes": 891,
    "has_all_pass": true,
@@ -465,14 +465,14 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 48.82,
-   "n_lines": 78,
-   "n_bytes": 6341,
+   "elapsed_s": 43.35,
+   "n_lines": 80,
+   "n_bytes": 6518,
    "has_all_pass": true,
    "has_fail": false,
    "has_traceback": false,
    "timed_out": false,
-   "tail": "   70b08f0 2027-01-02 feat(revival): ingest arch9 capability recheck line (registration only)"
+   "tail": "   e275c93 2027-01-02 [merge] Merge remote-tracking branch 'origin/main' into feat/sgc-revival"
   },
   {
    "cmd": "python -m easycore.entry_health",
@@ -593,7 +593,7 @@
    "status": "OK",
    "healthy": true,
    "returncode": 0,
-   "elapsed_s": 65.15,
+   "elapsed_s": 67.35,
    "n_lines": 14,
    "n_bytes": 578,
    "has_all_pass": true,
@@ -621,19 +621,19 @@
    "SELF_EXCLUDED": 2,
    "BOOTSTRAP_EXCLUDED": 12
   },
-  "total_elapsed_s": 323.64,
+  "total_elapsed_s": 338.14,
   "slowest": [
    {
     "cmd": "python harness/revive_audit.py",
-    "elapsed_s": 67.84
-   },
-   {
-    "cmd": "python -m easycore.branch_lineage --timeline",
-    "elapsed_s": 45.81
+    "elapsed_s": 69.57
    },
    {
     "cmd": "python -m easycore.branch_lineage",
-    "elapsed_s": 42.44
+    "elapsed_s": 51.97
+   },
+   {
+    "cmd": "python -m easycore.branch_lineage --timeline",
+    "elapsed_s": 41.37
    }
   ]
  },

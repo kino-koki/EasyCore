@@ -3,20 +3,20 @@
  "branch": "feat/sgc-revival",
  "method": "read-only git commands (core.quotePath=false); signature-only exceptions verified per file; NO merge/rebase/checkout/push",
  "disclaimer": "Path-level conflict surface only; empty overlap does NOT prove semantic compatibility.",
- "common_base": "697f6b40",
+ "common_base": "3d69bad0",
  "main_tip": {
-  "sha": "697f6b4",
+  "sha": "3d69bad",
   "date": "2027-01-02",
-  "subject": "arch9(easy): NL capability recheck + equal-length multi-domain probe",
-  "n_commits": 95,
+  "subject": "arch9(easy): record CI 15/15 green with new self-checks",
+  "n_commits": 96,
   "n_files": 558
  },
  "tips": {
   "origin/main": {
-   "sha": "697f6b4",
+   "sha": "3d69bad",
    "date": "2027-01-02",
-   "subject": "arch9(easy): NL capability recheck + equal-length multi-domain probe",
-   "n_commits": 95,
+   "subject": "arch9(easy): record CI 15/15 green with new self-checks",
+   "n_commits": 96,
    "n_files": 558
   },
   "origin/feat/easy-reservoir": {
@@ -27,19 +27,19 @@
    "n_files": 234
   },
   "origin/feat/sgc-revival": {
-   "sha": "70b08f0",
+   "sha": "e275c93",
    "date": "2027-01-02",
-   "subject": "feat(revival): ingest arch9 capability recheck line (registration only)",
-   "n_commits": 146,
+   "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
+   "n_commits": 149,
    "n_files": 614
   }
  },
  "branches": {
   "origin/feat/easy-reservoir": {
    "base": "e79cc398",
-   "common_base": "697f6b40",
+   "common_base": "3d69bad0",
    "n_ahead": 6,
-   "n_behind": 43,
+   "n_behind": 44,
    "n_unique_commits": 6,
    "n_merge_commits": 2,
    "commits": [
@@ -116,12 +116,12 @@
    "added_by_dir": {}
   },
   "origin/feat/sgc-revival": {
-   "base": "697f6b40",
-   "common_base": "697f6b40",
-   "n_ahead": 51,
+   "base": "3d69bad0",
+   "common_base": "3d69bad0",
+   "n_ahead": 53,
    "n_behind": 0,
-   "n_unique_commits": 51,
-   "n_merge_commits": 14,
+   "n_unique_commits": 53,
+   "n_merge_commits": 15,
    "commits": [
     {
      "sha": "67dad8f",
@@ -428,6 +428,18 @@
      "date": "2027-01-02",
      "subject": "feat(revival): ingest arch9 capability recheck line (registration only)",
      "is_merge": false
+    },
+    {
+     "sha": "3dc6987",
+     "date": "2027-01-02",
+     "subject": "chore(revival): converged evidence after arch9 registration",
+     "is_merge": false
+    },
+    {
+     "sha": "e275c93",
+     "date": "2027-01-02",
+     "subject": "Merge remote-tracking branch 'origin/main' into feat/sgc-revival",
+     "is_merge": true
     }
    ],
    "diff": {
@@ -735,13 +747,13 @@
  "n_cap_changed": 7,
  "n_rev_changed": 103,
  "summary": {
-  "common_base": "697f6b40",
-  "main_tip": "697f6b4",
+  "common_base": "3d69bad0",
+  "main_tip": "3d69bad",
   "caps": {
    "origin/main": {
-    "sha": "697f6b4",
+    "sha": "3d69bad",
     "n_files": 558,
-    "n_commits": 95
+    "n_commits": 96
    },
    "origin/feat/easy-reservoir": {
     "sha": "59f6617",
@@ -749,9 +761,9 @@
     "n_commits": 58
    },
    "origin/feat/sgc-revival": {
-    "sha": "70b08f0",
+    "sha": "e275c93",
     "n_files": 614,
-    "n_commits": 146
+    "n_commits": 149
    }
   },
   "n_cap_added": 0,
@@ -763,10 +775,10 @@
   "rev_all_modified_signature_only": true,
   "n_cross": 0,
   "merge_compatible": true,
-  "cap_behind": 43,
+  "cap_behind": 44,
   "rev_behind": 0,
   "cap_base": "e79cc398",
-  "rev_base": "697f6b40",
+  "rev_base": "3d69bad0",
   "n_cap_changed": 7,
   "n_rev_changed": 103,
   "cap_dirs": {

@@ -1,9 +1,9 @@
 {
  "title": "EasyCore main git 历史审计与模块复兴清单",
  "branch": "feat/sgc-revival",
- "base": "origin/main @ 697f6b4",
+ "base": "origin/main @ 3d69bad",
  "history": {
-  "n_commits": 95,
+  "n_commits": 96,
   "commits": [
    {
     "sha": "1aefd73",
@@ -574,6 +574,12 @@
     "date": "2027-01-02",
     "subject": "arch9(easy): NL capability recheck + equal-length multi-domain probe",
     "files_changed": 7
+   },
+   {
+    "sha": "3d69bad",
+    "date": "2027-01-02",
+    "subject": "arch9(easy): record CI 15/15 green with new self-checks",
+    "files_changed": 1
    }
   ],
   "n_tree_files": 558,
@@ -601,7 +607,7 @@
   "py": 46
  },
  "live_main_counts": {
-  "commits": 95,
+  "commits": 96,
   "tree_files": 558,
   "py": 156,
   "speak_py": 98

@@ -1,7 +1,7 @@
 {
  "title": "feat/sgc-revival 分支开发统一验收（第三十七轮）",
  "branch": "feat/sgc-revival",
- "base": "697f6b4",
+ "base": "3d69bad",
  "synthetic": true,
  "disclaimer": "Synthetic stand-in corpus via numpy.default_rng; these readings certify mechanism identities and structural properties ONLY, not experimental reproduction, not capability numbers, not contract verdicts.",
  "revive": {
@@ -186,7 +186,7 @@
   "ALL_PASS": true,
   "n_checks": 12,
   "n_modules_verified": 9,
-  "elapsed_s": 0.34
+  "elapsed_s": 0.38
  },
  "contract_index": {
   "n_contracts": 16,
@@ -467,7 +467,7 @@
   "REVIVE_SPLIT_WRITE_OPERATOR_GRADCHECK": "",
   "REVIVE_SPLIT_WRITE_STATE_CONSTANT": "",
   "REVIVE_SYNTHETIC_HONEST": "disclaimer explicitly forbids capability claims",
-  "REVIVE_ALL_MODULES": "9 modules / 12 checks / 0.34s",
+  "REVIVE_ALL_MODULES": "9 modules / 12 checks / 0.38s",
   "REA_DECLARED_EQUALS_RUNTIME": "",
   "REA_DECLARED_SUBSET_OF_AST_IMPORTS": "",
   "REA_AST_IMPORTS_EQUAL_REAL_EDGES": "",
@@ -599,7 +599,7 @@
   "EVMAP_SUBSTANCE": "178 files / 21 groups / 8 crossdir links",
   "evidence_map": {
    "n_files": 178,
-   "n_bytes": 2116955,
+   "n_bytes": 2117725,
    "n_groups": 21,
    "n_unclassified": 0,
    "n_contract_links": 16,
@@ -800,13 +800,13 @@
   "BL_MAIN_UNTOUCHED_BY_THIS_BRANCH": "",
   "BL_READ_ONLY": "",
   "bl_audit": {
-   "common_base": "697f6b40",
-   "main_tip": "697f6b4",
+   "common_base": "3d69bad0",
+   "main_tip": "3d69bad",
    "caps": {
     "origin/main": {
-     "sha": "697f6b4",
+     "sha": "3d69bad",
      "n_files": 558,
-     "n_commits": 95
+     "n_commits": 96
     },
     "origin/feat/easy-reservoir": {
      "sha": "59f6617",
@@ -814,9 +814,9 @@
      "n_commits": 58
     },
     "origin/feat/sgc-revival": {
-     "sha": "70b08f0",
+     "sha": "e275c93",
      "n_files": 614,
-     "n_commits": 146
+     "n_commits": 149
     }
    },
    "n_cap_added": 0,
@@ -828,10 +828,10 @@
    "rev_all_modified_signature_only": true,
    "n_cross": 0,
    "merge_compatible": true,
-   "cap_behind": 43,
+   "cap_behind": 44,
    "rev_behind": 0,
    "cap_base": "e79cc398",
-   "rev_base": "697f6b40",
+   "rev_base": "3d69bad0",
    "n_cap_changed": 7,
    "n_rev_changed": 103,
    "cap_dirs": {
@@ -882,19 +882,19 @@
     "SELF_EXCLUDED": 2,
     "BOOTSTRAP_EXCLUDED": 12
    },
-   "total_elapsed_s": 323.64,
+   "total_elapsed_s": 338.14,
    "slowest": [
     {
      "cmd": "python harness/revive_audit.py",
-     "elapsed_s": 67.84
-    },
-    {
-     "cmd": "python -m easycore.branch_lineage --timeline",
-     "elapsed_s": 45.81
+     "elapsed_s": 69.57
     },
     {
      "cmd": "python -m easycore.branch_lineage",
-     "elapsed_s": 42.44
+     "elapsed_s": 51.97
+    },
+    {
+     "cmd": "python -m easycore.branch_lineage --timeline",
+     "elapsed_s": 41.37
     }
    ]
   },
@@ -956,7 +956,7 @@
   "SL_READ_ONLY_SCOPE": "",
   "sl_audit": {
    "n_speak_files": 263,
-   "n_commits": 43,
+   "n_commits": 44,
    "n_py": 98,
    "n_evidence_json": 107,
    "n_md": 29,
@@ -1156,8 +1156,8 @@
   "overview": {
    "title": "EasyCore 仓库统一导航",
    "branch": "feat/sgc-revival",
-   "head": "70b08f0",
-   "base_main": "697f6b4",
+   "head": "e275c93",
+   "base_main": "3d69bad",
    "registry": {
     "n_modules": 95,
     "n_critical": 55,
